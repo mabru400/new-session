@@ -6,4 +6,4 @@ In progress: -
 Next step: رأيه: أحسن من «قبل»؟ شن يزيد أو ينقص؟ لو عجبه، الستايل الجديد يمشي في الحلقة الجاية.
 Open issues / user feedback not yet fixed: -
 Approvals: -
-Key files: compositions/scene.html · plan/sound.json · renders/final/تجربة الرسم v1.mp4 · /home/user/.khaam/plan/drawing-taste/قبل وبعد - زنقة غدامس.jpg
+Key files: compositions/scene.html · plan/sound.json · renders/final/تجربة الرسم v1.mp4 · .khaam/plan/drawing-taste/قبل وبعد - زنقة غدامس.jpg
