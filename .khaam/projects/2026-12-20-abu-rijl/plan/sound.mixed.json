@@ -1,0 +1,283 @@
+{
+ "mix": "../assets/mix.wav",
+ "seconds": 48.2,
+ "standard": "v2: real sounds (2026-11-12)",
+ "beds": [
+  "amb-night-crickets",
+  "amb-night-far-dog",
+  "amb-night-far-dog",
+  "amb-dawn-birds"
+ ],
+ "effects": 11,
+ "spans": [
+  [
+   0.032,
+   0.556,
+   "footsteps-sand"
+  ],
+  [
+   9.947,
+   10.188,
+   "footsteps-sand"
+  ],
+  [
+   10.151,
+   11.747,
+   "sit-on-bed"
+  ],
+  [
+   12.515,
+   13.046,
+   "page-flip"
+  ],
+  [
+   16.278,
+   16.523,
+   "cup-set-down"
+  ],
+  [
+   20.419,
+   21.213,
+   "cloth-rustle"
+  ],
+  [
+   23.031,
+   24.327,
+   "sit-on-bed"
+  ],
+  [
+   24.496,
+   26.365,
+   "footsteps-sand"
+  ],
+  [
+   32.132,
+   32.656,
+   "footsteps-sand"
+  ],
+  [
+   37.313,
+   39.209,
+   "rooster-crow"
+  ],
+  [
+   41.865,
+   42.396,
+   "page-flip"
+  ]
+ ],
+ "stems": {
+  "bed": "../assets/mix.stems/bed.wav",
+  "fx": "../assets/mix.stems/fx.wav",
+  "voice": "../assets/mix.stems/voice.wav",
+  "music": "../assets/mix.stems/music.wav"
+ },
+ "music_cleared": true,
+ "master": {
+  "integrated_lufs": -13.98,
+  "true_peak_dbtp": -2.1,
+  "lra": 2.29,
+  "momentary_max": -11.0
+ },
+ "program": "voice",
+ "louder_db": 0.0,
+ "motion": false,
+ "levels": {
+  "lifted_db": 0.0,
+  "effects_top_lufs": -26.0,
+  "bed_top_lufs": -34.0,
+  "beds": [
+   {
+    "bed": "amb-night-crickets",
+    "from": 0.0,
+    "to": 4.56,
+    "gain_db": 0.5,
+    "static_floor": null
+   },
+   {
+    "bed": "amb-night-far-dog",
+    "from": 6.18,
+    "to": 10.18,
+    "gain_db": 0.1,
+    "static_floor": null
+   },
+   {
+    "bed": "amb-night-far-dog",
+    "from": 22.13,
+    "to": 37.01,
+    "gain_db": 28.5,
+    "static_floor": null
+   },
+   {
+    "bed": "amb-dawn-birds",
+    "from": 37.01,
+    "to": 41.93,
+    "gain_db": 5.8,
+    "static_floor": null
+   }
+  ],
+  "effects_turned_down": [],
+  "loudest_lufs": -11.0,
+  "voice_lufs": -14.0
+ },
+ "music": {
+  "file": "assets/music/playful-pizzicato.mp3",
+  "from": 0.254,
+  "to": 48.9,
+  "at": 0.0,
+  "ends_at": 48.2,
+  "loops": 1,
+  "loop_s": null,
+  "level_lufs": -31.0,
+  "duck": "6 dB under every word (the flat duck, as the effects)",
+  "duck_db": 6.0,
+  "attack_ms": null,
+  "release_ms": null,
+  "dips": [
+   {
+    "from": 0.0,
+    "to": 4.5,
+    "db": 5.0
+   },
+   {
+    "from": 6.2,
+    "to": 12.6,
+    "db": 8.0
+   },
+   {
+    "from": 20.2,
+    "to": 21.9,
+    "db": 6.0
+   },
+   {
+    "from": 22.0,
+    "to": 32.1,
+    "db": 9.0
+   },
+   {
+    "from": 32.1,
+    "to": 36.9,
+    "db": 5.0
+   },
+   {
+    "from": 37.2,
+    "to": 39.2,
+    "db": 6.0
+   }
+  ],
+  "fade_in": 0.01,
+  "fade_out": 1.6,
+  "spread_db": 3.9,
+  "cleared": [],
+  "beat_s": 0.4616,
+  "beat_strength": null,
+  "beats_from": "the plan",
+  "beats": [
+   0.0,
+   0.462,
+   0.923,
+   1.385,
+   1.846,
+   2.308,
+   2.77,
+   3.231,
+   3.693,
+   4.154,
+   4.616,
+   5.078,
+   5.539,
+   6.001,
+   6.462,
+   6.924,
+   7.386,
+   7.847,
+   8.309,
+   8.77,
+   9.232,
+   9.694,
+   10.155,
+   10.617,
+   11.078,
+   11.54,
+   12.002,
+   12.463,
+   12.925,
+   13.386,
+   13.848,
+   14.31,
+   14.771,
+   15.233,
+   15.694,
+   16.156,
+   16.618,
+   17.079,
+   17.541,
+   18.002,
+   18.464,
+   18.926,
+   19.387,
+   19.849,
+   20.31,
+   20.772,
+   21.234,
+   21.695,
+   22.157,
+   22.618,
+   23.08,
+   23.542,
+   24.003,
+   24.465,
+   24.926,
+   25.388,
+   25.85,
+   26.311,
+   26.773,
+   27.234,
+   27.696,
+   28.158,
+   28.619,
+   29.081,
+   29.542,
+   30.004,
+   30.466,
+   30.927,
+   31.389,
+   31.85,
+   32.312,
+   32.774,
+   33.235,
+   33.697,
+   34.158,
+   34.62,
+   35.082,
+   35.543,
+   36.005,
+   36.466,
+   36.928,
+   37.39,
+   37.851,
+   38.313,
+   38.774,
+   39.236,
+   39.698,
+   40.159,
+   40.621,
+   41.082,
+   41.544,
+   42.006,
+   42.467,
+   42.929,
+   43.39,
+   43.852,
+   44.314,
+   44.775,
+   45.237,
+   45.698,
+   46.16,
+   46.622,
+   47.083,
+   47.545,
+   48.006
+  ]
+ }
+}

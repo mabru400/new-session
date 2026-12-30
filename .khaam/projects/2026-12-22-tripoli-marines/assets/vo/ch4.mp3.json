@@ -1,0 +1,38 @@
+{
+  "provider": "ElevenLabs",
+  "endpoint": "text-to-speech with-timestamps",
+  "model_id": "eleven_v4",
+  "purpose": "production",
+  "voice_id": "AKLtAW8QXFHS88KfCdv6",
+  "voice": {
+    "voice_id": "AKLtAW8QXFHS88KfCdv6",
+    "name": "الكاتب - دفتر فضول",
+    "category": "generated",
+    "own_voice": true
+  },
+  "voice_settings_sent": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+  },
+  "seed": 11,
+  "language_code": "ar",
+  "apply_text_normalization": "server default",
+  "previous_request_ids": [
+    "s0wjISf3Q0iXPE5ziS0l"
+  ],
+  "text": "الأمريكان عرفوا إنهم ما يقدروش يرجّعوها.\nفقرروا يحرقوها، قبل ما تنستعمل ضدهم.\nوالمهمة خذاها ضابط عمره خمسة وعشرين سنة، اسمه ستيفن ديكاتور.\nخذا مركب صغير، أصله مركب طرابلسي مسكوه الأمريكان، وسمّوه إنتربيد.\nوفي ليلة ستّاشر فبراير، سنة ألف وثمانمية وأربعة، دخل بيه المرسى.\nالمركب متنكّر في شكل مركب تجاري من مالطا، رافع علم بريطاني، والجنود مخبّيين تحت.\nقالوا للحراس: ضيّعنا مراسينا في العاصفة، خلّونا نربطوا جنب السفينة لين الصبح.\nوأول ما لصقوا فيها… طلعوا.\nرجال ديكاتور طلعوا على فيلادلفيا، وولّعوا فيها النار.\nكل شي خلص في حوالي عشرين دقيقة.\nوالسفينة تحترق في نص مرسى طرابلس، والمركب الصغير هرب في الضلمة.\nوديكاتور ترقّى لقبطان، وولّى أصغر قبطان في تاريخ البحرية الأمريكية.",
+  "text_sha256": "d7cec7901fdff84518bcfdc3e6ed80ce444c02cbd6c620ba0f310f677339841c",
+  "characters": 673,
+  "plan_warnings": [],
+  "request_id": "OFm2toQlLkI4aDZIYBeZ",
+  "reported_character_cost": "269",
+  "output_format": "mp3_44100_128",
+  "audio_file": "ch4.mp3",
+  "audio_bytes": 894475,
+  "audio_sha256": "e8ca86df49a526e33567c624039dc581600b681932a437064afdd7907c81e788",
+  "words_file": "ch4.words.json",
+  "alignment_available": true,
+  "created_utc": "2026-12-22T17:13:24.276898+00:00",
+  "review_status": "unreviewed take: listen in full (no spoken tags, pronunciation, seams, clipping) before approval",
+  "rights": "Check current ElevenLabs plan terms for commercial use; an AI voice is posted with the platform's AI label; clones need the speaker's consent."
+}

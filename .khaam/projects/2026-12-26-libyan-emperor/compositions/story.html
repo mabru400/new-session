@@ -1,0 +1,547 @@
+<template>
+  <!--
+    الإمبراطور الليبي: the drawn story in twelve places, timed from the narration (cue()).
+    A · the hook: Rome at golden hour, a temple and the Colosseum, the emperor in purple with his laurel (faceless), eagle
+    standards and legionaries; an orange ink ring on «ليبي» · B · the notebook map: Rome, then Leptis (Al-Khums) and «١٤٥»
+    · C · Leptis by the sea: a boy, a bubble of Punic letters; he grows up, a bubble «SALVE!» that wobbles on «بلهجة»
+    · D · the palace hall: the empty throne, the guards, a «للبيع» sign, the gavel, the coins · E · the Danube at dusk: the
+    camp, the legion cheers, the laurel lands on their general · F · the map: the march from the Danube over the Alps to Rome
+    · G · the throne room: eighteen tally marks, the rivals' banners fall, the eagle rises · H · Leptis rebuilt: the columns
+    rise, the forum, the harbour and lighthouse, the arch with his name · I · the finished city at golden hour
+    · J · the map: from Leptis to York, far away · K · today: the ruins by the sea, the arch still standing, visitors, Fudool
+    · L · the notebook and Fudool. People are faceless; no speck over a head.
+  -->
+  <style>
+    #st-root { position: absolute; inset: 0; overflow: hidden; background: #1a1410; }
+    #places { position: absolute; inset: 0; }
+  </style>
+  <div id="st-root" data-composition-id="story" data-width="1080" data-height="1920">
+    <div id="places" data-layout-allow-overflow data-layout-allow-overlap></div>
+  </div>
+  <script>
+    (function () {
+      var K = Khaam, E = K.el, H = K.LIBH, B = K.BAR, M = K.ROME, MC = M.COL, cue = window.cue;
+      var D = window.KHAAM_DURATION || 50.4, tl = gsap.timeline({ paused: true });
+      var T = { B: cue("اسمه"), C: cue("تربّى"), D: cue("سنة#2"), E: cue("وسيفيروس"), F: cue("ومشى"), G: cue("وحكم"),
+                H: cue("وما"), I: cue("ولّت"), J: cue("ومات"), K: cue("واليوم"), L: cue("وانتوا") };
+      var P = K.places(tl, document.getElementById("places"), { duration: D, wind: 0.2 });
+      function tw(target, from, to, at) { to.immediateRender = false; tl.fromTo(target, from, to, at); }
+      var INK = "#5a3a1e", ORG = "#e07b2a", RED = "#b8322a";
+      function ink(g, d, w, op, col) {
+        return H.Pa(g, d, "none", { stroke: col || INK, "stroke-width": w || 6, "stroke-linecap": "round", "stroke-linejoin": "round", opacity: op === undefined ? 0.9 : op });
+      }
+      function txt(g, s, x, y, size, fill, extra) {
+        var a = { x: x, y: y, "text-anchor": "middle", "font-family": "Display", "font-size": size, fill: fill, direction: "rtl" }, k;
+        for (k in extra || {}) a[k] = extra[k];
+        var t = E("text", a, g); t.textContent = s; return t;
+      }
+      function pop(el, at, ox, oy, dur) {
+        tw(el, { opacity: 0, scale: 0.3, svgOrigin: ox + " " + oy }, { opacity: 1, scale: 1, svgOrigin: ox + " " + oy, duration: dur || 0.35, ease: "back.out(2)" }, at);
+      }
+      function fadeIn(el, at, dur, to) { el.style.opacity = 0; tw(el, { opacity: 0 }, { opacity: to === undefined ? 1 : to, duration: dur || 0.4, ease: "power1.out" }, at); }
+      function drawOn(S, g, d, at, dur, w, col) { return S.ink({ d: d, parent: g, at: at, dur: dur || 0.6, width: w || 6, color: col || INK }); }
+      function circleD(cx, cy, rx, ry) { return "M" + (cx + rx) + " " + cy + "C" + (cx + rx) + " " + (cy - ry * 1.1) + " " + (cx - rx * 1.05) + " " + (cy - ry * 1.05) + " " + (cx - rx) + " " + (cy - ry * 0.05) + "C" + (cx - rx * 0.95) + " " + (cy + ry * 1.1) + " " + (cx + rx * 1.1) + " " + (cy + ry) + " " + (cx + rx * 0.9) + " " + (cy - ry * 0.4); }
+      /** a paper label fixed to the frame */
+      function tag(S, s, x, y, at, o) {
+        o = o || {};
+        var size = o.size || 52, g = H.G(S.L("weather")), w = o.w || (s.length * size * 0.55 + 80), h = size * 1.6;
+        var rot = o.rot === undefined ? -1.5 : o.rot;
+        H.R(g, x - w / 2 + 6, y - h / 2 + 8, w, h, "#000", { opacity: 0.28, rx: 10, filter: S.blur(7) });
+        H.R(g, x - w / 2, y - h / 2, w, h, o.fill || "#f3e6c8", { rx: 10, transform: "rotate(" + rot + " " + x + " " + y + ")" });
+        txt(g, s, x, y + size * 0.36, size, o.color || INK, { transform: "rotate(" + rot + " " + x + " " + y + ")" });
+        g.style.opacity = 0;
+        pop(g, at, x, y);
+        return g;
+      }
+      // the channel's notebook: dark wood, a cream ruled page, the margin on the right (an Arabic notebook)
+      function notebook(S, top, h, rot) {
+        var g = S.L("mid");
+        H.R(g, -400, -400, 1900, 2800, H.grad(S, [[0, "#2a1b12"], [0.5, "#4a3020"], [1, "#2a1b12"]], 0, 0, 0, 1920));
+        for (var i = 0; i < 30; i++) H.R(g, -400, -380 + i * 90, 1900, 3, "#5e3e28", { opacity: 0.4 });
+        var page = E("g", { transform: "rotate(" + rot + " 540 " + (top + h / 2) + ")" }, S.L("near"));
+        H.R(page, 112, top + 28, 870, h, "#000", { opacity: 0.35, filter: S.blur(18) });
+        H.R(page, 100, top, 880, h, "#efe2c4", { rx: 14 });
+        for (var y = top + 120; y < top + h - 20; y += 64) H.R(page, 130, y, 820, 2.5, "#b9c6cf", { opacity: 0.8 });
+        H.R(page, 860, top + 10, 3, h - 20, "#d49a8a");
+        return page;
+      }
+      /** a row of Roman houses with tiled roofs */
+      function romeTown(S, g, x0, x1, y, s, seed, pal) {
+        var r = S.rng(seed), x = x0, tg = H.G(g);
+        while (x < x1) {
+          var w = (70 + r() * 90) * s, h = (60 + r() * 120) * s, c = pal[Math.floor(r() * pal.length) % pal.length];
+          H.R(tg, x, y - h, w, h, c[0]);
+          H.R(tg, x + w * 0.68, y - h, w * 0.32, h, c[1], { opacity: 0.7 });
+          if (r() < 0.6) H.Pa(tg, "M" + (x - 6) + " " + (y - h) + "L" + (x + w / 2) + " " + (y - h - 28 * s) + "L" + (x + w + 6) + " " + (y - h) + "Z", c[2]);
+          else H.R(tg, x - 4, y - h - 9 * s, w + 8, 11 * s, c[2]);
+          for (var k = 0; k < 2; k++) if (r() < 0.7) H.R(tg, x + w * (0.2 + k * 0.4), y - h * 0.62, 10 * s, 16 * s, "#4a3428", { opacity: 0.55 });
+          x += w * (0.82 + r() * 0.25);
+        }
+        return tg;
+      }
+      /** a legionary: the kit's figure in a tunic and a bronze cap, a spear and a shield before him → {f, spear, kit} */
+      function soldier(S, layer, x, y, h, facing, o) {
+        o = o || {};
+        var f = S.figure({ who: "man", outfit: o.cloak ? "bisht" : "thobe", head: "kufi", skin: o.skin || "tan", x: x, y: y, h: h, facing: facing, pose: o.pose || "stand",
+          layer: layer, rim: o.rim === undefined ? true : o.rim, colors: { robe: o.tunic || MC.red, head: o.helmet || MC.bronze, cloak: o.cloak, trim: MC.gold, shoes: "#4a3424" } });
+        var fd = facing === "left" ? -1 : 1, kit = H.G(S.L(layer)), sp = H.G(kit);
+        M.line(sp, "M" + (x + fd * h * 0.2) + " " + (y - h * 0.04) + "L" + (x + fd * h * 0.2) + " " + (y - h * 1.3), "#5a3e28", Math.max(4, h * 0.016));
+        H.Pa(sp, "M" + (x + fd * h * 0.2 - h * 0.022) + " " + (y - h * 1.3) + "L" + (x + fd * h * 0.2) + " " + (y - h * 1.42) + "L" + (x + fd * h * 0.2 + h * 0.022) + " " + (y - h * 1.3) + "Z", "#c9ccd2");
+        // the helmet over the cap: a bronze dome, a neck guard at the back, a red crest (headwear only, nothing on the face)
+        var hd = M.headOf(f, o.pose || "stand"), hm = H.G(kit), cx = hd.cx, cy = hd.cy, rx = hd.rx, ry = hd.ry;
+        H.Pa(hm, "M" + (cx - fd * rx * 0.9) + " " + (cy - ry * 0.12) + "L" + (cx - fd * rx * 1.42) + " " + (cy + ry * 0.3) + "L" + (cx - fd * rx * 0.8) + " " + (cy + ry * 0.4) + "Z", "#8a6428");
+        H.Pa(hm, "M" + (cx - rx * 1.1) + " " + (cy - ry * 0.06) + "C" + (cx - rx * 1.1) + " " + (cy - ry * 1.36) + " " + (cx + rx * 1.1) + " " + (cy - ry * 1.36) + " " + (cx + rx * 1.1) + " " + (cy - ry * 0.06) + "Z", o.helmet || MC.bronze);
+        H.Pa(hm, "M" + (cx - fd * rx * 0.2) + " " + (cy - ry * 0.92) + "Q" + (cx + fd * rx * 0.7) + " " + (cy - ry * 0.82) + " " + (cx + fd * rx * 0.92) + " " + (cy - ry * 0.3), "none", { stroke: "#f0cf86", "stroke-width": Math.max(2, rx * 0.12), "stroke-linecap": "round", opacity: 0.8 });
+        M.line(hm, "M" + (cx - rx * 1.14) + " " + (cy - ry * 0.06) + "L" + (cx + rx * 1.14) + " " + (cy - ry * 0.06), "#7e5a26", Math.max(3, ry * 0.15));
+        M.line(hm, "M" + (cx - fd * rx * 0.85) + " " + (cy - ry * 1.0) + "Q" + (cx - fd * rx * 0.05) + " " + (cy - ry * 1.85) + " " + (cx + fd * rx * 0.72) + " " + (cy - ry * 1.02), o.crest || "#b8322a", Math.max(5, ry * 0.36));
+        if (o.shield !== false) M.shield(kit, x + fd * h * 0.13, y - h * 0.46, h * 0.56, { col: o.shieldCol, oval: o.oval });
+        return { f: f, spear: sp, kit: kit, x: x, y: y, h: h };
+      }
+      /** the emperor (or the general): a faceless figure in a cloak, with his laurel → {f, laurel, head} */
+      function emperor(S, layer, x, y, h, facing, pose, o) {
+        o = o || {};
+        var f = S.figure({ who: "man", outfit: "bisht", head: "hair", skin: "tan", x: x, y: y, h: h, facing: facing, pose: pose || "stand", layer: layer, rim: true,
+          colors: { robe: o.robe || "#efe8da", cloak: o.cloak || MC.purple, trim: MC.gold, shoes: "#6a4a2a" } });
+        var hd = M.headOf(f, pose), lw = o.laurel === false ? null : M.laurel(S.L(layer), hd.cx, hd.cy, hd.rx, hd.ry, f.facing);
+        return { f: f, laurel: lw, head: hd };
+      }
+      /** a plain banner on a pole (a rival's standard): x, y (foot), h, colour → the group */
+      function banner(g, x, y, h, col) {
+        var bg = H.G(g);
+        M.line(bg, "M" + x + " " + y + "L" + x + " " + (y - h), "#4f3420", 9);
+        M.line(bg, "M" + (x - 80) + " " + (y - h * 0.86) + "L" + (x + 80) + " " + (y - h * 0.86), "#4f3420", 7);
+        H.R(bg, x - 72, y - h * 0.86, 144, 190, col);
+        H.R(bg, x - 72, y - h * 0.86 + 178, 144, 12, "#d8c7a4", { opacity: 0.8 });
+        H.Ci(bg, x, y - h * 0.86 + 90, 34, "#f3e6c8", { opacity: 0.55 });
+        H.Ci(bg, x, y - h * 1.0, 14, "#d8c7a4");
+        return bg;
+      }
+      /** the palace hall: a dark red wall, a niche, two great columns, the lamp's glow, a marble floor */
+      function hall(S, glowA) {
+        var g = S.L("far");
+        H.R(g, -400, -400, 1900, 2800, H.grad(S, [[0, "#241210"], [0.45, "#5a2c20"], [1, "#2a1410"]], 0, 0, 0, 1920));
+        for (var i = 0; i < 6; i++) H.R(g, -60 + i * 220, 820, 150, 760, "#6a3626", { opacity: 0.45, rx: 6 });
+        H.Pa(g, M.archD(540, 1600, 600, 860), "#3a1c16");
+        H.Pa(g, M.archD(540, 1600, 600, 860), "none", { stroke: "#a8744a", "stroke-width": 10, opacity: 0.5 });
+        var mid = S.L("mid");
+        var id = S.id("hg"), rg = E("radialGradient", { id: id, cx: 0.5, cy: 0.5, r: 0.5 }, S.defs);
+        E("stop", { offset: 0, "stop-color": "#ffd890", "stop-opacity": glowA || 0.35 }, rg); E("stop", { offset: 1, "stop-color": "#ffd890", "stop-opacity": 0 }, rg);
+        H.El(mid, 540, 1200, 700, 620, "url(#" + id + ")");
+        H.R(mid, -400, 1600, 1900, 800, H.grad(S, [[0, "#b8957a"], [0.4, "#8a6a56"], [1, "#4a3428"]], 0, 1600, 0, 1920));
+        for (var k = 0; k < 9; k++) M.line(mid, "M" + (540 + (k - 4) * 60) + " 1600L" + (540 + (k - 4) * 260) + " 1920", "#4a3428", 2, { opacity: 0.3 });
+        M.column(mid, 60, 1660, 1260, 150, { side: -1, lit: "#e8cfa8", col: "#c9a882", sh: "#8e6e52", dk: "#5e4636" });
+        M.column(mid, 1020, 1660, 1260, 150, { side: 1, lit: "#e8cfa8", col: "#c9a882", sh: "#8e6e52", dk: "#5e4636" });
+      }
+
+      // palettes
+      var goldP = K.palette("dusk", { sky0: "#3d4f86", sky1: "#b9808a", sky2: "#f0a870", sky3: "#ffd690", glow: "#ffe2a6", sun: "#fff4d0", sunGlow: "#ffbe6a",
+        cloud: "#f6cfa8", cloudShade: "#c98e84", cloudLit: "#ffe8c8", haze: "#eab48c", far: "#b88a72", mid: "#a07a5e", near: "#7a5a44",
+        ground: "#c79c6e", groundTop: "#ddb684", rim: "#ffd08a", rimLevel: 0.6, ambientK: 0.08 });
+      var dayP = K.palette("day", { sky0: "#4a86c6", sky1: "#7ab0dc", sky2: "#b6d6ea", sky3: "#eef0e0", glow: "#fff8e0", haze: "#dfe6e4", far: "#a8b8c0",
+        ground: "#dcc29a", groundTop: "#ead6b0", water: "#3f86a8", waterDeep: "#2a6488", ripple: "#bfe0ee" });
+      var hallP = K.palette("night", { glow: "#ffd890", ambientK: 0.05, rim: "#ffcf8a", rimLevel: 0.5 });
+      var duskP = K.palette("dusk", { sky0: "#33406e", sky1: "#8a5c78", sky2: "#d8845e", sky3: "#f6b26a", glow: "#ffcf8a", sun: "#fff0c8", sunGlow: "#ffa654",
+        haze: "#b8806e", far: "#4c5a52", mid: "#3e4c40", near: "#2e3a2e", ground: "#3a4a30", groundTop: "#52603c",
+        water: "#5a6a8a", waterDeep: "#2e3a5a", ripple: "#f0b070", foliage: "#2c3e2a", foliageLit: "#4a5a36", trunk: "#2e241c", rim: "#ffc888", rimLevel: 0.7, ambientK: 0.12 });
+      var noonP = K.palette("day", { sky0: "#3b7cc4", sky1: "#68a6da", sky2: "#a8cfe8", sky3: "#eaf2ea", glow: "#fffbe8", haze: "#d8e6ea",
+        ground: "#dcc29a", groundTop: "#ecd8b4", water: "#2f86b0", waterDeep: "#1f6290", ripple: "#c6e6f2" });
+      var stoneHaze = [["#e8c8a2", "#cfa884", "#b8644a"], ["#efd4b0", "#d4b08c", "#a8584a"], ["#e0bc94", "#c49c78", "#c0705a"]];
+      var stoneDay = [["#e6cfa4", "#c8ab80", "#b8644a"], ["#f0dcb6", "#d2b88e", "#a85a44"], ["#dcc096", "#bca076", "#c27058"]];
+
+      // ================= A · the hook: Rome at golden hour, the emperor =================
+      var Ah = P.place("rome", { palette: goldP, horizon: 1500, light: { x: 950, y: 1280 }, seed: 3 });
+      Ah.sky({ glowX: 950, glowW: 1000, glowH: 800 });
+      Ah.sun({ x: 970, y: 1320, r: 56 });
+      Ah.clouds({ y: 980, count: 4, seed: 7, minW: 260, maxW: 440, driftSpeed: -10, alpha: 0.8 });
+      Ah.birds({ count: 5, x: 1150, y: 900, dx: -1500, dy: -120, at: 0, dur: 7, size: 1 });
+      romeTown(Ah, Ah.L("far"), -160, 1240, 1520, 0.8, 5, stoneHaze);
+      M.colosseum(Ah, Ah.L("far"), 230, 1500, 0.6, { lit: "#f6d6ac", col: "#e2b88e", sh: "#c69a78", dk: "#9c7660" });
+      M.temple(Ah, Ah.L("mid"), 650, 1650, 0.92, { side: -1 });
+      Ah.ground({ layer: "ground", y: 1650, texture: "stone", seed: 4 });
+      var empA = emperor(Ah, "actors", 540, 1790, 520, "left", "stand");
+      var eaglesA = [M.eagle(Ah.L("front"), 300, 1990, 820), M.eagle(Ah.L("front"), 790, 1990, 820)];
+      eaglesA.forEach(function (e, i) { Ah.wave(e.banner, "rotation", 0, 2.5, 1.7, i * 0.4, 0, T.B + 0.3, { svgOrigin: (i ? 790 : 300) + " " + (1990 - 820 * 0.72) }); });
+      var solA = [soldier(Ah, "front", 60, 2070, 600, "right"), soldier(Ah, "front", 200, 2100, 600, "right"),
+                  soldier(Ah, "front", 880, 2100, 600, "left"), soldier(Ah, "front", 1020, 2070, 600, "left")];
+      solA.forEach(function (s, i) { Ah.svgMove(s.spear, cue("حكمها") - 0.15 + i * 0.05, 0.3, { y: 0 }, { y: -70 }, "power2.out", [0, 0]); });
+      drawOn(Ah, Ah.L("weather"), circleD(540, 1510, 175, 320), cue("ليبي") - 0.2, 0.55, 10, ORG);
+      Ah.push({ from: 1, to: 1.14, at: 0, dur: T.B, ease: "sine.out", origin: [540, 1450] });
+      Ah.film({ grain: 0.05, vignette: 0.4 });
+      P.show("rome", 0, null);
+
+      // ================= B · the notebook map: Rome, then Leptis and «١٤٥» =================
+      var Bm = P.place("birth", { palette: "day", horizon: 1700, light: { x: 540, y: 400 }, seed: 10 });
+      var pgB = notebook(Bm, 690, 1180, -1.2);
+      (function () {
+        var PB = M.proj({ lon0: 7, lat0: 44.6, k: 74, x: 140, y: 760, latRef: 38 });
+        M.map(Bm, pgB, PB, { box: [128, 718, 952, 1848], at: T.B - 0.05, dur: 1.0, waves: [[10.0, 35.6], [17.6, 34.4], [11.6, 39.6], [19.2, 37.6], [16.0, 32.9]] });
+        var pr = PB(12.5, 41.9), pl = PB(14.29, 32.64);
+        var rome = B.city(pgB, pr, "روما", "up", 46); rome.g.style.opacity = 0; pop(rome.g, T.B + 0.4, pr[0], pr[1]);
+        var lep = B.city(pgB, pl, "لبدة", "down", 56, RED); lep.g.style.opacity = 0; pop(lep.g, cue("تولّد") - 0.08, pl[0], pl[1]);
+        var ring = drawOn(Bm, pgB, circleD(pl[0], pl[1] + 22, 92, 70), cue("لبدة") - 0.05, 0.5, 7, ORG);
+        var kh = txt(pgB, "(الخمس)", pl[0], pl[1] + 132, 42, INK); fadeIn(kh, cue("الخمس") - 0.1, 0.35);
+      })();
+      tag(Bm, "سنة ١٤٥", 330, 1480, cue("مية") - 0.05, { size: 62 });
+      Bm.push({ from: 1, to: 1.12, at: T.B, dur: T.C - T.B + 0.2, origin: [565, 1480] });
+      Bm.film({ grain: 0.05, vignette: 0.35 });
+      P.whip("rome", "birth", T.B, { dir: "left" });
+
+      // ================= C · Leptis by the sea: the boy, the Punic letters; the man, «SALVE!» =================
+      var Ch = P.place("youth", { palette: dayP, horizon: 1300, light: { x: 240, y: 760 }, seed: 17 });
+      Ch.sky({ glowX: 240 });
+      Ch.clouds({ y: 960, count: 3, seed: 18, minW: 260, maxW: 420, driftSpeed: -12, alpha: 0.85 });
+      Ch.sea({ layer: "far", y: 1300, seed: 19, rows: 8, shimmer: 0.4, lightX: 240 });
+      H.R(Ch.L("far"), 700, 1318, 500, 22, "#cdb894");
+      M.lighthouse(Ch, Ch.L("far"), 950, 1330, 0.36, { side: 1 });
+      M.colonnade(Ch, Ch.L("mid"), -60, 520, 1530, 270, 6, { side: 1, roof: true });
+      Ch.ground({ layer: "ground", y: 1530, texture: "stone", seed: 6 });
+      Ch.palm({ layer: "actors", x: 1010, y: 1620, h: 640, seed: 4, lean: -5 });
+      (function () {
+        var tGrow = cue("وطول") - 0.1;
+        var boy = Ch.figure({ who: "boy", outfit: "thobe", head: "hair", skin: "tan", x: 330, y: 1800, h: 330, facing: "right", pose: "stand", layer: "actors", rim: true, colors: { robe: "#e9dcc2", shoes: "#6a4a2a" } });
+        var man = Ch.figure({ who: "man", outfit: "thobe", head: "hair", skin: "tan", x: 330, y: 1800, h: 500, facing: "right", pose: "stand", layer: "actors", rim: true, colors: { robe: "#e9dcc2", shoes: "#6a4a2a" } });
+        man.el.style.opacity = 0;
+        tw(boy.el, { opacity: 1 }, { opacity: 0, duration: 0.4, ease: "power1.inOut" }, tGrow);
+        tw(man.el, { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power1.inOut" }, tGrow);
+        // bubble 1: Punic letters
+        var b1 = M.bubble(Ch.L("actors"), 690, 1140, 560, 250, 430, 1420);
+        var p1 = M.punic(b1.g, 900, 1170, 1.3, INK, [3, 0, 4, 2, 7]);
+        b1.g.style.opacity = 0;
+        pop(b1.g, cue("البونيقية") - 0.2, 600, 1265, 0.35);
+        tw(b1.g, { opacity: 1 }, { opacity: 0, duration: 0.3, ease: "power1.in" }, tGrow - 0.1);
+        // bubble 2: Latin, with an African accent
+        var b2 = M.bubble(Ch.L("actors"), 700, 1060, 560, 250, 440, 1250);
+        var salve = H.G(b2.g);
+        B.txtL(salve, "SALVE!", 700, 1102, 130, INK);
+        var acc = H.G(b2.g);
+        [[600, 978], [700, 970], [800, 982]].forEach(function (a) { ink(acc, "M" + (a[0] - 22) + " " + a[1] + "q11 -12 22 0q11 12 22 0", 6, 0.95, ORG); });
+        b2.g.style.opacity = 0; acc.style.opacity = 0;
+        pop(b2.g, cue("اللاتيني") - 0.2, 600, 1185, 0.35);
+        Ch.wave(salve, "rotation", 0, 5, 0.42, 0, cue("بلهجة") - 0.05, T.D + 0.2, { svgOrigin: "700 1060" });
+        tw(acc, { opacity: 0 }, { opacity: 1, duration: 0.25 }, cue("بلهجة"));
+      })();
+      Ch.push({ from: 1, to: 1.08, at: T.C, dur: T.D - T.C + 0.2, origin: [480, 1350] });
+      Ch.film({ grain: 0.05, vignette: 0.35 });
+      P.fade("birth", "youth", T.C - 0.15, 0.35);
+
+      // ================= D · the palace hall: the throne for sale =================
+      var Dh = P.place("auction", { palette: hallP, horizon: 1700, light: { x: 540, y: 1000 }, seed: 20 });
+      hall(Dh, 0.38);
+      var thrD = M.throne(Dh, Dh.L("near"), 540, 1660, 1.0);
+      (function () {
+        var tG = cue("الحرس") - 0.25;
+        [[160, "right", -280], [920, "left", 280]].forEach(function (p) {
+          var s = soldier(Dh, "actors", p[0], 1840, 540, p[1], { tunic: "#e2d8c6", cloak: "#7a2018", oval: true, shieldCol: "#2c4a7a" });
+          [s.f.el, s.kit].forEach(function (el) { el.style.opacity = 0; tw(el, { opacity: 0, x: p[2] }, { opacity: 1, x: 0, duration: 0.5, ease: "power2.out" }, tG); });
+        });
+        // the «للبيع» sign drops onto the throne and swings
+        var sg = H.G(Dh.L("near")), hx = 540, hy = 1120;
+        M.line(sg, "M" + (hx - 70) + " " + (hy - 20) + "L" + (hx - 110) + " " + (hy + 90) + "M" + (hx + 70) + " " + (hy - 20) + "L" + (hx + 110) + " " + (hy + 90), "#d8c7a4", 4);
+        H.R(sg, hx - 166, hy + 96, 332, 136, "#000", { opacity: 0.3, rx: 12, filter: Dh.blur(6) });
+        H.R(sg, hx - 170, hy + 86, 340, 136, "#f3e6c8", { rx: 12 });
+        H.R(sg, hx - 158, hy + 98, 316, 112, "none", { stroke: RED, "stroke-width": 5, rx: 8 });
+        txt(sg, "للبيع", hx, hy + 182, 82, RED);
+        var tS = cue("باعوا") - 0.2;
+        Dh.svgMove(sg, tS, 0.3, { y: -700, r: -14, op: 0 }, { y: 0, r: 10, op: 1 }, "power2.in", [hx, hy]);
+        Dh.svgMove(sg, tS + 0.3, 0.32, { y: 0, r: 10, op: 1 }, { y: 0, r: -6, op: 1 }, "sine.inOut", [hx, hy]);
+        Dh.svgMove(sg, tS + 0.62, 0.3, { y: 0, r: -6, op: 1 }, { y: 0, r: 3, op: 1 }, "sine.inOut", [hx, hy]);
+        Dh.svgMove(sg, tS + 0.92, 0.3, { y: 0, r: 3, op: 1 }, { y: 0, r: 0, op: 1 }, "sine.inOut", [hx, hy]);
+        // the gavel: going once, going twice, sold
+        var gv = M.gavel(Dh.L("front"), 700, 1810, 1.3);
+        [cue("مزاد"), cue("لأعلى"), cue("سعر")].forEach(function (t, i) {
+          Dh.svgMove(gv.mallet, t - 0.36, 0.22, { r: 0 }, { r: 30 }, "power2.out", [-150, -140]);
+          Dh.svgMove(gv.mallet, t - 0.12, 0.12, { r: 30 }, { r: 0 }, "power3.in", [-150, -140]);
+        });
+        // the coins rain on «سعر»
+        var r = Dh.rng(77), cg = H.G(Dh.L("front"));
+        for (var i = 0; i < 18; i++) {
+          var cx = 230 + r() * 620, cy = 1700 + r() * 170, c = M.coin(cg, cx, cy, 26 + r() * 10, 0.35 + r() * 0.55);
+          Dh.svgMove(c, cue("سعر") - 0.25 + i * 0.03, 0.55, { y: -(cy + 120), r: (r() - 0.5) * 160 }, { y: 0, r: 0 }, "power2.in", [cx, cy]);
+        }
+      })();
+      Dh.push({ from: 1, to: 1.1, at: T.D, dur: T.E - T.D + 0.2, origin: [540, 1350] });
+      Dh.film({ grain: 0.06, vignette: 0.5 });
+      P.cut("youth", "auction", T.D);
+
+      // ================= E · the Danube at dusk: the legion calls its general emperor =================
+      var Eh = P.place("danube", { palette: duskP, horizon: 1230, light: { x: 240, y: 1150 }, seed: 31, span: [-300, 1500] });
+      Eh.sky({ glowX: 240, glowW: 1000, glowH: 800 });
+      Eh.sun({ x: 230, y: 1175, r: 52 });
+      Eh.clouds({ y: 960, count: 3, seed: 36, minW: 280, maxW: 460, driftSpeed: -8, alpha: 0.75 });
+      Eh.hills({ layer: "far", y: 1230, height: 150, seed: 33, haze: 0.55 });
+      Eh.sea({ layer: "mid", y: 1262, seed: 34, rows: 7, shimmer: 0.6, lightX: 230 });
+      Eh.ground({ layer: "ground", y: 1470, texture: "grass", seed: 35 });
+      M.tent(Eh.L("actors"), 110, 1545, 0.8);
+      M.tent(Eh.L("actors"), 360, 1515, 0.62);
+      M.tent(Eh.L("actors"), 990, 1560, 0.85);
+      Eh.fire({ x: 720, y: 1600, size: 0.75, layer: "actors" });
+      Eh.smoke({ x: 720, y: 1560, at: T.E - 0.2, until: T.F + 0.3, every: 0.45, life: 3.2, rise: 300, drift: 50, size: 34, alpha: 0.5, layer: "actors" });
+      (function () {
+        var tCall = cue("نادوه") - 0.1, tEmp = cue("إمبراطور") - 0.08;
+        for (var i = 0; i < 5; i++) {
+          var bf = Eh.figure({ who: "man", outfit: "thobe", head: "kufi", skin: ["tan", "olive", "wheat", "brown", "tan"][i], x: 110 + i * 105, y: 1700, h: 330, facing: "right", pose: "stand", layer: "actors", rim: true,
+            colors: { robe: "#8a2a22", head: "#9a7236", shoes: "#3a2a1e" } });
+          bf.pose("raise_hands", { at: tCall + i * 0.05, dur: 0.35 });
+        }
+        var gen = emperor(Eh, "actors", 860, 1800, 500, "left", "stand", { cloak: MC.red, laurel: false });
+        var gen2 = emperor(Eh, "actors", 860, 1800, 500, "left", "stand", { cloak: MC.purple });
+        gen2.f.el.style.opacity = 0;
+        tw(gen2.f.el, { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power1.inOut" }, tEmp);
+        var hd = gen2.head;
+        Eh.svgMove(gen2.laurel.g, tEmp, 0.4, { s: 2.2, y: -60, op: 0 }, { s: 1, y: 0, op: 1 }, "power2.out", [hd.cx, hd.cy]);
+        var front = [soldier(Eh, "front", 70, 1910, 470, "right"), soldier(Eh, "front", 225, 1935, 470, "right"), soldier(Eh, "front", 380, 1915, 470, "right")];
+        front.forEach(function (s, i) { Eh.svgMove(s.spear, tCall + i * 0.06, 0.3, { y: 0 }, { y: -80 }, "power2.out", [0, 0]); });
+        var eg = M.eagle(Eh.L("front"), 560, 1960, 760);
+        Eh.wave(eg.banner, "rotation", 0, 2.5, 1.6, 0.3, T.E, T.F + 0.3, { svgOrigin: "560 " + (1960 - 760 * 0.72) });
+      })();
+      tag(Eh, "نهر الدانوب", 420, 1335, cue("نهر") - 0.05, { size: 54 });
+      Eh.push({ from: 1, to: 1.1, at: T.E, dur: T.F - T.E + 0.2, origin: [600, 1500] });
+      Eh.pan({ dx: -50, at: T.E, dur: T.F - T.E + 0.2 });
+      Eh.film({ grain: 0.07, vignette: 0.5 });
+      P.fade("auction", "danube", T.E - 0.15, 0.35);
+
+      // ================= F · the map: the march to Rome =================
+      var Fm = P.place("march", { palette: "day", horizon: 1700, light: { x: 540, y: 400 }, seed: 12 });
+      var pgF = notebook(Fm, 690, 1180, 1.0);
+      (function () {
+        var PF = M.proj({ lon0: 8, lat0: 50.2, k: 100, x: 140, y: 760, latRef: 45 });
+        M.map(Fm, pgF, PF, { box: [128, 718, 952, 1848], waves: [[10.0, 40.5], [17.8, 41.6], [14.6, 43.6]] });
+        M.river(pgF, PF, M.DANUBE, 7);
+        M.alps(pgF, PF, [[8.6, 46.4], [9.6, 46.6], [10.6, 46.8], [11.6, 46.9], [12.6, 46.9], [13.6, 46.7], [9.1, 45.95], [10.1, 46.2], [11.1, 46.3], [12.1, 46.4]], 30);
+        txt(pgF, "نهر الدانوب", 520, 880, 40, "#2f5f88");
+        var pc = PF(16.9, 48.12), prm = PF(12.5, 41.9);
+        B.city(pgF, pc, "", "up", 30);
+        B.city(pgF, prm, "روما", "down", 50, RED);
+        var route = [[16.9, 48.12], [15.7, 47.1], [14.0, 46.1], [12.5, 45.2], [12.7, 43.7], [12.5, 41.9]].map(function (q) { return PF(q[0], q[1]); });
+        var d = K.smooth(route, false, 0.35), tGo = cue("ومشى") + 0.02;
+        Fm.ink({ d: d, parent: pgF, at: tGo, dur: cue("روما#3") - tGo, width: 9, color: RED });
+        var a = route[route.length - 1], b = route[route.length - 2], ang = Math.atan2(a[1] - b[1], a[0] - b[0]) * 180 / Math.PI;
+        var head = H.Pa(pgF, "M" + (a[0] - 30) + " " + (a[1] - 18) + "L" + a[0] + " " + a[1] + "L" + (a[0] - 30) + " " + (a[1] + 18), "none",
+          { stroke: RED, "stroke-width": 9, "stroke-linecap": "round", "stroke-linejoin": "round", transform: "rotate(" + ang.toFixed(1) + " " + a[0] + " " + a[1] + ")" });
+        fadeIn(head, cue("روما#3") - 0.02, 0.12);
+        drawOn(Fm, pgF, circleD(prm[0], prm[1], 60, 50), cue("روما#3") + 0.05, 0.4, 7, ORG);
+      })();
+      Fm.push({ from: 1.0, to: 1.1, at: T.F, dur: T.G - T.F + 0.2, origin: [600, 1280] });
+      Fm.film({ grain: 0.05, vignette: 0.35 });
+      P.whip("danube", "march", T.F, { dir: "left" });
+
+      // ================= G · the throne room: eighteen years, the rivals fall =================
+      var Gh = P.place("reign", { palette: hallP, horizon: 1700, light: { x: 540, y: 1000 }, seed: 22 });
+      hall(Gh, 0.5);
+      M.throne(Gh, Gh.L("near"), 660, 1660, 0.9);
+      (function () {
+        var rL = banner(Gh.L("front"), 110, 1960, 980, "#3a5a8a"), rR = banner(Gh.L("front"), 990, 1960, 980, "#4a7a4a");
+        Gh.svgMove(rL, cue("وغلب") - 0.05, 0.65, { r: 0, op: 1 }, { r: -78, op: 0 }, "power2.in", [110, 1960]);
+        Gh.svgMove(rR, cue("وغلب") + 0.25, 0.65, { r: 0, op: 1 }, { r: 78, op: 0 }, "power2.in", [990, 1960]);
+        var eg = M.eagle(Gh.L("near"), 880, 1700, 640, { flag: "#5b2a6e" });
+        Gh.svgMove(eg.g, cue("نافسوه") - 0.4, 0.6, { y: 1120, op: 0 }, { y: 0, op: 1 }, "power2.out", [0, 0]);
+        emperor(Gh, "actors", 450, 1810, 520, "right", "stand");
+        // eighteen tally marks in orange ink, in groups of five
+        var tg = H.G(Gh.L("weather")), t0 = cue("ثمنطاش") - 0.05, x = 262, n = 0;
+        for (var grp = 0; grp < 4; grp++) {
+          var cnt = grp < 3 ? 5 : 3, gx = x;
+          for (var k = 0; k < Math.min(cnt, 4); k++) {
+            Gh.ink({ d: "M" + (x) + " 880L" + (x - 4) + " 990", parent: tg, at: t0 + n * 0.04, dur: 0.1, width: 9, color: ORG }); x += 28; n++;
+          }
+          if (cnt === 5) { Gh.ink({ d: "M" + (gx - 18) + " 975L" + (x - 2) + " 895", parent: tg, at: t0 + n * 0.04, dur: 0.12, width: 9, color: ORG }); n++; }
+          x += 44;
+        }
+        var yrs = txt(tg, "١٩٣ – ٢١١", 540, 1080, 60, "#ffd8a8"); fadeIn(yrs, cue("سنة#3") - 0.1, 0.35);
+      })();
+      Gh.push({ from: 1, to: 1.08, at: T.G, dur: T.H - T.G + 0.2, origin: [540, 1400] });
+      Gh.film({ grain: 0.06, vignette: 0.5 });
+      P.cut("march", "reign", T.G);
+
+      // ================= H · Leptis rebuilt: columns, the forum, the harbour, the arch =================
+      var Hh = P.place("build", { palette: noonP, horizon: 1200, light: { x: 300, y: 600 }, seed: 40 });
+      Hh.sky({ glowX: 300 });
+      Hh.clouds({ y: 900, count: 3, seed: 41, minW: 280, maxW: 460, driftSpeed: -12, alpha: 0.85 });
+      Hh.sea({ layer: "far", y: 1200, seed: 42, rows: 8, shimmer: 0.5, lightX: 300 });
+      (function () {
+        var far = Hh.L("far");
+        H.R(far, 640, 1290, 600, 26, "#d8c39c"); H.R(far, 640, 1290, 600, 6, "#efe0c0");
+        var lh = M.lighthouse(Hh, far, 960, 1300, 0.5, { side: 1 });
+        Hh.svgMove(lh.g, cue("وميناء") - 0.15, 0.6, { sy: 0 }, { sy: 1 }, "power2.out", [960, 1300]);
+        Hh.wave(lh.fire, "scaleY", 1, 0.08, 0.35, 0, cue("وميناء"), T.I + 0.3, { svgOrigin: "0 -552" });
+        var sh = M.ship(Hh, far, 170, 1232, 0.34);
+        Hh.svgMove(sh.g, cue("وميناء") - 0.25, 1.6, { x: -480 }, { x: 0 }, "power2.out", [0, 0]);
+        Hh.wave(sh.bob, "y", 0, 4, 2.0, 0, cue("وميناء"), T.I + 0.3);
+        // the old town, small and plain, before the building
+        romeTown(Hh, Hh.L("mid"), -100, 1200, 1400, 0.6, 43, stoneDay);
+      })();
+      Hh.ground({ layer: "ground", y: 1390, texture: "stone", seed: 44 });
+      (function () {
+        var cl = M.colonnade(Hh, Hh.L("actors"), 70, 1010, 1580, 230, 9, { side: 1, roof: true, back: 0.35 });
+        cl.g.firstChild.style.opacity = 0;
+        tw(cl.g.firstChild, { opacity: 0 }, { opacity: 0.35, duration: 0.5 }, cue("بساحة") - 0.1);
+        cl.cols.forEach(function (c, i) { Hh.svgMove(c, cue("كبّرها") - 0.1 + i * 0.07, 0.45, { sy: 0 }, { sy: 1 }, "power2.out", [70 + 940 * i / 8, 1580]); });
+        Hh.svgMove(cl.beam, cue("وزيّنها") - 0.05, 0.4, { y: -420, op: 0 }, { y: 0, op: 1 }, "power2.in", [0, 0]);
+        // the forum's paving drawn in, in perspective
+        var pv = H.G(Hh.L("actors"));
+        H.R(pv, -200, 1580, 1480, 360, "#e8d4ae");
+        for (var k = 0; k < 7; k++) { var yy = 1596 + k * k * 8 + k * 26; M.line(pv, "M-200 " + yy + "L1280 " + yy, "#b89a70", 3, { opacity: 0.6 }); }
+        for (var j = -8; j <= 8; j++) M.line(pv, "M" + (540 + j * 70) + " 1580L" + (540 + j * 210) + " 1940", "#b89a70", 3, { opacity: 0.5 });
+        Hh.svgMove(pv, cue("بساحة") - 0.1, 0.5, { sx: 0, op: 0 }, { sx: 1, op: 1 }, "power2.out", [540, 1700]);
+        var ar = M.arch(Hh, Hh.L("front"), 540, 1880, 0.92, { side: 1 });
+        Hh.svgMove(ar.g, cue("وقوس") - 0.12, 0.45, { sy: 0.05, sx: 0.7, op: 0 }, { sy: 1, sx: 1, op: 1 }, "power3.out", [540, 1880]);
+        tw(ar.glow, { opacity: 0 }, { opacity: 0.35, duration: 0.25, ease: "power1.out" }, cue("اسمه#2") - 0.05);
+        tw(ar.glow, { opacity: 0.35 }, { opacity: 0, duration: 0.6, ease: "power1.in" }, cue("اسمه#2") + 0.2);
+      })();
+      tag(Hh, "لبدة", 540, 900, cue("بلاده") - 0.02, { size: 66 });
+      Hh.push({ from: 1, to: 1.08, at: T.H, dur: T.I - T.H + 0.2, origin: [540, 1450] });
+      Hh.film({ grain: 0.05, vignette: 0.35 });
+      P.fade("reign", "build", T.H - 0.15, 0.35);
+
+      // ================= I · the finished city at golden hour =================
+      var goldP2 = K.palette("dusk", { sky0: "#4a5a90", sky1: "#c08a8a", sky2: "#f4ae72", sky3: "#ffdc98", glow: "#ffe6ae", sun: "#fff4d4", sunGlow: "#ffc274",
+        cloud: "#f8d4ae", cloudShade: "#c9948a", cloudLit: "#ffecd0", haze: "#ecba92", far: "#c09278", ground: "#d2a878", groundTop: "#e6c08e",
+        water: "#5a7aa0", waterDeep: "#3a5a84", ripple: "#ffd08a", foliage: "#56683a", foliageLit: "#8a9a48", trunk: "#7a5a3a", rim: "#ffd08a", rimLevel: 0.6, ambientK: 0.08 });
+      var Ih = P.place("city", { palette: goldP2, horizon: 1180, light: { x: 180, y: 1120 }, seed: 46, span: [-300, 1450] });
+      Ih.sky({ glowX: 180, glowW: 1000, glowH: 800 });
+      Ih.sun({ x: 170, y: 1150, r: 50 });
+      Ih.clouds({ y: 920, count: 3, seed: 47, minW: 280, maxW: 460, driftSpeed: -10, alpha: 0.75 });
+      Ih.sea({ layer: "far", y: 1185, seed: 48, rows: 7, shimmer: 0.6, lightX: 170 });
+      H.R(Ih.L("far"), 640, 1252, 600, 24, "#d8b890");
+      var lhI = M.lighthouse(Ih, Ih.L("far"), 960, 1262, 0.42, { side: 1, lit: "#fbe6c6", col: "#efd2ae", sh: "#cfa884", dk: "#a88466" });
+      Ih.wave(lhI.fire, "scaleY", 1, 0.08, 0.35, 0, T.I, T.J + 0.3, { svgOrigin: "0 -552" });
+      romeTown(Ih, Ih.L("mid"), -200, 1300, 1430, 0.9, 49, stoneHaze);
+      M.temple(Ih, Ih.L("mid"), 300, 1450, 0.5, { side: 1, lit: "#fff0d6", col: "#f2dcbc", sh: "#d0b08c", dk: "#a68a6c" });
+      M.colonnade(Ih, Ih.L("mid"), 540, 1050, 1460, 170, 7, { side: 1, roof: true, lit: "#fff0d6", col: "#f2dcbc", sh: "#d0b08c", dk: "#a68a6c" });
+      Ih.ground({ layer: "ground", y: 1450, texture: "stone", seed: 50 });
+      M.arch(Ih, Ih.L("actors"), 720, 1690, 0.5, { side: 1, lit: "#fbe4bc", col: "#ecc898", sh: "#c89e72", dk: "#9a7650" });
+      Ih.palm({ layer: "actors", x: 50, y: 1720, h: 620, seed: 9 });
+      Ih.palm({ layer: "actors", x: 1050, y: 1740, h: 580, seed: 12, lean: -6 });
+      (function () {
+        var cloth = ["#e9dcc2", "#c8a070", "#7a4a3a", "#d6c6a8", "#a86a4a"], sk = ["tan", "olive", "wheat", "brown", "deep"];
+        [[180, "right", 290], [430, "left", 300], [640, "right", 280], [880, "left", 300], [1000, "left", 270]].forEach(function (p, i) {
+          var f = Ih.figure({ who: i === 2 ? "woman" : "man", outfit: i === 2 ? "dress" : "thobe", head: i === 2 ? "hijab" : "hair", skin: sk[i], x: p[0], y: 1860 + (i % 2) * 20, h: p[2],
+            facing: p[1], pose: "stand", layer: "front", rim: true, colors: { robe: cloth[i] } });
+          var sp = f.speedFor("walk"), dur = T.J - T.I + 0.4, dir = p[1] === "left" ? -1 : 1;
+          f.walk({ at: T.I - 0.2, dur: dur });
+          f.move({ x: p[0] + dir * sp * dur, at: T.I - 0.2, dur: dur });
+        });
+      })();
+      Ih.birds({ count: 6, x: -150, y: 1000, dx: 1500, dy: -120, at: T.I, dur: 6, size: 1 });
+      (function () {
+        var id = Ih.id("sw"), lg = E("linearGradient", { id: id, x1: 0, y1: 0, x2: 1, y2: 0 }, Ih.defs);
+        [[0, 0], [0.5, 0.55], [1, 0]].forEach(function (s) { E("stop", { offset: s[0], "stop-color": "#fff2d2", "stop-opacity": s[1] }, lg); });
+        var band = H.R(Ih.L("weather"), -300, 800, 280, 1300, "url(#" + id + ")", { transform: "skewX(-16)" });
+        band.style.mixBlendMode = "screen";
+        tw(band, { attr: { x: -300 } }, { attr: { x: 1400 }, duration: 1.0, ease: "power1.inOut" }, cue("أجمل") - 0.2);
+      })();
+      Ih.push({ from: 1, to: 1.1, at: T.I, dur: T.J - T.I + 0.2, origin: [600, 1500] });
+      Ih.pan({ dx: -40, at: T.I, dur: T.J - T.I + 0.2 });
+      Ih.film({ grain: 0.05, vignette: 0.4 });
+      P.fade("build", "city", T.I - 0.15, 0.35);
+
+      // ================= J · the map: from Leptis to Britain, far away =================
+      var Jm = P.place("north", { palette: "day", horizon: 1700, light: { x: 540, y: 400 }, seed: 14 });
+      var pgJ = notebook(Jm, 690, 1180, -1.0);
+      (function () {
+        var PJ = M.proj({ lon0: -9, lat0: 59, k: 37, x: 140, y: 760, latRef: 45 });
+        M.map(Jm, pgJ, PJ, { box: [128, 718, 952, 1848], width: 3, waves: [[-12.0, 46.0], [4.0, 38.5], [17.5, 35.5], [-5.0, 56.0]] });
+        var pl = PJ(14.29, 32.64), py = PJ(-1.08, 53.96), pr = PJ(12.5, 41.9);
+        B.city(pgJ, pl, "لبدة", "down", 44, RED);
+        B.city(pgJ, pr, "", "up", 34);
+        txt(pgJ, "روما", pr[0] + 66, pr[1] + 12, 36, INK);   // to the east of the dot: the route comes from the south and leaves to the north-west
+        var yk = B.city(pgJ, py, "يورك", "down", 40, RED); yk.g.style.opacity = 0;
+        var route = [[14.29, 32.64], [13.2, 37.4], [12.5, 41.9], [9.0, 44.6], [4.8, 47.6], [1.9, 50.8], [2.2, 53.4], [0.3, 54.6], [-1.08, 53.96]].map(function (q) { return PJ(q[0], q[1]); });
+        var tGo = cue("بعيد") - 0.05;
+        Jm.ink({ d: K.smooth(route, false, 0.35), parent: pgJ, at: tGo, dur: cue("بريطانيا") - tGo + 0.1, width: 7, color: RED });
+        pop(yk.g, cue("بريطانيا") + 0.02, py[0], py[1]);
+        drawOn(Jm, pgJ, circleD(py[0] - 30, py[1] - 50, 130, 190), cue("بريطانيا") + 0.15, 0.5, 7, ORG);
+      })();
+      tag(Jm, "بريطانيا", 690, 900, cue("بريطانيا") + 0.05, { size: 56 });
+      Jm.push({ from: 1, to: 1.14, at: T.J, dur: T.K - T.J + 0.2, origin: [380, 1050] });
+      Jm.film({ grain: 0.05, vignette: 0.35 });
+      P.whip("city", "north", T.J, { dir: "left" });
+
+      // ================= K · today: the ruins by the sea, the arch still standing =================
+      var Kh = P.place("today", { palette: noonP, horizon: 1240, light: { x: 260, y: 600 }, seed: 52 });
+      Kh.sky({ glowX: 260 });
+      Kh.clouds({ y: 920, count: 4, seed: 53, minW: 260, maxW: 440, driftSpeed: -12, alpha: 0.85 });
+      Kh.sea({ layer: "far", y: 1240, seed: 54, rows: 8, shimmer: 0.5, lightX: 260 });
+      Kh.ground({ layer: "ground", y: 1400, texture: "sand", seed: 55 });
+      (function () {
+        var mid = Kh.L("actors"), ruin = { side: 1, lit: "#f6e2bc", col: "#e2c697", sh: "#b9986a", dk: "#8c6e48" };
+        [[70, 1520, 420, 0.55], [170, 1500, 400, 0.9], [890, 1500, 400, 0.4], [990, 1520, 420, 0.75], [1060, 1540, 380, 0.3]].forEach(function (c) { M.column(mid, c[0], c[1], c[2], 54, { side: 1, broken: c[3], lit: ruin.lit, col: ruin.col, sh: ruin.sh, dk: ruin.dk }); });
+        // fallen drums on the sand
+        [[300, 1600, 70], [800, 1620, 60], [980, 1700, 80]].forEach(function (d) {
+          H.El(mid, d[0], d[1] + 8, d[2] * 1.4, 14, "#000", { opacity: 0.18 });
+          H.R(mid, d[0] - d[2] * 1.2, d[1] - d[2] * 0.8, d[2] * 2.4, d[2] * 0.8, ruin.col, { rx: 8 });
+          H.El(mid, d[0] + d[2] * 1.2, d[1] - d[2] * 0.4, d[2] * 0.22, d[2] * 0.4, ruin.sh);
+        });
+        var ar = M.arch(Kh, Kh.L("actors"), 540, 1780, 0.82, { side: 1, lit: "#f6e2bc", col: "#e2c697", sh: "#b9986a", dk: "#8c6e48" });
+        tw(ar.glow, { opacity: 0 }, { opacity: 0.3, duration: 0.3 }, cue("وقوسه") - 0.05);
+        tw(ar.glow, { opacity: 0.3 }, { opacity: 0, duration: 0.7 }, cue("وقوسه") + 0.3);
+        drawOn(Kh, Kh.L("weather"), circleD(540, 1440, 300, 380), cue("وقوسه") - 0.05, 0.6, 10, ORG);
+        // a drum for Fudool to sit on
+        var front = Kh.L("front");
+        H.El(front, 220, 1846, 120, 16, "#000", { opacity: 0.22 });
+        H.R(front, 120, 1740, 200, 106, "#e2c697", { rx: 10 }); H.R(front, 120, 1740, 200, 16, "#f6e2bc", { rx: 8 }); H.R(front, 250, 1750, 70, 96, "#b9986a", { opacity: 0.6 });
+        var fud = Kh.catSit({ x: 220, y: 1744, s: 0.6, layer: "front" });
+        tw(fud.eyes, { scaleY: 1, svgOrigin: "0 -162" }, { scaleY: 0.1, svgOrigin: "0 -162", duration: 0.08, ease: "power1.in", yoyo: true, repeat: 1 }, cue("فيها") - 0.1);
+        Kh.wave(fud.tail, "rotation", 0, 12, 1.3, 0, T.K, T.L + 0.4, { svgOrigin: "40 -10" });
+        // two visitors: a man points at the arch, a boy looks up
+        Kh.figure({ who: "man", outfit: "shirt", head: "hair", skin: "olive", x: 900, y: 1850, h: 430, facing: "left", pose: "point", layer: "front", rim: true });
+        Kh.figure({ who: "boy", outfit: "modern", head: "hair", skin: "olive", x: 1010, y: 1866, h: 260, facing: "left", pose: "look_up", layer: "front", rim: true });
+      })();
+      tag(Kh, "لبدة اليوم", 540, 900, cue("لبدة#3") - 0.05, { size: 58 });
+      Kh.push({ from: 1, to: 1.12, at: T.K, dur: T.L - T.K + 0.3, origin: [540, 1500] });
+      Kh.film({ grain: 0.05, vignette: 0.38 });
+      P.fade("north", "today", T.K - 0.15, 0.35);
+
+      // ================= L · the notebook: tell us in the comments =================
+      var Ns = P.place("end", { palette: "day", horizon: 1700, light: { x: 540, y: 400 }, seed: 30 });
+      (function () {
+        var g = Ns.L("mid");
+        H.R(g, -400, -400, 1900, 2800, H.grad(Ns, [[0, "#2a1b12"], [0.5, "#4a3020"], [1, "#2a1b12"]], 0, 0, 0, 1920));
+        for (var i = 0; i < 30; i++) H.R(g, -400, -380 + i * 90, 1900, 3, "#5e3e28", { opacity: 0.4 });
+        var page = E("g", { transform: "translate(0 64) rotate(-2 540 1200)" }, Ns.L("near"));
+        H.R(page, 112, 668, 870, 1110, "#000", { opacity: 0.35, filter: Ns.blur(18) });
+        H.R(page, 100, 640, 880, 1110, "#efe2c4", { rx: 14 });
+        for (var y = 760; y < 1720; y += 64) H.R(page, 130, y, 820, 2.5, "#b9c6cf", { opacity: 0.8 });
+        H.R(page, 860, 650, 3, 1090, "#d49a8a");
+        txt(page, "دفتر فضول", 540, 1690, 64, INK);
+        // a small arch drawn in the page's corner
+        var ac = H.G(page, { transform: "rotate(-4 250 1560)" });
+        ink(ac, "M150 1640V1450H350V1640", 6, 0.85); ink(ac, M.archD(250, 1640, 90, 150), 6, 0.85);
+        ink(ac, "M140 1450H360M150 1420H350V1450M150 1420V1450", 5, 0.8);
+        ink(ac, "M175 1640V1470M325 1640V1470", 4, 0.6);
+      })();
+      var bub = E("g", null, Ns.L("near"));
+      var bd = "M300 900H780Q840 900 840 960V1180Q840 1240 780 1240H480L380 1330L400 1240H300Q240 1240 240 1180V960Q240 900 300 900Z";
+      var bubFill = H.Pa(bub, bd, "#fff8ea", { opacity: 0 });
+      var bubLine = H.Pa(bub, bd, "none", { stroke: INK, "stroke-width": 12, "stroke-linejoin": "round", "stroke-linecap": "round" });
+      var BL = 2300;
+      bubLine.setAttribute("stroke-dasharray", BL + " " + (BL + 40)); bubLine.setAttribute("stroke-dashoffset", BL + 20);
+      bubLine.style.opacity = 0;
+      tw(bubLine, { opacity: 1, attr: { "stroke-dashoffset": BL + 20 } }, { opacity: 1, attr: { "stroke-dashoffset": 0 }, duration: 1.1, ease: "power2.inOut" }, T.L + 0.15);
+      tw(bubFill, { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power1.out" }, T.L + 0.9);
+      [440, 540, 640].forEach(function (x, i) {
+        var d = H.Ci(bub, x, 1070, 30, ORG, { opacity: 0 });
+        tw(d, { opacity: 0, scale: 0.2, svgOrigin: x + " 1070" }, { opacity: 1, scale: 1, svgOrigin: x + " 1070", duration: 0.35, ease: "back.out(2)" }, T.L + 1.0 + i * 0.12);
+        for (var k = 0; k < 9; k++) {
+          var t0 = T.L + 1.6 + i * 0.16 + k * 0.62;
+          if (t0 > D - 0.45) break;
+          tw(d, { y: 0 }, { y: -22, duration: 0.18, ease: "power2.out" }, t0);
+          tw(d, { y: -22 }, { y: 0, duration: 0.22, ease: "power2.in" }, t0 + 0.18);
+        }
+      });
+      Ns.wave(bub, "scale", 1, 0.03, 1.3, 0, T.L + 1.3, D, { svgOrigin: "540 1070" });
+      var fudM = Ns.catSit({ x: 820, y: 1660, s: 1.25, layer: "front" });
+      tl.fromTo(fudM.outer, { y: 300 }, { y: 0, duration: 0.7, ease: "back.out(1.4)" }, T.L + 0.4);
+      tw(fudM.eyes, { scaleY: 1, svgOrigin: "0 -162" }, { scaleY: 0.1, svgOrigin: "0 -162", duration: 0.08, ease: "power1.in", yoyo: true, repeat: 1 }, cue("اكتبوا"));
+      tw(fudM.eyes, { scaleY: 1, svgOrigin: "0 -162" }, { scaleY: 0.1, svgOrigin: "0 -162", duration: 0.08, ease: "power1.in", yoyo: true, repeat: 1 }, D - 1.2);
+      tw(fudM.earR, { rotation: 0, svgOrigin: "30 -180" }, { rotation: 14, svgOrigin: "30 -180", duration: 0.12, yoyo: true, repeat: 1 }, cue("التعليقات") + 0.3);
+      Ns.wave(fudM.tail, "rotation", 0, 14, 1.2, 0, T.L, D, { svgOrigin: "40 -10" });
+      Ns.push({ from: 1, to: 1.1, at: T.L, dur: D - T.L, ease: "sine.out", origin: [540, 720] });
+      Ns.film({ grain: 0.05, vignette: 0.35 });
+      P.fade("today", "end", T.L - 0.2, 0.4);
+
+      window.__khaamCamera = function () { return P.cameraReport({ duration: D }).text; };
+      window.__timelines = window.__timelines || {};
+      window.__timelines["story"] = tl;
+    })();
+  </script>
+</template>

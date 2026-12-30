@@ -1,0 +1,20 @@
+--- template
++++ video
+@@ -41 +41 @@
+-      background: rgba(8, 12, 26, 0.62); border: 2px solid rgba(242, 196, 109, 0.45);
++      background: #100e16; border: 2px solid rgba(242, 196, 109, 0.45);
+@@ -82,3 +82,3 @@
+-        kind: "حكمة",                    // what it is: «قال الله تعالى» / «قال رسول الله ﷺ» / «حكمة» / «من كتاب …»
+-        text: "النص كما أعطاك إياه المستخدم",   // exact; line breaks with \n where the user wants them
+-        reference: "المرجع كما أعطاك إياه",     // e.g. «سورة الأنبياء: ٨٧»; a hadith on two lines with \n: «رواه البخاري (٦٤٠٧)\nصحيح» (a line break, never a «·» next to Arabic letters)
++        kind: "قال عمر المختار",                    // what it is: «قال الله تعالى» / «قال رسول الله ﷺ» / «حكمة» / «من كتاب …»
++        text: "من أجل ديني ووطني",   // exact; line breaks with \n where the user wants them
++        reference: "ويكيبيديا: عمر المختار\nعن مذكرات غراتسياني، ص ٢٧٩",     // e.g. «سورة الأنبياء: ٨٧»; a hadith on two lines with \n: «رواه البخاري (٦٤٠٧)\nصحيح» (a line break, never a «·» next to Arabic letters)
+@@ -87 +87 @@
+-        source: "",                      // where the user copied it from (not shown; keep it in the notes)
++        source: "https://ar.wikipedia.org/wiki/عمر_المختار",                      // where the user copied it from (not shown; keep it in the notes)
+@@ -89,2 +89,2 @@
+-      var SHOW = 0.5, HIDE = 6.5;          // seconds, or a spoken word / cue name ("…", "…:end") from timing.js
+-      var TOP = 640;                      // y of the card (safe area: 250-1540)
++      var SHOW = "من أجل-0.2", HIDE = "ووطني:end+0.9";          // seconds, or a spoken word / cue name ("…", "…:end") from timing.js
++      var TOP = 700;                      // y of the card (safe area: 250-1540)

@@ -1,0 +1,13 @@
+{
+  "provider": "ElevenLabs",
+  "type": "Voice Design (generated)",
+  "voice_id": "AKLtAW8QXFHS88KfCdv6",
+  "name": "الكاتب - دفتر فضول",
+  "generated_voice_id": "AKLtAW8QXFHS88KfCdv6",
+  "description": "Designed with Khaam Motion",
+  "designer_model": "eleven_multilingual_ttv_v2",
+  "preview_text": "توا نحكيلكم حكاية صارت في طرابلس زمان، في حوش قديم قريب من سوق الترك. كان فيه راجل اسمه سالم، كل ليلة يقعد على العتبة ويستنى في حاجة ما حد يعرفها… لين جات الليلة اللي تبدّل فيها كل شي.",
+  "request_id": null,
+  "created_utc": "2026-12-19T16:24:04.865955+00:00",
+  "note": "This voice is the user's own design. Reuse its voice_id; approve it on a short v4 preview first."
+}

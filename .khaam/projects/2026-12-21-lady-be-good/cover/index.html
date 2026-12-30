@@ -1,0 +1,84 @@
+<!doctype html>
+<!-- غلاف «الطيارة في الصحرا»: الطيارة المكسورة وحدها في الرمل تحت الشمس، آثار رجلين تمشي بعيد، وفضول قاعد يطالعها. 1080×1920. -->
+<html lang="ar">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="../assets/gsap.min.js"></script>
+    <script src="../kit/kit.js"></script>
+    <script src="../kit/scene.js"></script>
+    <script src="../kit/figure.js"></script>
+    <script src="../src/libya.js"></script>
+    <script src="../src/plane.js"></script>
+    <style>
+      @font-face { font-family: "Display"; src: url("../assets/fonts/display.ttf"); font-weight: 100 900; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #c9a06a; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      #places { position: absolute; inset: 0; }
+      .panel { position: absolute; left: 50%; top: 270px; transform: translateX(-50%) rotate(-2deg);
+        background: #2b1a0f; border-radius: 30px; padding: 0 64px 30px; white-space: nowrap; text-align: center;
+        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45); border: 6px solid #e07b2a; }
+      .title { font-family: "Display", serif; font-weight: 700; color: #fff6e6; direction: rtl; }
+      .t1 { font-size: 150px; line-height: 1.25; }
+      .t2 { font-size: 170px; line-height: 1.1; margin-top: 24px; color: #ffb25c; }
+      .tag { position: absolute; left: 50%; top: 772px; transform: translateX(-50%) rotate(2deg); white-space: nowrap;
+        background: #e07b2a; color: #2b1a0f; border-radius: 18px; padding: 0 40px 12px;
+        font-family: "Display", serif; font-weight: 700; font-size: 80px; line-height: 1.35; direction: rtl;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35); }
+      .brand { position: absolute; left: 50%; bottom: 62px; transform: translateX(-50%); white-space: nowrap;
+        font-family: "Display", serif; font-weight: 700; font-size: 46px; color: #fff6e6; direction: rtl;
+        background: rgba(43, 26, 15, 0.86); border-radius: 14px; padding: 0 30px 8px; }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div id="places"></div>
+      <div class="panel"><div class="title t1">الطيارة</div><div class="title t2">في الصحرا</div></div>
+      <div class="tag">وين راح الطاقم؟</div>
+      <div class="brand">دفتر فضول</div>
+    </div>
+    <script>
+      (function () {
+        var K = Khaam, H = K.LIBH;
+        var tl = gsap.timeline({ paused: true });
+        var P = K.places(tl, document.getElementById("places"), { duration: 4, wind: 0.2 });
+        var sunP = K.palette("day", { sky0: "#5b8fc4", sky1: "#86b2d8", sky2: "#c4d8e2", sky3: "#f2e3c4", glow: "#fff4d8", haze: "#f0dcb6",
+          duneLit: "#f0c98a", duneShade: "#c48d56", ground: "#dcb57a", groundTop: "#ecd0a0", rim: "#fff3d6", rimLevel: 0.55, far: "#d9b98c" });
+        var SX = window.COVER_SX || 860, SY = window.COVER_SY || 960, HZ = window.COVER_HZ || 1130;
+        var WX = window.COVER_WX || 530, WY = window.COVER_WY || 1420, WS = window.COVER_WS || 0.96;
+        var S = P.place("cover", { palette: sunP, horizon: HZ, light: { x: SX, y: SY }, seed: 3, span: [-300, 1400] });
+        S.sky({ glowX: SX, glowW: 1000, glowH: 760 });
+        S.sun({ x: SX, y: SY, r: 64 });
+        S.dunes({ layer: "far", y: HZ, height: 130, count: 4, seed: 4, tone: 0.55 });
+        S.dunes({ layer: "mid", y: HZ + 120, height: 170, count: 3, seed: 5, tone: 0.25 });
+        S.ground({ y: HZ + 190, texture: "sand", seed: 6 });
+        // footprints walking away north, towards the far dunes
+        (function () {
+          var g = S.L("ground"), i, t, x, y, k, sz;
+          for (i = 0; i < 16; i++) {
+            t = i / 15; k = 1 - t * 0.78;
+            x = 880 + 110 * t + Math.sin(t * 5) * 22; y = (WY + 100) - (WY + 100 - HZ - 60) * Math.pow(t, 0.8);
+            sz = 15 * k;
+            H.El(g, x + (i % 2 ? 9 : -9) * k, y, sz, sz * 0.5, "#a97c4a", { opacity: +(0.75 - t * 0.45).toFixed(2) });
+          }
+        })();
+        H.El(S.L("actors"), WX + 40, WY + 72, 540, 28, "#7a5430", { opacity: 0.35, filter: S.blur(10) });
+        S.b24({ x: WX, y: WY, s: WS, facing: "left", tone: "bleached", broken: true, props: "stop" });
+        (function () {
+          var g = S.L("actors"), sand = H.grad(S, [[0, "#f0d6a6"], [0.4, "#e2bd86"], [1, "#c9a06a"]], 0, WY + 20, 0, 1920);
+          H.Pa(g, "M" + (WX + 130) + " " + (WY + 92) + "C" + (WX + 210) + " " + (WY + 44) + " " + (WX + 310) + " " + (WY + 12) + " " + (WX + 400) + " " + (WY + 20) +
+            "C" + (WX + 460) + " " + (WY + 26) + " " + (WX + 500) + " " + (WY + 52) + " " + (WX + 560) + " " + (WY + 94) + "Z", sand);
+          H.Pa(g, "M-300 " + (WY + 88) + "C-60 " + (WY + 54) + " 120 " + (WY + 42) + " 300 " + (WY + 58) + "C420 " + (WY + 68) + " 520 " + (WY + 74) + " 640 " + (WY + 62) +
+            "C820 " + (WY + 44) + " 980 " + (WY + 50) + " 1400 " + (WY + 76) + "V2100H-300Z", sand);
+        })();
+        // Fudool at the bottom left, looking at the wreck
+        S.catSit({ x: window.COVER_CX || 190, y: window.COVER_CY || 1730, s: window.COVER_CAT || 0.7, layer: "front" });
+        S.film({ grain: 0.05, vignette: 0.35 });
+        P.show("cover", 0, null);
+        window.__cover = function (t) { tl.seek(t, false); };
+        window.__cover(window.COVER_T || 1.5);
+      })();
+    </script>
+  </body>
+</html>

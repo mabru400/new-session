@@ -1,0 +1,94 @@
+<!doctype html>
+<!-- غلاف «أبو رجل مسلوخة»: الراجل الطويل بالغطا الغامق قدّام قمر كبير في حارة مصرية، رجله المسلوخة تحت فنار الحيط، وفضول يطلّ عليه. 1080×1920. -->
+<html lang="ar">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="../assets/gsap.min.js"></script>
+    <script src="../kit/kit.js"></script>
+    <script src="../kit/scene.js"></script>
+    <script src="../kit/figure.js"></script>
+    <script src="../src/libya.js"></script>
+    <script src="../src/abu.js"></script>
+    <style>
+      @font-face { font-family: "Display"; src: url("../assets/fonts/display.ttf"); font-weight: 100 900; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0a0d18; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      #places { position: absolute; inset: 0; }
+      .panel { position: absolute; left: 50%; top: 300px; transform: translateX(-50%) rotate(-2deg);
+        background: #2b1a0f; border-radius: 30px; padding: 0 64px 30px; white-space: nowrap; text-align: center;
+        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.6); border: 6px solid #e07b2a; }
+      .title { font-family: "Display", serif; font-weight: 700; color: #fff6e6; direction: rtl; }
+      .t1 { font-size: 150px; line-height: 1.25; }
+      .t2 { font-size: 196px; line-height: 1.1; margin-top: -26px; color: #ffb25c; }
+      .tag { position: absolute; left: 50%; top: 760px; transform: translateX(-50%) rotate(2deg); white-space: nowrap;
+        background: #e07b2a; color: #2b1a0f; border-radius: 18px; padding: 0 40px 12px;
+        font-family: "Display", serif; font-weight: 700; font-size: 80px; line-height: 1.35; direction: rtl;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45); }
+      .brand { position: absolute; left: 50%; bottom: 62px; transform: translateX(-50%); white-space: nowrap;
+        font-family: "Display", serif; font-weight: 700; font-size: 46px; color: #fff6e6; direction: rtl;
+        background: rgba(43, 26, 15, 0.86); border-radius: 14px; padding: 0 30px 8px; }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div id="places"></div>
+      <div class="panel"><div class="title t1">أبو رجل</div><div class="title t2">مسلوخة</div></div>
+      <div class="tag">شكون هو؟</div>
+      <div class="brand">دفتر فضول</div>
+    </div>
+    <script>
+      (function () {
+        var K = Khaam, H = K.LIBH, C = K.LIB, AB = K.ABU;
+        var tl = gsap.timeline({ paused: true });
+        var P = K.places(tl, document.getElementById("places"), { duration: 4, wind: 0.2 });
+        Object.assign(C, { wall: "#5d5c7e", wallSh: "#45456a", wallDeep: "#34355a", wallLit: "#77779c", blue: "#2f4c5e", blueD: "#203646",
+          blueL: "#426478", blueXL: "#5f8296", wood: "#3a2e2a", woodD: "#2a201c" });
+        var nightP = K.palette("night", { ambientK: 0.3, duneLit: "#4b5588", duneShade: "#272e54", ground: "#2c3052", groundTop: "#4a4f7c",
+          haze: "#3a4677", far: "#2a3360", rim: "#a9b8ee", rimLevel: 0.5 });
+        var MX = window.COVER_MX || 660, MY = window.COVER_MY || 1180, RX = window.COVER_RX || 720, RY = 1740, RH = window.COVER_RH || 940;
+        var S = P.place("cover", { palette: nightP, horizon: 1560, light: { x: MX, y: MY }, seed: 3, span: [-300, 1400] });
+        S.sky({ glowX: MX, glowW: 1000, glowH: 900 });
+        S.stars({ count: 70, bottom: 1300, seed: 5 });
+        S.moon({ x: MX, y: MY, r: 250, phase: "full" });
+        // the village behind: a dovecote, a palm, mud houses with stalks on the roofs
+        (function () {
+          var g = H.G(S.L("far")), x = 150, base = 1560, h = 460, w = h * 0.36;
+          H.Pa(g, "M" + (x - w / 2) + " " + base + "C" + (x - w * 0.46) + " " + (base - h * 0.6) + " " + (x - w * 0.2) + " " + (base - h) + " " + x + " " + (base - h) +
+            "C" + (x + w * 0.2) + " " + (base - h) + " " + (x + w * 0.46) + " " + (base - h * 0.6) + " " + (x + w / 2) + " " + base + "Z", "#3c3e62");
+          for (var k = 1; k < 7; k++) {
+            var y = base - h * k / 7.5, half = (w / 2) * (1 - k / 8.5);
+            for (var hx = x - half + 10; hx < x + half - 6; hx += 16) H.Ci(g, hx, y, 3.4, "#262844");
+          }
+        })();
+        S.palm({ layer: "far", x: 960, y: 1580, h: 460, lean: -6, fronds: 10, seed: 4 });
+        [[-120, 520, 330, 0.2], [780, 460, 360, 0.6]].forEach(function (q, i) {
+          var hs = S.libHouse({ layer: "mid", x: q[0], base: 1620, w: q[1], h: q[2], tone: 0.2, haze: "#3a4677", tiles: false, flat: true,
+            windows: i ? [{ at: 0.4, w: 70, h: 90 }] : [] });
+          var top = 1620 - q[2], sx = q[0] + q[1] * q[3], sw = q[1] * 0.32;
+          H.Pa(hs.g, "M" + sx + " " + top + "Q" + (sx + sw / 2) + " " + (top - 64) + " " + (sx + sw) + " " + top + "Z", "#a08a5a");
+          for (var b = q[0] + 30; b < q[0] + q[1] - 20; b += 90) H.R(hs.g, b, top + 10, 14, 22, "#3a2e2a", { rx: 3 });
+        });
+        S.ground({ y: 1616, texture: "sand", seed: 6 });
+        // a warm lantern low at the right lights his leg
+        var pool = H.El(S.L("ground"), RX + 40, RY + 10, 420, 90, "#ffb35a", { opacity: 0.3, filter: S.blur(30) });
+        pool.style.mixBlendMode = "screen";
+        var r = S.rajul({ x: RX, y: RY, h: RH, layer: "actors", rim: "#c9d4ff" });
+        r.legF.setAttribute("transform", "rotate(-12 0 -470)");
+        r.legN.setAttribute("transform", "rotate(16 0 -470)");
+        r.lean.setAttribute("transform", "rotate(4 0 0)");
+        var warm = H.El(S.L("actors"), RX + 120, RY - 120, 260, 220, "#ffb35a", { opacity: 0.22, filter: S.blur(50) });
+        warm.style.mixBlendMode = "screen";
+        // Fudool at the bottom left, looking up at him
+        var fud = S.catSit({ x: 210, y: 1700, s: window.COVER_CAT || 0.7, layer: "front" });
+        fud.earL.setAttribute("transform", "rotate(-14 -30 -180)");
+        fud.earR.setAttribute("transform", "rotate(14 30 -180)");
+        S.film({ grain: 0.05, vignette: 0.45 });
+        P.show("cover", 0, null);
+        window.__cover = function (t) { tl.seek(t, false); };
+        window.__cover(window.COVER_T || 1.5);
+      })();
+    </script>
+  </body>
+</html>

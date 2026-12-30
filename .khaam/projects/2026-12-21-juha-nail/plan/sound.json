@@ -1,0 +1,173 @@
+{
+ "duration": 50.4,
+ "user_asked": [
+  "music"
+ ],
+ "voice": {
+  "file": "assets/vo/vo.wav",
+  "at": 0.0
+ },
+ "bed": [],
+ "music": {
+  "file": "assets/music/playful-pizzicato.mp3",
+  "from": 30.258,
+  "to": 81.0,
+  "gain_db": 1,
+  "fade_in": 0.3,
+  "fade_out": 1.2,
+  "mood": [
+   "playful",
+   "curious",
+   "light"
+  ],
+  "why": "حكاية جحا شعبية مضحكة: مقلب ذكي وخفيف، كمان نقر شقي يمشي مع النكتة. نفس لحن القناة للحكايات الخفيفة، بس من نص المقطوعة لين نهايتها الطبيعية، مو بدايتها اللي في عزوزة",
+  "shelf": "playful-pizzicato",
+  "title": "Celestial Journey Of Phaethon (Mythology, Pizzicato)",
+  "author": "younoise",
+  "licence": "CC0 1.0",
+  "beat_s": 0.4616,
+  "first_beat_s": 0.254
+ },
+ "effects": [
+  {
+   "t": 17.81,
+   "lib": "stamp-press",
+   "align": "attack",
+   "cut": [
+    0,
+    0.28
+   ],
+   "gain_db": 0,
+   "why": "the stamp «المسمار لجحا» lands on the contract"
+  },
+  {
+   "t": 18.2,
+   "lib": "rooster-crow",
+   "align": "start",
+   "gain_db": -7,
+   "pan": 0.4,
+   "why": "the next morning: the rooster on the wall crows"
+  },
+  {
+   "t": 19.12,
+   "why": "«طق طق»: Juha knocks on the blue door",
+   "pan": 0.3,
+   "layers": [
+    {
+     "file": "assets/sfx/door-knock-1.flac",
+     "at": 0,
+     "align": "attack"
+    },
+    {
+     "file": "assets/sfx/door-knock-2.flac",
+     "at": 0.28,
+     "align": "attack",
+     "gain_db": -1
+    }
+   ]
+  },
+  {
+   "t": 19.78,
+   "lib": "door-creak",
+   "align": "start",
+   "gain_db": -1,
+   "pan": 0.3,
+   "why": "the door opens to him"
+  },
+  {
+   "t": 27.45,
+   "why": "morning: he knocks again",
+   "pan": 0.3,
+   "layers": [
+    {
+     "file": "assets/sfx/door-knock-2.flac",
+     "at": 0,
+     "align": "attack",
+     "gain_db": -2
+    },
+    {
+     "file": "assets/sfx/door-knock-1.flac",
+     "at": 0.2,
+     "align": "attack",
+     "gain_db": -3
+    }
+   ]
+  },
+  {
+   "t": 28.29,
+   "why": "evening: knocks",
+   "pan": 0.3,
+   "layers": [
+    {
+     "file": "assets/sfx/door-knock-1.flac",
+     "at": 0,
+     "align": "attack",
+     "gain_db": -2
+    },
+    {
+     "file": "assets/sfx/door-knock-2.flac",
+     "at": 0.2,
+     "align": "attack",
+     "gain_db": -3
+    }
+   ]
+  },
+  {
+   "t": 29.17,
+   "why": "midnight: knocks",
+   "pan": 0.3,
+   "layers": [
+    {
+     "file": "assets/sfx/door-knock-2.flac",
+     "at": 0,
+     "align": "attack",
+     "gain_db": -1
+    },
+    {
+     "file": "assets/sfx/door-knock-1.flac",
+     "at": 0.2,
+     "align": "attack",
+     "gain_db": -2
+    }
+   ]
+  },
+  {
+   "t": 32.12,
+   "lib": "cord-pull",
+   "align": "attack",
+   "gain_db": -2,
+   "pan": 0.1,
+   "why": "the rope pulled tight on the nail"
+  },
+  {
+   "t": 36.6,
+   "lib": "footsteps-sand",
+   "align": "attack",
+   "cut": [
+    0,
+    1.4
+   ],
+   "gain_db": -6,
+   "pan": 0.35,
+   "why": "the buyer walks off down the lane"
+  },
+  {
+   "t": 38.63,
+   "lib": "page-flip",
+   "align": "attack",
+   "gain_db": -2,
+   "why": "the notebook page turns in"
+  },
+  {
+   "t": 43.39,
+   "lib": "stamp-press",
+   "align": "attack",
+   "cut": [
+    0,
+    0.28
+   ],
+   "gain_db": -1,
+   "why": "the stamp «مسمار جحا» lands"
+  }
+ ]
+}

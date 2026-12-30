@@ -1,0 +1,13 @@
+{"duration": 9.5, "cues": {
+  "push1": {"at": 0.0, "end": 2.0},
+  "tailHide": {"at": 1.7, "end": 2.05},
+  "open": {"at": 2.1, "end": 3.1},
+  "push2": {"at": 2.1, "end": 3.5},
+  "write": {"at": 3.45, "end": 5.45},
+  "tag": {"at": 5.6, "end": 6.5},
+  "cat": {"at": 6.55, "end": 7.25},
+  "paws": {"at": 7.1, "end": 7.4},
+  "writer": {"at": 7.35, "end": 8.35},
+  "blink": {"at": 8.45, "end": 8.65},
+  "ear": {"at": 8.95, "end": 9.2}
+}}

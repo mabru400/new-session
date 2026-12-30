@@ -1,0 +1,36 @@
+{
+  "provider": "ElevenLabs",
+  "endpoint": "text-to-speech with-timestamps",
+  "model_id": "eleven_v4",
+  "purpose": "production",
+  "voice_id": "TzmKct9wn8R4HWZmEvsU",
+  "voice": {
+    "voice_id": "TzmKct9wn8R4HWZmEvsU",
+    "name": "أحمد - ليبي (مكتبة)",
+    "category": "professional",
+    "own_voice": false
+  },
+  "voice_settings_sent": {
+    "stability": 0.5,
+    "similarity_boost": 0.6
+  },
+  "seed": 11,
+  "language_code": "ar",
+  "apply_text_normalization": "server default",
+  "previous_request_ids": null,
+  "text": "البيوت لاصڨة في بعضها، والزناڨي مسڨوفة، ضلمة وباردة حتى في الڨايلة. التريس يمشوا تحت، والنسوان فوڨ: من سطح لسطح، ومفيش حد يشوف فيهم.",
+  "text_sha256": "b52742fd8858a4ccacf6278338e80782731c93db23ef04df878b4a505673ff5f",
+  "characters": 132,
+  "plan_warnings": [],
+  "request_id": "lcbYNPdrLHpmmzRlNz7k",
+  "reported_character_cost": "53",
+  "output_format": "mp3_44100_128",
+  "audio_file": "take3.mp3",
+  "audio_bytes": 190632,
+  "audio_sha256": "65b8cdb0efc384b1b86c02757bbb4a87a4912b2a76f050d8aaae7cc402cbbc11",
+  "words_file": "take3.words.json",
+  "alignment_available": true,
+  "created_utc": "2026-12-29T10:36:16.211204+00:00",
+  "review_status": "unreviewed take: listen in full (no spoken tags, pronunciation, seams, clipping) before approval",
+  "rights": "Check current ElevenLabs plan terms for commercial use; an AI voice is posted with the platform's AI label; clones need the speaker's consent."
+}

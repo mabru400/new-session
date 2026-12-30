@@ -1,0 +1,581 @@
+{
+ "duration": 267.4,
+ "user_asked": [
+  "music"
+ ],
+ "voice": {
+  "file": "assets/vo/vo.wav",
+  "at": 0.0
+ },
+ "bed": [
+  {
+   "file": "assets/sfx/waves-gentle.mp3",
+   "from": 18.5,
+   "to": 27.3,
+   "offset": 10
+  },
+  {
+   "file": "assets/sfx/waves-gentle.mp3",
+   "from": 55.0,
+   "to": 94.3,
+   "offset": 40
+  },
+  {
+   "file": "assets/sfx/water-lap-night.mp3",
+   "from": 109.2,
+   "to": 132.0,
+   "offset": 5
+  },
+  {
+   "file": "assets/sfx/fire-crackle.mp3",
+   "from": 134.2,
+   "to": 139.4,
+   "offset": 2
+  },
+  {
+   "file": "assets/sfx/water-lap-night.mp3",
+   "from": 147.8,
+   "to": 159.4,
+   "offset": 40
+  },
+  {
+   "file": "assets/sfx/desert-wind.mp3",
+   "from": 182.2,
+   "to": 193.6,
+   "offset": 0
+  },
+  {
+   "file": "assets/sfx/desert-wind.mp3",
+   "from": 197.9,
+   "to": 211.2,
+   "offset": 12
+  },
+  {
+   "file": "assets/sfx/waves-gentle.mp3",
+   "from": 257.1,
+   "to": 261.8,
+   "offset": 90
+  }
+ ],
+ "music": {
+  "file": "assets/music/duduk-kanun.mp3",
+  "from": 0.534,
+  "to": 63.374,
+  "loop": true,
+  "loop_xfade": 0.3,
+  "gain_db": 0,
+  "fade_in": 0.4,
+  "fade_out": 2.5,
+  "mood": [
+   "historical",
+   "mysterious",
+   "Mediterranean"
+  ],
+  "why": "قصة حقيقية تاريخية عن طرابلس والبحر والصحرا سنة ١٨٠١: آلات من منطقتنا (قانون ودودوك) تعطي إحساس الزمن القديم والغموض، مو لحن القناة المرح ولا الموسيقى الهادية حق الطيارة",
+  "title": "duduk, kanun. loop.wav",
+  "author": "muri_kuri",
+  "licence": "CC0 1.0",
+  "beat_s": 0.6284,
+  "first_beat_s": 0.534,
+  "dips": [
+   {
+    "from": 32.0,
+    "to": 33.0,
+    "db": 6
+   },
+   {
+    "from": 38.3,
+    "to": 38.95,
+    "db": 6
+   },
+   {
+    "from": 71.9,
+    "to": 73.2,
+    "db": 6
+   },
+   {
+    "from": 87.75,
+    "to": 88.3,
+    "db": 6
+   },
+   {
+    "from": 95.6,
+    "to": 96.3,
+    "db": 6
+   },
+   {
+    "from": 104.2,
+    "to": 104.9,
+    "db": 6
+   },
+   {
+    "from": 113.3,
+    "to": 115.0,
+    "db": 5
+   },
+   {
+    "from": 138.9,
+    "to": 139.6,
+    "db": 6
+   },
+   {
+    "from": 172.4,
+    "to": 173.1,
+    "db": 6
+   },
+   {
+    "from": 178.35,
+    "to": 179.0,
+    "db": 6
+   },
+   {
+    "from": 184.4,
+    "to": 187.0,
+    "db": 5
+   },
+   {
+    "from": 208.2,
+    "to": 209.0,
+    "db": 6
+   },
+   {
+    "from": 251.4,
+    "to": 252.1,
+    "db": 6
+   },
+   {
+    "from": 261.3,
+    "to": 262.0,
+    "db": 6
+   }
+  ]
+ },
+ "effects": [
+  {
+   "t": 0.3,
+   "file": "assets/sfx/march-squad.mp3",
+   "align": "start",
+   "cut": [
+    3.0,
+    6.6
+   ],
+   "gain_db": -6,
+   "why": "the marines march in step in the opening"
+  },
+  {
+   "t": 4.24,
+   "lib": "page-flip",
+   "gain_db": -3,
+   "why": "the notebook page with the hymn line turns in"
+  },
+  {
+   "t": 7.27,
+   "lib": "pen-underline",
+   "align": "start",
+   "cut": [
+    0,
+    0.8
+   ],
+   "gain_db": -4,
+   "why": "the orange circle is drawn round «طرابلس»"
+  },
+  {
+   "t": 11.3,
+   "lib": "page-flip",
+   "gain_db": -3,
+   "why": "the map page turns in for the question"
+  },
+  {
+   "t": 16.24,
+   "lib": "page-flip",
+   "gain_db": -3,
+   "why": "the notebook page of 1801 turns in"
+  },
+  {
+   "t": 32.25,
+   "file": "assets/sfx/coin-spill.mp3",
+   "gain_db": -7,
+   "why": "the coins drop into the pasha's chest",
+   "cut": [
+    0.55,
+    2.0
+   ]
+  },
+  {
+   "t": 35.1,
+   "file": "assets/sfx/wood-creak.mp3",
+   "gain_db": -4,
+   "why": "a foreign ship is seized: its wood creaks"
+  },
+  {
+   "t": 38.56,
+   "lib": "page-flip",
+   "gain_db": -3,
+   "why": "the notebook page of America turns in"
+  },
+  {
+   "t": 46.1,
+   "lib": "stamp-press",
+   "gain_db": -3,
+   "why": "the stamp «رفض» lands"
+  },
+  {
+   "t": 49.44,
+   "layers": [
+    {
+     "file": "assets/sfx/axe-chop.mp3",
+     "at": 0
+    },
+    {
+     "file": "assets/sfx/axe-chop.mp3",
+     "at": 1.0,
+     "gain_db": -2
+    }
+   ],
+   "gain_db": -3,
+   "why": "the man chops at the flagpole: on the two blows (dig_down at 49.30 and 50.30, landing 0.22 s later; the file hits at 0.08 s)"
+  },
+  {
+   "t": 54.27,
+   "lib": "stamp-press",
+   "gain_db": -3,
+   "why": "the stamp «الحرب» lands"
+  },
+  {
+   "t": 72.0,
+   "file": "assets/sfx/wood-creak.mp3",
+   "gain_db": -5,
+   "why": "the Philadelphia runs onto the hidden reef"
+  },
+  {
+   "t": 74.8,
+   "layers": [
+    {
+     "file": "assets/sfx/splash-big.mp3",
+     "at": 0
+    },
+    {
+     "file": "assets/sfx/splash-big.mp3",
+     "at": 0.49,
+     "gain_db": -3
+    },
+    {
+     "file": "assets/sfx/splash-big.mp3",
+     "at": 0.98,
+     "gain_db": -5
+    }
+   ],
+   "gain_db": -5,
+   "why": "the cannons are thrown overboard and splash"
+  },
+  {
+   "t": 76.45,
+   "file": "assets/sfx/axe-chop.mp3",
+   "gain_db": -4,
+   "why": "they cut the foremast"
+  },
+  {
+   "t": 77.45,
+   "lib": "stamp-press",
+   "gain_db": -3,
+   "why": "the stamp «ما نفعش» lands"
+  },
+  {
+   "t": 87.9,
+   "lib": "cord-pull",
+   "gain_db": -3,
+   "why": "the tow rope pulls the ship into the harbour"
+  },
+  {
+   "t": 94.08,
+   "lib": "page-flip",
+   "gain_db": -3,
+   "why": "the notebook page of the decision turns in"
+  },
+  {
+   "t": 95.71,
+   "lib": "pen-underline",
+   "align": "start",
+   "cut": [
+    0,
+    0.5
+   ],
+   "gain_db": -4,
+   "why": "the red cross is drawn on the page"
+  },
+  {
+   "t": 104.48,
+   "lib": "page-flip",
+   "gain_db": -3,
+   "why": "the notebook page of the Intrepid turns in"
+  },
+  {
+   "t": 108.09,
+   "lib": "pen-underline",
+   "align": "start",
+   "cut": [
+    0,
+    0.45
+   ],
+   "gain_db": -4,
+   "why": "the red line under the ketch's name"
+  },
+  {
+   "t": 113.4,
+   "file": "assets/sfx/wood-creak.mp3",
+   "gain_db": -4,
+   "why": "the ketch slides into the night harbour"
+  },
+  {
+   "t": 114.3,
+   "lib": "page-flip",
+   "gain_db": -3,
+   "why": "the notebook page of the disguise turns in"
+  },
+  {
+   "t": 127.5,
+   "lib": "cloth-rustle",
+   "cut": [
+    0,
+    1.2
+   ],
+   "gain_db": -6,
+   "why": "Decatur's men climb aboard"
+  },
+  {
+   "t": 130.95,
+   "lib": "match-ignite-flare",
+   "gain_db": -1,
+   "why": "the fire catches on the Philadelphia"
+  },
+  {
+   "t": 131.85,
+   "lib": "page-flip",
+   "gain_db": -3,
+   "why": "the notebook page «٢٠ دقيقة» turns in"
+  },
+  {
+   "t": 139.15,
+   "lib": "page-flip",
+   "gain_db": -3,
+   "why": "the notebook page of the captain turns in"
+  },
+  {
+   "t": 141.31,
+   "lib": "stamp-press",
+   "gain_db": -3,
+   "why": "the stamp «أصغر قبطان» lands"
+  },
+  {
+   "t": 152.8,
+   "file": "assets/sfx/explosion.mp3",
+   "gain_db": 0,
+   "why": "the Intrepid blows up before it reaches the ships"
+  },
+  {
+   "t": 172.7,
+   "lib": "page-flip",
+   "gain_db": -5,
+   "why": "the notebook page of the two brothers turns in"
+  },
+  {
+   "t": 176.22,
+   "lib": "pen-underline",
+   "align": "start",
+   "cut": [
+    0,
+    0.6
+   ],
+   "gain_db": -4,
+   "why": "the arc is drawn from Ahmad to Yusuf"
+  },
+  {
+   "t": 178.62,
+   "lib": "page-flip",
+   "gain_db": -3,
+   "why": "the notebook page of Eaton's plan turns in"
+  },
+  {
+   "t": 180.52,
+   "lib": "pen-underline",
+   "align": "start",
+   "cut": [
+    0,
+    0.4
+   ],
+   "gain_db": -4,
+   "why": "the line under «للحكم»"
+  },
+  {
+   "t": 185.0,
+   "file": "assets/sfx/camels.mp3",
+   "cut": [
+    0,
+    4
+   ],
+   "gain_db": -5,
+   "why": "the camels set out from Alexandria"
+  },
+  {
+   "t": 187.2,
+   "file": "assets/sfx/march-squad.mp3",
+   "align": "start",
+   "cut": [
+    3.0,
+    6.6
+   ],
+   "gain_db": -6,
+   "why": "the strange army marches west"
+  },
+  {
+   "t": 193.45,
+   "lib": "pen-underline",
+   "align": "start",
+   "gain_db": -4,
+   "why": "the route is drawn across the map"
+  },
+  {
+   "t": 198.0,
+   "lib": "footsteps-sand",
+   "gain_db": -5,
+   "why": "the tired men drag over the sand"
+  },
+  {
+   "t": 201.37,
+   "lib": "stamp-press",
+   "gain_db": -3,
+   "why": "the stamp «يرفضوا يكمّلوا» lands"
+  },
+  {
+   "t": 206.55,
+   "layers": [
+    {
+     "file": "assets/sfx/explosion-distant.mp3",
+     "at": 0,
+     "cut": [
+      0.1,
+      2.8
+     ]
+    },
+    {
+     "file": "assets/sfx/explosion-distant.mp3",
+     "at": 0.3,
+     "cut": [
+      7.6,
+      10.0
+     ],
+     "gain_db": -4
+    }
+   ],
+   "gain_db": -4,
+   "why": "the American ships fire on Derna from the sea"
+  },
+  {
+   "t": 208.4,
+   "layers": [
+    {
+     "file": "assets/sfx/musket.mp3",
+     "at": 0
+    }
+   ],
+   "gain_db": -8,
+   "why": "the army charges and shoots"
+  },
+  {
+   "t": 213.16,
+   "file": "assets/sfx/flag-waving.mp3",
+   "align": "start",
+   "cut": [
+    0,
+    2.6
+   ],
+   "gain_db": -3,
+   "why": "the American flag rises over Derna"
+  },
+  {
+   "t": 214.95,
+   "lib": "page-flip",
+   "gain_db": -3,
+   "why": "the notebook page «أول معركة» turns in"
+  },
+  {
+   "t": 217.89,
+   "lib": "pen-underline",
+   "align": "start",
+   "cut": [
+    0,
+    0.7
+   ],
+   "gain_db": -4,
+   "why": "the arc is drawn over the sea"
+  },
+  {
+   "t": 220.47,
+   "lib": "page-flip",
+   "gain_db": -3,
+   "why": "the map page of Eaton's dream turns in"
+  },
+  {
+   "t": 221.92,
+   "lib": "pen-underline",
+   "align": "start",
+   "cut": [
+    0,
+    0.5
+   ],
+   "gain_db": -4,
+   "why": "the red cross over the dream route, drawn stroke by stroke right after «ما كمّلتش» (221.92–222.39)"
+  },
+  {
+   "t": 227.18,
+   "lib": "page-flip",
+   "gain_db": -3,
+   "why": "the notebook page of the treaty turns in"
+  },
+  {
+   "t": 232.4,
+   "lib": "footsteps-sand",
+   "gain_db": -5,
+   "why": "the prisoners walk out of the gate"
+  },
+  {
+   "t": 235.1,
+   "file": "assets/sfx/camels.mp3",
+   "cut": [
+    4,
+    8
+   ],
+   "gain_db": -7,
+   "why": "Ahmad rides back to Egypt"
+  },
+  {
+   "t": 240.61,
+   "lib": "page-flip",
+   "gain_db": -5,
+   "why": "the notebook page of the hymn line turns in"
+  },
+  {
+   "t": 242.9,
+   "lib": "pen-underline",
+   "align": "start",
+   "cut": [
+    0,
+    0.5
+   ],
+   "gain_db": -4,
+   "why": "the orange line under the hymn's line"
+  },
+  {
+   "t": 251.67,
+   "lib": "page-flip",
+   "gain_db": -3,
+   "why": "the map page of the regency turns in"
+  },
+  {
+   "t": 261.58,
+   "lib": "page-flip",
+   "gain_db": -3,
+   "why": "the last notebook page with Fudool turns in"
+  }
+ ]
+}

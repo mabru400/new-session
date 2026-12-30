@@ -1,0 +1,67 @@
+<!doctype html>
+<!-- غلاف «استقلال ليبيا»: علم الاستقلال يرفرف في سما الصبح، وأعلام صغيرة تحت، وفضول ماسك علم صغير. 1080×1920. -->
+<html lang="ar">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="../assets/gsap.min.js"></script>
+    <script src="../kit/kit.js"></script>
+    <script src="../kit/scene.js"></script>
+    <script src="../kit/figure.js"></script>
+    <script src="../kit/paper.js"></script>
+    <script src="../src/libya.js"></script>
+    <script src="../src/barbary.js"></script>
+    <script src="../src/independence.js"></script>
+    <style>
+      @font-face { font-family: "Display"; src: url("../assets/fonts/display.ttf"); font-weight: 100 900; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #3e7fc4; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      #places { position: absolute; inset: 0; }
+      .panel { position: absolute; left: 50%; top: 270px; transform: translateX(-50%) rotate(-2deg);
+        background: #2b1a0f; border-radius: 30px; padding: 0 60px 30px; white-space: nowrap; text-align: center;
+        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45); border: 6px solid #e07b2a; }
+      .title { font-family: "Display", serif; font-weight: 700; color: #fff6e6; direction: rtl; }
+      .t1 { font-size: 150px; line-height: 1.25; word-spacing: 0.12em; }
+      .t2 { font-size: 96px; line-height: 1.1; margin-top: 2px; color: #ffb25c; word-spacing: 0.18em; }
+      .tag { word-spacing: 0.12em; position: absolute; left: 50%; top: 690px; transform: translateX(-50%) rotate(2deg); white-space: nowrap;
+        background: #e07b2a; color: #2b1a0f; border-radius: 18px; padding: 0 40px 12px;
+        font-family: "Display", serif; font-weight: 700; font-size: 70px; line-height: 1.35; direction: rtl;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35); }
+      .brand { position: absolute; left: 50%; bottom: 62px; transform: translateX(-50%); white-space: nowrap;
+        font-family: "Display", serif; font-weight: 700; font-size: 46px; color: #fff6e6; direction: rtl;
+        background: rgba(43, 26, 15, 0.86); border-radius: 14px; padding: 0 30px 8px; }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div id="places"></div>
+      <div class="panel"><div class="title t1">استقلال ليبيا</div><div class="title t2">٢٤ ديسمبر ١٩٥١</div></div>
+      <div class="tag">الذكرى ٧٥</div>
+      <div class="brand">دفتر فضول</div>
+    </div>
+    <script>
+      (function () {
+        var K = Khaam, H = K.LIBH, I = K.IND;
+        var tl = gsap.timeline({ paused: true });
+        var P = K.places(tl, document.getElementById("places"), { duration: 4, wind: 0.2 });
+        var pal = K.palette("day", { sky0: "#3e7fc4", sky1: "#6ea6d8", sky2: "#a9cde6", sky3: "#e6efe4", glow: "#fffbe6", haze: "#d6e4ea" });
+        var S = P.place("cover", { palette: pal, horizon: 1820, light: { x: 860, y: 560 }, seed: 3 });
+        S.sky({ glowX: 860, glowW: 900, glowH: 700 });
+        S.clouds({ y: 1500, count: 3, seed: 5, minW: 280, maxW: 480, driftSpeed: 0, alpha: 0.85 });
+        I.flag(S, S.L("near"), { x: 150, y: 930, w: 820, strips: 64, amp: 26, period: 1.5, waves: 1.3, t0: 0, t1: 4, pole: 1300 });
+        [[110, 1950, 190, 8], [330, 1925, 200, 6], [560, 1960, 170, 9]].forEach(function (f, i) {
+          var hf = I.handFlag(H.G(S.L("front")), f[0], f[1], f[2]);
+          S.wave(hf.g, "rotation", 0, f[3], 1 + i * 0.17, i * 0.29, 0, 4, { svgOrigin: f[0] + " " + f[1] });
+        });
+        var hf2 = I.handFlag(H.G(S.L("front")), 700, 1800, 130);
+        hf2.g.setAttribute("transform", "rotate(-8 700 1800)");
+        S.catSit({ x: 880, y: 1800, s: 0.95, layer: "front" });
+        S.film({ grain: 0.04, vignette: 0.35 });
+        P.show("cover", 0, null);
+        window.__cover = function (t) { tl.seek(t, false); };
+        window.__cover(window.COVER_T || 1.2);
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,202 @@
+{
+ "mix": "../assets/mix.wav",
+ "seconds": 58.2,
+ "standard": "v2: real sounds (2026-11-12)",
+ "beds": [
+  "assets/sfx/desert-wind.mp3"
+ ],
+ "effects": 5,
+ "spans": [
+  [
+   2.485,
+   3.081,
+   "card-deal"
+  ],
+  [
+   12.707,
+   46.945,
+   "ship-horn"
+  ],
+  [
+   30.113,
+   30.769,
+   "paper-tear"
+  ],
+  [
+   32.242,
+   33.908,
+   "musket"
+  ],
+  [
+   46.633,
+   47.289,
+   "paper-tear"
+  ]
+ ],
+ "stems": {
+  "bed": "../assets/mix.stems/bed.wav",
+  "fx": "../assets/mix.stems/fx.wav",
+  "voice": "../assets/mix.stems/voice.wav",
+  "music": "../assets/mix.stems/music.wav"
+ },
+ "music_cleared": true,
+ "master": {
+  "integrated_lufs": -13.99,
+  "true_peak_dbtp": -3.19,
+  "lra": 1.83,
+  "momentary_max": -11.1
+ },
+ "program": "voice",
+ "louder_db": 0.0,
+ "motion": false,
+ "levels": {
+  "lifted_db": 0.0,
+  "effects_top_lufs": -26.0,
+  "bed_top_lufs": -34.0,
+  "beds": [
+   {
+    "bed": "assets/sfx/desert-wind.mp3",
+    "from": 23.98,
+    "to": 26.99,
+    "gain_db": 4.5,
+    "static_floor": -70.5
+   }
+  ],
+  "effects_turned_down": [
+   {
+    "effect": "paper-tear",
+    "at": 46.97,
+    "why": "2-6 kHz -0.2 dB"
+   }
+  ],
+  "loudest_lufs": -11.1,
+  "voice_lufs": -14.0
+ },
+ "music": {
+  "file": "assets/music/emotional-orchestra.mp3",
+  "from": 8.7,
+  "to": 67.5,
+  "at": 0.0,
+  "ends_at": 58.2,
+  "loops": 1,
+  "loop_s": null,
+  "level_lufs": -32.0,
+  "duck": "6 dB under every word (the flat duck, as the effects)",
+  "duck_db": 6.0,
+  "attack_ms": null,
+  "release_ms": null,
+  "dips": [
+   {
+    "from": 32.17,
+    "to": 32.94,
+    "db": 6.0
+   },
+   {
+    "from": 37.31,
+    "to": 39.3,
+    "db": 5.0
+   },
+   {
+    "from": 40.6,
+    "to": 43.33,
+    "db": 5.0
+   }
+  ],
+  "fade_in": 0.3,
+  "fade_out": 1.8,
+  "spread_db": 4.1,
+  "cleared": [],
+  "beat_s": 0.6667,
+  "beat_strength": 2.24,
+  "beats_from": "measured by the mixer",
+  "beats": [
+   0.654,
+   1.321,
+   1.987,
+   2.654,
+   3.321,
+   3.987,
+   4.654,
+   5.321,
+   5.987,
+   6.654,
+   7.321,
+   7.988,
+   8.654,
+   9.321,
+   9.988,
+   10.654,
+   11.321,
+   11.988,
+   12.654,
+   13.321,
+   13.988,
+   14.654,
+   15.321,
+   15.988,
+   16.655,
+   17.321,
+   17.988,
+   18.655,
+   19.321,
+   19.988,
+   20.655,
+   21.321,
+   21.988,
+   22.655,
+   23.322,
+   23.988,
+   24.655,
+   25.322,
+   25.988,
+   26.655,
+   27.322,
+   27.988,
+   28.655,
+   29.322,
+   29.989,
+   30.655,
+   31.322,
+   31.989,
+   32.655,
+   33.322,
+   33.989,
+   34.655,
+   35.322,
+   35.989,
+   36.656,
+   37.322,
+   37.989,
+   38.656,
+   39.322,
+   39.989,
+   40.656,
+   41.322,
+   41.989,
+   42.656,
+   43.323,
+   43.989,
+   44.656,
+   45.323,
+   45.989,
+   46.656,
+   47.323,
+   47.989,
+   48.656,
+   49.323,
+   49.99,
+   50.656,
+   51.323,
+   51.99,
+   52.656,
+   53.323,
+   53.99,
+   54.656,
+   55.323,
+   55.99,
+   56.657,
+   57.323,
+   57.99
+  ]
+ }
+}

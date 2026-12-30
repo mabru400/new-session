@@ -1,0 +1,36 @@
+{
+  "provider": "ElevenLabs",
+  "endpoint": "text-to-speech with-timestamps",
+  "model_id": "eleven_v4",
+  "purpose": "production",
+  "voice_id": "TzmKct9wn8R4HWZmEvsU",
+  "voice": {
+    "voice_id": "TzmKct9wn8R4HWZmEvsU",
+    "name": "أحمد - ليبي (مكتبة)",
+    "category": "professional",
+    "own_voice": false
+  },
+  "voice_settings_sent": {
+    "stability": 0.5,
+    "similarity_boost": 0.6
+  },
+  "seed": 11,
+  "language_code": "ar",
+  "apply_text_normalization": "server default",
+  "previous_request_ids": null,
+  "text": "[snappy] في ليبيا فيه مدينة، النسوان فيها يمشوا فوڨ السطوح! اسمها غَدَامِس، جوهرة الصحرا، جنب حدود تونس والجزاير. البيوت لاصڨة في بعضها، والزناڨي مسڨوفة، ضلمة وباردة حتى في الڨايلة. التريس يمشوا تحت، والنسوان فوڨ: من سطح لسطح، ومفيش حد يشوف فيهم.",
+  "text_sha256": "e8b456f742a863f76792a7c35d2da926a5f30b80c8bcc0ee2c1b92929259b352",
+  "characters": 246,
+  "plan_warnings": [],
+  "request_id": "k05bN3KrStOI18xF9mZe",
+  "reported_character_cost": "98",
+  "output_format": "mp3_44100_128",
+  "audio_file": "take3.mp3",
+  "audio_bytes": 304317,
+  "audio_sha256": "bbe54bd47f8588d36006a34613ee83a6f9229e2335a6c3476bcfee2d56e66777",
+  "words_file": "take3.words.json",
+  "alignment_available": true,
+  "created_utc": "2026-12-29T11:11:06.988511+00:00",
+  "review_status": "unreviewed take: listen in full (no spoken tags, pronunciation, seams, clipping) before approval",
+  "rights": "Check current ElevenLabs plan terms for commercial use; an AI voice is posted with the platform's AI label; clones need the speaker's consent."
+}

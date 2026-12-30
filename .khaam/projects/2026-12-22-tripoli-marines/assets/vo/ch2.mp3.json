@@ -1,0 +1,38 @@
+{
+  "provider": "ElevenLabs",
+  "endpoint": "text-to-speech with-timestamps",
+  "model_id": "eleven_v4",
+  "purpose": "production",
+  "voice_id": "AKLtAW8QXFHS88KfCdv6",
+  "voice": {
+    "voice_id": "AKLtAW8QXFHS88KfCdv6",
+    "name": "الكاتب - دفتر فضول",
+    "category": "generated",
+    "own_voice": true
+  },
+  "voice_settings_sent": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+  },
+  "seed": 11,
+  "language_code": "ar",
+  "apply_text_normalization": "server default",
+  "previous_request_ids": [
+    "5zMaqwgWL8o0DLAblgzF"
+  ],
+  "text": "نرجعوا لسنة ألف وثمانمية وواحد.\nالبحر الأبيض المتوسط وقتها كان طريق التجارة الكبير، وطرابلس كانت من مدن الساحل اللي عندها أسطول، وكلمة في البحر.\nيحكمها يوسف باشا القرمانلي، والسفن الأجنبية اللي تبي تعدّي بسلام، لازم تدفع له فلوس كل سنة.\nواللي ما يدفعش، سفنه تنمسك، وبحّارته يتأسروا، لين تندفع فيهم فدية.\nأمريكا كانت دولة جديدة، وكانت تدفع زيها زي غيرها.\nبس يوسف باشا طلب أكثر، والرئيس الأمريكي توماس جيفرسون رفض.\nفبعت يوسف باشا رجاله، وقطعوا سارية العلم اللي قدام القنصلية الأمريكية.\nوهكي، بدون ولا ورقة، تعلنت الحرب.",
+  "text_sha256": "f8a2acb7b33062b74aed2ffba7a2d5fe885fc272883dd8f8591d5a7979365a5f",
+  "characters": 517,
+  "plan_warnings": [],
+  "request_id": "iIvc9DUNtTumP2SioGt7",
+  "reported_character_cost": "207",
+  "output_format": "mp3_44100_128",
+  "audio_file": "ch2.mp3",
+  "audio_bytes": 690929,
+  "audio_sha256": "e45cebdda7166128738b8c8e397c449c90ae02fdcca9c9c16b85eacb1143cbae",
+  "words_file": "ch2.words.json",
+  "alignment_available": true,
+  "created_utc": "2026-12-22T17:12:54.836481+00:00",
+  "review_status": "unreviewed take: listen in full (no spoken tags, pronunciation, seams, clipping) before approval",
+  "rights": "Check current ElevenLabs plan terms for commercial use; an AI voice is posted with the platform's AI label; clones need the speaker's consent."
+}

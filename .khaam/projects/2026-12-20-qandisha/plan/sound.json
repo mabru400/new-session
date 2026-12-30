@@ -1,0 +1,167 @@
+{
+ "duration": 49.6,
+ "user_asked": [
+  "music"
+ ],
+ "voice": {
+  "file": "assets/vo/vo.wav",
+  "at": 0.0
+ },
+ "bed": [
+  {
+   "lib": "amb-night-crickets",
+   "from": 0.0,
+   "to": 12.29,
+   "offset": 6,
+   "gain_db": -2
+  },
+  {
+   "lib": "amb-night-crickets",
+   "from": 25.53,
+   "to": 33.2,
+   "offset": 17,
+   "gain_db": -5
+  },
+  {
+   "lib": "amb-dawn-birds",
+   "from": 34.83,
+   "to": 44.19,
+   "offset": 4
+  }
+ ],
+ "music": {
+  "file": "assets/music/playful-pizzicato.mp3",
+  "from": 0.254,
+  "to": 49.4,
+  "gain_db": 1,
+  "fade_out": 1.6,
+  "mood": [
+   "playful",
+   "curious",
+   "light"
+  ],
+  "why": "حكاية جنّية تخوّف بالليل، وآخرها ملاية على الحبل ونضحك: نفس لحن القناة، ينزل تحت لحظات الخوف عند الوادي",
+  "shelf": "playful-pizzicato",
+  "title": "Celestial Journey Of Phaethon (Mythology, Pizzicato)",
+  "author": "younoise",
+  "licence": "CC0 1.0",
+  "dips": [
+   {
+    "from": 0.0,
+    "to": 3.2,
+    "db": 6
+   },
+   {
+    "from": 3.2,
+    "to": 12.3,
+    "db": 8
+   },
+   {
+    "from": 20.9,
+    "to": 25.5,
+    "db": 3
+   },
+   {
+    "from": 25.5,
+    "to": 32.3,
+    "db": 10
+   },
+   {
+    "from": 32.3,
+    "to": 34.8,
+    "db": 6
+   },
+   {
+    "from": 34.9,
+    "to": 36.6,
+    "db": 5
+   }
+  ],
+  "beat_s": 0.4616,
+  "first_beat_s": 0.254
+ },
+ "effects": [
+  {
+   "t": 12.35,
+   "lib": "page-flip",
+   "align": "attack",
+   "gain_db": 1,
+   "why": "the notebook page: who is she?"
+  },
+  {
+   "t": 13.5,
+   "lib": "pencil-strokes",
+   "align": "start",
+   "gain_db": 2,
+   "pan": 0.1,
+   "cut": [
+    0,
+    1.0
+   ],
+   "why": "the sketch of the fort is drawn in"
+  },
+  {
+   "t": 25.62,
+   "lib": "footsteps-sand",
+   "align": "attack",
+   "gain_db": 0,
+   "pan": 0.3,
+   "cut": [
+    0,
+    1.3
+   ],
+   "why": "Yassine walks home late on the path by the reeds"
+  },
+  {
+   "t": 32.34,
+   "lib": "footsteps-sand",
+   "align": "attack",
+   "gain_db": 1,
+   "pan": 0.4,
+   "cut": [
+    0,
+    1.0
+   ],
+   "why": "he runs to the house"
+  },
+  {
+   "t": 33.56,
+   "lib": "door-creak",
+   "align": "attack",
+   "gain_db": 3,
+   "pan": -0.4,
+   "cut": [
+    0,
+    0.9
+   ],
+   "why": "the wooden door shuts behind him"
+  },
+  {
+   "t": 34.55,
+   "lib": "rooster-crow",
+   "align": "start",
+   "gain_db": -2,
+   "pan": -0.5,
+   "why": "morning comes in on the held beat, far and low (sound leads the cut)"
+  },
+  {
+   "t": 38.25,
+   "lib": "cloth-rustle",
+   "align": "attack",
+   "gain_db": 1,
+   "pan": 0.0,
+   "cut": [
+    0,
+    0.9
+   ],
+   "why": "the sheet flaps on the line"
+  },
+  {
+   "t": 44.3,
+   "lib": "page-flip",
+   "align": "attack",
+   "gain_db": 1,
+   "why": "the notebook page for the question"
+  }
+ ]
+}

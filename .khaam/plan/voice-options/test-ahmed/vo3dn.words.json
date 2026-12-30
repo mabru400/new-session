@@ -1,0 +1,157 @@
+{
+ "source": "ElevenLabs alignment, audio tags removed; edges snapped, silence cut, speech untouched (voice_edit.py tighten)",
+ "words": [
+  {
+   "word": "البيوت",
+   "raw": "البيوت",
+   "start": 0.025,
+   "end": 0.48
+  },
+  {
+   "word": "لاصڨة",
+   "raw": "لاصڨة",
+   "start": 0.56,
+   "end": 0.96
+  },
+  {
+   "word": "في",
+   "raw": "في",
+   "start": 1.04,
+   "end": 1.12
+  },
+  {
+   "word": "بعضها",
+   "raw": "بعضها،",
+   "start": 1.2,
+   "end": 1.74
+  },
+  {
+   "word": "والزناڨي",
+   "raw": "والزناڨي",
+   "start": 1.86,
+   "end": 2.46
+  },
+  {
+   "word": "مسڨوفة",
+   "raw": "مسڨوفة،",
+   "start": 2.58,
+   "end": 3.24
+  },
+  {
+   "word": "ضلمة",
+   "raw": "ضلمة",
+   "start": 3.41,
+   "end": 3.81
+  },
+  {
+   "word": "وباردة",
+   "raw": "وباردة",
+   "start": 3.89,
+   "end": 4.45
+  },
+  {
+   "word": "حتى",
+   "raw": "حتى",
+   "start": 4.53,
+   "end": 4.85
+  },
+  {
+   "word": "في",
+   "raw": "في",
+   "start": 4.89,
+   "end": 4.93
+  },
+  {
+   "word": "الڨايلة",
+   "raw": "الڨايلة.",
+   "start": 5.01,
+   "end": 5.54
+  },
+  {
+   "word": "التريس",
+   "raw": "التريس",
+   "start": 5.79,
+   "end": 6.15
+  },
+  {
+   "word": "يمشوا",
+   "raw": "يمشوا",
+   "start": 6.23,
+   "end": 6.47
+  },
+  {
+   "word": "تحت",
+   "raw": "تحت،",
+   "start": 6.55,
+   "end": 7.03
+  },
+  {
+   "word": "والنسوان",
+   "raw": "والنسوان",
+   "start": 7.11,
+   "end": 7.59
+  },
+  {
+   "word": "فوڨ",
+   "raw": "فوڨ:",
+   "start": 7.67,
+   "end": 8.08
+  },
+  {
+   "word": "من",
+   "raw": "من",
+   "start": 8.25,
+   "end": 8.37
+  },
+  {
+   "word": "سطح",
+   "raw": "سطح",
+   "start": 8.45,
+   "end": 8.77
+  },
+  {
+   "word": "لسطح",
+   "raw": "لسطح،",
+   "start": 8.85,
+   "end": 9.42
+  },
+  {
+   "word": "ومفيش",
+   "raw": "ومفيش",
+   "start": 9.57,
+   "end": 9.93
+  },
+  {
+   "word": "حد",
+   "raw": "حد",
+   "start": 10.01,
+   "end": 10.25
+  },
+  {
+   "word": "يشوف",
+   "raw": "يشوف",
+   "start": 10.33,
+   "end": 10.57
+  },
+  {
+   "word": "فيهم",
+   "raw": "فيهم.",
+   "start": 10.69,
+   "end": 11.03
+  }
+ ],
+ "audio_file": "vo3dn.wav",
+ "audio_sha256": "252951bc163fd069567a4ae0d2376c1e4d33c799e34b66c228744ac6a441287d",
+ "duration_s": 11.13,
+ "voice_edit": {
+  "job": "tighten",
+  "from_audio": "take3.dn.wav",
+  "from_audio_sha256": "aa5f3b6641af7c1dc428471b369ab1481d4643dae5ea02c4b3b74e445a0f0098",
+  "words_from": "take3.words.json",
+  "cuts": 5,
+  "removed_s": 0.71,
+  "head_cut_s": 0.0,
+  "report": "vo3dn.tighten.json",
+  "created_utc": "2026-12-29T10:36:30.271894+00:00"
+ }
+}

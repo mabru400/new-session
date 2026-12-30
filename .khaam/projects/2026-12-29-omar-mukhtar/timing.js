@@ -1,0 +1,45 @@
+// Made by <skill>/scripts/cues.py from vo-v3.screen.words.json. Times are seconds of the whole video.
+// Rebuild it after any narration change: python "<skill>/scripts/cues.py" build ...
+window.KHAAM_WORDS = [{"text": "تعرفوا", "start": 0.07, "end": 0.36}, {"text": "الشيخ", "start": 0.4, "end": 0.64}, {"text": "اللي", "start": 0.72, "end": 0.8}, {"text": "صورته", "start": 0.88, "end": 1.2}, {"text": "على", "start": 1.28, "end": 1.36}, {"text": "العشرة", "start": 1.4, "end": 1.68}, {"text": "دينار", "start": 1.8, "end": 2.26}, {"text": "هادا", "start": 2.45, "end": 2.77}, {"text": "عمر", "start": 2.81, "end": 3.01}, {"text": "المختار", "start": 3.09, "end": 3.69}, {"text": "أسد", "start": 3.82, "end": 4.02}, {"text": "الصحرا", "start": 4.1, "end": 4.62}, {"text": "انولد", "start": 4.77, "end": 5.19}, {"text": "سنة", "start": 5.35, "end": 5.51}, {"text": "ألف", "start": 5.55, "end": 5.75}, {"text": "وتمنمية", "start": 5.87, "end": 6.31}, {"text": "وتمنية", "start": 6.39, "end": 6.79}, {"text": "وخمسين", "start": 6.91, "end": 7.47}, {"text": "في", "start": 7.59, "end": 7.67}, {"text": "زاوية", "start": 7.75, "end": 8.15}, {"text": "جنزور", "start": 8.19, "end": 8.71}, {"text": "قريب", "start": 8.87, "end": 9.19}, {"text": "من", "start": 9.27, "end": 9.35}, {"text": "طبرق", "start": 9.43, "end": 9.87}, {"text": "وقرا", "start": 9.94, "end": 10.3}, {"text": "في", "start": 10.34, "end": 10.38}, {"text": "الجغبوب", "start": 10.46, "end": 11.14}, {"text": "وصار", "start": 11.29, "end": 11.57}, {"text": "معلّم", "start": 11.65, "end": 11.97}, {"text": "قرآن", "start": 12.05, "end": 12.53}, {"text": "لما", "start": 12.68, "end": 12.92}, {"text": "دخلوا", "start": 12.96, "end": 13.213}, {"text": "الطليان", "start": 13.24, "end": 13.64}, {"text": "ليبيا", "start": 13.72, "end": 14.0}, {"text": "سنة", "start": 14.04, "end": 14.28}, {"text": "ألف", "start": 14.32, "end": 14.44}, {"text": "وتسعمية", "start": 14.52, "end": 15.0}, {"text": "وحداش", "start": 15.12, "end": 15.69}, {"text": "كان", "start": 15.76, "end": 15.96}, {"text": "عمره", "start": 16.0, "end": 16.24}, {"text": "تلاتة", "start": 16.28, "end": 16.6}, {"text": "وخمسين", "start": 16.68, "end": 17.0}, {"text": "سنة", "start": 17.16, "end": 17.46}, {"text": "وشال", "start": 17.57, "end": 17.85}, {"text": "السلاح", "start": 17.93, "end": 18.46}, {"text": "عشرين", "start": 18.62, "end": 19.0}, {"text": "سنة", "start": 19.16, "end": 19.32}, {"text": "وهو", "start": 19.4, "end": 19.56}, {"text": "يحارب", "start": 19.64, "end": 20.0}, {"text": "في", "start": 20.04, "end": 20.12}, {"text": "الجبل", "start": 20.16, "end": 20.44}, {"text": "الأخضر", "start": 20.52, "end": 20.97}, {"text": "بمجموعات", "start": 21.05, "end": 21.57}, {"text": "صغار", "start": 21.65, "end": 22.05}, {"text": "تضرب", "start": 22.13, "end": 22.53}, {"text": "وتختفي", "start": 22.61, "end": 23.09}, {"text": "في", "start": 23.13, "end": 23.17}, {"text": "الصحرا", "start": 23.25, "end": 23.72}, {"text": "مرة", "start": 24.03, "end": 24.23}, {"text": "لقوا", "start": 24.39, "end": 24.63}, {"text": "الطليان", "start": 24.71, "end": 25.03}, {"text": "نظاراته", "start": 25.11, "end": 25.67}, {"text": "وحصانه", "start": 25.79, "end": 26.15}, {"text": "في", "start": 26.19, "end": 26.23}, {"text": "المعركة", "start": 26.35, "end": 26.87}, {"text": "وقال", "start": 26.94, "end": 27.18}, {"text": "كبيرهم", "start": 27.26, "end": 27.82}, {"text": "إنهم", "start": 27.9, "end": 28.22}, {"text": "بكرة", "start": 28.3, "end": 28.62}, {"text": "بيجيبوا", "start": 28.7, "end": 29.02}, {"text": "راسه", "start": 29.18, "end": 29.98}, {"text": "وفي", "start": 30.06, "end": 30.14}, {"text": "سنة", "start": 30.22, "end": 30.46}, {"text": "ألف", "start": 30.5, "end": 30.62}, {"text": "وتسعمية", "start": 30.7, "end": 31.18}, {"text": "وواحد", "start": 31.26, "end": 31.5}, {"text": "وتلاتين", "start": 31.58, "end": 32.3}, {"text": "انجرح", "start": 32.34, "end": 32.7}, {"text": "في", "start": 32.78, "end": 32.86}, {"text": "معركة", "start": 32.94, "end": 33.58}, {"text": "وشدّوه", "start": 33.66, "end": 34.19}, {"text": "سأله", "start": 34.36, "end": 34.68}, {"text": "كبير", "start": 34.72, "end": 34.96}, {"text": "الطليان", "start": 35.08, "end": 35.63}, {"text": "شن", "start": 35.74, "end": 35.82}, {"text": "خلّاك", "start": 35.9, "end": 36.22}, {"text": "تحارب", "start": 36.34, "end": 36.76}, {"text": "قال", "start": 36.963, "end": 37.39}, {"text": "من", "start": 37.46, "end": 37.613}, {"text": "أجل", "start": 37.64, "end": 37.96}, {"text": "ديني", "start": 38.04, "end": 38.44}, {"text": "ووطني", "start": 38.6, "end": 39.2}, {"text": "ومن", "start": 39.35, "end": 39.55}, {"text": "آخر", "start": 39.67, "end": 39.79}, {"text": "كلامه", "start": 39.87, "end": 40.51}, {"text": "نحن", "start": 40.7, "end": 40.86}, {"text": "لا", "start": 40.94, "end": 41.02}, {"text": "نستسلم", "start": 41.1, "end": 41.73}, {"text": "ننتصر", "start": 41.8, "end": 42.4}, {"text": "أو", "start": 42.56, "end": 42.64}, {"text": "نموت", "start": 42.72, "end": 43.23}, {"text": "حكموا", "start": 43.72, "end": 43.96}, {"text": "عليه", "start": 44.04, "end": 44.2}, {"text": "بالإعدام", "start": 44.32, "end": 45.0}, {"text": "ونفّذوا", "start": 45.12, "end": 45.48}, {"text": "فيه", "start": 45.56, "end": 45.72}, {"text": "الحكم", "start": 45.76, "end": 46.12}, {"text": "في", "start": 46.2, "end": 46.28}, {"text": "سلوق", "start": 46.36, "end": 46.68}, {"text": "يوم", "start": 46.8, "end": 46.92}, {"text": "ستّاش", "start": 47.04, "end": 47.4}, {"text": "سبتمبر", "start": 47.52, "end": 48.01}, {"text": "وعمره", "start": 48.15, "end": 48.51}, {"text": "تلاتة", "start": 48.67, "end": 48.95}, {"text": "وسبعين", "start": 48.99, "end": 49.39}, {"text": "سنة", "start": 49.47, "end": 49.79}, {"text": "بس", "start": 50.0, "end": 50.08}, {"text": "اسمه", "start": 50.16, "end": 50.48}, {"text": "توا", "start": 50.64, "end": 50.8}, {"text": "على", "start": 50.88, "end": 50.96}, {"text": "شوارع", "start": 51.04, "end": 51.44}, {"text": "في", "start": 51.52, "end": 51.6}, {"text": "هلبا", "start": 51.72, "end": 51.92}, {"text": "مدن", "start": 52.08, "end": 52.24}, {"text": "عربية", "start": 52.28, "end": 52.84}, {"text": "وانتوا", "start": 53.01, "end": 53.41}, {"text": "شفتوا", "start": 53.54, "end": 53.74}, {"text": "فيلمه", "start": 53.86, "end": 54.06}, {"text": "وانتوا", "start": 54.1, "end": 54.3}, {"text": "صغار", "start": 54.34, "end": 54.76}, {"text": "اكتبوا", "start": 54.91, "end": 55.19}, {"text": "في", "start": 55.23, "end": 55.27}, {"text": "التعليقات", "start": 55.31, "end": 55.97}];
+window.KHAAM_CUES = {};
+window.KHAAM_CUE_ENDS = {};
+window.KHAAM_DURATION = 58.2;
+(function () {
+  var HARAKAT = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g;
+  var MAP = {"أ":"ا","إ":"ا","آ":"ا","ٱ":"ا","ى":"ي","ة":"ه","ؤ":"و","ئ":"ي","ء":""};
+  function norm(w) {
+    return String(w).normalize("NFC").replace(HARAKAT, "").replace(/[أإآٱىةؤئء]/g, function (c) { return MAP[c]; })
+      .toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+  }
+  // cue("يسقي"), cue("يسقي#2"), cue("يسقي:end"), cue("ليلة مطر"), cue("يسقي+0.2"), or a name from cues.json or
+  // beats.json, also with an ending: cue("dawn:end"), cue("dawn+0.2"), cue("dawn:end-0.1")
+  window.cue = function (name) {
+    var C = window.KHAAM_CUES, E = window.KHAAM_CUE_ENDS || {}, own = Object.prototype.hasOwnProperty;
+    if (own.call(C, name)) return C[name];
+    var m = /^(.+?)(?:#(\d+))?(?::(start|end))?([+-]\d+(?:\.\d+)?)?$/.exec(String(name).trim());
+    if (!m) throw new Error('cue: cannot read "' + name + '"');
+    if (own.call(C, m[1]) && (!m[2] || +m[2] === 1)) {
+      if (m[3] === "end" && !own.call(E, m[1]))
+        throw new Error('cue: «' + m[1] + '» has no end in timing.js (give it an "end" in plan/beats.json)');
+      var v = (m[3] === "end" ? E[m[1]] : C[m[1]]) + (m[4] ? parseFloat(m[4]) : 0);
+      return Math.round(Math.max(0, v) * 1000) / 1000;
+    }
+    var want = m[1].split(/\s+/).map(norm).filter(Boolean), W = window.KHAAM_WORDS, nth = +(m[2] || 1), seen = 0;
+    for (var i = 0; i + want.length <= W.length; i++) {
+      var ok = true;
+      for (var k = 0; k < want.length; k++) if (norm(W[i + k].text) !== want[k]) { ok = false; break; }
+      if (ok && ++seen === nth) {
+        var t = m[3] === "end" ? W[i + want.length - 1].end : W[i].start;
+        return Math.max(0, t + (m[4] ? parseFloat(m[4]) : 0));
+      }
+    }
+    if (!W.length) throw new Error('cue: «' + m[1] + '» is not a name in timing.js, and this video has no ' +
+                                   'narration words (name it in plan/beats.json, then run cues.py build --beats).');
+    throw new Error('cue: the word «' + m[1] + '» is not in the narration timings (timing.js). ' +
+                    'Write it as it is in the script, or run cues.py words to list them.');
+  };
+  // words between two times, for a word-lit block: wordsBetween(cue("المطر"), cue("أرضك:end"))
+  window.wordsBetween = function (t0, t1) {
+    return window.KHAAM_WORDS.filter(function (w) { return w.start >= t0 - 0.001 && w.end <= t1 + 0.001; });
+  };
+})();

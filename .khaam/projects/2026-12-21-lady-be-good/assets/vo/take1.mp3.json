@@ -1,0 +1,36 @@
+{
+  "provider": "ElevenLabs",
+  "endpoint": "text-to-speech with-timestamps",
+  "model_id": "eleven_v4",
+  "purpose": "production",
+  "voice_id": "AKLtAW8QXFHS88KfCdv6",
+  "voice": {
+    "voice_id": "AKLtAW8QXFHS88KfCdv6",
+    "name": "الكاتب - دفتر فضول",
+    "category": "generated",
+    "own_voice": true
+  },
+  "voice_settings_sent": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+  },
+  "seed": 11,
+  "language_code": "ar",
+  "apply_text_normalization": "server default",
+  "previous_request_ids": null,
+  "text": "طيارة كاملة، وسط صحرا ليبيا… وما فيها حد.\nسنة تلاتة وأربعين، طلعت طيارة حربية أمريكية من قاعدة قريب بنغازي.\nفيها تسعة رجال، وهذي أول مهمة ليهم.\nوهم راجعين بالليل، فاتوا القاعدة وما شافوهاش، وحسبوا روحهم لسّا فوق البحر.\nكمّلوا جنوب، لين خلص البنزين.\nنطّوا بالباراشوت في الضلمة، والطيارة كمّلت بروحها ونزلت في الرملة.\nوقالوا عليهم: طاحوا في البحر.\nبعد خمستاشر سنة، طيارة شركة نفط شافتها من فوق، وما فيها حد.\nوالطاقم وين؟\nسنة ستين لقوا خمسة منهم مشوا شمال، وفي جيب واحد فيهم دفتر صغير.\nمن آخر اللي كتبه: لسّا نستنوا المساعدة… لسّا ندعوا.\nواحد مشى أكثر من ميّة وثمانين كيلو، وواحد لين اليوم ما لقوهش.\nوانتوا، لو كنتوا معاهم، تمشوا ولا تستنوا عند الطيارة؟ اكتبوا في التعليقات.",
+  "text_sha256": "0dccf144067c3e4918155209338a5f5c27d5dd063c41ff3a270e8da98e3873e9",
+  "characters": 671,
+  "plan_warnings": [],
+  "request_id": "YR9G5vamP1kYLXLMh3g7",
+  "reported_character_cost": "268",
+  "output_format": "mp3_44100_128",
+  "audio_file": "take1.mp3",
+  "audio_bytes": 922478,
+  "audio_sha256": "a5ecb2fccfdae2dc9acf97ecadf9faffe81c25ef5b4736f2b371dc3c745a12ac",
+  "words_file": "take1.words.json",
+  "alignment_available": true,
+  "created_utc": "2026-12-21T16:31:37.765990+00:00",
+  "review_status": "unreviewed take: listen in full (no spoken tags, pronunciation, seams, clipping) before approval",
+  "rights": "Check current ElevenLabs plan terms for commercial use; an AI voice is posted with the platform's AI label; clones need the speaker's consent."
+}

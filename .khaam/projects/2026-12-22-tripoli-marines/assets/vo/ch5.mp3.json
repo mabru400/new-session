@@ -1,0 +1,38 @@
+{
+  "provider": "ElevenLabs",
+  "endpoint": "text-to-speech with-timestamps",
+  "model_id": "eleven_v4",
+  "purpose": "production",
+  "voice_id": "AKLtAW8QXFHS88KfCdv6",
+  "voice": {
+    "voice_id": "AKLtAW8QXFHS88KfCdv6",
+    "name": "الكاتب - دفتر فضول",
+    "category": "generated",
+    "own_voice": true
+  },
+  "voice_settings_sent": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+  },
+  "seed": 11,
+  "language_code": "ar",
+  "apply_text_normalization": "server default",
+  "previous_request_ids": [
+    "pt9DNfrbqRk989Uqu16A"
+  ],
+  "text": "بس الحرب ما خلصتش، والأسرى لسّا في طرابلس.\nوهني طلع أمريكي اسمه ويليام إيتون، كان قنصل لبلاده في تونس، وعنده فكرة غريبة.\nيوسف باشا عنده أخ كبير اسمه أحمد. يوسف خذا منه الحكم، وأحمد عايش في مصر.\nقال إيتون: نرجّعوا أحمد للحكم، وهو يطلّق الأسرى.\nوفي مارس، سنة ألف وثمانمية وخمسة، طلعوا من الإسكندرية.\nجيش غريب: حوالي أربعمية راجل، فيهم عرب وإغريق ومرتزقة، ومعاهم بس تمانية من المارينز.\nمشوا حوالي تمانمية كيلو في الصحرا، قريب من البحر، حوالي خمسين يوم.\nعطش، وجوع، وخناقات، ومرات المرتزقة يرفضوا يكمّلوا.\nلين وصلوا درنة.\nفي سبعة وعشرين أبريل، السفن الأمريكية ضربت من البحر، والجيش هجم من البر، وإيتون نفسه تصاوب في إيده.\nوفي نفس اليوم، درنة سقطت، وانرفع فيها العلم الأمريكي.\nويقولوا إنها أول معركة برية للأمريكان برّا بلادهم، من بعد استقلالهم.",
+  "text_sha256": "ceafc7ebd9acb31c61684d6020c15c930262e628b527c3735d717b5b8e3ba773",
+  "characters": 739,
+  "plan_warnings": [],
+  "request_id": "IvVxD8Wt0zcTWk3rxnym",
+  "reported_character_cost": "296",
+  "output_format": "mp3_44100_128",
+  "audio_file": "ch5.mp3",
+  "audio_bytes": 1029058,
+  "audio_sha256": "fba522c325f9c5565044e6c0476c278473b6789bb83195fba7512e9b520ebd8c",
+  "words_file": "ch5.words.json",
+  "alignment_available": true,
+  "created_utc": "2026-12-22T17:13:51.457078+00:00",
+  "review_status": "unreviewed take: listen in full (no spoken tags, pronunciation, seams, clipping) before approval",
+  "rights": "Check current ElevenLabs plan terms for commercial use; an AI voice is posted with the platform's AI label; clones need the speaker's consent."
+}

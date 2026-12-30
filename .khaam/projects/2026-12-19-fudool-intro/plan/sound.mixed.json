@@ -1,0 +1,249 @@
+{
+ "mix": "../assets/mix.wav",
+ "seconds": 9.5,
+ "standard": "v2: real sounds (2026-11-12)",
+ "beds": [],
+ "effects": 19,
+ "spans": [
+  [
+   0.17,
+   0.785,
+   "whoosh-1+pop-in-1"
+  ],
+  [
+   1.049,
+   1.109,
+   "pop-tink"
+  ],
+  [
+   1.847,
+   2.482,
+   "whoosh-2"
+  ],
+  [
+   2.349,
+   3.186,
+   "swish-1+knock"
+  ],
+  [
+   1.964,
+   2.497,
+   "page-flip"
+  ],
+  [
+   3.112,
+   3.747,
+   "whoosh-2+pop-in-2"
+  ],
+  [
+   3.453,
+   5.45,
+   "pen-signature"
+  ],
+  [
+   5.387,
+   6.435,
+   "shimmer-2"
+  ],
+  [
+   5.496,
+   5.705,
+   "swish-flick"
+  ],
+  [
+   5.679,
+   5.831,
+   "pop-in-1+tick-1"
+  ],
+  [
+   5.705,
+   6.32,
+   "whoosh-1"
+  ],
+  [
+   5.871,
+   6.016,
+   "pop-in-2+tick-2"
+  ],
+  [
+   6.032,
+   6.184,
+   "pop-in-1+tick-1"
+  ],
+  [
+   6.233,
+   6.378,
+   "pop-in-2+tick-2"
+  ],
+  [
+   6.665,
+   7.28,
+   "whoosh-1+pop-in-1"
+  ],
+  [
+   7.091,
+   7.188,
+   "pop-in-airy"
+  ],
+  [
+   6.712,
+   7.472,
+   "pencil-strokes"
+  ],
+  [
+   8.449,
+   8.509,
+   "pop-tink"
+  ],
+  [
+   8.587,
+   9.433,
+   "shimmer-1+pop-tink"
+  ]
+ ],
+ "stems": {
+  "fx": "../assets/mix.stems/fx.wav",
+  "music": "../assets/mix.stems/music.wav"
+ },
+ "music_cleared": true,
+ "master": {
+  "integrated_lufs": -15.18,
+  "true_peak_dbtp": -2.1,
+  "lra": 1.48,
+  "momentary_max": -10.9,
+  "lifted_db": 5.4
+ },
+ "program": "music",
+ "louder_db": 0.0,
+ "motion": true,
+ "levels": {
+  "lifted_db": 5.4,
+  "effects_top_lufs": -15.0,
+  "bed_top_lufs": -34.0,
+  "beds": [],
+  "effects_turned_down": [
+   {
+    "effect": "whoosh-1+pop-in-1",
+    "at": 0.1,
+    "why": "2-6 kHz -1.5 dB"
+   },
+   {
+    "effect": "pop-tink",
+    "at": 1.05,
+    "why": "2-6 kHz -0.4 dB"
+   },
+   {
+    "effect": "whoosh-2",
+    "at": 1.945,
+    "why": "2-6 kHz -1.8 dB"
+   },
+   {
+    "effect": "swish-1+knock",
+    "at": 2.1,
+    "why": "2-6 kHz -1.9 dB"
+   },
+   {
+    "effect": "whoosh-2+pop-in-2",
+    "at": 3.03,
+    "why": "2-6 kHz -1.1 dB"
+   },
+   {
+    "effect": "shimmer-2",
+    "at": 5.45,
+    "why": "2-6 kHz -3.1 dB"
+   },
+   {
+    "effect": "whoosh-1",
+    "at": 5.815,
+    "why": "2-6 kHz -2.2 dB"
+   },
+   {
+    "effect": "whoosh-1+pop-in-1",
+    "at": 6.55,
+    "why": "2-6 kHz -1.7 dB"
+   },
+   {
+    "effect": "pop-tink",
+    "at": 8.45,
+    "why": "2-6 kHz -0.4 dB"
+   },
+   {
+    "effect": "shimmer-1+pop-tink",
+    "at": 8.95,
+    "why": "2-6 kHz -1.0 dB"
+   }
+  ],
+  "loudest_lufs": -10.9,
+  "voice_lufs": null,
+  "effects_low_end": {
+   "effects_low_vs_music_db": -7.7,
+   "lowered_db": 0.0
+  }
+ },
+ "music": {
+  "file": "assets/music/playful-pizzicato.mp3",
+  "from": 0.254,
+  "to": 9.754,
+  "at": 0.0,
+  "ends_at": 9.5,
+  "loops": 1,
+  "loop_s": null,
+  "level_lufs": -21.0,
+  "duck": "no voice, no duck",
+  "duck_db": 0.0,
+  "attack_ms": null,
+  "release_ms": null,
+  "dips": [
+   {
+    "from": 0.1,
+    "to": 0.5,
+    "db": 4.0
+   },
+   {
+    "from": 1.0,
+    "to": 1.3,
+    "db": 7.0
+   },
+   {
+    "from": 5.35,
+    "to": 6.55,
+    "db": 8.0
+   },
+   {
+    "from": 8.4,
+    "to": 8.7,
+    "db": 8.0
+   }
+  ],
+  "fade_in": 0.01,
+  "fade_out": 1.0,
+  "spread_db": 1.4,
+  "cleared": [],
+  "beat_s": 0.4616,
+  "beat_strength": 2.08,
+  "beats_from": "measured by the mixer",
+  "beats": [
+   0.0,
+   0.462,
+   0.923,
+   1.385,
+   1.846,
+   2.308,
+   2.77,
+   3.231,
+   3.693,
+   4.154,
+   4.616,
+   5.078,
+   5.539,
+   6.001,
+   6.462,
+   6.924,
+   7.386,
+   7.847,
+   8.309,
+   8.77,
+   9.232
+  ]
+ }
+}

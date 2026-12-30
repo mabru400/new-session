@@ -1,0 +1,38 @@
+{
+  "provider": "ElevenLabs",
+  "endpoint": "text-to-speech with-timestamps",
+  "model_id": "eleven_v4",
+  "purpose": "production",
+  "voice_id": "AKLtAW8QXFHS88KfCdv6",
+  "voice": {
+    "voice_id": "AKLtAW8QXFHS88KfCdv6",
+    "name": "الكاتب - دفتر فضول",
+    "category": "generated",
+    "own_voice": true
+  },
+  "voice_settings_sent": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+  },
+  "seed": 11,
+  "language_code": "ar",
+  "apply_text_normalization": "server default",
+  "previous_request_ids": [
+    "TkjCWPf1av4o6cwEy6cg"
+  ],
+  "text": "وطرابلس اللي في النشيد، ما هيش المدينة بس.\nوقتها كان اسم البلاد كلها، ودرنة منها.\nيعني كل مرة يغنّوا فيها نشيدهم، يذكروا هالشطوط… شطوطنا.\nوانتوا، كنتوا تعرفوا هالقصة؟ اكتبوا في التعليقات.",
+  "text_sha256": "05ca4f32a38fdb9e21f5356302cff92f0630a24bbff0d657bf667c872613f7d9",
+  "characters": 187,
+  "plan_warnings": [],
+  "request_id": "7jT1KvUUsg2soHu6JuOU",
+  "reported_character_cost": "75",
+  "output_format": "mp3_44100_128",
+  "audio_file": "ch7.mp3",
+  "audio_bytes": 241623,
+  "audio_sha256": "fcdc65c2ea91b95537cf3b547d775f98212b25cf7e07a3aed54d06796b9abfbe",
+  "words_file": "ch7.words.json",
+  "alignment_available": true,
+  "created_utc": "2026-12-22T17:14:08.762226+00:00",
+  "review_status": "unreviewed take: listen in full (no spoken tags, pronunciation, seams, clipping) before approval",
+  "rights": "Check current ElevenLabs plan terms for commercial use; an AI voice is posted with the platform's AI label; clones need the speaker's consent."
+}

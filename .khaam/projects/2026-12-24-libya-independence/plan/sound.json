@@ -1,0 +1,97 @@
+{
+ "duration": 52.7,
+ "user_asked": [
+  "music"
+ ],
+ "voice": {
+  "file": "assets/vo/vo.wav",
+  "at": 0.0
+ },
+ "bed": [
+  {
+   "file": "assets/sfx/desert-wind.mp3",
+   "from": 10.5,
+   "to": 14.7,
+   "offset": 6,
+   "why": "the wind over the Green Mountain at dusk"
+  }
+ ],
+ "music": {
+  "file": "assets/music/solis-triumphi.mp3",
+  "from": 0.0,
+  "to": 52.7,
+  "gain_db": 0,
+  "fade_in": 0.2,
+  "fade_out": 1.6,
+  "mood": [
+   "proud",
+   "celebratory",
+   "triumphant"
+  ],
+  "why": "عيد الاستقلال والذكرى ٧٥: جو فخر واحتفال وانتصار. موسيقى نصر فيها أبواق وطبول تناسب العلم والاحتفال، مو كاليمبا أكاكوس ولا دودوك طرابلس ولا كمان جحا",
+  "title": "Solis Triumphi",
+  "author": "Vrymaa",
+  "licence": "CC0 1.0",
+  "dips": [
+   {
+    "from": 6.7,
+    "to": 9.6,
+    "db": 7
+   }
+  ]
+ },
+ "effects": [
+  {
+   "t": 6.7,
+   "file": "assets/sfx/ship-horn.mp3",
+   "cut": [
+    3.0,
+    5.6
+   ],
+   "align": "start",
+   "gain_db": -6,
+   "pan": -0.35,
+   "why": "«دخلوا الطليان»: the warships blow their horns as they come in"
+  },
+  {
+   "t": 27.86,
+   "lib": "stamp-press",
+   "align": "attack",
+   "cut": [
+    0,
+    0.28
+   ],
+   "gain_db": 0,
+   "why": "the stamp «قرار ٢٨٩» lands on «تستقل»"
+  },
+  {
+   "t": 28.2,
+   "lib": "paper-tear",
+   "align": "start",
+   "gain_db": -2,
+   "why": "the calendar's pages are torn off to the 24th"
+  },
+  {
+   "t": 33.3,
+   "file": "assets/sfx/crowd-cheer.mp3",
+   "cut": [
+    0.8,
+    4.4
+   ],
+   "align": "start",
+   "gain_db": -3,
+   "why": "«أعلن الاستقلال»: the crowd before the palace cheers"
+  },
+  {
+   "t": 42.6,
+   "file": "assets/sfx/fireworks-finale.mp3",
+   "cut": [
+    21.0,
+    25.9
+   ],
+   "align": "start",
+   "gain_db": -4,
+   "why": "today: fireworks over the city"
+  }
+ ]
+}

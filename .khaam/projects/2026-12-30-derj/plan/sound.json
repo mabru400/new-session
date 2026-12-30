@@ -1,0 +1,107 @@
+{
+ "duration": 56.4,
+ "user_asked": [
+  "music"
+ ],
+ "voice": {
+  "file": "assets/vo/vo.wav",
+  "at": 0.0
+ },
+ "bed": [
+  {
+   "file": "assets/sfx/atlas-stream.mp3",
+   "from": 23.2,
+   "to": 28.87,
+   "offset": 41.0,
+   "why": "«عيون ماي حلوة»: the water runs in the channel under the ground, then pours into the pool: a real stream in the Atlas"
+  },
+  {
+   "file": "assets/sfx/souq-spice-market.wav",
+   "from": 35.15,
+   "to": 41.4,
+   "offset": 63.6,
+   "why": "«مهرجان التمور»: people at a market's food stalls: a real recording of an Arab souq (Doha), far and low under the voice"
+  },
+  {
+   "lib": "amb-night-crickets",
+   "from": 46.35,
+   "to": 50.19,
+   "offset": 4.0,
+   "why": "«مدينة صغيرة»: the town at night: real crickets"
+  }
+ ],
+ "music": {
+  "file": "assets/music/arabian-soundtrack.mp3",
+  "from": 3.6,
+  "to": 60.0,
+  "at": 0.0,
+  "gain_db": 0,
+  "fade_in": 0.2,
+  "fade_out": 1.6,
+  "mood": [
+   "warm",
+   "curious",
+   "oriental"
+  ],
+  "why": "واحة قديمة وسورها وعيونها: جو شرقي دافي فيه فضول وحركة، يدخل على «درج مدينة!»؛ مو نفس موسيقى غدامس ولا أكاكوس ولا طرابلس",
+  "title": "Arabian style soundtrack",
+  "author": "MusicByMisterbates",
+  "licence": "CC0 1.0"
+ },
+ "effects": [
+  {
+   "t": 3.22,
+   "lib": "card-deal",
+   "align": "attack",
+   "gain_db": 0,
+   "why": "«لكن»: his two real photos of Derj land"
+  },
+  {
+   "t": 5.66,
+   "lib": "pen-underline",
+   "cut": [
+    0,
+    0.6
+   ],
+   "align": "start",
+   "gain_db": -2,
+   "why": "«شرق غدامس»: the pen circles Derj on the paper map"
+  },
+  {
+   "t": 18.31,
+   "file": "assets/sfx/camel-grunt.wav",
+   "align": "start",
+   "gain_db": -3,
+   "why": "«بنوها بني هلال»: the caravan's camels come in"
+  },
+  {
+   "t": 33.23,
+   "lib": "cloth-rustle",
+   "cut": [
+    0,
+    0.8
+   ],
+   "align": "start",
+   "gain_db": 0,
+   "why": "«والصوف»: the wool rug slides onto the mat"
+  },
+  {
+   "t": 36.62,
+   "lib": "cloth-rustle",
+   "cut": [
+    0.8,
+    1.6
+   ],
+   "align": "start",
+   "gain_db": -2,
+   "why": "«مهرجان»: the cloth banner drops"
+  },
+  {
+   "t": 41.25,
+   "file": "assets/sfx/crowd-clap.wav",
+   "align": "start",
+   "gain_db": -3.5,
+   "why": "«والناس يصفّقوا»: real people clapping along, on the music's beat, while the crowd claps on screen, under the voice"
+  }
+ ]
+}

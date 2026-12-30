@@ -1,0 +1,16 @@
+--- template
++++ video
+@@ -50 +50 @@
+-        size: 80,            // Arabic size in px (60-90; two lines must fit 980 px). A sentence can set its own size.
++        size: 84,            // Arabic size in px (60-90; two lines must fit 980 px). A sentence can set its own size.
+@@ -62 +62 @@
+-        plate: 0,            // a soft dark ground under the words over a moving or bright scene (P12): 0 = none,
++        plate: 0.5,            // a soft dark ground under the words over a moving or bright scene (P12): 0 = none,
+@@ -65 +65 @@
+-        keyGlow: "0 0 26px rgba(242,196,109,0.55), 0 4px 24px rgba(0,0,0,0.55)",
++        keyGlow: "0 0 26px rgba(255,178,92,0.5), 0 4px 24px rgba(0,0,0,0.6)",
+@@ -88 +88,3 @@
+-        { text: "اكتب فكرتك بسطر / وكلود يسوي الباقي", keys: ["فكرتك", "الباقي"] },
++        { text: "تعرفوا الشيخ اللي صورته / على العشرة دينار؟", keys: ["دينار"], lit: true, size: 92 },
++        { text: "هادا عمر المختار، / أسد الصحرا", keys: ["المختار"], size: 100 },
++        { text: "انولد سنة ١٨٥٨{ألف_وتمنمية_وتمنية_وخمسين} / في زاوية جنزور قريب من طبرق", keys: ["١٨٥٨", "جنزور"], size: 84 },

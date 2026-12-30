@@ -1,0 +1,36 @@
+{
+  "provider": "ElevenLabs",
+  "endpoint": "text-to-speech with-timestamps",
+  "model_id": "eleven_v4",
+  "purpose": "production",
+  "voice_id": "AKLtAW8QXFHS88KfCdv6",
+  "voice": {
+    "voice_id": "AKLtAW8QXFHS88KfCdv6",
+    "name": "الكاتب - دفتر فضول",
+    "category": "generated",
+    "own_voice": true
+  },
+  "voice_settings_sent": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+  },
+  "seed": 11,
+  "language_code": "ar",
+  "apply_text_normalization": "server default",
+  "previous_request_ids": null,
+  "text": "تعرفوا علاش الغولة ما تقرّبش لحوش فيه قطوس؟ حنّي كانت تحكيلنا الخرّافة هذي.\nزمان، في نجع بعيد، عجوز ساكنة وحدها، ما عندها غير قطوسها البرتقالي.\nوليلة من الليالي، طق طق على الباب، وصوت خشين: حلّي يا عجوز! أنا الغولة، جيت ناكلك!\nالعجوز ما خافتش. شعلت الفنار، وحطّت القطوس قدّامه، وحلّت الباب شوية…\nالغولة طلّت، لقت ظل على الحيط، كبير كبير، وذانه طوال، وعيونه تلمع.\nوالعجوز قالتلها: ادخلي يا غولة، غولي جيعان من الصبح!\nالغولة جرت، وما وقفت لين وصلت الصحرا.\nومن نهارها، أي حوش فيه قطوس، الغولة ما تقرّبلهش.\nوانتوا، شن الخرّافة اللي كانت حنّاكم تحكيها؟ اكتبوها في التعليقات.",
+  "text_sha256": "d1c094dbc767a6f093a0eb70bee5ac0ccdbe94af8d42207b7ef6c4ad3928f105",
+  "characters": 569,
+  "plan_warnings": [],
+  "request_id": "hXyAA88V2TX6PppYPsbk",
+  "reported_character_cost": "228",
+  "output_format": "mp3_44100_128",
+  "audio_file": "take1.mp3",
+  "audio_bytes": 862710,
+  "audio_sha256": "8075c8f6cfe8e90cca93e6ed3837b565ad958ec70e020c9c202a435bef4ca533",
+  "words_file": "take1.words.json",
+  "alignment_available": true,
+  "created_utc": "2026-12-19T19:44:53.854722+00:00",
+  "review_status": "unreviewed take: listen in full (no spoken tags, pronunciation, seams, clipping) before approval",
+  "rights": "Check current ElevenLabs plan terms for commercial use; an AI voice is posted with the platform's AI label; clones need the speaker's consent."
+}

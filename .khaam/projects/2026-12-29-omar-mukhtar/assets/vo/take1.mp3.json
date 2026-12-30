@@ -1,0 +1,36 @@
+{
+  "provider": "ElevenLabs",
+  "endpoint": "text-to-speech with-timestamps",
+  "model_id": "eleven_v4",
+  "purpose": "production",
+  "voice_id": "TzmKct9wn8R4HWZmEvsU",
+  "voice": {
+    "voice_id": "TzmKct9wn8R4HWZmEvsU",
+    "name": "أحمد - ليبي (مكتبة)",
+    "category": "professional",
+    "own_voice": false
+  },
+  "voice_settings_sent": {
+    "stability": 0.5,
+    "similarity_boost": 0.85
+  },
+  "seed": 11,
+  "language_code": "ar",
+  "apply_text_normalization": "server default",
+  "previous_request_ids": null,
+  "text": "[snappy] تعرفوا الشيخ اللي صورته على العشرة دينار؟ هادا عمر المختار، أسد الصحرا، وكان معلّم قرآن. لما دخلوا الطليان ليبيا سنة ألف وتسعمية وحداش، كان عمره تلاتة وخمسين سنة، وشال السلاح. عشرين سنة وهو يحارب في الجبل الأخضر، بمجموعات صغار تضرب وتختفي في الصحرا. مرة لڨوا الطليان نضاراته وحصانه في المعركة، وڨال كبيرهم إنهم بكرة بيجيبوا راسه. وفي سنة ألف وتسعمية وواحد وتلاتين، انجرح في معركة، وشدّوه. سأله كبير الطليان: شن خلّاك تحارب؟ ڨال: من أجل ديني ووطني. وعمره تلاتة وسبعين سنة، حكموا عليه بالإعدام. بس اسمه توا على شوارع في هلبا مدن عربية. وانتوا، شفتوا فيلمه وانتوا صغار؟ اكتبوا في التعليقات.",
+  "text_sha256": "a02dab665fac77e66d70d5e13224bdd8a04dd61b62f33fcc60562bb315f1f0ae",
+  "characters": 596,
+  "plan_warnings": [],
+  "request_id": "X9zmytCX6sbsTgzMGfQe",
+  "reported_character_cost": "238",
+  "output_format": "mp3_44100_128",
+  "audio_file": "take1.mp3",
+  "audio_bytes": 728127,
+  "audio_sha256": "93875b60fc82520aad96666a163fbdad46e1ee6c2b1d84e39632b7ccd3728995",
+  "words_file": "take1.words.json",
+  "alignment_available": true,
+  "created_utc": "2026-12-29T11:38:14.285356+00:00",
+  "review_status": "unreviewed take: listen in full (no spoken tags, pronunciation, seams, clipping) before approval",
+  "rights": "Check current ElevenLabs plan terms for commercial use; an AI voice is posted with the platform's AI label; clones need the speaker's consent."
+}

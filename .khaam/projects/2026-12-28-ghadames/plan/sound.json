@@ -1,0 +1,77 @@
+{
+ "duration": 52.3,
+ "user_asked": [
+  "music"
+ ],
+ "voice": {
+  "file": "assets/vo/vo.wav",
+  "at": 0.0
+ },
+ "bed": [
+  {
+   "lib": "amb-dawn-birds",
+   "from": 0.0,
+   "to": 4.7,
+   "offset": 2.0,
+   "why": "the rooftops of Ghadames in the morning: birds fly over the roofs in the first shot"
+  }
+ ],
+ "music": {
+  "file": "assets/music/long-journey-sahara.mp3",
+  "from": 0.0,
+  "to": 52.3,
+  "gain_db": 0,
+  "fade_in": 0.2,
+  "fade_out": 1.8,
+  "mood": [
+   "calm",
+   "warm",
+   "desert"
+  ],
+  "why": "مدينة قديمة في الصحرا وحكاية عين الفرس: جو هادي ودافي وفيه سفر وصحرا، مو أوركسترا «الإمبراطور» ولا أبواق «الاستقلال» ولا كاليمبا أكاكوس ولا قانون طرابلس ولا كمان جحا",
+  "title": "Long journey Sahara - Ambient EQ Mastered",
+  "author": "szegvari",
+  "licence": "CC0 1.0",
+  "dips": [
+   {
+    "from": 25.1,
+    "to": 27.4,
+    "db": 5
+   }
+  ]
+ },
+ "effects": [
+  {
+   "t": 11.06,
+   "lib": "shovel-sand",
+   "align": "attack",
+   "gain_db": 1,
+   "why": "«في الرملة»: the third strike of the hoof digs into the sand"
+  },
+  {
+   "t": 11.45,
+   "file": "assets/sfx/horse-neigh.mp3",
+   "align": "start",
+   "gain_db": -2,
+   "why": "«وطلعت»: the water bursts out and the horse rears up and neighs"
+  },
+  {
+   "t": 25.2,
+   "lib": "water-pour",
+   "align": "start",
+   "gain_db": 0,
+   "why": "«بالقادوس»: the thin stream of water from the hole of the copper bowl into the basin"
+  },
+  {
+   "t": 39.88,
+   "lib": "stamp-press",
+   "cut": [
+    0.0,
+    0.28
+   ],
+   "align": "attack",
+   "gain_db": 0,
+   "why": "«دخلت»: the World Heritage stamp lands on the notebook page"
+  }
+ ]
+}

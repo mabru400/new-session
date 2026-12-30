@@ -1,0 +1,86 @@
+<template>
+  <!-- سهرة مهرجان درج السياحي: لقطة ١ المسرح كامل والجمهور من ورا · لقطة ٢ الفرقة من قريب. بدون وجوه، وبدون لافتات سياسية. -->
+  <style>
+    #sh-root { position: absolute; inset: 0; overflow: hidden; background: #0c0a18; }
+    #sh-places { position: absolute; inset: 0; }
+  </style>
+  <div id="sh-root" data-composition-id="sahra" data-width="1080" data-height="1920">
+    <div id="sh-places" data-layout-allow-overflow data-layout-allow-overlap></div>
+  </div>
+  <script>
+    (function () {
+      var K = Khaam, H = K.LIBH, X = K.DERJ, f1 = K.f1, tl = gsap.timeline({ paused: true }), D = 7, CUT = 3.5;
+      var P = K.places(tl, document.getElementById("sh-places"), { duration: D, wind: 0.2 });
+      var NAME = "مهرجان درج السياحي", BOX = [-1, 604, -88, 35, 603.7];
+      var night = K.palette("night", { sky0: "#0a1030", sky1: "#172558", sky2: "#3a3a72", sky3: "#8a5a68", glow: "#ffb070", haze: "#4a3a60", far: "#2a2a50", foliage: "#2c4a2e", foliageLit: "#a89a48", trunk: "#6a4630", ground: "#3a2838", groundTop: "#7a4c48", rim: "#ffc888", rimLevel: 0.9, ambient: "#6a4a58", ambientK: 0.12 });
+
+      // ================= ١ · the round stage, the town behind it, the crowd in front =================
+      (function () {
+        var S = P.place("wide", { palette: night, horizon: 1150, light: { x: 540, y: 860 }, seed: 141 });
+        var far = S.L("far"), mid = S.L("mid"), gnd = S.L("ground"), act = S.L("actors"), i;
+        S.sky({ glowX: 540, glowW: 900, glowH: 520 }); S.stars({ count: 130, top: 40, bottom: 900, seed: 9 });
+        X.row(S, far, -260, 1340, 1130, 0.7, 31, { shadeK: 0.45, lit: "#6a4a62", low: "#4a3452", rim: "#c08a78", tex: 0.4, minH: 60, varH: 70 });
+        [[84, 520, 6], [250, 440, -4], [430, 470, 5], [668, 480, -5], [842, 430, 4], [1000, 540, -6]].forEach(function (p, k) { S.palm({ layer: "mid", x: p[0], y: 1130, h: p[1], seed: 410 + k, lean: p[2], tone: 0.05, dateCol: "#f09030" }); });
+        // the front of the old town, with its dome and two horned towers
+        var g = H.G(mid), top = 890, base = 1190;
+        X.dome(S, g, 540, top + 12, 118, 0.8);
+        X.front(S, g, -40, 1120, top, base, 0.8, { seed: 7 });
+        X.horned(S, g, 146, base, 168, 410, 0.8, { light: 1, wins: [0.27, 0.5] }); X.horned(S, g, 934, base, 168, 410, 0.8, { light: -1, wins: [0.27, 0.5] });
+        X.door(S, g, 540, base, 92, 158, 0.82, { horn: true, seed: 8 });
+        [[318, 1030], [420, 1036], [660, 1036], [762, 1030]].forEach(function (w, k) { X.win(S, g, w[0], w[1], 34, 42, 0.74, 60 + k); });
+        [-10, 1090].forEach(function (x, k) { X.win(S, g, x + (k ? -40 : 40), 1040, 30, 40, 0.7, 70 + k); });
+        // warm stage light on the wall
+        X.blend(H.El(g, 540, 1130, 720, 330, H.rgrad(S, [[0, "#ffc070", 0.5], [0.55, "#ff9a48", 0.2], [1, "#ff8a38", 0]])), "screen");
+        // the round stage: floor, pale rim, jars on it
+        X.roundStage(S, gnd, 540, 1250, 650, 120, 76);
+        // the band
+        var y = 1262, h = 262, L = { x: 540, y: 1000 };
+        [[92, "right", "accordion", "#4a2620", "hair", "tan"], [224, "right", "oud", "#22303e", "kufi", "brown"], [356, "right", "drum", "#5a2c1c", "hair", "tan"]].forEach(function (q, k) { X.player(S, { x: q[0], y: y + k * 5, h: h, facing: q[1], plays: q[2], vest: q[3], head: q[4], skin: q[5], light: L }); });
+        X.organist(S, { x: 1008, y: y - 4, h: 292, w: 126, k: 0.88, vest: "#4a2620", light: L });
+        [[806, "left", "clap", "#5a2c1c", "kufi", "tan"], [682, "left", "darbuka", "#22303e", "hair", "brown"]].forEach(function (q, k) { X.player(S, { x: q[0], y: y + 4 + k * 5, h: h, facing: q[1], plays: q[2], vest: q[3], head: q[4], skin: q[5], light: L }); });
+        X.standSinger(S, { x: 526, y: y + 26, h: 296, vest: "#4a2620", light: L });
+        X.stageRim(S, act, 540, 1250, 650, 120, 76, [[52, 0.95], [210, 1.05], [870, 1.05], [1028, 0.95]]);
+        // strings of lamps, and the festival's name where the old banner was
+        var ov = H.G(act); X.lamps(S, ov, [-30, 620], [540, 770], 40, 11, 1); X.lamps(S, ov, [540, 770], [1110, 620], 40, 11, 1);
+        X.nameCloth(S, H.G(act), NAME, BOX, 540, 430, 800, 210, 110, [-20, 370, 1100, 370]);
+        // the crowd, seen from behind
+        var c = H.G(act);
+        X.crowdBack(S, c, [{ y: 1530, s: 0.52, n: 15, up: 0.42, dark: 0.2 }, { y: 1650, s: 0.72, n: 11, up: 0.4, dark: 0.34 }, { y: 1810, s: 0.98, n: 8, up: 0.42, dark: 0.5 }, { y: 2010, s: 1.28, n: 6, up: 0, arms: false, dark: 0.66 }], 77);
+        S.push({ from: 1, to: 1.05, at: 0, dur: CUT, origin: [540, 1150] });
+        S.film({ grain: 0.05, vignette: 0.4 });
+      })();
+
+      // ================= ٢ · the band, close =================
+      (function () {
+        var S = P.place("near", { palette: night, horizon: 1500, light: { x: 540, y: 900 }, seed: 151 });
+        var mid = S.L("mid"), gnd = S.L("ground"), act = S.L("actors");
+        S.sky({ glowX: 540, glowW: 900, glowH: 700 }); S.stars({ count: 90, top: 20, bottom: 760, seed: 19 });
+        [[60, 900, 5], [330, 820, -4], [770, 840, 4], [1030, 930, -5]].forEach(function (p, k) { S.palm({ layer: "far", x: p[0], y: 1400, h: p[1], seed: 430 + k, lean: p[2], tone: 0.05, dateCol: "#f09030" }); });
+        var g = H.G(mid), top = 800, base = 1420;
+        X.front(S, g, -60, 1140, top, base, 1.5, { seed: 17 });
+        X.horned(S, g, 30, base, 270, 800, 1.45, { light: 1, wins: [0.2, 0.42] }); X.horned(S, g, 1050, base, 270, 800, 1.45, { light: -1, wins: [0.2, 0.42] });
+        X.door(S, g, 540, base, 176, 330, 1.5, { horn: true, seed: 18 });
+        [[300, 1040], [780, 1040]].forEach(function (w, k) { X.win(S, g, w[0], w[1], 62, 74, 1.4, 80 + k); });
+        X.blend(H.El(g, 540, 1260, 800, 520, H.rgrad(S, [[0, "#ffc070", 0.46], [0.55, "#ff9a48", 0.18], [1, "#ff8a38", 0]])), "screen");
+        X.roundStage(S, gnd, 540, 1560, 980, 210, 120);
+        var L = { x: 540, y: 1000 }, h = 440;
+        // the second row, then the front row
+        X.player(S, { x: 246, y: 1500, h: h * 0.93, facing: "right", plays: "clap", vest: "#5a2c1c", head: "kufi", light: L });
+        X.organist(S, { x: 902, y: 1490, h: 480, w: 214, k: 1.5, vest: "#22303e", skin: "brown", light: L });
+        X.player(S, { x: 86, y: 1610, h: h, facing: "right", plays: "accordion", vest: "#4a2620", head: "hair", light: L });
+        X.player(S, { x: 322, y: 1650, h: h, facing: "right", plays: "oud", vest: "#22303e", head: "hair", skin: "brown", light: L });
+        X.player(S, { x: 1010, y: 1616, h: h, facing: "left", plays: "drum", vest: "#5a2c1c", head: "hair", light: L });
+        X.player(S, { x: 778, y: 1656, h: h, facing: "left", plays: "darbuka", vest: "#4a2620", head: "kufi", light: L });
+        X.standSinger(S, { x: 520, y: 1640, h: 500, vest: "#4a2620", light: L });
+        X.stageRim(S, act, 540, 1560, 980, 210, 120, [[130, 1.6], [950, 1.6]]);
+        var ov = H.G(act); X.lamps(S, ov, [-30, 610], [540, 740], 40, 9, 1.3); X.lamps(S, ov, [540, 740], [1110, 610], 40, 9, 1.3);
+        X.nameCloth(S, H.G(act), NAME, BOX, 540, 390, 820, 214, 113, [-20, 330, 1100, 330]);
+        S.push({ from: 1, to: 1.05, at: CUT, dur: D - CUT, origin: [540, 1300] });
+        S.film({ grain: 0.05, vignette: 0.4 });
+      })();
+      P.show("wide", 0, null);
+      P.cut("wide", "near", CUT);
+      window.__timelines = window.__timelines || {}; window.__timelines["sahra"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,282 @@
+<template>
+  <!--
+    تجربة الرسم: the covered alley of Ghadames, drawn again closer and richer, 3 s.
+    What changed from the delivered video: the man is big (700 px) and walks through a shaft of sun from a hole in the
+    palm-trunk ceiling; the walls have plaster relief, patches where it fell off and the mud bricks show, cracks, a
+    palm-wood door in a lime frame with the red Ghadames triangles, a niche, a whitewashed bench with Fudool on it; the
+    alley opens on the right onto the blinding white town; cool shadow, warm light; a hand-drawn ink line on the edges.
+    Dust in the shaft sits behind the man (never over his head). No face.
+  -->
+  <style>
+    #root { position: absolute; inset: 0; }
+    #root svg { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+  </style>
+  <div id="root" data-composition-id="scene" data-width="1080" data-height="1920">
+    <svg id="world" xmlns="http://www.w3.org/2000/svg"></svg>
+  </div>
+  <script>
+    (function () {
+      var K = Khaam, E = K.el, H = K.LIBH, Q = K.GHD, f1 = K.f1;
+      var D = 3.0, LEAD = 0.5, DL = D + LEAD, tl = gsap.timeline({ paused: true });   // built 0.5 s early: frame 0 is already mid-stride
+      var pal = K.palette("dusk", { foliage: "#56743a", foliageLit: "#8aa252", trunk: "#7a5a3a", glow: "#ffe2a8", ambient: "#4a5a7a", ambientK: 0.2, light: "#ffe2a8", rim: "#ffe0a8", rimLevel: 0.9 });
+      var S = K.stage("#world", { palette: pal, duration: DL, tl: tl, seed: 21, horizon: 1700, span: [-400, 1500], light: { x: 980, y: 1280 } });
+      var WT = 990, FY = 1700, AX0 = 790, AX1 = 1070, ATOP = 1050;          // wall top, floor line, the exit arch
+      var INK = "#24160c";
+
+      // ---------- filters: plaster relief, fine grit, a hand-drawn wobble ----------
+      function filt(id, build) { var f = E("filter", { id: S.id(id), x: "-5%", y: "-5%", width: "110%", height: "110%", "color-interpolation-filters": "sRGB" }, S.defs); build(f); return "url(#" + f.getAttribute("id") + ")"; }
+      var RELIEF = filt("relief", function (f) {
+        E("feTurbulence", { type: "fractalNoise", baseFrequency: "0.012 0.018", numOctaves: 4, seed: 4, result: "n" }, f);
+        var L = E("feDiffuseLighting", { in: "n", surfaceScale: 7, diffuseConstant: 1.05, "lighting-color": "#ffffff", result: "l" }, f);
+        E("feDistantLight", { azimuth: 330, elevation: 38 }, L);
+        E("feComposite", { in: "l", in2: "SourceGraphic", operator: "in" }, f);
+      });
+      var GRIT = filt("grit", function (f) {
+        E("feTurbulence", { type: "fractalNoise", baseFrequency: 0.75, numOctaves: 2, seed: 9, result: "n" }, f);
+        E("feColorMatrix", { in: "n", type: "matrix", values: "0 0 0 0 0.15  0 0 0 0 0.09  0 0 0 0 0.05  0 0 0 -2.4 1.45", result: "c" }, f);
+        E("feComposite", { in: "c", in2: "SourceGraphic", operator: "in" }, f);
+      });
+      var WOB = filt("wob", function (f) {
+        E("feTurbulence", { type: "turbulence", baseFrequency: 0.035, numOctaves: 2, seed: 5, result: "n" }, f);
+        E("feDisplacementMap", { in: "SourceGraphic", in2: "n", scale: 5, xChannelSelector: "R", yChannelSelector: "G" }, f);
+      });
+      function ink(g, d, w, op) { return H.Pa(g, d, "none", { stroke: INK, "stroke-width": w || 3.5, "stroke-linecap": "round", "stroke-linejoin": "round", opacity: op === undefined ? 0.75 : op }); }
+      function rough(x0, y0, x1, y1, r, amp, n) {      // a hand-made line: a little wander along it
+        var d = "M" + f1(x0) + " " + f1(y0); n = n || 8;
+        for (var i = 1; i <= n; i++) { var t = i / n; d += "L" + f1(x0 + (x1 - x0) * t + (r() - 0.5) * amp) + " " + f1(y0 + (y1 - y0) * t + (r() - 0.5) * amp); }
+        return d;
+      }
+      var rr = S.rng(77);
+
+      // ================= far: the town outside, white in the sun =================
+      (function () {
+        var far = S.L("far");
+        H.R(far, 150, 700, 1350, 1300, H.grad(S, [[0, "#9ec4e4"], [0.35, "#d6e6ee"], [0.62, "#fff8e6"], [1, "#fff1d2"]], 0, 700, 0, 1700));
+        Q.block(far, 560, 1700, 210, 610, { white: 0.6, side: -1, lit: "#f0d4a6", sh: "#d8b282", limeLit: "#fffcf4", limeSh: "#ece0c8", win: 0, tone: 0.2, haze: "#fff6e4" });
+        Q.block(far, 760, 1700, 230, 560, { white: 0.62, side: 1, lit: "#f2d8ac", sh: "#dcb886", limeLit: "#fffdf7", limeSh: "#efe4cf", win: 0, tone: 0.18, haze: "#fff6e4" });
+        Q.block(far, 975, 1700, 240, 470, { white: 0.55, side: -1, lit: "#eed2a4", sh: "#d8b282", limeLit: "#fffcf4", limeSh: "#ece0c8", win: 0, tone: 0.22, haze: "#fff6e4" });
+        H.R(far, 150, 1700, 1350, 300, H.grad(S, [[0, "#f6e2b8"], [1, "#e8c890"]], 0, 1700, 0, 1960));
+        // no palm and no windows out there: the opening stays clean, so nothing small ever sits by his head
+        // the heat of noon: the whole opening blooms
+        H.R(far, 150, 700, 1350, 1300, "#fff7e2", { opacity: 0.16 });
+      })();
+
+      // ================= near: the alley's wall, ceiling and bench =================
+      var near = S.L("ground");
+      (function () {
+        // the wall with the arch cut out of it (evenodd), so the town shows through
+        var wallD = "M-400 " + (WT - 30) + "H1500V" + FY + "H-400Z" + H.archD((AX0 + AX1) / 2, FY, AX1 - AX0, FY - ATOP);
+        H.Pa(near, wallD, H.grad(S, [[0, "#5a3c26"], [0.55, "#6e4a2e"], [1, "#4a3020"]], 0, WT, 0, FY), { "fill-rule": "evenodd" });
+        // plaster relief over the whole wall, in its own shape
+        var rel = H.Pa(near, wallD, "#fff", { "fill-rule": "evenodd", filter: RELIEF, opacity: 0.32 });
+        rel.style.mixBlendMode = "multiply";
+        var grit = H.Pa(near, wallD, "#fff", { "fill-rule": "evenodd", filter: GRIT, opacity: 0.55 });
+        // where the plaster fell off: the mud bricks show
+        function bricks(x, y, w, h, seed) {
+          var r = S.rng(seed), g = H.G(near);
+          var blob = "M" + x + " " + (y + h * 0.4) + "Q" + (x + w * 0.1) + " " + y + " " + (x + w * 0.5) + " " + (y + h * 0.08) + "Q" + (x + w * 0.95) + " " + (y - h * 0.05) + " " + (x + w) + " " + (y + h * 0.5) +
+            "Q" + (x + w * 1.02) + " " + (y + h * 0.95) + " " + (x + w * 0.55) + " " + (y + h) + "Q" + (x + w * 0.08) + " " + (y + h * 1.04) + " " + x + " " + (y + h * 0.4) + "Z";
+          var cid = S.id("bk"), cp = E("clipPath", { id: cid }, S.defs); H.Pa(cp, blob, "#000");
+          var inner = H.G(g, { "clip-path": "url(#" + cid + ")" });
+          H.R(inner, x - 10, y - 10, w + 20, h + 20, "#3e2818");
+          for (var row = 0, yy = y - 8; yy < y + h + 10; row++, yy += 30) {
+            for (var xx = x - 30 + (row % 2) * 34; xx < x + w + 30; xx += 68) {
+              H.R(inner, xx + 3, yy + 3, 62 + (r() - 0.5) * 6, 24, row % 3 === 1 ? "#7a5636" : "#6c4a2e", { rx: 6 });
+              H.R(inner, xx + 6, yy + 5, 50, 6, "#8e6a46", { rx: 3, opacity: 0.6 });
+            }
+          }
+          ink(g, blob, 3, 0.55);
+          H.Pa(g, blob, "none", { stroke: "#8a6844", "stroke-width": 5, opacity: 0.5, transform: "translate(-2 -3)" });
+          return g;
+        }
+        bricks(-40, 1100, 260, 150, 3);
+        bricks(150, 1480, 170, 88, 4);
+        // cracks in the plaster
+        var cr = H.G(near, { filter: WOB });
+        ink(cr, "M560 " + WT + "l-14 60l10 34l-22 58l6 40", 2.5, 0.5);
+        ink(cr, "M1190 1180l-30 44l8 30l-26 40", 2.5, 0.45);
+        ink(cr, "M70 1560l18 -40l-6 -26l20 -30", 2.2, 0.4);
+
+        // ----- the doorway: a lime frame painted with red triangles, a palm-wood door -----
+        var dx0 = 505, dw = 210, dh = 470, dcx = dx0 + dw / 2, dg = H.G(near);
+        H.Pa(dg, H.archD(dcx, FY, dw + 86, dh + 52), "#efe5d2");
+        H.Pa(dg, H.archD(dcx, FY, dw + 86, dh + 52), "#fff", { filter: GRIT, opacity: 0.35 });
+        // red triangles along both sides and round the arch (the Ghadames way of painting a doorway)
+        var red = H.G(dg);
+        for (var yy = FY - 30; yy > FY - dh + dw / 2 + 8; yy -= 34) [-1, 1].forEach(function (s) {
+          var x = dcx + s * (dw / 2 + 22);
+          H.Pa(red, "M" + (x - 11) + " " + (yy + 12) + "L" + x + " " + (yy - 12) + "L" + (x + 11) + " " + (yy + 12) + "Z", "#b8322a", { opacity: 0.92 });
+        });
+        for (var a = 0; a <= 8; a++) {      // round the arch: each one points out from its centre
+          var ang = Math.PI * (1 - a / 8), ux = Math.cos(ang), uy = -Math.sin(ang), rA = dw / 2 + 22, ccx = dcx, ccy = FY - dh + dw / 2;
+          var ax = ccx + ux * (rA + 12), ay = ccy + uy * (rA + 12), bx = ccx + ux * (rA - 10), by = ccy + uy * (rA - 10);
+          H.Pa(red, "M" + f1(bx - uy * 10) + " " + f1(by + ux * 10) + "L" + f1(ax) + " " + f1(ay) + "L" + f1(bx + uy * 10) + " " + f1(by - ux * 10) + "Z", "#b8322a", { opacity: 0.92 });
+        }
+        // a row of small lozenges on the lintel
+        // the door
+        H.Pa(dg, H.archD(dcx, FY, dw, dh), "#5a3820");
+        var planks = H.G(dg, { "clip-path": "url(#" + (function () { var id = S.id("dr"), cp = E("clipPath", { id: id }, S.defs); H.Pa(cp, H.archD(dcx, FY, dw, dh), "#000"); return id; })() + ")" });
+        for (var p = 0; p < 5; p++) {
+          var px = dx0 + p * dw / 5;
+          H.R(planks, px, FY - dh, dw / 5, dh, p % 2 ? "#6e4628" : "#64402a");
+          for (var q = 0; q < 6; q++) ink(planks, rough(px + 8 + q * 6, FY - dh + 20, px + 6 + q * 6, FY - 10, rr, 3, 10), 1.4, 0.35);
+          ink(planks, "M" + px + " " + (FY - dh) + "V" + FY, 2.5, 0.7);
+        }
+        // two cross bars and iron studs
+        [FY - dh + 150, FY - 120].forEach(function (y) {
+          H.R(planks, dx0, y, dw, 26, "#4e301a"); H.R(planks, dx0, y, dw, 5, "#7e5634", { opacity: 0.8 });
+          for (var s = dx0 + 16; s < dx0 + dw; s += 30) { H.Ci(planks, s, y + 13, 5, "#2a1c14"); H.Ci(planks, s - 1.5, y + 11.5, 2, "#8a7a68"); }
+        });
+        // the knocker ring
+        H.Ci(dg, dcx + 56, FY - 250, 20, "none", { stroke: "#2a1c14", "stroke-width": 6 });
+        H.Ci(dg, dcx + 54, FY - 252, 20, "none", { stroke: "#a88a5a", "stroke-width": 2, opacity: 0.7 });
+        H.Ci(dg, dcx + 56, FY - 272, 6, "#2a1c14");
+        ink(dg, H.archD(dcx, FY, dw, dh), 4, 0.8);
+        ink(dg, H.archD(dcx, FY, dw + 86, dh + 52), 3, 0.5);
+        // the light from the opening on the door's right edge
+        H.Pa(dg, "M" + (dx0 + dw - 18) + " " + FY + "V" + (FY - dh + 70) + "Q" + (dx0 + dw - 10) + " " + (FY - dh + 40) + " " + (dx0 + dw - 2) + " " + (FY - dh + 80) + "V" + FY + "Z", "#ffcf8a", { opacity: 0.35 });
+
+        // ----- a niche with a clay lamp and a jug, on the left -----
+        var ng = H.G(near);
+        H.Pa(ng, H.archD(250, 1330, 110, 150), "#2a1a10");
+        H.Pa(ng, H.archD(250, 1330, 110, 150), "none", { stroke: "#efe5d2", "stroke-width": 12, opacity: 0.85 });
+        H.R(ng, 186, 1328, 128, 12, "#efe5d2", { rx: 4 });
+        H.Pa(ng, "M222 1328q-4 -26 12 -34q-6 -10 4 -14h12q10 4 4 14q16 8 12 34z", "#a0603a");
+        H.Pa(ng, "M226 1312q16 4 32 0", "none", { stroke: "#c8845a", "stroke-width": 3, opacity: 0.8 });
+        H.El(ng, 286, 1322, 20, 7, "#8a4e2e"); H.Pa(ng, "M268 1322q18 -10 36 0", "#a8643c");
+        ink(ng, H.archD(250, 1330, 110, 150), 3, 0.6);
+
+        // ----- the ceiling: palm-frond matting over palm-trunk beams, one hole of sun -----
+        var ce = H.G(near);
+        H.R(ce, -400, 0, 1900, WT - 28, H.grad(S, [[0, "#140d08"], [0.8, "#24170f"], [1, "#33231a"]], 0, 0, 0, WT));
+        var mat = H.G(ce, { opacity: 0.55 });
+        for (var j = 0; j < 140; j++) { var mx = -420 + j * 14; ink(mat, "M" + mx + " 760L" + (mx + 60) + " " + (WT - 70), 3, 0.5); }
+        for (var j2 = 0; j2 < 6; j2++) H.R(mat, -400, 780 + j2 * 26, 1900, 3, "#4a3222", { opacity: 0.7 });
+        // beam ends resting on the wall
+        for (var b = -380; b < 1480; b += 92) {
+          if (b > AX0 - 60 && b < AX1 + 20) continue;
+          H.El(ce, b, WT - 52, 34, 22, "#3e2a1c"); H.El(ce, b - 3, WT - 55, 26, 15, "#5a3e28");
+          for (var ri = 0; ri < 5; ri++) ink(ce, "M" + (b - 18 + ri * 8) + " " + (WT - 64) + "q2 10 0 20", 1.4, 0.45);
+          ink(ce, "M" + (b - 34) + " " + (WT - 52) + "a34 22 0 1 0 68 0a34 22 0 1 0 -68 0", 2.5, 0.6);
+        }
+        // the palm-trunk lintel along the wall top, with its fibre
+        H.R(ce, -400, WT - 34, 1900, 44, "#3a281a");
+        H.R(ce, -400, WT - 34, 1900, 9, "#6a4a30", { opacity: 0.8 });
+        for (var fb = -400; fb < 1500; fb += 22) ink(ce, "M" + fb + " " + (WT - 24) + "l16 26", 1.6, 0.4);
+        ink(ce, "M-400 " + (WT + 10) + "H1500", 3, 0.7);
+        // the hole: the sky through it
+        var hole = "M470 870L566 862L588 930L462 938Z";
+        H.Pa(ce, hole, "#fff6dc");
+        H.Pa(ce, hole, "#fff3cc", { filter: S.blur(14), opacity: 0.9 });
+        // palm-frond strips across the hole, so it reads as a gap in the roof, not a lamp
+        [[478, 902, 580, 884, 7], [470, 921, 586, 909, 5], [500, 870, 512, 937, 4]].forEach(function (q) { ink(ce, "M" + q[0] + " " + q[1] + "Q" + ((q[0] + q[2]) / 2) + " " + ((q[1] + q[3]) / 2 + 4) + " " + q[2] + " " + q[3], q[4], 0.85); });
+        ink(ce, hole, 3, 0.7);
+
+        // ----- the whitewashed bench along the wall, under the niche -----
+        var bg = H.G(near), BX1 = 445, BT = 1592;
+        H.Pa(bg, "M-400 " + BT + "H" + (BX1 - 14) + "Q" + BX1 + " " + BT + " " + BX1 + " " + (BT + 14) + "V" + FY + "H-400Z", "#d8ccb4");
+        H.R(bg, -400, BT, BX1 + 400 - 6, 16, "#f2eadb", { rx: 6 });
+        H.Pa(bg, "M-400 " + BT + "H" + (BX1 - 14) + "Q" + BX1 + " " + BT + " " + BX1 + " " + (BT + 14) + "V" + FY + "H-400Z", "#fff", { filter: GRIT, opacity: 0.4 });
+        H.R(bg, BX1 - 34, BT + 16, 34, FY - BT - 16, "#b8a888", { opacity: 0.7 });
+        ink(bg, "M-400 " + BT + "H" + (BX1 - 14) + "Q" + BX1 + " " + BT + " " + BX1 + " " + (BT + 14) + "V" + FY, 3.5, 0.7);
+        // a woven palm-leaf mat on the bench
+        var wm = H.G(bg); H.R(wm, -40, BT - 8, 300, 12, "#c09a52", { rx: 4 });
+        for (var w = -36; w < 256; w += 12) H.R(wm, w, BT - 8, 6, 12, "#a88040", { opacity: 0.8 });
+      })();
+
+      // ================= ground: the floor, the pool of sun, the light falling in from outside =================
+      (function () {
+        var gd = near;
+        H.R(gd, -400, FY, 1900, 320, H.grad(S, [[0, "#4e3624"], [0.4, "#3e2a1c"], [1, "#24170f"]], 0, FY, 0, 1980));
+        H.R(gd, -400, FY, 1900, 320, "#fff", { filter: GRIT, opacity: 0.6 });
+        H.R(gd, -400, FY - 4, 1900, 26, "#1c120b", { opacity: 0.55, filter: S.blur(8) });
+        // a worn path, pebbles and bits of straw
+        var r = S.rng(41);
+        H.El(gd, 540, 1830, 800, 50, "#5e4430", { opacity: 0.45, filter: S.blur(10) });
+        for (var i = 0; i < 70; i++) {
+          var x = -380 + r() * 1840, y = FY + 18 + r() * 210, s = 2 + r() * 6;
+          H.El(gd, f1(x), f1(y), f1(s * 1.4), f1(s * 0.7), r() < 0.5 ? "#2a1c12" : "#6e523a", { opacity: f1(0.4 + r() * 0.5) });
+        }
+        for (var k = 0; k < 18; k++) { var sx = -360 + r() * 1800, sy = FY + 30 + r() * 180; ink(gd, "M" + f1(sx) + " " + f1(sy) + "l" + f1(10 + r() * 14) + " " + f1((r() - 0.5) * 8), 1.6, 0.5); }
+        // the light from the opening, falling in across the floor
+        var spill = H.Pa(gd, "M" + (AX0 + 10) + " " + FY + "H" + (AX1 - 10) + "L" + (AX1 + 260) + " 1990H" + (AX0 - 160) + "Z", H.grad(S, [[0, "#ffe9bc", 0.8], [1, "#ffd890", 0.15]], 0, FY, 0, 1990), { filter: S.blur(12) });
+        spill.style.mixBlendMode = "screen";
+        // the pool of sun under the hole
+        var p1 = H.El(gd, 500, FY + 96, 175, 34, "#ffd88a", { opacity: 0.7, filter: S.blur(10) });
+        var p2 = H.El(gd, 505, FY + 96, 110, 19, "#fff2c8", { opacity: 0.85, filter: S.blur(5) });
+        p1.style.mixBlendMode = "screen"; p2.style.mixBlendMode = "screen";
+      })();
+
+      // the light where the shaft passes by the wall, and the spill from the opening
+      (function () {
+        var gl = H.G(near);
+        var g1 = H.El(gl, 470, 1430, 260, 420, H.rgrad(S, [[0, "#ffd890", 0.55], [1, "#ffd890", 0]]));
+        g1.style.mixBlendMode = "screen";
+        var g2 = H.El(gl, AX0 - 30, 1420, 260, 520, H.rgrad(S, [[0, "#ffe9c0", 0.5], [1, "#ffe9c0", 0]]));
+        g2.style.mixBlendMode = "screen";
+        ink(gl, H.archD((AX0 + AX1) / 2, FY, AX1 - AX0, FY - ATOP), 4.5, 0.8);
+      })();
+
+      // the shaft of sun, and dust in it (behind the man, in the near layer)
+      var shaft = "M476 905L582 897L640 " + (FY + 95) + "L360 " + (FY + 95) + "Z";
+      var core = "M500 905L560 900L585 " + (FY + 95) + "L425 " + (FY + 95) + "Z";
+      (function () {
+        var sg = H.G(near);
+        var s1 = H.Pa(sg, shaft, H.grad(S, [[0, "#fff0c8", 0.62], [0.7, "#ffe2a8", 0.3], [1, "#ffd890", 0.12]], 0, 900, 0, FY + 95), { filter: S.blur(16) });
+        var s2 = H.Pa(sg, core, H.grad(S, [[0, "#fffbe8", 0.5], [1, "#fff0c8", 0.08]], 0, 900, 0, FY + 95), { filter: S.blur(10) });
+        s1.style.mixBlendMode = "screen"; s2.style.mixBlendMode = "screen";
+        S.wave(s2, "opacity", 0.9, 0.1, 2.6, 0.2);
+        var r = S.rng(31), dust = H.G(near);
+        for (var i = 0; i < 46; i++) {
+          var t = r(), y = 960 + r() * 760, xl = 476 + (360 - 476) * (y - 905) / (FY + 95 - 905), xr = 582 + (640 - 582) * (y - 897) / (FY + 95 - 897);
+          var x = xl + (xr - xl) * (0.15 + r() * 0.7), c = H.Ci(dust, f1(x), f1(y), f1(1.4 + r() * 2.6), "#fff6dc", { opacity: f1(0.35 + r() * 0.55) });
+          S.svgMove(c, 0, DL, { x: 0, y: 0, op: 1 }, { x: (r() - 0.3) * 40, y: -12 - r() * 34, op: 1 }, "none", [x, y]);
+          if (t < 0.5) S.wave(c, "opacity", 0.75, 0.25, 1.2 + r(), r());
+        }
+      })();
+
+      // ================= the man and Fudool =================
+      var fud = S.catSit({ x: 392, y: 1588, s: 0.8, layer: "ground" });
+      var cyc = 2.2;                                                  // ground speed 281.6 px/s at this cycle (measured): starts at x 24 to end at 660
+      var man = S.figure({ who: "man", outfit: "thobe", head: "kufi", skin: "tan", x: 24, y: 1868, h: 700, facing: "right", pose: "stand",
+                           layer: "actors", rim: { width: 6, strength: 1 }, light: { x: 1100, y: 1300 } });
+      // a calm walk: he covers half his ground on the screen, the alley slides by for the other half
+      var WS = 100, X_END = 660;                                   // the alley slides 100 px/s; he ends in the bright opening
+      man.walk({ at: 0, dur: DL, cycle: cyc, phase: 0.15 });
+      man.move({ x: X_END, at: 0, dur: DL });
+      // the sun on him as he walks through the shaft: the same shaft once more, over him
+      var grade = S.layer("grade", 0.78);
+      (function () {
+        var o1 = H.Pa(grade, shaft, H.grad(S, [[0, "#fff0c8", 0.5], [1, "#ffd890", 0.18]], 0, 900, 0, FY + 95), { filter: S.blur(20) });
+        o1.style.mixBlendMode = "soft-light";
+        var o2 = H.Pa(grade, core, H.grad(S, [[0, "#fff6dc", 0.32], [1, "#fff0c8", 0.1]], 0, 900, 0, FY + 95), { filter: S.blur(14) });
+        o2.style.mixBlendMode = "screen";
+        // cool shade everywhere the sun is not: one multiply layer with the light cut out of it
+        var mid = S.id("cool"), mk = E("mask", { id: mid, maskUnits: "userSpaceOnUse", x: -400, y: 0, width: 1900, height: 2000 }, S.defs);
+        H.R(mk, -400, 0, 1900, 2000, "#fff");
+        H.Pa(mk, shaft, "#000", { filter: S.blur(40) });
+        H.El(mk, (AX0 + AX1) / 2 + 40, 1500, 330, 700, "#000", { filter: S.blur(60) });
+        H.El(mk, 500, FY + 96, 260, 70, "#000", { filter: S.blur(30) });
+        var cool = H.R(grade, -400, 0, 1900, 2000, "#56658c", { mask: "url(#" + mid + ")", opacity: 0.42 });
+        cool.style.mixBlendMode = "multiply";
+      })();
+      // the front: the edge of an arch close to the lens on the left, out of focus
+      (function () {
+        var fr = S.L("front");
+        H.Pa(fr, "M-300 0H40Q70 600 40 1100Q24 1500 60 2000H-300Z", "#140c07", { filter: S.blur(5) });
+        H.Pa(fr, "M40 0Q70 600 40 1100Q24 1500 60 2000", "none", { stroke: "#7a5a3a", "stroke-width": 8, opacity: 0.45, filter: S.blur(4) });
+      })();
+
+      // the camera follows him a little, and leans in
+      S.track({ speed: WS, dir: "left", at: 0, dur: DL });
+      S.push({ from: 1, to: 1.05, at: 0, dur: DL, origin: [560, 1500] });
+      S.film({ grain: 0.08, vignette: 0.5 });
+      window.__timelines = window.__timelines || {};
+      // the 3 s the viewer sees: the built timeline from LEAD on
+      var out = gsap.timeline({ paused: true });
+      out.add(tl.tweenFromTo(LEAD, DL, { duration: D, ease: "none", immediateRender: true }), 0);
+      tl.time(LEAD);
+      window.__timelines["scene"] = out;
+    })();
+  </script>
+</template>

@@ -1,0 +1,151 @@
+{
+ "source": "ElevenLabs alignment, audio tags removed; edges snapped, silence cut, speech untouched (voice_edit.py tighten)",
+ "words": [
+  {
+   "word": "البيوت",
+   "raw": "البيوت",
+   "start": 0.05,
+   "end": 0.48
+  },
+  {
+   "word": "لاصڨة",
+   "raw": "لاصڨة",
+   "start": 0.56,
+   "end": 1.04
+  },
+  {
+   "word": "في",
+   "raw": "في",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "word": "بعضها",
+   "raw": "بعضها،",
+   "start": 1.32,
+   "end": 1.82
+  },
+  {
+   "word": "والزناڨي",
+   "raw": "والزناڨي",
+   "start": 1.9,
+   "end": 2.46
+  },
+  {
+   "word": "مسڨوفة",
+   "raw": "مسڨوفة،",
+   "start": 2.58,
+   "end": 3.16
+  },
+  {
+   "word": "ضلمة",
+   "raw": "ضلمة",
+   "start": 3.25,
+   "end": 3.65
+  },
+  {
+   "word": "وباردة",
+   "raw": "وباردة",
+   "start": 3.73,
+   "end": 4.29
+  },
+  {
+   "word": "حتى",
+   "raw": "حتى",
+   "start": 4.45,
+   "end": 4.69
+  },
+  {
+   "word": "في",
+   "raw": "في",
+   "start": 4.73,
+   "end": 4.77
+  },
+  {
+   "word": "الڨايلة",
+   "raw": "الڨايلة.",
+   "start": 4.85,
+   "end": 5.4
+  },
+  {
+   "word": "التريس",
+   "raw": "التريس",
+   "start": 5.63,
+   "end": 5.99
+  },
+  {
+   "word": "يمشوا",
+   "raw": "يمشوا",
+   "start": 6.11,
+   "end": 6.39
+  },
+  {
+   "word": "تحت",
+   "raw": "تحت،",
+   "start": 6.51,
+   "end": 6.95
+  },
+  {
+   "word": "والنسوان",
+   "raw": "والنسوان",
+   "start": 7.03,
+   "end": 7.59
+  },
+  {
+   "word": "فوڨ",
+   "raw": "فوڨ:",
+   "start": 7.67,
+   "end": 8.09
+  },
+  {
+   "word": "من",
+   "raw": "من",
+   "start": 8.25,
+   "end": 8.37
+  },
+  {
+   "word": "سطح",
+   "raw": "سطح",
+   "start": 8.57,
+   "end": 8.77
+  },
+  {
+   "word": "لسطح",
+   "raw": "لسطح،",
+   "start": 8.85,
+   "end": 9.46
+  },
+  {
+   "word": "وحد",
+   "raw": "وحد",
+   "start": 9.73,
+   "end": 9.93
+  },
+  {
+   "word": "ما",
+   "raw": "ما",
+   "start": 10.01,
+   "end": 10.09
+  },
+  {
+   "word": "يشوفهمش",
+   "raw": "يشوفهمش.",
+   "start": 10.17,
+   "end": 10.94
+  }
+ ],
+ "audio_file": "vo2dn.wav",
+ "audio_sha256": "6dd22042e6434a89435685ac825c0a66065bac7d23201500c514453af449efc4",
+ "duration_s": 11.05,
+ "voice_edit": {
+  "job": "tighten",
+  "from_audio": "take2.dn.wav",
+  "from_audio_sha256": "0e02c7c4d0ca97bcc927afa1bfef3028fb6a80d90d3cfcf4933cd119a0b26063",
+  "words_from": "take2.words.json",
+  "cuts": 5,
+  "removed_s": 0.79,
+  "head_cut_s": 0.0,
+  "report": "vo2dn.tighten.json",
+  "created_utc": "2026-12-29T10:32:47.462405+00:00"
+ }
+}

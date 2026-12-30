@@ -1,0 +1,16 @@
+{
+ "file": "ten-dinar-front.jpg",
+ "from": "cache/owner/ten-dinar-owner.jpg (sent by the owner in the chat, 2026-12-29)",
+ "what": "the front of a real Libyan 10-dinar note with Omar al-Mukhtar's engraved portrait",
+ "crop": [
+  0,
+  757,
+  1500,
+  1500
+ ],
+ "crop_why": "the whole side with his portrait, edge to edge, as the owner asked (2026-12-29); the other side left out",
+ "licence": "the owner's own picture (he answers for its use)",
+ "bytes": 543766,
+ "sha256": "b8b73755af8fd4267fd8fed264e05cf36778fe69a5b49652d8acefe6f5958cfc",
+ "downloaded": "2026-12-29"
+}

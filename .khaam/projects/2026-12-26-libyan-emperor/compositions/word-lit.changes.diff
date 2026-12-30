@@ -1,0 +1,36 @@
+--- template
++++ video
+@@ -50 +50 @@
+-        size: 80,            // Arabic size in px (60-90; two lines must fit 980 px). A sentence can set its own size.
++        size: 84,            // Arabic size in px (60-90; two lines must fit 980 px). A sentence can set its own size.
+@@ -62 +62 @@
+-        plate: 0,            // a soft dark ground under the words over a moving or bright scene (P12): 0 = none,
++        plate: 0.5,            // a soft dark ground under the words over a moving or bright scene (P12): 0 = none,
+@@ -65 +65 @@
+-        keyGlow: "0 0 26px rgba(242,196,109,0.55), 0 4px 24px rgba(0,0,0,0.55)",
++        keyGlow: "0 0 26px rgba(255,178,92,0.5), 0 4px 24px rgba(0,0,0,0.6)",
+@@ -88 +88,23 @@
+-        { text: "اكتب فكرتك بسطر / وكلود يسوي الباقي", keys: ["فكرتك", "الباقي"] },
++        { text: "أقوى إمبراطورية في زمانها / روما…", keys: ["روما"], lit: true, size: 96 },
++        { text: "حكمها في يوم واحد ليبي!", keys: ["ليبي"], size: 112 },
++        { text: "اسمه سبتيموس سيفيروس", keys: ["سيفيروس"], size: 100 },
++        { text: "تولّد سنة ١٤٥{مية_وخمسة_وأربعين} / في لبدة، جنب الخمس", keys: ["١٤٥", "لبدة"], size: 96 },
++        { text: "تربّى يتكلم البونيقية", keys: ["البونيقية"], size: 104 },
++        { text: "وطول عمره يتكلم اللاتيني / بلهجة أفريقية", keys: ["أفريقية"], size: 92 },
++        { text: "سنة ١٩٣{مية_وثلاثة_وتسعين} / الحرس في روما", keys: ["١٩٣"], size: 100 },
++        { text: "باعوا العرش في مزاد / لأعلى سعر!", keys: ["مزاد", "سعر"], size: 100 },
++        { text: "وسيفيروس كان قايد جيش / على نهر الدانوب", keys: ["الدانوب"], size: 92 },
++        { text: "عساكره نادوه إمبراطور", keys: ["إمبراطور"], size: 100 },
++        { text: "ومشى بيهم على روما", keys: ["روما"], size: 104 },
++        { text: "وحكم ١٨{ثمنطاش} سنة", keys: ["١٨"], size: 110 },
++        { text: "وغلب كل اللي نافسوه", keys: ["وغلب"], size: 104 },
++        { text: "وما نساش بلاده", keys: ["بلاده"], size: 110 },
++        { text: "لبدة كبّرها وزيّنها", keys: ["لبدة"], size: 104 },
++        { text: "بساحة كبيرة، وميناء / وقوس على اسمه…", keys: ["وقوس"], size: 96 },
++        { text: "ولّت من أجمل مدن / الإمبراطورية", keys: ["أجمل"], size: 100 },
++        { text: "ومات بعيد / في بريطانيا", keys: ["بريطانيا"], size: 104 },
++        { text: "سنة ٢١١{ميتين_وحداش}", keys: ["٢١١"], size: 110 },
++        { text: "واليوم، لبدة لساتها واقفة", keys: ["واقفة"], size: 96 },
++        { text: "وقوسه لساته فيها", keys: ["وقوسه"], size: 104 },
++        { text: "وانتوا، زرتوا لبدة قبل؟", keys: ["زرتوا"], size: 100 },
++        { text: "اكتبوا في التعليقات", keys: ["التعليقات"], size: 96 },

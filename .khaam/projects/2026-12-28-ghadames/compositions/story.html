@@ -1,0 +1,691 @@
+<template>
+  <!--
+    غدامس: the drawn story in thirteen places, timed from the narration (cue()).
+    A · the hook: the white rooftops of Ghadames in the morning, two women in white wraps walk roof to roof; a ring on «السطوح»
+    · B · the notebook map: Libya, Ghadames at the western tip, the borders of Tunisia and Algeria · C · the legend: a horse paws the
+    sand, a spring bursts out, the pool spreads, palms grow, «عين الفرس» · D1 · the houses slide together · D2 · the covered alley:
+    dark and cool, light from the roof holes, the noon sun outside · E · the section: men below in the alleys, women above on the
+    roofs, one steps from roof to roof · F · the qadus: the copper bowl, the small hole, it empties · G1 · knots tied in a palm frond
+    · G2 · the gardens take their share of water, one by one · H · the white room: a woman paints red patterns, a mirror sends the
+    light to the copper pots · I · the notebook: the town drawn in ink, the stamp «التراث العالمي ١٩٨٦» · J · today: the new town,
+    then the old town in summer, a family walks back, the thermometer drops · K · the notebook and Fudool.
+    People are faceless; no speck over a head.
+  -->
+  <style>
+    #st-root { position: absolute; inset: 0; overflow: hidden; background: #1a1410; }
+    #places { position: absolute; inset: 0; }
+  </style>
+  <div id="st-root" data-composition-id="story" data-width="1080" data-height="1920">
+    <div id="places" data-layout-allow-overflow data-layout-allow-overlap></div>
+  </div>
+  <script>
+    (function () {
+      var K = Khaam, E = K.el, H = K.LIBH, Q = K.GHD, QC = Q.COL, f1 = K.f1, cue = window.cue;
+      var D = window.KHAAM_DURATION || 52.3, tl = gsap.timeline({ paused: true });
+      var T = { B: cue("اسمها"), C: cue("تقول"), D1: cue("البيوت"), D2: cue("والزناقي"), E: cue("الرياجيل"), F: cue("والماي"),
+                G1: cue("يعقدوا"), G2: cue("وكل"), H: cue("والدار"), I: cue("سنة"), J: cue("واليوم"), L: cue("وانتوا") };
+      var P = K.places(tl, document.getElementById("places"), { duration: D, wind: 0.2 });
+      function tw(target, from, to, at) { to.immediateRender = false; tl.fromTo(target, from, to, at); }
+      var INK = "#5a3a1e", ORG = "#e07b2a", RED = "#b8322a";
+      function ink(g, d, w, op, col) {
+        return H.Pa(g, d, "none", { stroke: col || INK, "stroke-width": w || 6, "stroke-linecap": "round", "stroke-linejoin": "round", opacity: op === undefined ? 0.9 : op });
+      }
+      function txt(g, s, x, y, size, fill, extra) {
+        var a = { x: x, y: y, "text-anchor": "middle", "font-family": "Display", "font-size": size, fill: fill, direction: "rtl" }, k;
+        for (k in extra || {}) a[k] = extra[k];
+        var t = E("text", a, g); t.textContent = s; return t;
+      }
+      /** pop in (scale and fade) with the kit's own seek-safe move */
+      function pop(S, el, at, ox, oy, dur) { S.svgMove(el, at, dur || 0.35, { s: 0.3, op: 0 }, { s: 1, op: 1 }, "back.out(2)", [ox, oy]); }
+      function fadeIn(el, at, dur, to) { el.style.opacity = 0; tw(el, { opacity: 0 }, { opacity: to === undefined ? 1 : to, duration: dur || 0.4, ease: "power1.out" }, at); }
+      function drawOn(S, g, d, at, dur, w, col) { return S.ink({ d: d, parent: g, at: at, dur: dur || 0.6, width: w || 6, color: col || INK }); }
+      function circleD(cx, cy, rx, ry) { return "M" + (cx + rx) + " " + cy + "C" + (cx + rx) + " " + (cy - ry * 1.1) + " " + (cx - rx * 1.05) + " " + (cy - ry * 1.05) + " " + (cx - rx) + " " + (cy - ry * 0.05) + "C" + (cx - rx * 0.95) + " " + (cy + ry * 1.1) + " " + (cx + rx * 1.1) + " " + (cy + ry) + " " + (cx + rx * 0.9) + " " + (cy - ry * 0.4); }
+      /** a paper label fixed to the frame */
+      function tag(S, s, x, y, at, o) {
+        o = o || {};
+        var size = o.size || 52, g = H.G(S.L("weather")), w = o.w || (s.length * size * 0.55 + 80), h = size * 1.6;
+        var rot = o.rot === undefined ? -1.5 : o.rot, inner = H.G(g, { transform: "rotate(" + rot + " " + x + " " + y + ")" });
+        H.R(inner, x - w / 2 + 6, y - h / 2 + 8, w, h, "#000", { opacity: 0.28, rx: 10, filter: S.blur(7) });
+        H.R(inner, x - w / 2, y - h / 2, w, h, o.fill || "#f3e6c8", { rx: 10 });
+        txt(inner, s, x, y + size * 0.36, size, o.color || INK);
+        pop(S, g, at, x, y);
+        return g;
+      }
+      // the channel's notebook: dark wood, a cream ruled page, the margin on the right (an Arabic notebook)
+      function notebook(S, top, h, rot) {
+        var g = S.L("mid");
+        H.R(g, -400, -400, 1900, 2800, H.grad(S, [[0, "#2a1b12"], [0.5, "#4a3020"], [1, "#2a1b12"]], 0, 0, 0, 1920));
+        for (var i = 0; i < 30; i++) H.R(g, -400, -380 + i * 90, 1900, 3, "#5e3e28", { opacity: 0.4 });
+        var page = E("g", { transform: "rotate(" + rot + " 540 " + (top + h / 2) + ")" }, S.L("near"));
+        H.R(page, 112, top + 28, 870, h, "#000", { opacity: 0.35, filter: S.blur(18) });
+        H.R(page, 100, top, 880, h, "#efe2c4", { rx: 14 });
+        for (var y = top + 120; y < top + h - 20; y += 64) H.R(page, 130, y, 820, 2.5, "#b9c6cf", { opacity: 0.8 });
+        H.R(page, 860, top + 10, 3, h - 20, "#d49a8a");
+        return page;
+      }
+      /** a dust puff where a hoof strikes: three soft circles that grow and fade */
+      function dust(S, g, x, y, at, n) {
+        var r = S.rng(Math.round(at * 100));
+        for (var i = 0; i < (n || 4); i++) {
+          var cx = x + (r() - 0.5) * 60, cy = y - r() * 18, c = H.Ci(g, cx, cy, 14 + r() * 10, "#e6cfa4", { opacity: 0 });
+          S.svgMove(c, at + i * 0.03, 0.6, { s: 0.4, op: 0.75, x: 0, y: 0 }, { s: 1.8, op: 0, x: (cx - x) * 1.2, y: -26 }, "power2.out", [cx, cy]);
+        }
+      }
+      /** a palm seen from above: fronds round a dark heart */
+      function palmTop(g, x, y, r, rot) {
+        var pg = H.G(g, { transform: "rotate(" + (rot || 0) + " " + x + " " + y + ")" }), cols = ["#4f7d3a", "#6a9a44", "#3e6a2c"];
+        H.El(pg, x + r * 0.25, y + r * 0.3, r * 0.95, r * 0.8, "#000", { opacity: 0.18 });
+        for (var k = 0; k < 11; k++) {
+          var a = k * Math.PI * 2 / 11, ex = x + Math.cos(a) * r, ey = y + Math.sin(a) * r, mx = x + Math.cos(a + 0.18) * r * 0.55, my = y + Math.sin(a + 0.18) * r * 0.55;
+          H.Pa(pg, "M" + f1(x) + " " + f1(y) + "Q" + f1(mx) + " " + f1(my) + " " + f1(ex) + " " + f1(ey) + "Q" + f1(x + Math.cos(a - 0.2) * r * 0.5) + " " + f1(y + Math.sin(a - 0.2) * r * 0.5) + " " + f1(x) + " " + f1(y) + "Z", cols[k % 3]);
+        }
+        H.Ci(pg, x, y, r * 0.14, "#4a3a22");
+        return pg;
+      }
+
+      // palettes
+      var mornP = K.palette("dawn", { sky0: "#5a7cb4", sky1: "#9eb2cf", sky2: "#f0c9a0", sky3: "#ffe2b0", glow: "#fff0cc", sun: "#fff8e0", sunGlow: "#ffd08a",
+        cloud: "#fbe6cc", cloudShade: "#d8b8a8", cloudLit: "#fff4e2", haze: "#f2d6b8", far: "#d8b898", ground: "#e6d2b0", groundTop: "#f0e0c4",
+        duneLit: "#f0c894", duneShade: "#d49c70", foliage: "#56743a", foliageLit: "#8aa252", trunk: "#7a5a3a", rim: "#ffd9a0", rimLevel: 0.7, ambientK: 0.06 });
+      var sandP = K.palette("dusk", { sky0: "#4a6aa0", sky1: "#c49a90", sky2: "#f2b27a", sky3: "#ffd890", glow: "#ffe6ae", sun: "#fff4d4", sunGlow: "#ffbe6a",
+        cloud: "#f8d4ae", cloudShade: "#c9948a", cloudLit: "#ffecd0", haze: "#ecba92", far: "#c09278", ground: "#e0b27c", groundTop: "#ecc690",
+        duneLit: "#f0bf84", duneShade: "#c28252", foliage: "#56683a", foliageLit: "#8a9a48", trunk: "#7a5a3a", rim: "#ffd08a", rimLevel: 0.7, ambientK: 0.08 });
+      var noonP = K.palette("day", { sky0: "#3b7cc4", sky1: "#68a6da", sky2: "#a8cfe8", sky3: "#eaf2ea", glow: "#fffbe8", haze: "#e8e2d2",
+        ground: "#e2c99c", groundTop: "#eedaba", duneLit: "#f0d6a8", duneShade: "#d8b07c", foliage: "#4f7d3a", foliageLit: "#79a352", trunk: "#7a5a3e" });
+      var dimP = K.palette("dusk", { glow: "#ffe2a8", ambient: "#4a5a7a", ambientK: 0.22, light: "#ffe2a8", rim: "#ffd9a0", rimLevel: 0.55 });
+      var roomP = K.palette("dawn", { glow: "#fff0d0", ambient: "#f2e6d4", ambientK: 0.08, light: "#fff2cc", rim: "#fff0d0", rimLevel: 0.5 });
+      var gardenP = K.palette("day", { foliage: "#4a7a36", foliageLit: "#7aa64e", trunk: "#6a4e34", haze: "#c8c89a", ambientK: 0.05 });
+      var hotP = K.palette("day", { sky0: "#4a86c6", sky1: "#86b6dc", sky2: "#cfe0e6", sky3: "#fbf2dc", glow: "#fffbe8", sun: "#fffbe8", sunGlow: "#ffe2a0", haze: "#efe2c8",
+        ground: "#e2c99c", groundTop: "#eedaba", duneLit: "#f0d6a8", duneShade: "#d8b07c", foliage: "#4f7d3a", foliageLit: "#79a352", trunk: "#7a5a3e" });
+
+      // ================= A · the hook: the rooftops in the morning, women walk roof to roof =================
+      var Ah = P.place("roofs", { palette: mornP, horizon: 1210, light: { x: 170, y: 1080 }, seed: 3 });
+      Ah.sky({ glowX: 170, glowW: 1000, glowH: 800 });
+      Ah.sun({ x: 170, y: 1110, r: 52 });
+      Ah.clouds({ y: 960, count: 3, seed: 7, minW: 260, maxW: 420, driftSpeed: -10, alpha: 0.7 });
+      Ah.birds({ count: 5, x: 1150, y: 930, dx: -1500, dy: -100, at: 0, dur: 7, size: 1 });
+      Ah.dunes({ layer: "far", y: 1240, height: 90, count: 3, seed: 5, tone: 0.55 });
+      [[-180, 280, -4], [40, 300, 4], [230, 250, -5], [450, 330, 6], [700, 270, -3], [920, 310, 5], [1070, 250, -6]].forEach(function (p, i) {
+        Ah.palm({ layer: "far", x: p[0], y: 1310, h: p[1], seed: 30 + i, lean: p[2], tone: 0.45 });
+      });
+      Q.town(Ah, Ah.L("far"), -400, 1300, 1335, 0.5, 11, { tone: 0.24, haze: "#f6dcc0" });
+      Q.town(Ah, Ah.L("mid"), -900, 1300, 1440, 0.9, 12, { minH: 110, varH: 120, tone: 0.05, haze: "#f6dcc0" });
+      (function () {
+        // the roof walk: one roof after another, the camera walks with the women (they stay, the town slides)
+        var gnd = Ah.L("ground");
+        Q.terrace(Ah, gnd, -2100, 1500, 1440, 1640, 1990);
+        for (var x = -1900; x < 1500; x += 470) {
+          // where one roof meets the next: a seam across the walk, a crack down the wall, a wooden spout
+          H.Pa(gnd, "M" + (x + 30) + " 1440L" + (x - 10) + " 1640L" + (x - 2) + " 1640L" + (x + 36) + " 1440Z", "#cdbd9f", { opacity: 0.8 });
+          H.R(gnd, x - 10, 1640, 8, 350, "#a88a64", { opacity: 0.5 });
+          H.R(gnd, x + 60, 1688, 46, 14, QC.woodD, { rx: 4 });
+          Q.merlon(gnd, x - 6, 1644, 46, 64, 1);
+          if ((x / 470) % 2 === 0) { var pt = Q.pot(Ah, gnd, x + 200, 1470, 64, "jug"); }
+          else H.El(gnd, x + 230, 1478, 70, 12, "#b89c6c", { opacity: 0.6 });
+        }
+        var cyc = 1.25, t1 = T.B + 0.3;
+        var w1 = Q.woman(Ah, "actors", 470, 1610, 430, "left"), w2 = Q.woman(Ah, "actors", 790, 1618, 430, "left", { robe: "#ece0ca", skin: "olive" });
+        var sp = w1.speedFor("walk", { cycle: cyc });
+        w1.walk({ at: 0, dur: t1, cycle: cyc }); w2.walk({ at: 0, dur: t1, cycle: cyc, phase: 0.4 });
+        Ah.track({ speed: sp, dir: "right", at: 0, dur: t1 });
+        var tR = cue("السطوح") - 0.15;
+        drawOn(Ah, Ah.L("weather"), circleD(630, 1400, 330, 300), tR, 0.55, 10, ORG);
+      })();
+      Ah.push({ from: 1, to: 1.12, at: 0, dur: T.B, ease: "sine.out", origin: [540, 1450] });
+      Ah.film({ grain: 0.05, vignette: 0.38 });
+      P.show("roofs", 0, null);
+
+      // ================= B · the notebook map: Ghadames by the borders of Tunisia and Algeria =================
+      var Bm = P.place("map", { palette: "day", horizon: 1700, light: { x: 540, y: 400 }, seed: 10 });
+      var pgB = notebook(Bm, 690, 1180, -1.0);
+      (function () {
+        var mg = H.G(pgB, { transform: "translate(124 155)" });
+        var land = H.Pa(mg, K.LIBYA_D, "#ead7ae", { opacity: 0.85 });
+        fadeIn(land, T.B + 0.05, 0.5, 0.85);
+        drawOn(Bm, mg, K.LIBYA_D, T.B - 0.05, 0.9, 5, INK);
+        // little dunes and a palm doodled inside
+        [[470, 1150], [600, 1250], [700, 1120], [380, 1060], [560, 1050]].forEach(function (p, i) { var d = ink(mg, "M" + p[0] + " " + p[1] + "q22 -18 44 0q22 -18 44 0", 3, 0.5); fadeIn(d, T.B + 0.5 + i * 0.05, 0.3, 0.5); });
+        var lb = txt(mg, "ليبيا", 560, 1000, 70, INK, { opacity: 0.85 }); fadeIn(lb, T.B + 0.35, 0.35, 0.85);
+        // the borders: Tunisia (north-west), Algeria (west)
+        var tun = "M263 825L257 865L236 898L211 919L197 948", alg = "M197 948L195 985L191 1039L195 1080L176 1113L199 1146L209 1179L248 1199";
+        drawOn(Bm, mg, tun, cue("تونس") - 0.1, 0.35, 9, ORG);
+        drawOn(Bm, mg, alg, cue("والجزاير") - 0.05, 0.4, 9, ORG);
+        var dsh = ink(mg, "M197 948L150 905L120 862", 4, 0.75); dsh.setAttribute("stroke-dasharray", "12 12"); fadeIn(dsh, cue("تونس") - 0.05, 0.3, 0.75);
+        var tu = txt(mg, "تونس", 150, 838, 44, INK); pop(Bm, tu, cue("تونس") - 0.05, 150, 824);
+        var al = txt(mg, "الجزاير", 80, 1085, 44, INK); pop(Bm, al, cue("والجزاير"), 80, 1070);
+        // Ghadames
+        var gd = H.G(mg); H.Ci(gd, 212, 958, 11, RED); H.Ci(gd, 212, 958, 19, "none", { stroke: RED, "stroke-width": 3, opacity: 0.6 });
+        txt(gd, "غدامس", 318, 975, 58, RED);
+        pop(Bm, gd, cue("غدامس") - 0.12, 212, 958);
+        drawOn(Bm, mg, circleD(262, 958, 120, 66), cue("غدامس") + 0.15, 0.5, 7, ORG);
+        // a small palm by the town
+        var pm = H.G(mg); ink(pm, "M300 1092q6 -40 -2 -78", 4, 0.8); ["M298 1014q-30 -6 -44 14", "M298 1014q30 -8 44 12", "M298 1014q-16 -22 -40 -22", "M298 1014q18 -22 40 -20"].forEach(function (d) { ink(pm, d, 4, 0.8, "#4f7d3a"); });
+        fadeIn(pm, cue("جوهرة") - 0.1, 0.3);
+      })();
+      tag(Bm, "جوهرة الصحرا", 650, 1520, cue("جوهرة") - 0.05, { size: 58 });
+      Bm.push({ from: 1, to: 1.16, at: T.B, dur: T.C - T.B + 0.2, origin: [360, 1150] });
+      Bm.film({ grain: 0.05, vignette: 0.35 });
+      P.whip("roofs", "map", T.B, { dir: "left" });
+
+      // ================= C · the legend: the horse, the spring, «عين الفرس» =================
+      var Ch = P.place("legend", { palette: sandP, horizon: 1330, light: { x: 900, y: 1230 }, seed: 20 });
+      Ch.sky({ glowX: 900, glowW: 1000, glowH: 800 });
+      Ch.sun({ x: 900, y: 1250, r: 56 });
+      Ch.clouds({ y: 980, count: 3, seed: 21, minW: 280, maxW: 440, driftSpeed: -8, alpha: 0.75 });
+      Ch.dunes({ layer: "far", y: 1340, height: 170, count: 3, seed: 22, tone: 0.5 });
+      Ch.dunes({ layer: "mid", y: 1470, height: 110, count: 2, seed: 23, tone: 0.15 });
+      Ch.ground({ layer: "ground", y: 1540, texture: "sand", seed: 24 });
+      (function () {
+        var hx = 700, hy = 1752, hs = 1.12, sx = 470, sy = 1790;
+        // the palms that grow round the spring (hidden till «سمّوها»)
+        var palms = [[150, 1650, 560, -4, 41], [300, 1670, 440, 6, 42], [1000, 1620, 520, -6, 43]].map(function (p) {
+          var pl = Ch.palm({ layer: "mid", x: p[0], y: p[1], h: p[2], seed: p[4], lean: p[3] });
+          return { g: pl.g, x: p[0], y: p[1] };
+        });
+        var sp = Q.spring(Ch, Ch.L("ground"), sx, sy, { rx: 250, ry: 48, seed: 9 });
+        var hr = Q.horse(Ch, Ch.L("actors"), hx, hy, hs, -1);
+        Ch.wave(hr.tail, "rotation", 0, 7, 1.7, 0, T.C, T.D1 + 0.2, { svgOrigin: "-134 -264" });
+        // three strikes of the hoof
+        var hoofX = hx - 106 * hs, strikes = [cue("حفر") + 0.05, cue("برجله") + 0.05, cue("الرملة") + 0.05];
+        strikes.forEach(function (ts) {
+          Ch.svgMove(hr.legU, ts - 0.26, 0.16, { r: 0 }, { r: -46 }, "power2.out", hr.ELBOW);
+          Ch.svgMove(hr.legL, ts - 0.26, 0.16, { r: 0 }, { r: 80 }, "power2.out", hr.KNEE);
+          Ch.svgMove(hr.legU, ts - 0.1, 0.1, { r: -46 }, { r: -16 }, "power3.in", hr.ELBOW);
+          Ch.svgMove(hr.legL, ts - 0.1, 0.1, { r: 80 }, { r: -6 }, "power3.in", hr.KNEE);
+          Ch.svgMove(hr.legU, ts, 0.12, { r: -16 }, { r: 0 }, "power1.out", hr.ELBOW);
+          Ch.svgMove(hr.legL, ts, 0.12, { r: -6 }, { r: 0 }, "power1.out", hr.KNEE);
+          dust(Ch, Ch.L("actors"), hoofX - 20, hy - 4, ts, 4);
+        });
+        // the water bursts out: the horse rears and steps back
+        var tw0 = cue("وطلعت") - 0.08, pivot = [hx + 106 * hs, hy];
+        Ch.svgMove(hr.g, tw0, 0.4, { x: 0, r: 0 }, { x: 90, r: 9 }, "power2.out", pivot);
+        Ch.svgMove(hr.g, tw0 + 0.4, 0.55, { x: 90, r: 9 }, { x: 170, r: 0 }, "power2.inOut", pivot);
+        Ch.svgMove(hr.legU, tw0, 0.35, { r: 0 }, { r: -40 }, "power2.out", hr.ELBOW);
+        Ch.svgMove(hr.legL, tw0, 0.35, { r: 0 }, { r: 70 }, "power2.out", hr.KNEE);
+        Ch.svgMove(hr.legU, tw0 + 0.42, 0.45, { r: -40 }, { r: 0 }, "power2.inOut", hr.ELBOW);
+        Ch.svgMove(hr.legL, tw0 + 0.42, 0.45, { r: 70 }, { r: 0 }, "power2.inOut", hr.KNEE);
+        Ch.svgMove(sp.jet, tw0 + 0.04, 0.35, { sy: 0.02, op: 0 }, { sy: 1, op: 1 }, "power3.out", [sx, sy]);
+        Ch.svgMove(sp.jet, cue("سمّوها"), 0.8, { sy: 1, op: 1 }, { sy: 0.5, op: 1 }, "power2.inOut", [sx, sy]);
+        Ch.wave(sp.jetIn, "scaleY", 1, 0.07, 0.46, 0, tw0 + 0.4, T.D1 + 0.2, { svgOrigin: sx + " " + sy });
+        Ch.svgMove(sp.pool, tw0 + 0.12, 0.9, { sx: 0.05, sy: 0.3, op: 0 }, { sx: 1, sy: 1, op: 1 }, "power2.out", [sx, sy]);
+        sp.drops.forEach(function (d, i) {
+          var t0 = tw0 + 0.1 + i * 0.035;
+          d.inner.style.opacity = 0;
+          Ch.svgMove(d.outer, t0, 0.75, { x: 0 }, { x: d.dx }, "none", [0, 0]);
+          Ch.svgMove(d.inner, t0, 0.3, { y: 130, op: 0 }, { y: -d.up, op: 1 }, "power2.out", [0, 0]);
+          Ch.svgMove(d.inner, t0 + 0.3, 0.45, { y: -d.up, op: 1 }, { y: 150, op: 0 }, "power2.in", [0, 0]);
+        });
+        for (var k = 0; k < 7; k++) {
+          var rg = sp.rings[k % 3], t = tw0 + 0.9 + k * 0.5;
+          if (t > T.D1) break;
+          tw(rg, { attr: { rx: 40, ry: 8 }, opacity: 0.85 }, { attr: { rx: 230, ry: 42 }, opacity: 0, duration: 1.3, ease: "power1.out" }, t);
+        }
+        palms.forEach(function (p, i) {
+          Ch.svgMove(p.g, cue("سمّوها") - 0.15 + i * 0.16, 0.7, { sx: 0.5, sy: 0, op: 0 }, { sx: 1, sy: 1, op: 1 }, "power3.out", [p.x, p.y]);
+        });
+        // grass round the pool
+        var gr = H.G(Ch.L("ground"));
+        [[230, 1780], [290, 1812], [660, 1800], [700, 1774], [180, 1800], [610, 1820]].forEach(function (p, i) {
+          var tf = H.G(gr);
+          ["M0 0q-6 -26 -16 -40", "M0 0q2 -30 4 -46", "M0 0q8 -24 18 -36"].forEach(function (d) { H.Pa(tf, d, "none", { stroke: i % 2 ? "#6a9a44" : "#4f7d3a", "stroke-width": 5, "stroke-linecap": "round", transform: "translate(" + p[0] + " " + p[1] + ")" }); });
+          Ch.svgMove(tf, cue("سمّوها") + 0.1 + i * 0.06, 0.4, { sy: 0, op: 0 }, { sy: 1, op: 1 }, "power2.out", [p[0], p[1]]);
+        });
+      })();
+      tag(Ch, "عين الفرس", 540, 1060, cue("الفرس") - 0.05, { size: 62 });
+      Ch.push({ from: 1, to: 1.1, at: T.C, dur: T.D1 - T.C + 0.2, origin: [540, 1650] });
+      Ch.film({ grain: 0.06, vignette: 0.42 });
+      P.fade("map", "legend", T.C - 0.15, 0.35);
+
+      // ================= D1 · the houses slide together =================
+      var Dj = P.place("joined", { palette: noonP, horizon: 1320, light: { x: 260, y: 600 }, seed: 30 });
+      Dj.sky({ glowX: 260 });
+      Dj.clouds({ y: 960, count: 3, seed: 31, minW: 260, maxW: 420, driftSpeed: -12, alpha: 0.85 });
+      Dj.dunes({ layer: "far", y: 1340, height: 100, count: 3, seed: 32, tone: 0.5 });
+      [[80, 420], [300, 360], [560, 440], [790, 380], [1000, 420]].forEach(function (p, i) { Dj.palm({ layer: "mid", x: p[0], y: 1500, h: p[1], seed: 50 + i, lean: i % 2 ? 5 : -4, tone: 0.2 }); });
+      Dj.ground({ layer: "ground", y: 1700, texture: "sand", seed: 33 });
+      (function () {
+        var ws = [200, 170, 230, 190, 220, 210], hs = [420, 520, 380, 560, 450, 400], x = -70, tJ = cue("لاصقة") - 0.22;
+        ws.forEach(function (w, i) {
+          var b = Q.block(Dj.L("actors"), x, 1722, w, hs[i], { white: 0.36, side: 1, door: i % 2 === 0, doorAt: 0.45, win: 2 });
+          var off = (i - 2.5) * 84;
+          Dj.svgMove(b, tJ + Math.abs(i - 2.5) * 0.03, 0.55, { x: off }, { x: 0 }, "power3.out", [0, 0]);
+          x += w - 2;
+        });
+        // the ground's shadow line along the joined wall
+        H.R(Dj.L("actors"), -300, 1716, 1700, 14, "#000", { opacity: 0.12, filter: Dj.blur(4) });
+      })();
+      Dj.push({ from: 1, to: 1.08, at: T.D1, dur: T.D2 - T.D1 + 0.2, origin: [540, 1500] });
+      Dj.film({ grain: 0.05, vignette: 0.35 });
+      P.cut("legend", "joined", T.D1);
+
+      // ================= D2 · the covered alley: dark and cool, the noon sun outside =================
+      var Da = P.place("alley", { palette: dimP, horizon: 1720, light: { x: 330, y: 980 }, seed: 34 });
+      (function () {
+        var far = Da.L("far"), mid = Da.L("mid");
+        H.R(far, -300, -400, 1700, 2800, "#21160f");
+        // outside, at the end of the alley: blinding light
+        H.R(far, 860, 900, 600, 900, H.grad(Da, [[0, "#fffbe8"], [0.6, "#ffeec4"], [1, "#f2d6a0"]], 0, 900, 0, 1800));
+        Q.block(far, 950, 1640, 260, 520, { white: 0.5, side: 1, lit: "#f0d2a2", sh: "#d8b480", limeLit: "#fffdf6", limeSh: "#f2e8d4", win: 1 });
+        H.R(far, 860, 1640, 600, 200, "#f2dcae");
+        // the back wall of the alley, its doorways and the whitewashed bench
+        H.R(far, -300, 960, 1160, 760, H.grad(Da, [[0, "#6a4a30"], [1, "#4a3220"]], 0, 960, 0, 1720));
+        [[150, 1640, 130, 300], [560, 1640, 120, 280]].forEach(function (d) { H.Pa(far, H.archD(d[0], d[1], d[2] + 18, d[3] + 10), "#8a6a4a", { opacity: 0.6 }); H.Pa(far, H.archD(d[0], d[1], d[2], d[3]), "#160e09"); });
+        H.Pa(far, H.archD(360, 1340, 70, 110), "#2a1a10");
+        H.R(far, -300, 1640, 1160, 80, "#a89a84"); H.R(far, -300, 1640, 1160, 10, "#c8bca6");
+        // the wall ends: a shaded edge
+        H.R(far, 840, 960, 30, 760, "#2e2016");
+        // the ceiling of palm-trunk beams, two holes of light
+        H.R(mid, -300, 820, 1170, 150, "#2e1e14");
+        for (var b = -300; b < 860; b += 46) { H.R(mid, b, 940, 36, 30, "#4a3222", { rx: 10 }); H.R(mid, b + 4, 944, 12, 22, "#5e4230", { rx: 5, opacity: 0.7 }); }
+        [[300, 70], [640, 60]].forEach(function (h) { H.R(mid, h[0], 820, h[1], 150, "#ffe8b4"); H.R(mid, h[0] - 6, 960, h[1] + 12, 10, "#6a4a30"); });
+        // floor, light pools
+        var gnd = Da.L("ground");
+        H.R(gnd, -300, 1720, 1160, 300, H.grad(Da, [[0, "#5e4430"], [1, "#2e2018"]], 0, 1720, 0, 1920));
+        H.R(gnd, 860, 1720, 600, 300, "#e8cc98");
+        [[335, 150], [670, 130]].forEach(function (p) { H.El(gnd, p[0], 1752, p[1], 26, "#ffd98a", { opacity: 0.4, filter: Da.blur(8) }); });
+      })();
+      Da.rays({ layer: "light", x: 335, y: 965, angle: 90, spread: 8, count: 3, length: 800, width: 150, alpha: 0.24, seed: 35 });
+      Da.rays({ layer: "light", x: 670, y: 965, angle: 92, spread: 8, count: 3, length: 800, width: 130, alpha: 0.2, seed: 36 });
+      (function () {
+        var man = Da.figure({ who: "man", outfit: "thobe", head: "kufi", skin: "tan", x: 60, y: 1830, h: 430, facing: "right", pose: "stand", layer: "actors", rim: true });
+        var sp = man.speedFor("walk", { cycle: 1.45 }), dur = T.E - T.D2 + 0.2;
+        man.walk({ at: T.D2 - 0.2, dur: dur, cycle: 1.45 }); man.move({ x: 60 + sp * dur, at: T.D2 - 0.2, dur: dur });
+        // cool: a blue breath over the alley on «وباردة»
+        var cool = H.R(Da.L("light"), -300, 800, 1160, 1300, "#3e6eb8", { opacity: 0 });
+        cool.style.mixBlendMode = "multiply";
+        tw(cool, { opacity: 0 }, { opacity: 0.22, duration: 0.6, ease: "power1.inOut" }, cue("وباردة") - 0.2);
+        // the noon sun outside on «القايلة»: a disc and the heat that shakes
+        var sun = H.G(Da.L("light")), sid = Da.id("ns"), rg = E("radialGradient", { id: sid }, Da.defs);
+        E("stop", { offset: 0, "stop-color": "#ffffff", "stop-opacity": 1 }, rg); E("stop", { offset: 0.35, "stop-color": "#fff2c0", "stop-opacity": 0.9 }, rg); E("stop", { offset: 1, "stop-color": "#ffd070", "stop-opacity": 0 }, rg);
+        H.Ci(sun, 1000, 1080, 170, "url(#" + sid + ")");
+        Da.svgMove(sun, cue("القايلة") - 0.15, 0.4, { s: 0.3, op: 0 }, { s: 1, op: 1 }, "power2.out", [1000, 1080]);
+        var heat = H.G(Da.L("light"));
+        for (var i = 0; i < 4; i++) ink(heat, "M" + (900 + i * 40) + " 1700q12 -30 0 -60q-12 -30 0 -60q12 -30 0 -60", 4, 0.55, "#f0b060");
+        heat.style.opacity = 0;
+        tw(heat, { opacity: 0 }, { opacity: 1, duration: 0.3 }, cue("القايلة") - 0.05);
+        Da.wave(heat, "x", 0, 8, 0.5, 0, cue("القايلة"), T.E + 0.2);
+      })();
+      Da.push({ from: 1, to: 1.07, at: T.D2, dur: T.E - T.D2 + 0.2, origin: [480, 1400] });
+      Da.film({ grain: 0.07, vignette: 0.5 });
+      P.fade("joined", "alley", T.D2 - 0.15, 0.3);
+
+      // ================= E · the section: men below, women above =================
+      var Es = P.place("levels", { palette: noonP, horizon: 1160, light: { x: 300, y: 600 }, seed: 40 });
+      Es.sky({ glowX: 300 });
+      Es.clouds({ y: 900, count: 3, seed: 41, minW: 260, maxW: 420, driftSpeed: -12, alpha: 0.85 });
+      [[60, 240], [260, 200], [880, 230], [1050, 210]].forEach(function (p, i) { Es.palm({ layer: "far", x: p[0], y: 1200, h: p[1], seed: 60 + i, tone: 0.35 }); });
+      Q.town(Es, Es.L("far"), -100, 1180, 1205, 0.42, 42, { tone: 0.22, haze: "#e8e2d2" });
+      (function () {
+        var mid = Es.L("mid"), nr = Es.L("near"), gnd = Es.L("ground");
+        // the parapets behind each roof
+        Q.block(mid, -60, 1252, 590, 96, { white: 1, side: 1, win: 0 });
+        Q.block(mid, 566, 1212, 620, 90, { white: 1, side: 1, win: 0 });
+        // the roof slabs cut open (mud, palm-trunk beams), the light well between them
+        function slab(x, y, w, h) {
+          H.R(nr, x, y, w, h, "#9a7250"); H.R(nr, x, y, w, 10, QC.limeL);
+          var hg = H.G(nr, { opacity: 0.35 });
+          for (var k = x + 10; k < x + w; k += 26) H.Pa(hg, "M" + k + " " + (y + h) + "L" + (k + 22) + " " + (y + 14), "none", { stroke: "#5a3e28", "stroke-width": 3 });
+          for (var c = x + 40; c < x + w - 20; c += 92) { H.Ci(nr, c, y + h - 24, 15, "#6a4a30"); H.Ci(nr, c, y + h - 24, 9, "#8a6440"); }
+        }
+        H.R(nr, 530, 1212, 36, 130, "#2a1c14");
+        slab(-60, 1252, 590, 90); slab(566, 1212, 620, 130);
+        // the alley under the roofs, its doors, the holes of light
+        H.R(nr, -60, 1342, 1240, 450, H.grad(Es, [[0, "#3a2a1e"], [1, "#2a1c14"]], 0, 1342, 0, 1792));
+        [[160, 1792, 110, 250], [600, 1792, 110, 240], [1000, 1792, 110, 250]].forEach(function (d) { H.Pa(nr, H.archD(d[0], d[1], d[2], d[3]), "#160e09"); });
+        H.R(nr, -60, 1740, 1240, 52, "#7a6c58");
+        [[250, 1252], [820, 1212]].forEach(function (h) { H.R(nr, h[0], h[1] - 4, 34, h[1] === 1252 ? 94 : 134, "#fff0c4"); });
+        H.R(gnd, -300, 1792, 1700, 300, "#5a4232");
+        var sg = H.G(gnd, { opacity: 0.3 });
+        for (var k = -300; k < 1400; k += 30) H.Pa(sg, "M" + k + " 1920L" + (k + 30) + " 1800", "none", { stroke: "#3a2818", "stroke-width": 3 });
+        H.R(gnd, -300, 1792, 1700, 6, "#7a5c44");
+      })();
+      Es.rays({ layer: "light", x: 267, y: 1342, angle: 90, spread: 6, count: 2, length: 460, width: 90, alpha: 0.26, seed: 43 });
+      Es.rays({ layer: "light", x: 837, y: 1342, angle: 90, spread: 6, count: 2, length: 460, width: 90, alpha: 0.22, seed: 44 });
+      (function () {
+        var cyc = 1.1, dur = T.F - T.E + 0.25;
+        // the men below, walking through the alley; one stops and looks up
+        // they walk left, away from the man who stops: nobody crosses him or the arrow beside him
+        [[730, 330, "tan", 1.5, 0], [520, 320, "olive", 1.5, 0.45]].forEach(function (p) {
+          var m = Es.figure({ who: "man", outfit: "thobe", head: "kufi", skin: p[2], x: p[0], y: 1786, h: p[1], facing: "left", pose: "stand", layer: "actors", rim: true });
+          var sp = m.speedFor("walk", { cycle: p[3] });
+          m.walk({ at: T.E - 0.25, dur: dur, cycle: p[3], phase: p[4] }); m.move({ x: p[0] - sp * dur, at: T.E - 0.25, dur: dur });
+        });
+        var m3 = Es.figure({ who: "man", outfit: "thobe_brown", head: "kufi", skin: "brown", x: 880, y: 1786, h: 330, facing: "left", pose: "stand", layer: "actors", rim: true });
+        m3.pose("look_up", { at: cue("يشوفهم") - 0.35, dur: 0.35 });
+        // the women above; one steps from roof to roof
+        var w1 = Q.woman(Es, "actors", 0, 1212, 300, "left"), sp1 = w1.speedFor("walk", { cycle: cyc });
+        var tStep = cue("من") + 0.05, x0 = 600 + sp1 * (tStep - (T.E - 0.25));
+        w1.move({ x: x0, at: 0, dur: 0.01 });
+        w1.walk({ at: T.E - 0.25, dur: dur, cycle: cyc });
+        w1.move({ x: 600, at: T.E - 0.25, dur: tStep - (T.E - 0.25) });
+        w1.move({ x: 500, y: 1252, at: tStep, dur: 0.45, ease: "sine.inOut" });
+        w1.move({ x: 500 - sp1 * (T.F + 0.25 - tStep - 0.45), y: 1252, at: tStep + 0.45, dur: T.F + 0.25 - tStep - 0.45 });
+        var w2 = Q.woman(Es, "actors", 470, 1252, 290, "left", { robe: "#ece0ca", skin: "olive" }), sp2 = w2.speedFor("walk", { cycle: 1.45 });
+        w2.walk({ at: T.E - 0.25, dur: dur, cycle: 1.45 }); w2.move({ x: 330 - sp2 * dur, at: T.E - 0.25, dur: dur });
+        // ink arrows: below, above
+        // the shaft first, then its head (one path would draw both at once)
+        drawOn(Es, Es.L("weather"), "M1000 1420V1600", cue("تحت") - 0.12, 0.26, 10, ORG);
+        drawOn(Es, Es.L("weather"), "M968 1566L1000 1604L1032 1566", cue("تحت") + 0.12, 0.16, 10, ORG);
+        drawOn(Es, Es.L("weather"), "M1000 1110V930", cue("فوق#2") - 0.12, 0.26, 10, ORG);
+        drawOn(Es, Es.L("weather"), "M968 964L1000 926L1032 964", cue("فوق#2") + 0.12, 0.16, 10, ORG);
+      })();
+      Es.push({ from: 1.04, to: 1.1, at: T.E, dur: T.F - T.E + 0.2, origin: [540, 1620] });
+      Es.pan({ dy: 110, at: cue("فوق#2") - 0.35, dur: 0.9, ease: "power2.inOut" });
+      Es.film({ grain: 0.05, vignette: 0.38 });
+      P.cut("alley", "levels", T.E);
+
+      // ================= F · the qadus: the copper bowl, the small hole =================
+      var Fq = P.place("qadus", { palette: gardenP, horizon: 1700, light: { x: 760, y: 700 }, seed: 50 });
+      (function () {
+        var far = Fq.L("far"), mid = Fq.L("mid");
+        H.R(far, -300, -400, 1700, 2800, H.grad(Fq, [[0, "#6f8a4a"], [0.45, "#9aa064"], [1, "#c4ae7c"]], 0, 0, 0, 1920));
+        var r = Fq.rng(51);
+        for (var i = 0; i < 14; i++) H.El(far, -100 + r() * 1300, 860 + r() * 760, 60 + r() * 90, 30 + r() * 40, "#fff2c4", { opacity: 0.18, filter: Fq.blur(14) });
+      })();
+      [[60, 900, -3], [300, 820, 4], [820, 880, -5], [1040, 860, 3]].forEach(function (p, i) { Fq.palm({ layer: "far", x: p[0], y: 1500, h: p[1], seed: 70 + i, lean: p[2], tone: 0.35 }); });
+      (function () {
+        var mid = Fq.L("mid");
+        Q.town(Fq, mid, -100, 1200, 1700, 0.9, 52, { minH: 200, varH: 60, tone: 0.18, haze: "#cfc8a0", win: 1 });
+        // the beam on two posts
+        H.R(mid, 140, 860, 30, 900, QC.woodD); H.R(mid, 910, 860, 30, 900, QC.woodD);
+        H.R(mid, 110, 846, 860, 36, QC.wood, { rx: 16 }); H.R(mid, 110, 846, 860, 10, QC.woodL, { rx: 6, opacity: 0.6 });
+        var act = Fq.L("actors");
+        // the stone trough and the channel
+        H.R(act, 900, 1660, 600, 40, "#4aa3c8"); H.R(act, 900, 1690, 600, 30, "#b8a278");
+        H.R(act, 170, 1636, 760, 170, "#cbb894", { rx: 12 });
+        H.R(act, 186, 1648, 728, 26, "#4aa3c8", { rx: 8 }); H.R(act, 186, 1648, 728, 8, "#a8def0", { rx: 4, opacity: 0.7 });
+        for (var x = 200; x < 920; x += 110) H.R(act, x, 1690, 2.5, 116, "#9c8a68", { opacity: 0.6 });
+        H.R(act, 170, 1748, 760, 2.5, "#9c8a68", { opacity: 0.6 });
+        var q = Q.qadus(Fq, act, 540, 1180, 230, { beamY: 868, streamTo: 1656 });
+        Fq.wave(q.g, "rotation", 0, 1.1, 2.6, 0, T.F, T.G1 + 0.2, { svgOrigin: "540 868" });
+        q.stream.setAttribute("stroke-dasharray", "26 16");
+        tw(q.stream, { attr: { "stroke-dashoffset": 0 } }, { attr: { "stroke-dashoffset": -520 }, duration: T.G1 - T.F, ease: "none" }, T.F);
+        // splash rings where the thread of water lands
+        for (var k = 0; k < 8; k++) {
+          var rgn = H.El(act, 540, 1658, 10, 3, "none", { stroke: "#e6f7fc", "stroke-width": 3, opacity: 0 }), t = T.F + k * 0.45;
+          if (t > cue("تفضى")) break;
+          tw(rgn, { attr: { rx: 10, ry: 3 }, opacity: 0.9 }, { attr: { rx: 70, ry: 12 }, opacity: 0, duration: 0.8, ease: "power1.out" }, t);
+        }
+        drawOn(Fq, Fq.L("weather"), circleD(540, q.hole[1] + 2, 62, 46), cue("خرم") - 0.08, 0.45, 9, ORG);
+        // it empties on «تفضى»
+        Fq.svgMove(q.water, cue("تفضى") - 0.4, 0.7, { y: 0, sx: 1, sy: 1, op: 1 }, { y: 30, sx: 0.55, sy: 0.6, op: 0 }, "power1.in", [540, 1180]);
+        tw(q.stream, { opacity: 0.9 }, { opacity: 0, duration: 0.3, ease: "power1.in" }, cue("تفضى") + 0.1);
+      })();
+      Fq.push({ from: 1, to: 1.05, at: T.F, dur: cue("خرم") - 0.55 - T.F });
+      Fq.push({ from: 1.05, to: 1.32, at: cue("خرم") - 0.55, dur: 0.9, ease: "power2.inOut", origin: [540, 1340] });
+      Fq.film({ grain: 0.05, vignette: 0.42 });
+      P.whip("levels", "qadus", T.F, { dir: "left" });
+
+      // ================= G1 · knots in a palm frond =================
+      var Gk = P.place("knots", { palette: "day", horizon: 1800, light: { x: 300, y: 500 }, seed: 60 });
+      (function () {
+        var far = Gk.L("far");
+        H.R(far, -300, -400, 1700, 2800, H.grad(Gk, [[0, "#8a6038"], [1, "#5e3e24"]], 0, 0, 0, 1920));
+        for (var y = 700; y < 2000; y += 150) { H.R(far, -300, y, 1700, 4, "#4a3020", { opacity: 0.6 }); H.R(far, -300, y + 4, 1700, 3, "#a07448", { opacity: 0.3 }); }
+        var r = Gk.rng(61);
+        for (var i = 0; i < 26; i++) { var gy = 720 + r() * 1200, gx = -200 + r() * 1400; ink(far, "M" + f1(gx) + " " + f1(gy) + "q80 " + f1((r() - 0.5) * 16) + " 180 0", 2.5, 0.25, "#3e2818"); }
+        var act = Gk.L("actors");
+        H.Pa(act, "M60 1800L1060 1040", "none", { stroke: "#000", "stroke-width": 60, opacity: 0.22, filter: Gk.blur(16), transform: "translate(18 26)" });
+        var fr = Q.frond(act, 20, 1800, 1090, 1010, { n: 30, leaf: 240 });
+        var t0 = cue("عقدة") - 0.08;
+        [0.3, 0.42, 0.54, 0.66, 0.78].forEach(function (t, i) {
+          var p = fr.pt(t), kx = p[0] - fr.n[0] * 64, ky = p[1] - fr.n[1] * 64;
+          var kn = Q.knot(Gk.L("front"), kx, ky, 1.9, fr.ang + 40);
+          Gk.svgMove(kn, t0 + i * 0.24, 0.32, { s: 0.2, op: 0 }, { s: 1, op: 1 }, "back.out(2.4)", [kx, ky]);
+          if (i === 0) drawOn(Gk, Gk.L("weather"), circleD(kx, ky, 105, 90), t0 + 0.12, 0.4, 9, ORG);
+        });
+      })();
+      Gk.push({ from: 1.08, to: 1.2, at: T.G1, dur: T.G2 - T.G1 + 0.2, origin: [480, 1420] });
+      Gk.pan({ dx: -90, at: T.G1, dur: T.G2 - T.G1 + 0.2 });
+      Gk.film({ grain: 0.05, vignette: 0.4 });
+      P.cut("qadus", "knots", T.G1);
+
+      // ================= G2 · every garden takes its share =================
+      var Gg = P.place("gardens", { palette: "day", horizon: 2000, light: { x: 300, y: 400 }, seed: 70 });
+      (function () {
+        var far = Gg.L("far"), mid = Gg.L("mid"), r = Gg.rng(71);
+        H.R(far, -300, -400, 1700, 2800, "#dcc394");
+        for (var i = 0; i < 90; i++) H.El(far, -200 + r() * 1400, 700 + r() * 1300, 3 + r() * 6, 2 + r() * 3, "#b89c6c", { opacity: 0.5 });
+        // the spring, seen from above
+        H.Ci(mid, 540, 930, 118, "#efe6d2"); H.Ci(mid, 540, 930, 100, "#3f95bd"); H.El(mid, 510, 905, 50, 22, "#a8def0", { opacity: 0.6 });
+        // the main channel
+        ink(mid, "M540 1030L540 1910", 40, 1, "#b39668"); ink(mid, "M540 1030L540 1910", 26, 1, "#8f7650");
+        Gg.ink({ d: "M540 1020L540 1900", parent: mid, at: T.G2 - 0.05, dur: 0.6, width: 18, color: "#3f95bd" });
+        var plots = [[90, 1080, 380, 300, "M540 1230L470 1230", cue("جنان")], [610, 1330, 380, 300, "M540 1480L610 1480", cue("ياخذ")], [90, 1590, 380, 280, "M540 1730L470 1730", cue("نصيبه")]];
+        plots.forEach(function (p, i) {
+          var x = p[0], y = p[1], w = p[2], h = p[3], t = p[5] - 0.12;
+          H.R(mid, x, y, w, h, "#9a9a58", { rx: 6 });
+          for (var k = 1; k < 6; k++) H.R(mid, x + 14, y + k * h / 6, w - 28, 4, "#7a8040", { opacity: 0.6 });
+          var green = H.R(mid, x, y, w, h, "#5f9a3e", { rx: 6, opacity: 0 });
+          H.R(mid, x, y, w, h, "none", { rx: 6, stroke: "#b08a5c", "stroke-width": 14 });
+          ink(mid, p[4], 30, 1, "#8f7650");
+          [[0.25, 0.3], [0.7, 0.28], [0.45, 0.72], [0.8, 0.75]].forEach(function (c, j) { palmTop(mid, x + w * c[0], y + h * c[1], 62 - j * 4, i * 30 + j * 20); });
+          // the gate lifts, the water runs in, the garden greens
+          var gx = i === 1 ? 600 : 480, gate = H.R(Gg.L("actors"), gx - 9, p[4].indexOf("1230") > 0 ? 1212 : p[4].indexOf("1480") > 0 ? 1462 : 1712, 18, 36, "#7a5434", { rx: 3 });
+          Gg.svgMove(gate, t - 0.15, 0.2, { y: 0 }, { y: -44 }, "power2.out", [0, 0]);
+          Gg.ink({ d: p[4], parent: mid, at: t, dur: 0.25, width: 16, color: "#3f95bd" });
+          for (var k2 = 1; k2 < 6; k2++) Gg.ink({ d: (i === 1 ? "M" + (x + 14) : "M" + (x + w - 14)) + " " + (y + k2 * h / 6 + 2) + "H" + (i === 1 ? x + w - 14 : x + 14), parent: mid, at: t + 0.2 + k2 * 0.03, dur: 0.3, width: 5, color: "#3f95bd" });
+          tw(green, { opacity: 0 }, { opacity: 0.55, duration: 0.4, ease: "power1.out" }, t + 0.25);
+        });
+      })();
+      Gg.push({ from: 1, to: 1.08, at: T.G2, dur: T.H - T.G2 + 0.2, origin: [540, 1400] });
+      Gg.film({ grain: 0.04, vignette: 0.35 });
+      P.fade("knots", "gardens", T.G2 - 0.15, 0.3);
+
+      // ================= H · the white room: red patterns, mirrors, copper =================
+      var Hr = P.place("room", { palette: roomP, horizon: 1740, light: { x: 540, y: 860 }, seed: 80 });
+      var pots = [], tipH;
+      (function () {
+        var far = Hr.L("far"), mid = Hr.L("mid");
+        H.R(far, -300, -400, 1700, 2800, "#3a2618");
+        for (var b = -300; b < 1400; b += 54) { H.R(far, b, 700, 44, 120, "#5a3e28", { rx: 14 }); H.R(far, b + 6, 706, 14, 108, "#6e5034", { rx: 6, opacity: 0.7 }); }
+        H.R(far, -300, 820, 1700, 930, H.grad(Hr, [[0, "#fbf7ee"], [0.7, "#f2eadc"], [1, "#e4d8c4"]], 0, 820, 0, 1750));
+        H.R(far, -300, 820, 1700, 14, "#d8ccb6");
+        // the skylight
+        H.R(far, 480, 700, 120, 134, "#fff6dc");
+        // a niche with a little arch, and the shelf with the copper
+        H.Pa(far, H.archD(600, 1360, 130, 210), "#e2d6c0"); H.Pa(far, H.archD(600, 1352, 110, 190), "#d6c8ae");
+        H.R(mid, 800, 1062, 260, 16, QC.wood); H.R(mid, 800, 1062, 260, 5, QC.woodL);
+        pots.push(Q.pot(Hr, mid, 850, 978, 72, "jug"), Q.pot(Hr, mid, 945, 1012, 86, "bowl"), Q.pot(Hr, mid, 1030, 990, 60, "jug"));
+        [[110, 880, 96], [230, 900, 76]].forEach(function (p) { H.R(mid, p[0] - 2, 846, 4, 34, "#6a4a2a"); pots.push(Q.pot(Hr, mid, p[0], p[1], p[2], "bowl")); });
+        // the mirrors set in the wall, with a red-and-green ring
+        [[780, 1300, 30], [700, 1220, 20], [860, 1220, 20]].forEach(function (m) {
+          H.Ci(mid, m[0], m[1], m[2] + 12, RED); H.Ci(mid, m[0], m[1], m[2] + 6, "#2f6a4a"); H.Ci(mid, m[0], m[1], m[2], "#d8e4ea"); H.Ci(mid, m[0] - m[2] * 0.3, m[1] - m[2] * 0.3, m[2] * 0.35, "#ffffff", { opacity: 0.8 });
+        });
+        // the carpet
+        var gnd = Hr.L("ground");
+        H.R(gnd, -300, 1740, 1700, 300, "#8c2f24");
+        [[1770, "#c8a040"], [1800, "#2a4a6a"], [1850, "#c8a040"]].forEach(function (s) { H.R(gnd, -300, s[0], 1700, 10, s[1], { opacity: 0.85 }); });
+      })();
+      Hr.rays({ layer: "light", x: 540, y: 830, angle: 90, spread: 6, count: 3, length: 950, width: 150, alpha: 0.14, seed: 81 });
+      (function () {
+        var wm = Q.woman(Hr, "actors", 250, 1752, 430, "right", { robe: "#8a2a32", head: "#f6f1e6", skin: "wheat", shoes: "#3a2a22" });
+        wm.hold(function (g) {
+          H.Pa(g, "M0 22L0 -40", "none", { stroke: "#8a6038", "stroke-width": 7, "stroke-linecap": "round" });
+          H.Pa(g, "M-6 -40L6 -40L4 -62L-4 -62Z", "#d8b878"); H.Pa(g, "M-4 -62L4 -62L0 -78Z", RED);
+        }, { hand: "near", grip: [0, 0], rot: 20, at: 0 });
+        var tP = cue("تزوّقها") - 0.35;
+        wm.pose("reach", { at: tP, dur: 0.3 });
+        wm.alternate("reach", "point", { at: tP + 0.35, dur: cue("ومرايات") - tP - 0.2, every: 0.3 });
+        tipH = wm.handAt("reach", "near", { tip: true, at: tP + 0.35 });
+        // the red patterns: a zigzag from the brush across the wall, triangles above the shelf (not behind its pots), dots below
+        var y = Math.round(tipH[1]) - 6, x0 = Math.round(tipH[0]) + 30, zz = "M" + x0 + " " + y, up = true;
+        for (var x = x0 + 30; x <= 1020; x += 30) { zz += "L" + x + " " + (y + (up ? -26 : 0)); up = !up; }
+        var tR = cue("بالأحمر") - 0.12;
+        drawOn(Hr, Hr.L("mid"), zz, tR, 0.9, 7, RED);
+        drawOn(Hr, Hr.L("mid"), "M" + x0 + " " + (y + 22) + "H1020", tR + 0.1, 0.9, 4, RED);
+        var tri = H.G(Hr.L("mid"));
+        for (var k = 0; k < 11; k++) {
+          var tx = 420 + k * 58, t = H.Pa(tri, "M" + (tx - 22) + " 940L" + tx + " 900L" + (tx + 22) + " 940Z", k % 3 === 1 ? "#2f6a4a" : RED, { opacity: 0 });
+          tw(t, { opacity: 0 }, { opacity: 0.9, duration: 0.2 }, tR + 0.3 + k * 0.05);
+        }
+        for (var j = 0; j < 14; j++) { var dt = H.Ci(Hr.L("mid"), x0 + 20 + j * 44, y + 52, 6, RED, { opacity: 0 }); tw(dt, { opacity: 0 }, { opacity: 0.85, duration: 0.15 }, tR + 0.5 + j * 0.03); }
+        // the light: skylight → the big mirror → the copper on the shelf
+        var tB = cue("ترجّع") - 0.25, lg = H.G(Hr.L("light"));
+        lg.style.mixBlendMode = "screen";
+        drawOn(Hr, lg, "M540 834L780 1300", tB, 0.22, 16, "#ffe9a8");
+        drawOn(Hr, lg, "M780 1300L945 1040", tB + 0.24, 0.22, 14, "#ffe9a8");
+        var fl = H.Ci(lg, 780, 1300, 60, "#fff6d0", { opacity: 0 });
+        Hr.svgMove(fl, tB + 0.2, 0.35, { s: 0.3, op: 0 }, { s: 1.4, op: 0.8 }, "power2.out", [780, 1300]);
+        Hr.svgMove(fl, tB + 0.55, 0.6, { s: 1.4, op: 0.8 }, { s: 1, op: 0.35 }, "power1.inOut", [780, 1300]);
+        pots.forEach(function (p, i) { tw(p.shine, { opacity: 0 }, { opacity: 0.85, duration: 0.25 }, cue("الضو") - 0.1 + (i < 3 ? 0 : 0.15)); });
+        var warm = H.R(Hr.L("light"), -300, 700, 1700, 1400, "#fff0c8", { opacity: 0 });
+        warm.style.mixBlendMode = "screen";
+        tw(warm, { opacity: 0 }, { opacity: 0.16, duration: 0.5, ease: "power1.out" }, cue("الضو") - 0.05);
+      })();
+      Hr.push({ from: 1, to: 1.08, at: T.H, dur: T.I - T.H + 0.2, origin: [620, 1350] });
+      Hr.film({ grain: 0.05, vignette: 0.4 });
+      P.fade("gardens", "room", T.H - 0.15, 0.3);
+
+      // ================= I · the notebook: the town in ink, the stamp =================
+      var Ih = P.place("heritage", { palette: "day", horizon: 1700, light: { x: 540, y: 400 }, seed: 90 });
+      var pgI = notebook(Ih, 690, 1180, 1.2);
+      (function () {
+        // the skyline, built as one ink line: blocks with their horns
+        var bl = [[170, 150], [270, 210], [380, 170], [470, 250], [590, 190], [690, 230], [800, 160]], d = "M150 1500", wash = "M150 1500";
+        bl.forEach(function (b, i) {
+          var x = b[0], w = (bl[i + 1] ? bl[i + 1][0] : 900) - x, top = 1500 - b[1];
+          d += "L" + x + " " + top + "L" + (x + 10) + " " + (top - 34) + "L" + (x + 20) + " " + top + "L" + (x + w - 20) + " " + top + "L" + (x + w - 10) + " " + (top - 34) + "L" + (x + w) + " " + top + "L" + (x + w) + " 1500";
+          wash += "L" + x + " " + top + "L" + (x + w) + " " + top;
+        });
+        wash += "L900 1500Z";
+        var ws = H.Pa(pgI, wash, "#e6cf9f", { opacity: 0 }); tw(ws, { opacity: 0 }, { opacity: 0.6, duration: 0.6 }, T.I + 0.9);
+        drawOn(Ih, pgI, d, T.I + 0.02, 1.3, 5, INK);
+        drawOn(Ih, pgI, "M130 1500H930", T.I + 0.1, 0.6, 4, INK);
+        // small windows and doors
+        [[220, 1420], [330, 1360], [430, 1430], [530, 1330], [640, 1400], [750, 1350], [850, 1440]].forEach(function (p, i) { var w = ink(pgI, "M" + (p[0] - 8) + " " + (p[1] + 8) + "L" + p[0] + " " + (p[1] - 6) + "L" + (p[0] + 8) + " " + (p[1] + 8) + "Z", 3.5, 0.8); fadeIn(w, T.I + 0.6 + i * 0.06, 0.2, 0.8); });
+        [[300, 1500], [620, 1500]].forEach(function (p, i) { var dd = ink(pgI, "M" + (p[0] - 18) + " " + p[1] + "V" + (p[1] - 40) + "Q" + p[0] + " " + (p[1] - 62) + " " + (p[0] + 18) + " " + (p[1] - 40) + "V" + p[1], 3.5, 0.8); fadeIn(dd, T.I + 0.8 + i * 0.1, 0.2, 0.8); });
+        // two palms behind
+        [[230, 1500, 260], [860, 1500, 230]].forEach(function (p, i) {
+          var pg = H.G(pgI); ink(pg, "M" + p[0] + " " + p[1] + "q10 -" + (p[2] / 2) + " -4 -" + p[2], 4, 0.75);
+          var cx = p[0] - 4, cy = p[1] - p[2];
+          ["q-40 -4 -64 22", "q40 -6 64 20", "q-20 -30 -56 -30", "q22 -30 56 -28", "q-2 -30 -4 -44"].forEach(function (q) { ink(pg, "M" + cx + " " + cy + q, 4, 0.75, "#4f7d3a"); });
+          fadeIn(pg, T.I + 0.5 + i * 0.2, 0.3);
+        });
+        var st = Q.stamp(Ih.L("weather"), 690, 1640, 200, -12, "التراث العالمي", "١٩٨٦");
+        var tS = cue("دخلت") - 0.14;
+        Ih.svgMove(st, tS, 0.16, { s: 1.9, op: 0 }, { s: 1, op: 1 }, "power3.in", [690, 1640]);
+        var r = Ih.rng(91), sp = H.G(Ih.L("weather"));
+        for (var i = 0; i < 9; i++) { var a = r() * Math.PI * 2, dd2 = 225 + r() * 40; H.Ci(sp, 690 + Math.cos(a) * dd2, 1640 + Math.sin(a) * dd2 * 0.8, 4 + r() * 6, RED, { opacity: 0.75 }); }
+        sp.style.opacity = 0; tw(sp, { opacity: 0 }, { opacity: 1, duration: 0.05 }, tS + 0.16);
+      })();
+      Ih.push({ from: 1, to: 1.1, at: T.I, dur: T.J - T.I + 0.2, origin: [600, 1500] });
+      Ih.film({ grain: 0.05, vignette: 0.35 });
+      P.whip("room", "heritage", T.I, { dir: "left" });
+
+      // ================= J · today: the new town, then back to the old one in summer =================
+      var Jt = P.place("today", { palette: hotP, horizon: 1340, light: { x: 560, y: 980 }, seed: 100, span: [-300, 2400] });
+      Jt.sky({ glowX: 560 });
+      Jt.sun({ x: 560, y: 1010, r: 58 });
+      Jt.clouds({ y: 900, count: 2, seed: 101, minW: 260, maxW: 400, driftSpeed: -8, alpha: 0.6 });
+      Jt.dunes({ layer: "far", y: 1350, height: 90, count: 4, seed: 102, tone: 0.5 });
+      [[-200, 300], [120, 260], [760, 330], [1100, 300], [1450, 340], [1800, 300]].forEach(function (p, i) { Jt.palm({ layer: "far", x: p[0], y: 1420, h: p[1], seed: 110 + i, tone: 0.35 }); });
+      [[300, 360], [1000, 420], [1500, 380]].forEach(function (p, i) { Jt.palm({ layer: "mid", x: p[0], y: 1560, h: p[1], seed: 125 + i, tone: 0.15 }); });
+      var trackAt = cue("بس") - 0.1, trackDur = 2.4, cyc = 1.15, gateX = 1675;
+      (function () {
+        // everything on the street moves as one: the flats, the road, the old town and its gate (one depth)
+        var gnd = Jt.L("ground");
+        H.R(gnd, -300, 1664, 1240, 400, H.grad(Jt, [[0, "#9a948a"], [1, "#6e6a62"]], 0, 1664, 0, 1920));
+        for (var x = -280; x < 900; x += 150) H.R(gnd, x, 1800, 80, 8, "#efe8d6", { opacity: 0.8 });
+        H.R(gnd, 940, 1676, 1800, 400, H.grad(Jt, [[0, "#eedaba"], [1, "#d8b886"]], 0, 1676, 0, 1920));
+        [[-140, 260, 470], [150, 240, 560], [420, 230, 420], [680, 190, 360]].forEach(function (b) { Q.flats(gnd, b[0], 1664, b[1], b[2]); });
+        Jt.palm({ layer: "ground", x: 905, y: 1690, h: 600, seed: 120, lean: -4 });
+        Q.town(Jt, gnd, 960, 2500, 1686, 1.0, 103, { minH: 260, varH: 200, minW: 160, varW: 110, win: 2 });
+        H.Pa(gnd, H.archD(gateX, 1686, 180, 300), QC.lime); H.Pa(gnd, H.archD(gateX, 1686, 146, 270), "#2a1c14");
+        Q.merlon(gnd, gateX - 90, 1388, 40, 58, 1); Q.merlon(gnd, gateX + 90, 1388, 40, 58, 1);
+        // heat over the new town on «الصيف»
+        var heat = H.G(gnd);
+        for (var i = 0; i < 6; i++) ink(heat, "M" + (60 + i * 140) + " 1640q12 -30 0 -60q-12 -30 0 -60q12 -30 0 -60", 4, 0.5, "#f0b060");
+        heat.style.opacity = 0;
+        tw(heat, { opacity: 0 }, { opacity: 1, duration: 0.35 }, cue("الصيف") - 0.1);
+        var glow = H.G(Jt.L("sky")), gid = Jt.id("sg"), rg = E("radialGradient", { id: gid }, Jt.defs);
+        E("stop", { offset: 0, "stop-color": "#fff6d0", "stop-opacity": 0.9 }, rg); E("stop", { offset: 1, "stop-color": "#ffd070", "stop-opacity": 0 }, rg);
+        H.Ci(glow, 560, 1010, 260, "url(#" + gid + ")");
+        Jt.svgMove(glow, cue("الصيف") - 0.15, 0.6, { s: 0.4, op: 0 }, { s: 1.3, op: 1 }, "power2.out", [560, 1010]);
+      })();
+      (function () {
+        // the family walks in from the left in the new town; on «بس» the camera walks with them to the old town, and they stop at its gate
+        var start = T.J - 0.2, walkEnd = trackAt + trackDur, man = Jt.figure({ who: "man", outfit: "thobe", head: "kufi", skin: "tan", x: -220, y: 1836, h: 440, facing: "right", pose: "stand", layer: "actors", rim: true });
+        var sp = man.speedFor("walk", { cycle: cyc }), xStop = -220 + sp * (trackAt - start);
+        man.walk({ at: start, dur: walkEnd - start, cycle: cyc }); man.move({ x: xStop, at: start, dur: trackAt - start });
+        var wo = Q.woman(Jt, "actors", -360, 1846, 410, "right"), cw = cyc * 410 / 440;
+        wo.walk({ at: start, dur: walkEnd - start, cycle: cw, phase: 0.5 }); wo.move({ x: -360 + sp * (trackAt - start), at: start, dur: trackAt - start });
+        // the girl walks a step ahead of her father, clear of his swinging hand
+        var gi = Jt.figure({ who: "girl", outfit: "dress", head: "hair_long", skin: "tan", x: -30, y: 1856, h: 250, facing: "right", pose: "stand", layer: "actors", rim: true, colors: { robe: "#c0504a" } });
+        var cg = cyc * 250 / 440;
+        gi.walk({ at: start, dur: walkEnd - start, cycle: cg, phase: 0.3 }); gi.move({ x: -30 + sp * (trackAt - start), at: start, dur: trackAt - start });
+        [man, wo, gi].forEach(function (f) { f.pose("stand", { at: walkEnd, dur: 0.3 }); });
+        Jt.track({ speed: sp, dir: "left", at: trackAt, dur: trackDur });
+        // the thermometer by the old town: hot, then cool on «أبرد»
+        var th = Q.thermo(Jt.L("weather"), 170, 1310, 300);
+        Jt.svgMove(th.g, cue("لأنها") - 0.12, 0.35, { s: 0.3, op: 0 }, { s: 1, op: 1 }, "back.out(1.8)", [170, 1160]);
+        var tc = cue("أبرد") - 0.12;
+        Jt.svgMove(th.hot, tc, 0.6, { sy: 1, op: 1 }, { sy: 0.32, op: 0 }, "power2.inOut", th.base);
+        Jt.svgMove(th.cold, tc, 0.6, { sy: 1, op: 0 }, { sy: 0.32, op: 1 }, "power2.inOut", th.base);
+        tw(th.hotBulb, { opacity: 1 }, { opacity: 0, duration: 0.5, ease: "power1.inOut" }, tc + 0.05);
+        tw(th.coldBulb, { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power1.inOut" }, tc + 0.05);
+        var cool = H.R(Jt.L("light"), -300, -400, 1700, 2800, "#9cc8f0", { opacity: 0 });
+        tw(cool, { opacity: 0 }, { opacity: 0.14, duration: 0.6, ease: "power1.inOut" }, tc + 0.05);
+      })();
+      var tgN = tag(Jt, "المدينة الجديدة", 360, 1000, cue("الجديدة") - 0.05, { size: 54 });
+      tw(tgN, { opacity: 1 }, { opacity: 0, duration: 0.3, ease: "power1.in" }, cue("بس") + 0.1);
+      tag(Jt, "المدينة القديمة", 700, 1010, cue("للقديمة") - 0.05, { size: 54 });
+      Jt.push({ from: 1, to: 1.06, at: T.J, dur: T.L - T.J + 0.2, origin: [540, 1500] });
+      Jt.film({ grain: 0.05, vignette: 0.36 });
+      P.fade("heritage", "today", T.J - 0.15, 0.35);
+
+      // ================= L · the notebook: tell us in the comments =================
+      var Ns = P.place("end", { palette: "day", horizon: 1700, light: { x: 540, y: 400 }, seed: 30 });
+      (function () {
+        var g = Ns.L("mid");
+        H.R(g, -400, -400, 1900, 2800, H.grad(Ns, [[0, "#2a1b12"], [0.5, "#4a3020"], [1, "#2a1b12"]], 0, 0, 0, 1920));
+        for (var i = 0; i < 30; i++) H.R(g, -400, -380 + i * 90, 1900, 3, "#5e3e28", { opacity: 0.4 });
+        var page = E("g", { transform: "translate(0 64) rotate(-2 540 1200)" }, Ns.L("near"));
+        H.R(page, 112, 668, 870, 1110, "#000", { opacity: 0.35, filter: Ns.blur(18) });
+        H.R(page, 100, 640, 880, 1110, "#efe2c4", { rx: 14 });
+        for (var y = 760; y < 1720; y += 64) H.R(page, 130, y, 820, 2.5, "#b9c6cf", { opacity: 0.8 });
+        H.R(page, 860, 650, 3, 1090, "#d49a8a");
+        txt(page, "دفتر فضول", 540, 1690, 64, INK);
+        // a little Ghadames roof drawn in the page's corner
+        var ac = H.G(page, { transform: "rotate(-4 260 1560)" });
+        ink(ac, "M150 1640V1500L160 1466L170 1500H330L340 1466L350 1500V1640", 6, 0.85);
+        ink(ac, "M200 1640V1590Q218 1566 236 1590V1640", 5, 0.8);
+        ink(ac, "M262 1540L270 1526L278 1540Z", 4, 0.8);
+        ink(ac, "M120 1640H380", 5, 0.8);
+      })();
+      var bub = E("g", null, Ns.L("near"));
+      var bd = "M300 900H780Q840 900 840 960V1180Q840 1240 780 1240H480L380 1330L400 1240H300Q240 1240 240 1180V960Q240 900 300 900Z";
+      var bubFill = H.Pa(bub, bd, "#fff8ea", { opacity: 0 });
+      var bubLine = H.Pa(bub, bd, "none", { stroke: INK, "stroke-width": 12, "stroke-linejoin": "round", "stroke-linecap": "round" });
+      var BL = 2300;
+      bubLine.setAttribute("stroke-dasharray", BL + " " + (BL + 40)); bubLine.setAttribute("stroke-dashoffset", BL + 20);
+      bubLine.style.opacity = 0;
+      tw(bubLine, { opacity: 1, attr: { "stroke-dashoffset": BL + 20 } }, { opacity: 1, attr: { "stroke-dashoffset": 0 }, duration: 1.1, ease: "power2.inOut" }, T.L + 0.15);
+      tw(bubFill, { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power1.out" }, T.L + 0.9);
+      [440, 540, 640].forEach(function (x, i) {
+        var d = H.Ci(bub, x, 1070, 30, ORG, { opacity: 0 });
+        Ns.svgMove(d, T.L + 1.0 + i * 0.12, 0.35, { s: 0.2, op: 0, y: 0 }, { s: 1, op: 1, y: 0 }, "back.out(2)", [x, 1070]);
+        for (var k = 0; k < 9; k++) {
+          var t0 = T.L + 1.6 + i * 0.16 + k * 0.62;
+          if (t0 > D - 0.45) break;
+          Ns.svgMove(d, t0, 0.18, { s: 1, op: 1, y: 0 }, { s: 1, op: 1, y: -22 }, "power2.out", [x, 1070]);
+          Ns.svgMove(d, t0 + 0.18, 0.22, { s: 1, op: 1, y: -22 }, { s: 1, op: 1, y: 0 }, "power2.in", [x, 1070]);
+        }
+      });
+      Ns.wave(bub, "scale", 1, 0.03, 1.3, 0, T.L + 1.3, D, { svgOrigin: "540 1070" });
+      var fudM = Ns.catSit({ x: 820, y: 1660, s: 1.25, layer: "front" });
+      tl.fromTo(fudM.outer, { y: 300 }, { y: 0, duration: 0.7, ease: "back.out(1.4)", immediateRender: false }, T.L + 0.4);
+      tw(fudM.eyes, { scaleY: 1, svgOrigin: "0 -162" }, { scaleY: 0.1, svgOrigin: "0 -162", duration: 0.08, ease: "power1.in", yoyo: true, repeat: 1 }, cue("اكتبوا"));
+      tw(fudM.eyes, { scaleY: 1, svgOrigin: "0 -162" }, { scaleY: 0.1, svgOrigin: "0 -162", duration: 0.08, ease: "power1.in", yoyo: true, repeat: 1 }, D - 1.2);
+      tw(fudM.earR, { rotation: 0, svgOrigin: "30 -180" }, { rotation: 14, svgOrigin: "30 -180", duration: 0.12, yoyo: true, repeat: 1 }, cue("التعليقات") + 0.3);
+      Ns.wave(fudM.tail, "rotation", 0, 14, 1.2, 0, T.L, D, { svgOrigin: "40 -10" });
+      Ns.push({ from: 1, to: 1.1, at: T.L, dur: D - T.L, ease: "sine.out", origin: [540, 720] });
+      Ns.film({ grain: 0.05, vignette: 0.35 });
+      P.fade("today", "end", T.L - 0.2, 0.4);
+
+      window.__khaamCamera = function () { return P.cameraReport({ duration: D }).text; };
+      window.__timelines = window.__timelines || {};
+      window.__timelines["story"] = tl;
+    })();
+  </script>
+</template>

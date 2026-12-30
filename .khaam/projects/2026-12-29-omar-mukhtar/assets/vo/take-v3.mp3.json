@@ -1,0 +1,36 @@
+{
+  "provider": "ElevenLabs",
+  "endpoint": "text-to-speech with-timestamps",
+  "model_id": "eleven_v4",
+  "purpose": "production",
+  "voice_id": "TzmKct9wn8R4HWZmEvsU",
+  "voice": {
+    "voice_id": "TzmKct9wn8R4HWZmEvsU",
+    "name": "أحمد - ليبي (مكتبة)",
+    "category": "professional",
+    "own_voice": false
+  },
+  "voice_settings_sent": {
+    "stability": 0.5,
+    "similarity_boost": 0.85
+  },
+  "seed": 11,
+  "language_code": "ar",
+  "apply_text_normalization": "server default",
+  "previous_request_ids": null,
+  "text": "[snappy] تعرفوا الشيخ اللي صورته على العشرة دينار؟ هادا عُمَر المُخْتَار، أسد الصحرا. اِنْوَلَد سنة ألف وتمنمية وتمنية وخمسين، في زاوية جَنْزُور ڨريب من طُبْرُڨ، وَڨَرَا في الجَغْبُوب، وصَار معلّم قرآن. لما دَخَلُوا الطليان ليبيا سنة ألف وتسعمية وحداش، كَان عمره تلاتة وخمسين سنة، وشَال السلاح. عشرين سنة وهو يحارب في الجبل الأخضر، بمجموعات صغار تضرب وتختفي في الصحرا. مرة لَڨُوا الطليان نضاراته وحصانه في المعركة، وڨَال كبيرهم إنهم بكرة بيجيبوا راسه. وفي سنة ألف وتسعمية وواحد وتلاتين، اِنْجَرَح في معركة، وشَدُّوه. سَأَلَه كبير الطليان: شن خَلَّاك تحارب؟ ڨَال: مِنْ أَجْلِ دِينِي وَوَطَنِي. ومن آخر كلامه: نَحْنُ لَا نَسْتَسْلِمْ، نَنْتَصِرُ أَوْ نَمُوتْ. حَكَمُوا عليه بالإعدام، ونَفَّدُوا فيه الحكم في سُلُوڨ يوم ستّاش سبتمبر، وعمره تلاتة وسبعين سنة. بس اسمه توا على شوارع في هلبا مدن عربية. وانتوا، شُفْتُوا فيلمه وانتوا صغار؟ اكتبوا في التعليقات.",
+  "text_sha256": "cf8542f1963b5da66431f4c0e77244bfc9505f0ffdc729b066a0318cb47b8f04",
+  "characters": 852,
+  "plan_warnings": [],
+  "request_id": "je270TgDai89cJ18C2o5",
+  "reported_character_cost": "341",
+  "output_format": "mp3_44100_128",
+  "audio_file": "take-v3.mp3",
+  "audio_bytes": 968872,
+  "audio_sha256": "2125ca4423abd03f9da2462ae15117aa6a5fa7c4dce76ff4566562b3e37990b8",
+  "words_file": "take-v3.words.json",
+  "alignment_available": true,
+  "created_utc": "2026-12-29T15:54:03.497882+00:00",
+  "review_status": "unreviewed take: listen in full (no spoken tags, pronunciation, seams, clipping) before approval",
+  "rights": "Check current ElevenLabs plan terms for commercial use; an AI voice is posted with the platform's AI label; clones need the speaker's consent."
+}

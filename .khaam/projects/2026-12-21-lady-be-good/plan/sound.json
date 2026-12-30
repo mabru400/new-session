@@ -1,0 +1,85 @@
+{
+ "duration": 52.3,
+ "user_asked": [
+  "music"
+ ],
+ "voice": {
+  "file": "assets/vo/vo.wav",
+  "at": 0.0
+ },
+ "bed": [],
+ "music": {
+  "file": "assets/music/calm-ambient.mp3",
+  "from": 1.2,
+  "to": 53.1,
+  "gain_db": 1,
+  "fade_in": 0.4,
+  "fade_out": 1.6,
+  "mood": [
+   "lonely",
+   "reflective",
+   "spacious"
+  ],
+  "why": "قصة حقيقية حزينة: طاقم ضاع في صحرا ليبيا وطيارة لقوها فاضية. موسيقى هادية واسعة فيها وحدة وتأمل، مو لحن القناة المرح اللي في القصص الخيالية",
+  "shelf": "calm-ambient",
+  "title": "relaxation music #12",
+  "author": "ZHRØ",
+  "licence": "CC0 1.0",
+  "beat_s": 0.485,
+  "first_beat_s": 0.312
+ },
+ "effects": [
+  {
+   "t": 16.98,
+   "lib": "page-flip",
+   "align": "attack",
+   "gain_db": -2,
+   "why": "the notebook page with the map turns in"
+  },
+  {
+   "t": 33.2,
+   "lib": "footsteps-sand",
+   "align": "attack",
+   "gain_db": -3,
+   "pan": -0.2,
+   "cut": [
+    0,
+    1.4
+   ],
+   "why": "the five men walk north over the sand"
+  },
+  {
+   "t": 36.2,
+   "lib": "page-flip",
+   "align": "attack",
+   "gain_db": -3,
+   "why": "the little diary opens"
+  },
+  {
+   "t": 37.35,
+   "lib": "pencil-strokes",
+   "align": "start",
+   "gain_db": -4,
+   "pan": -0.1,
+   "cut": [
+    0,
+    0.84
+   ],
+   "why": "the pencil lines of the diary write on"
+  },
+  {
+   "t": 40.3,
+   "lib": "page-flip",
+   "align": "attack",
+   "gain_db": 0,
+   "why": "the notebook page with the map of the walk"
+  },
+  {
+   "t": 45.3,
+   "lib": "page-flip",
+   "align": "attack",
+   "gain_db": -1,
+   "why": "the notebook page for the question"
+  }
+ ]
+}

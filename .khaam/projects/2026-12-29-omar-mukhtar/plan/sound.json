@@ -1,0 +1,91 @@
+{
+ "duration": 58.2,
+ "user_asked": [
+  "music"
+ ],
+ "voice": {
+  "file": "assets/vo/vo.wav",
+  "at": 0.0
+ },
+ "bed": [
+  {
+   "file": "assets/sfx/desert-wind.mp3",
+   "from": 23.98,
+   "to": 26.99,
+   "offset": 0.0,
+   "why": "the battlefield sand where his glasses and his horse are: a dry desert wind over the open ground"
+  }
+ ],
+ "music": {
+  "file": "assets/music/emotional-orchestra.mp3",
+  "from": 8.7,
+  "to": 67.5,
+  "at": 0.0,
+  "gain_db": 0,
+  "fade_in": 0.3,
+  "fade_out": 1.8,
+  "mood": [
+   "solemn",
+   "heroic",
+   "sorrowful"
+  ],
+  "why": "شيخ قاوم عشرين سنة وانحكم عليه بالإعدام: كمنجات وبيانو أوركسترا حزينة فيها هيبة وتوتر، مو صحرا غدامس الهادية ولا أوركسترا «الإمبراطور» ولا أبواق «الاستقلال»",
+  "title": "Emotional Lil Orchestra.wav",
+  "author": "luhenriking",
+  "licence": "CC0 1.0",
+  "dips": [
+   {
+    "from": 32.17,
+    "to": 32.94,
+    "db": 6
+   },
+   {
+    "from": 37.31,
+    "to": 39.3,
+    "db": 5
+   },
+   {
+    "from": 40.6,
+    "to": 43.33,
+    "db": 5
+   }
+  ]
+ },
+ "effects": [
+  {
+   "t": 2.62,
+   "lib": "card-deal",
+   "align": "attack",
+   "gain_db": 0,
+   "why": "«هادا»: his real photo lands on the wooden table"
+  },
+  {
+   "t": 12.57,
+   "file": "assets/sfx/ship-horn.mp3",
+   "align": "start",
+   "gain_db": -6,
+   "why": "«لما دخلوا الطليان»: the Italian warships come in to the shore in 1911"
+  },
+  {
+   "t": 30.45,
+   "lib": "paper-tear",
+   "align": "attack",
+   "gain_db": -1,
+   "why": "«ألف وتسعمية وواحد وتلاتين»: the calendar pages tear off to 11 September 1931"
+  },
+  {
+   "t": 32.32,
+   "file": "assets/sfx/musket.mp3",
+   "align": "attack",
+   "gain_db": 1,
+   "why": "«انجرح»: the shot and its flash in the smoke of the battle"
+  },
+  {
+   "t": 46.97,
+   "lib": "paper-tear",
+   "align": "attack",
+   "gain_db": 2,
+   "why": "«يوم ستّاش سبتمبر»: the calendar's pages go from 11 to 16 September 1931"
+  }
+ ]
+}

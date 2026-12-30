@@ -1,0 +1,38 @@
+{
+  "provider": "ElevenLabs",
+  "endpoint": "text-to-speech with-timestamps",
+  "model_id": "eleven_v4",
+  "purpose": "production",
+  "voice_id": "AKLtAW8QXFHS88KfCdv6",
+  "voice": {
+    "voice_id": "AKLtAW8QXFHS88KfCdv6",
+    "name": "الكاتب - دفتر فضول",
+    "category": "generated",
+    "own_voice": true
+  },
+  "voice_settings_sent": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+  },
+  "seed": 11,
+  "language_code": "ar",
+  "apply_text_normalization": "server default",
+  "previous_request_ids": [
+    "OFm2toQlLkI4aDZIYBeZ"
+  ],
+  "text": "وبعد سبع شهور، المركب الصغير نفسه، إنتربيد، رجع للمرسى في الليل، معبّي بارود، باش ينفجر وسط سفن طرابلس.\nبس انفجر وهو داخل، قبل ما يوصل للسفن، ومات كل اللي فيه.\nوليش انفجر بدري؟ محد يعرف لين اليوم.\nويقولوا إن خمسة من بحّارته، مدفونين في مقبرة قديمة في طرابلس.",
+  "text_sha256": "c5285b1e82ca25b3e95669c4c44a8f076ed6dd022cdf9154c40357b5e5109306",
+  "characters": 258,
+  "plan_warnings": [],
+  "request_id": "pt9DNfrbqRk989Uqu16A",
+  "reported_character_cost": "103",
+  "output_format": "mp3_44100_128",
+  "audio_file": "ch4b.mp3",
+  "audio_bytes": 345277,
+  "audio_sha256": "5d57a35c6bae12e78ccec04e9f17384b0bab24d6caff0a6bcc3a76d87ac0417f",
+  "words_file": "ch4b.words.json",
+  "alignment_available": true,
+  "created_utc": "2026-12-22T17:13:30.570783+00:00",
+  "review_status": "unreviewed take: listen in full (no spoken tags, pronunciation, seams, clipping) before approval",
+  "rights": "Check current ElevenLabs plan terms for commercial use; an AI voice is posted with the platform's AI label; clones need the speaker's consent."
+}

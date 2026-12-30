@@ -1,0 +1,78 @@
+{
+ "duration": 41.8,
+ "user_asked": [
+  "music"
+ ],
+ "voice": {
+  "file": "assets/vo/vo.wav",
+  "at": 0.0
+ },
+ "bed": [],
+ "music": {
+  "file": "assets/music/playful-pizzicato.mp3",
+  "from": 0.254,
+  "to": 42.3,
+  "gain_db": 2,
+  "fade_out": 1.6,
+  "mood": [
+   "playful",
+   "curious",
+   "light"
+  ],
+  "why": "حكاية شعبية ليبية فيها تشويق ومفاجأة مضحكة: فضولية وخفيفة، ونفس لحن افتتاحية القناة",
+  "shelf": "playful-pizzicato",
+  "title": "Celestial Journey Of Phaethon (Mythology, Pizzicato)",
+  "author": "younoise",
+  "licence": "CC0 1.0",
+  "dips": [
+   {
+    "from": 19.0,
+    "to": 26.55,
+    "db": 9
+   }
+  ],
+  "beat_s": 0.4616,
+  "first_beat_s": 0.254
+ },
+ "effects": [
+  {
+   "t": 18.42,
+   "lib": "sit-on-bed",
+   "align": "attack",
+   "gain_db": -4,
+   "pan": 0.3,
+   "why": "he sits up on the mattress: «إلا أنا»"
+  },
+  {
+   "t": 26.04,
+   "lib": "door-creak",
+   "align": "start",
+   "gain_db": -4,
+   "pan": 0.35,
+   "why": "the door opens slowly, into the held beat before «لقيت»",
+   "cut": [
+    0,
+    0.55
+   ]
+  },
+  {
+   "t": 32.75,
+   "lib": "footsteps-sand",
+   "align": "attack",
+   "gain_db": -4,
+   "pan": 0.6,
+   "cut": [
+    0,
+    0.9
+   ],
+   "why": "he runs off to bed after «ارقد»"
+  },
+  {
+   "t": 35.86,
+   "lib": "page-flip",
+   "align": "attack",
+   "gain_db": -3,
+   "why": "the notebook page for the question"
+  }
+ ]
+}

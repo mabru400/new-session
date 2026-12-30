@@ -1,0 +1,119 @@
+<!doctype html>
+<!-- غلاف «الغولة والعجوز الذكية»: ظل القطوس الكبير بعيونه اللامعة على الحيط، فضول قدّام الفنار، وشعر الغولة ومخالبها عند حافة الباب. 1080×1920. -->
+<html lang="ar">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="../assets/gsap.min.js"></script>
+    <script src="../kit/kit.js"></script>
+    <script src="../kit/scene.js"></script>
+    <script src="../kit/figure.js"></script>
+    <script src="../src/libya.js"></script>
+    <script src="../src/ghoula.js"></script>
+    <style>
+      @font-face { font-family: "Display"; src: url("../assets/fonts/display.ttf"); font-weight: 100 900; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #1a1410; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      #places { position: absolute; inset: 0; }
+      .panel { position: absolute; left: 50%; top: 318px; transform: translateX(-50%) rotate(-2deg);
+        background: #2b1a0f; border-radius: 30px; padding: 0 64px 30px; white-space: nowrap; text-align: center;
+        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.6); border: 6px solid #e07b2a; }
+      .title { font-family: "Display", serif; font-weight: 700; color: #fff6e6; direction: rtl; }
+      .t1 { font-size: 200px; line-height: 1.22; color: #ffb25c; }
+      .t2 { font-size: 104px; line-height: 1.1; margin-top: -14px; }
+      .tag { position: absolute; left: 50%; top: 726px; transform: translateX(-50%) rotate(2deg); white-space: nowrap;
+        background: #e07b2a; color: #2b1a0f; border-radius: 18px; padding: 0 40px 12px;
+        font-family: "Display", serif; font-weight: 700; font-size: 80px; line-height: 1.35; direction: rtl;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45); }
+      .brand { position: absolute; left: 50%; bottom: 62px; transform: translateX(-50%); white-space: nowrap;
+        font-family: "Display", serif; font-weight: 700; font-size: 46px; color: #fff6e6; direction: rtl;
+        background: rgba(43, 26, 15, 0.86); border-radius: 14px; padding: 0 30px 8px; }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div id="places"></div>
+      <div class="panel"><div class="title t1">الغولة</div><div class="title t2">والعجوز الذكية</div></div>
+      <div class="tag">شن اللي خوّفها؟</div>
+      <div class="brand">دفتر فضول</div>
+    </div>
+    <script>
+      (function () {
+        var K = Khaam, E = K.el, H = K.LIBH, C = K.LIB, GH = K.GHOULA;
+        var tl = gsap.timeline({ paused: true });
+        var P = K.places(tl, document.getElementById("places"), { duration: 4, wind: 0.2 });
+        var lampP = K.palette("night", { ambient: "#4a3226", ambientK: 0.2, light: "#ffd9a0", rim: "#ffcf86", rimLevel: 0.9, warm: "#ffb35a", warmGlow: "#ff9a40" });
+        var FLOOR = window.COVER_FLOOR || 1590, SX = window.COVER_SX || 690, SS = window.COVER_SS || 3.2, LX = 470;
+
+        // the lamp-lit plaster wall and the floor (as in the video's lamp room)
+        var S = P.place("shadow", { palette: lampP, horizon: FLOOR, light: { x: LX, y: FLOOR - 120 }, seed: 18 });
+        var g = S.L("near");
+        H.R(g, -400, -400, 1900, FLOOR + 420, H.grad(S, [[0, "#3e2a1e"], [0.5, "#6e4c34"], [1, "#9a7050"]], 0, -400, 0, FLOOR));
+        var r = S.rng(4);
+        for (var i = 0; i < 26; i++) H.El(g, -300 + r() * 1700, -200 + r() * (FLOOR + 100), 30 + r() * 80, 10 + r() * 24, "#3a2618", { opacity: 0.12 + r() * 0.08 });
+        H.R(g, -400, FLOOR - 10, 1900, 14, "#3a2618", { opacity: 0.6 });
+        var fg = S.L("ground");
+        H.R(fg, -400, FLOOR, 1900, 2400 - FLOOR, H.grad(S, [[0, "#4a3220"], [0.4, "#5e4129"], [1, "#3a2818"]], 0, FLOOR, 0, 1920));
+        for (var y = FLOOR + 40; y < 2000; y += 70) H.R(fg, -400, y, 1900, 3, "#2e1e12", { opacity: 0.35 });
+        var wash = H.El(g, LX, FLOOR - 140, 820, 680, "#ffc070", { opacity: 0.32, filter: S.blur(60) });
+        wash.style.mixBlendMode = "screen";
+
+        // the cat's huge shadow on the wall, ears long, eyes shining
+        var wrap = H.G(S.L("near")), grow = H.G(wrap, { transform: "translate(" + SX + " " + FLOOR + ") scale(" + SS + ") translate(" + (-SX) + " " + (-FLOOR) + ")" });
+        var pos = H.G(grow, { transform: "translate(" + SX + " " + FLOOR + ")" });
+        var sil = H.G(pos, { filter: S.blur(1.6) }), col = "#2a1a2a";
+        sil.style.mixBlendMode = "multiply"; sil.style.opacity = 0.84;
+        H.Pa(sil, "M40 -10C110 -10 120 -80 90 -110", "none", { stroke: col, "stroke-width": 18, "stroke-linecap": "round" });
+        H.Pa(sil, "M-60 0C-70 -80 -40 -130 0 -130C40 -130 70 -80 60 0Z", col);
+        H.El(sil, -26, -4, 18, 10, col); H.El(sil, 26, -4, 18, 10, col);
+        H.El(sil, 0, -160, 62, 54, col);
+        var EAR = window.COVER_EAR || 1.4;
+        H.Pa(H.G(sil, { transform: "translate(-36 -184) scale(1 " + EAR + ") translate(36 184)" }), "M-58 -166L-50 -232L-12 -200Z", col);
+        H.Pa(H.G(sil, { transform: "translate(36 -184) scale(1 " + EAR + ") translate(-36 184)" }), "M58 -166L50 -232L12 -200Z", col);
+        H.Pa(sil, "M-30 -140L-74 -146M-30 -134L-72 -128M30 -140L74 -146M30 -134L72 -128", "none", { stroke: col, "stroke-width": 3 });
+        var eyes = H.G(pos);
+        [-22, 22].forEach(function (ex) {
+          H.Ci(eyes, ex, -160, 26, "#ffd23a", { opacity: 0.6, filter: S.blur(7) });
+          H.El(eyes, ex, -160, 12, 8, "#ffe46b", { transform: "rotate(" + (ex < 0 ? 12 : -12) + " " + ex + " -160)" });
+          H.El(eyes, ex, -160, 2.4, 7, "#2a1a0a");
+        });
+
+        // the lantern on its stool, and Fudool sitting in front of it
+        var st = H.G(S.L("ground")), base = FLOOR + 60, top = FLOOR - 60;
+        H.El(st, LX, base + 4, 80, 12, "#000", { opacity: 0.3, filter: S.blur(5) });
+        H.R(st, LX - 62, top, 124, base - top, "#5e3b22", { rx: 4 });
+        H.R(st, LX - 62, top, 124, 12, "#8a5a36", { rx: 3 });
+        H.R(st, LX - 50, top + 26, 100, 4, "#4a2e1a", { opacity: 0.8 });
+        S.lamp({ x: LX, y: top - 36, size: 1.2, reach: 560, layer: "actors" });
+        var fud = S.catSit({ x: SX, y: FLOOR + 76, s: window.COVER_CAT || 0.78 });
+
+        // the door's edge and the ghoula behind it at the left: hair and claws, no face
+        var f = S.L("front"), door = H.G(f);
+        var PX = window.COVER_PX || -20;
+        door.setAttribute("transform", "translate(" + PX + " 0)");
+        H.R(door, -300, -400, 400, 2800, "#1a2a48");
+        H.R(door, -300, -400, 400, 2800, H.grad(S, [[0, "#000", 0.3], [1, "#000", 0]], -300, 0, 100, 0));
+        for (var yy = 200; yy < 2000; yy += 240) H.R(door, -200, yy, 240, 150, "#142240", { rx: 6 });
+        H.R(door, 96, -400, 22, 2800, "#2a3352");
+        H.R(door, 116, -400, 6, 2800, "#ffb35a", { opacity: 0.45 });
+        var peek = H.G(f, { transform: "translate(" + PX + " " + (window.COVER_PY || 0) + ")" });
+        var hd = "M-260 2100L-260 1060C-170 900 10 850 130 900C210 940 252 1030 250 1100Q284 1102 298 1126Q272 1134 262 1156Q296 1164 308 1192Q280 1200 266 1222Q298 1236 304 1264Q276 1270 258 1292Q286 1312 292 1342Q268 1346 250 1372C254 1460 282 1540 300 1600C330 1740 300 1880 330 2100Z";
+        H.Pa(peek, hd, GH.hair, { stroke: "#ff9a40", "stroke-width": 6, "stroke-opacity": 0.5 });
+        [[60, 900, 240, 1220], [120, 920, 268, 1300], [0, 900, 200, 1180]].forEach(function (q) {
+          H.Pa(peek, "M" + q[0] + " " + q[1] + "Q" + (q[2] + 20) + " " + (q[1] + 60) + " " + q[2] + " " + q[3], "none", { stroke: GH.hairL, "stroke-width": 6, "stroke-linecap": "round", opacity: 0.8 });
+        });
+        [1090, 1130, 1170, 1210].forEach(function (y0) {
+          H.Pa(peek, "M40 " + y0 + "C90 " + (y0 - 12) + " 130 " + (y0 + 4) + " 136 " + (y0 + 26), "none", { stroke: GH.skin, "stroke-width": 16, "stroke-linecap": "round" });
+          H.Pa(peek, "M136 " + (y0 + 26) + "q4 18 -8 30", "none", { stroke: GH.claw, "stroke-width": 7, "stroke-linecap": "round" });
+        });
+
+        S.push({ from: 1.04, to: 1.04, at: 0, dur: 4, origin: [640, 1200] });
+        S.film({ grain: 0.05, vignette: 0.42 });
+        P.show("shadow", 0, null);
+        window.__cover = function (t) { tl.seek(t, false); };
+        window.__cover(window.COVER_T || 1.5);
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,36 @@
+{
+  "provider": "ElevenLabs",
+  "endpoint": "text-to-speech with-timestamps",
+  "model_id": "eleven_v4",
+  "purpose": "production",
+  "voice_id": "AKLtAW8QXFHS88KfCdv6",
+  "voice": {
+    "voice_id": "AKLtAW8QXFHS88KfCdv6",
+    "name": "الكاتب - دفتر فضول",
+    "category": "generated",
+    "own_voice": true
+  },
+  "voice_settings_sent": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+  },
+  "seed": 11,
+  "language_code": "ar",
+  "apply_text_normalization": "server default",
+  "previous_request_ids": null,
+  "text": "تعرفوا عزوزة القايلة؟ وانا صغير، أمي ديما تقولي: ارقد في القايلة، لا تجيك عزوزة القايلة.\nيقولوا عجوز تطلع في نص النهار والشمس حامية، وتدوّر على الصغار اللي ما رقدوش.\nعندها عصا طويلة، وصوت خطوتها تسمعه من بعيد: طق، طق.\nونهار من النهارات، الحوش كله راقد، إلا أنا.\nوفجأة، سمعت طق، طق، قدام الباب.\nقلبي طاح. قرّبت شوية شوية، وحلّيت الباب بشويش…\nلقيت حَنّي! جاية من السوق، في يد العصا، وفي يد دلاعة.\nقالتلي: شن مقعّدك لين توّا؟ ارقد!\nومن نهارها، عرفت شكون عزوزة القايلة.\nوانتوا، شن كانوا يخوّفوكم بيه وانتوا صغار؟ اكتبوه في التعليقات.",
+  "text_sha256": "10f4066dfcae7b09fe79c0cb7f51162bf0155cf439e3ae84dd23b9f204c09132",
+  "characters": 529,
+  "plan_warnings": [],
+  "request_id": "LLFEULtOmm9XkVCtWiCU",
+  "reported_character_cost": "212",
+  "output_format": "mp3_44100_128",
+  "audio_file": "take1.mp3",
+  "audio_bytes": 792075,
+  "audio_sha256": "971bd5fa4b9f29b5d80455a38a10fedc0713ca9c93f4ea1075788165143f8244",
+  "words_file": "take1.words.json",
+  "alignment_available": true,
+  "created_utc": "2026-12-19T16:31:54.654252+00:00",
+  "review_status": "unreviewed take: listen in full (no spoken tags, pronunciation, seams, clipping) before approval",
+  "rights": "Check current ElevenLabs plan terms for commercial use; an AI voice is posted with the platform's AI label; clones need the speaker's consent."
+}

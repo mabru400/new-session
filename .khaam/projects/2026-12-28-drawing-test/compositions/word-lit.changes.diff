@@ -1,0 +1,28 @@
+--- template
++++ video
+@@ -50 +50 @@
+-        size: 80,            // Arabic size in px (60-90; two lines must fit 980 px). A sentence can set its own size.
++        size: 84,            // Arabic size in px (60-90; two lines must fit 980 px). A sentence can set its own size.
+@@ -62 +62 @@
+-        plate: 0,            // a soft dark ground under the words over a moving or bright scene (P12): 0 = none,
++        plate: 0.5,            // a soft dark ground under the words over a moving or bright scene (P12): 0 = none,
+@@ -65 +65 @@
+-        keyGlow: "0 0 26px rgba(242,196,109,0.55), 0 4px 24px rgba(0,0,0,0.55)",
++        keyGlow: "0 0 26px rgba(255,178,92,0.5), 0 4px 24px rgba(0,0,0,0.6)",
+@@ -74,15 +74 @@
+-        // text: the words as spoken, " / " = line break. keys: 1-3 words to light in the accent colour.
+-        //   ١٤٤٠{ألف_وأربعمية_وأربعين} = digits on screen for a number spoken as words (keys: ["١٤٤٠"]).
+-        //   A line that starts with "~" is small (CONFIG.smallSize).
+-        // second: optional second language (same " / " breaks), shown whole and still.
+-        // size: optional, this sentence's size in px (the hook, a one-word answer).
+-        // lit: true = the words start lit, not dim; key words still turn the accent colour when spoken. Use it on the
+-        //   sentence on screen at frame 0 (the thumbnail).
+-        // label: true = LABEL shows on this sentence (and on the others only if they say so too).
+-        // from: optional, a spoken word (or seconds) where this sentence starts, when the words before it are not
+-        //   shown in this block (e.g. a quoted text read aloud on the still card). Without it the next sentence must
+-        //   start within 8 spoken words.
+-        // until: optional, a spoken word (or seconds) where this sentence leaves. Give it to the sentence before a
+-        //   verified card (until: the quote's first word): otherwise it stays on screen until the next sentence comes,
+-        //   over the card for the whole quote. Added in 1.7.0 after the wisdom dry run of 11-12.
+-        { text: "اكتب فكرتك بسطر / وكلود يسوي الباقي", keys: ["فكرتك", "الباقي"] },
++        { text: "والزناقي مسقوفة، / ضلمة وباردة", keys: ["وباردة"], lit: true, size: 96 }

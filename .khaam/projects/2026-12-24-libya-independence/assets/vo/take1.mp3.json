@@ -1,0 +1,36 @@
+{
+  "provider": "ElevenLabs",
+  "endpoint": "text-to-speech with-timestamps",
+  "model_id": "eleven_v4",
+  "purpose": "production",
+  "voice_id": "AKLtAW8QXFHS88KfCdv6",
+  "voice": {
+    "voice_id": "AKLtAW8QXFHS88KfCdv6",
+    "name": "الكاتب - دفتر فضول",
+    "category": "generated",
+    "own_voice": true
+  },
+  "voice_settings_sent": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+  },
+  "seed": 11,
+  "language_code": "ar",
+  "apply_text_normalization": "server default",
+  "previous_request_ids": null,
+  "text": "أول دولة في العالم خذت استقلالها بقرار من الأمم المتحدة… هي ليبيا!\nسنة ألف وتسعمية وحداش، دخلوا الطليان، وقعدوا أكثر من ثلاثين سنة.\nوالليبيين قاوموا، وعمر المختار قعد يقاوم في الجبل الأخضر.\nبعد الحرب العالمية الثانية، طلعوا الطليان، والبلاد ولّت مقسومة: الإنجليز في طرابلس وبرقة، والفرنسيين في فزان.\nوفي سنة ألف وتسعمية وتسعة وأربعين، الأمم المتحدة صوّتت: ليبيا لازم تستقل.\nويوم أربعة وعشرين ديسمبر، ألف وتسعمية وواحد وخمسين، الملك إدريس أعلن الاستقلال من بنغازي.\nوتوحّدت طرابلس وبرقة وفزان، تحت علم واحد: أحمر، وأسود، وأخضر، وفي نصه هلال ونجمة.\nواليوم، خمسة وسبعين سنة… كل عام وليبيا بخير!\nوانتوا، كيف تحتفلوا بعيد الاستقلال؟ اكتبوا في التعليقات.",
+  "text_sha256": "76b23d1e374225ed9c932d1d344dfad7b6857338890a4362791c2beaab6db6c2",
+  "characters": 647,
+  "plan_warnings": [],
+  "request_id": "XIYnCthAkKMmHa43o8yu",
+  "reported_character_cost": "259",
+  "output_format": "mp3_44100_128",
+  "audio_file": "take1.mp3",
+  "audio_bytes": 891967,
+  "audio_sha256": "7d18a7d04cfb2d879c536f8c75cac5bd200f9e8c9fb0cca04d7b81d1d17920be",
+  "words_file": "take1.words.json",
+  "alignment_available": true,
+  "created_utc": "2026-12-24T19:25:27.084922+00:00",
+  "review_status": "unreviewed take: listen in full (no spoken tags, pronunciation, seams, clipping) before approval",
+  "rights": "Check current ElevenLabs plan terms for commercial use; an AI voice is posted with the platform's AI label; clones need the speaker's consent."
+}

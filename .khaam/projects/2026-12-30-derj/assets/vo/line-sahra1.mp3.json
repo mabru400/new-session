@@ -1,0 +1,38 @@
+{
+  "provider": "ElevenLabs",
+  "endpoint": "text-to-speech with-timestamps",
+  "model_id": "eleven_v4",
+  "purpose": "production",
+  "voice_id": "TzmKct9wn8R4HWZmEvsU",
+  "voice": {
+    "voice_id": "TzmKct9wn8R4HWZmEvsU",
+    "name": "أحمد - ليبي (مكتبة)",
+    "category": "professional",
+    "own_voice": false
+  },
+  "voice_settings_sent": {
+    "stability": 0.5,
+    "similarity_boost": 0.85
+  },
+  "seed": 11,
+  "language_code": "ar",
+  "apply_text_normalization": "server default",
+  "previous_request_ids": [
+    "VmKvsVH6GqWejS6lSy53"
+  ],
+  "text": "[snappy] وعندهم مهرجان دَرَج السياحي: سهرة كبيرة، والناس يصفّڨوا على العود والدربوكة.",
+  "text_sha256": "fc91651e5b048d6f6358f62b2b6445abe16598df9e653a389a5f44296e26fce3",
+  "characters": 85,
+  "plan_warnings": [],
+  "request_id": "5iQfF7zBzBQxINySQonl",
+  "reported_character_cost": "34",
+  "output_format": "mp3_44100_128",
+  "audio_file": "line-sahra1.mp3",
+  "audio_bytes": 88232,
+  "audio_sha256": "a4517f186566068b3ccebec3a5f6b95741ab29b35f5806e97d0f59f2e63baaac",
+  "words_file": "line-sahra1.words.json",
+  "alignment_available": true,
+  "created_utc": "2026-12-30T14:03:07.689560+00:00",
+  "review_status": "unreviewed take: listen in full (no spoken tags, pronunciation, seams, clipping) before approval",
+  "rights": "Check current ElevenLabs plan terms for commercial use; an AI voice is posted with the platform's AI label; clones need the speaker's consent."
+}

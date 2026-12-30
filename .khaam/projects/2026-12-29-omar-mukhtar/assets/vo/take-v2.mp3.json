@@ -1,0 +1,36 @@
+{
+  "provider": "ElevenLabs",
+  "endpoint": "text-to-speech with-timestamps",
+  "model_id": "eleven_v4",
+  "purpose": "production",
+  "voice_id": "TzmKct9wn8R4HWZmEvsU",
+  "voice": {
+    "voice_id": "TzmKct9wn8R4HWZmEvsU",
+    "name": "أحمد - ليبي (مكتبة)",
+    "category": "professional",
+    "own_voice": false
+  },
+  "voice_settings_sent": {
+    "stability": 0.5,
+    "similarity_boost": 0.85
+  },
+  "seed": 11,
+  "language_code": "ar",
+  "apply_text_normalization": "server default",
+  "previous_request_ids": null,
+  "text": "[snappy] تعرفوا الشيخ اللي صورته على العشرة دينار؟ هادا عمر المختار، أسد الصحرا. انولد سنة ألف وتمنمية وتمنية وخمسين، في زاوية جنزور ڨريب من طبرڨ، وڨرا في الجغبوب، وصار معلّم قرآن. لما دخلوا الطليان ليبيا سنة ألف وتسعمية وحداش، كان عمره تلاتة وخمسين سنة، وشال السلاح. عشرين سنة وهو يحارب في الجبل الأخضر، بمجموعات صغار تضرب وتختفي في الصحرا. مرة لڨوا الطليان نضاراته وحصانه في المعركة، وڨال كبيرهم إنهم بكرة بيجيبوا راسه. وفي سنة ألف وتسعمية وواحد وتلاتين، انجرح في معركة، وشدّوه. سأله كبير الطليان: شن خلّاك تحارب؟ ڨال: من أجل ديني ووطني. ومن آخر كلامه: نحن لا نستسلم، ننتصر أو نموت. حكموا عليه بالإعدام، ونفّدوا فيه الحكم في سلوڨ يوم ستّاش سبتمبر، وعمره تلاتة وسبعين سنة. بس اسمه توا على شوارع في هلبا مدن عربية. وانتوا، شفتوا فيلمه وانتوا صغار؟ اكتبوا في التعليقات.",
+  "text_sha256": "3049ed2b968de992decae520e0f38fb136a08f5e3e392b30f57131050e722cc7",
+  "characters": 768,
+  "plan_warnings": [],
+  "request_id": "PBjFEq4DjvO5IklN7ZIC",
+  "reported_character_cost": "307",
+  "output_format": "mp3_44100_128",
+  "audio_file": "take-v2.mp3",
+  "audio_bytes": 948392,
+  "audio_sha256": "4e093a467f0af7e76edc221fd227a634b7f08e854af62f097291022ef5d79732",
+  "words_file": "take-v2.words.json",
+  "alignment_available": true,
+  "created_utc": "2026-12-29T15:00:08.855446+00:00",
+  "review_status": "unreviewed take: listen in full (no spoken tags, pronunciation, seams, clipping) before approval",
+  "rights": "Check current ElevenLabs plan terms for commercial use; an AI voice is posted with the platform's AI label; clones need the speaker's consent."
+}

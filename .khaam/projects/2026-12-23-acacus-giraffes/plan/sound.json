@@ -1,0 +1,108 @@
+{
+ "duration": 51.3,
+ "user_asked": [
+  "music"
+ ],
+ "voice": {
+  "file": "assets/vo/vo.wav",
+  "at": 0.0
+ },
+ "bed": [
+  {
+   "file": "assets/sfx/desert-wind.mp3",
+   "from": 5.8,
+   "to": 8.0,
+   "offset": 3,
+   "why": "the Acacus towers at golden light"
+  },
+  {
+   "file": "assets/sfx/desert-wind.mp3",
+   "from": 16.7,
+   "to": 22.4,
+   "offset": 12,
+   "why": "the lone giraffe in the dunes"
+  },
+  {
+   "lib": "amb-dawn-birds",
+   "from": 22.0,
+   "to": 25.4,
+   "offset": 4,
+   "why": "the green Sahara: birds over the lake",
+   "gain_db": -2.5
+  },
+  {
+   "file": "assets/sfx/desert-wind.mp3",
+   "from": 36.2,
+   "to": 42.0,
+   "offset": 20,
+   "why": "it dries, the sand covers it, then the arch at sunset"
+  }
+ ],
+ "music": {
+  "file": "assets/music/kalimba-ambient.mp3",
+  "from": 0.0,
+  "to": 53.0,
+  "gain_db": 0,
+  "fade_in": 0.2,
+  "fade_out": 1.6,
+  "mood": [
+   "wonder",
+   "ancient",
+   "discovery"
+  ],
+  "why": "رسومات عمرها آلاف السنين وصحرا كانت خضرا: جو دهشة واكتشاف وزمن قديم. كاليمبا هادية رنّانة (آلة أفريقية) تناسب الزرافات والسافانا، مو دودوك طرابلس ولا كمان جحا",
+  "title": "Kalimba Ambient Expansion – Evolving Resonant Soundscape",
+  "author": "bassimat",
+  "licence": "CC0 1.0",
+  "dips": [
+   {
+    "from": 24.0,
+    "to": 25.4,
+    "db": 6
+   }
+  ]
+ },
+ "effects": [
+  {
+   "t": 24.05,
+   "file": "assets/sfx/stream-creek.mp3",
+   "cut": [
+    2.0,
+    4.6
+   ],
+   "align": "start",
+   "gain_db": -5,
+   "pan": 0.35,
+   "why": "«ووديان تجري»: the river runs down from the lake"
+  },
+  {
+   "t": 34.02,
+   "lib": "pen-underline",
+   "align": "start",
+   "gain_db": -1,
+   "why": "«دفتر»: the notebook's lines draw across the rock"
+  },
+  {
+   "t": 42.7,
+   "file": "assets/sfx/stone-scratch.mp3",
+   "cut": [
+    0.4,
+    1.4
+   ],
+   "align": "start",
+   "gain_db": 0,
+   "why": "«تخرّبت»: scratches cut across the painted giraffe (stone on sandstone)"
+  },
+  {
+   "t": 44.94,
+   "lib": "stamp-press",
+   "align": "attack",
+   "cut": [
+    0,
+    0.28
+   ],
+   "gain_db": 0,
+   "why": "the stamp «في خطر» lands"
+  }
+ ]
+}

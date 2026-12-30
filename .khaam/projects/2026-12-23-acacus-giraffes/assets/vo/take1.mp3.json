@@ -1,0 +1,36 @@
+{
+  "provider": "ElevenLabs",
+  "endpoint": "text-to-speech with-timestamps",
+  "model_id": "eleven_v4",
+  "purpose": "production",
+  "voice_id": "AKLtAW8QXFHS88KfCdv6",
+  "voice": {
+    "voice_id": "AKLtAW8QXFHS88KfCdv6",
+    "name": "الكاتب - دفتر فضول",
+    "category": "generated",
+    "own_voice": true
+  },
+  "voice_settings_sent": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+  },
+  "seed": 11,
+  "language_code": "ar",
+  "apply_text_normalization": "server default",
+  "previous_request_ids": null,
+  "text": "زرافات… في قلب صحرا ليبيا، ومرسومة على الصخر!\nفي جبال أكاكوس، قريب غات، فيه آلاف الرسومات على الصخور وفي الكهوف.\nأقدمها عمره أكثر من عشرة آلاف سنة.\nرسموا فيها زرافات، وفيلة، ونعام، وناس يصطادوا ويرقصوا.\nطيب، كيف زرافة تعيش في الصحرا؟\nلأن الصحرا وقتها ما كانتش صحرا: كانت خضرا، فيها عشب، وبحيرات، ووديان تجري.\nومع الوقت، الرسومات تتبدل: بعد الزرافات جو البقر والرعاة، وبعدهم الخيل، وآخر شي… الجمل.\nيعني الصخر كان دفتر، كاتبين فيه كيف الميّه نشفت، والخضرة راحت، والرملة غطّت كل شي.\nواليوم أكاكوس من التراث العالمي، بس فيه رسومات تخرّبت، وحطّوها في قايمة الخطر.\nوانتوا، تتخيلوا صحرا ليبيا خضرا؟ اكتبوا في التعليقات.",
+  "text_sha256": "1f3a367fad568233301973220da4d0dbf51b733cc8cd79fad5c0aed42bb7a560",
+  "characters": 612,
+  "plan_warnings": [],
+  "request_id": "jhVfR6bL3R0WPWL8eXs5",
+  "reported_character_cost": "245",
+  "output_format": "mp3_44100_128",
+  "audio_file": "take1.mp3",
+  "audio_bytes": 879011,
+  "audio_sha256": "f89915a4fab965f05fffec674821eb9ee3e5743bc053501d9668566f6a352342",
+  "words_file": "take1.words.json",
+  "alignment_available": true,
+  "created_utc": "2026-12-23T16:25:18.593824+00:00",
+  "review_status": "unreviewed take: listen in full (no spoken tags, pronunciation, seams, clipping) before approval",
+  "rights": "Check current ElevenLabs plan terms for commercial use; an AI voice is posted with the platform's AI label; clones need the speaker's consent."
+}

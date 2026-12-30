@@ -1,0 +1,46 @@
+{
+ "duration": 20.1,
+ "user_asked": [
+  "music"
+ ],
+ "voice": {
+  "file": "assets/vo/vo.wav",
+  "at": 0.0,
+  "why": "صوت أحمد الليبي (v4، take4 NSURIL5q6PVP33hVZlDO، ٩٨ رصيد: Similarity 0.85 أقرب لأحمد، فقرة وحدة و[snappy]، «غَدَامِس» بالتشكيل)، منضّف من الطنين، مقصوص السكوت، والغين مقصّرة ٠.٠٣ ث"
+ },
+ "bed": [
+  {
+   "lib": "amb-dawn-birds",
+   "from": 0.0,
+   "to": 4.7,
+   "offset": 2.0,
+   "why": "the rooftops of Ghadames in the morning: birds fly over the roofs in the first shot"
+  }
+ ],
+ "music": {
+  "file": "assets/music/long-journey-sahara.mp3",
+  "from": 0.0,
+  "to": 20.1,
+  "gain_db": 0,
+  "fade_in": 0.2,
+  "fade_out": 1.4,
+  "mood": [
+   "calm",
+   "warm",
+   "desert"
+  ],
+  "why": "نفس موسيقى غدامس من أولها وبنفس المستوى، عشان صوت أحمد ينسمع زي ما بيكون في الفيديو",
+  "title": "Long journey Sahara - Ambient EQ Mastered",
+  "author": "szegvari",
+  "licence": "CC0 1.0",
+  "dips": [
+   {
+    "from": 25.1,
+    "to": 27.4,
+    "db": 5
+   }
+  ],
+  "at": 0.0
+ },
+ "effects": []
+}

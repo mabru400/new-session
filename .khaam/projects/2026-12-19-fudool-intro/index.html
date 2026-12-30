@@ -1,0 +1,218 @@
+<!doctype html>
+<!-- افتتاحية «دفتر فضول»: دفتر مسكّر، ذيل فضول يطلع منه، ينفتح، الاسم ينكتب بخط اليد، السطر تحته، فضول يطل. 9:16، 9.5 ث -->
+<html lang="ar" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <script src="timing.js"></script>
+    <script src="kit/write-on.js"></script>
+    <script src="assets/write/title.js"></script>
+    <style>
+      @font-face { font-family: "Display"; src: url("assets/fonts/display.ttf"); font-weight: 700; }
+      @font-face { font-family: "Second"; src: url("assets/fonts/text.ttf"); font-weight: 200 900; }
+      :root {
+        --desk: #3a271a;
+        --paper: #efe2c4;
+        --ink: #5a3a1e;
+        --leather: #6e3f22;
+        --ginger: #e07b2a;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--desk); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden;
+        background: radial-gradient(120% 80% at 50% 45%, #5a3c26 0%, #3a271a 55%, #1f140c 100%); }
+      .full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      #cam { transform-origin: 540px 980px; }
+      /* desk grain */
+      #grain { opacity: .35; }
+      /* the notebook: x 160–920, y 440–1480 */
+      #shadow { position: absolute; left: 150px; top: 460px; width: 790px; height: 1050px; border-radius: 26px;
+        background: rgba(0,0,0,.45); filter: blur(22px); }
+      #pagesEdge { position: absolute; left: 150px; top: 452px; width: 770px; height: 1040px; border-radius: 14px;
+        background: repeating-linear-gradient(180deg, #e8d8b4 0 3px, #cbb68e 3px 5px); }
+      #page { position: absolute; left: 160px; top: 440px; width: 760px; height: 1040px; border-radius: 10px;
+        background: var(--paper); overflow: hidden; box-shadow: inset -18px 0 30px rgba(90,58,30,.18); }
+      #page .lines { position: absolute; inset: 0;
+        background: repeating-linear-gradient(180deg, transparent 0 77px, rgba(120,95,60,.28) 77px 79px);
+        background-position: 0 40px; }
+      #page .margin { position: absolute; top: 0; bottom: 0; right: 92px; width: 3px; background: rgba(170,60,45,.45); }
+      #page .spot { position: absolute; border-radius: 50%; background: rgba(150,110,60,.10); }
+      #cat { position: absolute; left: 600px; top: 250px; width: 280px; height: 260px; }
+      #paws { position: absolute; left: 0; top: 0; }
+      #write { color: var(--ink); }
+      #tag { position: absolute; left: 160px; width: 760px; top: 1120px; text-align: center;
+        font-family: "Second"; font-weight: 600; font-size: 60px; color: var(--ink); }
+      #tag .w { display: inline-block; margin: 0 7px; opacity: 0; }
+      #writer { position: absolute; left: 0; top: 0; }
+      /* cover, hinged on its right edge (an Arabic notebook) */
+      #coverWrap { position: absolute; left: 160px; top: 440px; width: 760px; height: 1040px; perspective: 2600px;
+        perspective-origin: 100% 50%; }
+      #cover { position: absolute; inset: 0; border-radius: 12px; transform-origin: 100% 50%;
+        backface-visibility: hidden; background:
+          radial-gradient(90% 70% at 40% 35%, #84502d 0%, #6e3f22 60%, #4f2c16 100%);
+        box-shadow: inset 0 0 0 4px rgba(0,0,0,.18), inset 0 0 60px rgba(0,0,0,.35); }
+      #cover .stitch { position: absolute; inset: 26px; border: 3px dashed rgba(235,200,150,.45); border-radius: 8px; }
+      #cover .spine { position: absolute; top: 0; bottom: 0; right: 0; width: 56px; background: rgba(0,0,0,.22); }
+      #cover .label { position: absolute; left: 120px; right: 160px; top: 330px; height: 260px; border-radius: 10px;
+        background: #ead9b6; box-shadow: 0 6px 14px rgba(0,0,0,.35), inset 0 0 0 3px #b99a6a;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; }
+      #cover .label .t { font-family: "Display"; font-weight: 700; font-size: 118px; color: var(--ink); line-height: 1.1; margin-top: -14px; }
+      #cover .label .s { font-family: "Second"; font-weight: 600; font-size: 38px; color: #8a5a32; line-height: 1; margin-top: -2px; }
+      #cover .band { position: absolute; top: 0; bottom: 0; left: 120px; width: 26px; background: #2b1a0f; opacity: .9; }
+      #tail { position: absolute; left: 0; top: 0; }
+      #coverShade { position: absolute; left: 160px; top: 440px; width: 760px; height: 1040px; border-radius: 10px;
+        background: linear-gradient(270deg, rgba(0,0,0,.45), rgba(0,0,0,0) 70%); opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="9.5" data-fps="30"
+         data-width="1080" data-height="1920">
+      <svg id="grain" class="full" viewBox="0 0 1080 1920">
+        <filter id="wood"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.09" numOctaves="3" seed="7"/>
+          <feColorMatrix values="0 0 0 0 0.12  0 0 0 0 0.07  0 0 0 0 0.03  0 0 0 0.9 0"/></filter>
+        <rect width="1080" height="1920" filter="url(#wood)"/>
+      </svg>
+
+      <div id="cam" class="full">
+        <div id="shadow"></div>
+        <div id="pagesEdge"></div>
+
+        <!-- the tail, between the pages on the opening (left) side -->
+        <svg id="tail" class="full" viewBox="0 0 1080 1920">
+          <g id="tailG">
+            <path d="M178 1265 C 120 1262, 80 1240, 62 1195 C 48 1160, 64 1128, 92 1132" fill="none"
+                  stroke="#e07b2a" stroke-width="34" stroke-linecap="round"/>
+            <path d="M150 1262 L 146 1248 M118 1256 L 112 1240 M88 1236 L 74 1226 M68 1200 L 52 1196 M70 1160 L 54 1160"
+                  stroke="#b5581a" stroke-width="9" stroke-linecap="round" fill="none"/>
+          </g>
+        </svg>
+
+        <!-- the cat, behind the page's top edge -->
+        <svg id="cat" viewBox="0 0 280 260">
+          <g id="catG">
+            <path d="M40 120 L 52 22 L 112 78 Z" fill="#e07b2a"/>
+            <path d="M62 98 L 66 52 L 98 82 Z" fill="#f2a7a0"/>
+            <g id="earR"><path d="M240 120 L 228 22 L 168 78 Z" fill="#e07b2a"/>
+            <path d="M218 98 L 214 52 L 182 82 Z" fill="#f2a7a0"/></g>
+            <ellipse cx="140" cy="160" rx="118" ry="100" fill="#e07b2a"/>
+            <ellipse cx="140" cy="205" rx="70" ry="48" fill="#f6d1a8"/>
+            <path d="M118 76 L 122 104 M140 70 L 140 102 M162 76 L 158 104" stroke="#b5581a" stroke-width="9" stroke-linecap="round"/>
+            <path d="M28 150 L 52 156 M26 178 L 50 176 M252 150 L 228 156 M254 178 L 230 176" stroke="#b5581a" stroke-width="8" stroke-linecap="round"/>
+            <g id="eyes">
+              <ellipse cx="96" cy="152" rx="17" ry="22" fill="#2b1a0f"/>
+              <ellipse cx="184" cy="152" rx="17" ry="22" fill="#2b1a0f"/>
+              <circle cx="101" cy="144" r="6" fill="#fff6e6"/>
+              <circle cx="189" cy="144" r="6" fill="#fff6e6"/>
+            </g>
+            <path d="M130 186 L 150 186 L 140 198 Z" fill="#d9706a"/>
+            <path d="M140 198 C 136 210, 124 212, 118 206 M140 198 C 144 210, 156 212, 162 206" stroke="#7a3d1c" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <path d="M92 196 L 30 186 M92 206 L 32 214 M188 196 L 250 186 M188 206 L 248 214" stroke="#fff3df" stroke-width="3" stroke-linecap="round"/>
+          </g>
+        </svg>
+
+        <div id="page">
+          <div class="lines"></div>
+          <div class="margin"></div>
+          <div class="spot" style="left:80px;top:760px;width:120px;height:90px"></div>
+          <div class="spot" style="left:520px;top:180px;width:90px;height:70px"></div>
+        </div>
+
+        <!-- paws over the page's top edge -->
+        <svg id="paws" class="full" viewBox="0 0 1080 1920">
+          <g id="pawL"><ellipse cx="682" cy="446" rx="34" ry="22" fill="#e07b2a"/>
+            <path d="M670 452 L 670 462 M684 454 L 684 464 M698 452 L 698 462" stroke="#b5581a" stroke-width="4" stroke-linecap="round"/></g>
+          <g id="pawR"><ellipse cx="800" cy="446" rx="34" ry="22" fill="#e07b2a"/>
+            <path d="M788 452 L 788 462 M802 454 L 802 464 M816 452 L 816 462" stroke="#b5581a" stroke-width="4" stroke-linecap="round"/></g>
+        </svg>
+
+        <div id="write" class="full"></div>
+        <div id="penWrap" class="full" style="pointer-events:none">
+          <svg id="pen" width="10" height="10" style="position:absolute;left:0;top:0;overflow:visible">
+            <g transform="rotate(-42)">
+              <path d="M0 0 L 34 -12 L 34 12 Z" fill="#c9a25a"/>
+              <path d="M6 0 L 30 0" stroke="#5a3a1e" stroke-width="2"/>
+              <rect x="34" y="-14" width="40" height="28" rx="4" fill="#2b1a0f"/>
+              <rect x="74" y="-16" width="220" height="32" rx="14" fill="#7a2e1f"/>
+              <rect x="74" y="-16" width="220" height="10" rx="5" fill="#9b4330" opacity=".7"/>
+              <rect x="150" y="-18" width="14" height="36" fill="#c9a25a"/>
+            </g>
+          </svg>
+        </div>
+        <div id="tag" dir="rtl"><span class="w">قصص</span><span class="w">حقيقية</span><span class="w">وخيالية…</span><span class="w">بالليبي</span></div>
+
+        <!-- the writer, a small faceless sketch in the page's corner -->
+        <svg id="writer" class="full" viewBox="0 0 1080 1920" fill="none" stroke="#5a3a1e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+          <path class="d" d="M276 1330 A 26 26 0 1 0 224 1330 A 26 26 0 1 0 276 1330"/>
+          <path class="d" d="M240 1357 C 226 1386, 220 1416, 226 1446"/>
+          <path class="d" d="M248 1364 C 272 1378, 296 1392, 330 1398"/>
+          <path class="d" d="M326 1400 L 350 1370"/>
+          <path class="d" d="M286 1406 L 430 1406 M418 1406 L 418 1462"/>
+          <path class="d" d="M206 1446 L 262 1446 M212 1446 L 212 1462 M206 1446 L 200 1392"/>
+          <path class="d" d="M318 1402 L 392 1398"/>
+        </svg>
+
+        <div id="coverShade"></div>
+        <div id="coverWrap"><div id="cover">
+          <div class="stitch"></div><div class="spine"></div><div class="band"></div>
+          <div class="label"><div class="t" dir="rtl">دفتر فضول</div><div class="s" dir="rtl">قصص بالليبي</div></div>
+        </div></div>
+      </div>
+      <audio id="mix" class="clip" src="assets/mix.wav" data-start="0" data-duration="9.5" data-track-index="9" data-volume="1"></audio>
+    </div>
+    <script>
+      (function () {
+        var C = window.cue, E = function (n) { return window.KHAAM_CUE_ENDS[n]; };
+        // first states, set before the timeline is built
+        gsap.set("#cam", { scale: 1.0, y: 0 });
+        gsap.set("#tailG", { svgOrigin: "178 1265", rotation: -8, x: 0 });
+        gsap.set("#cat", { y: 250 });
+        gsap.set(["#pawL", "#pawR"], { y: 40, opacity: 0 });
+        gsap.set("#eyes", { svgOrigin: "140 152", scaleY: 1 });
+        gsap.set("#earR", { svgOrigin: "200 110", rotation: 0 });
+        var strokes = Array.prototype.slice.call(document.querySelectorAll("#writer .d"));
+        var lens = strokes.map(function (p) { var l = p.getTotalLength(); p.style.strokeDasharray = l + " " + (l + 40); p.style.strokeDashoffset = l + 20; return l + 20; });
+        var W = KhaamWrite.mount(document.getElementById("write"), "title");
+
+        var p0 = KhaamWrite.at(W, 0);
+        gsap.set("#pen", { x: p0.x, y: p0.y });
+        gsap.set("#penWrap", { autoAlpha: 0, x: 0, y: 0 });
+        var tl = gsap.timeline({ paused: true });
+        // camera: three moves in a row, never overlapping
+        tl.fromTo("#cam", { scale: 1.0, y: 0 }, { scale: 1.05, y: 0, duration: E("push1") - C("push1"), ease: "sine.inOut" }, C("push1"));
+        tl.fromTo("#cam", { scale: 1.05, y: 0 }, { scale: 1.12, y: 40, duration: E("push2") - C("push2"), ease: "power2.inOut" }, C("push2"));
+        tl.fromTo("#cam", { scale: 1.12, x: 0, y: 40 }, { keyframes: { scale: [1.12, 1.2, 1.15], x: [0, 30, -10], y: [40, 70, 50] }, duration: 9.5 - E("push2"), ease: "sine.inOut" }, E("push2"));
+        // the tail wags (one rotation tween, keyframed), then slides back into the book
+        tl.fromTo("#tailG", { rotation: -8 }, { keyframes: { rotation: [-8, 10, -6, 12, -8] }, duration: C("tailHide"), ease: "sine.inOut" }, 0);
+        tl.fromTo("#tailG", { x: 0 }, { x: 140, duration: E("tailHide") - C("tailHide"), ease: "power2.in" }, C("tailHide"));
+        // the cover swings open on its right edge
+        tl.fromTo("#cover", { rotationY: 0 }, { rotationY: -178, duration: E("open") - C("open"), ease: "power2.inOut" }, C("open"));
+        tl.fromTo("#coverShade", { opacity: 0 }, { keyframes: { opacity: [0, 0.6, 0] }, duration: E("open") - C("open"), ease: "none" }, C("open"));
+        tl.fromTo("#coverWrap", { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.01 }, E("open"));
+        // the name, written by hand
+        tl.fromTo("#penWrap", { autoAlpha: 0, x: 160, y: -200 }, { autoAlpha: 1, x: 0, y: 0, duration: 0.4, ease: "power3.out" }, C("write") - 0.42);
+        KhaamWrite.tween(tl, W, C("write"), E("write") - C("write"), { follow: document.getElementById("pen") });
+        tl.fromTo("#penWrap", { autoAlpha: 1, x: 0, y: 0 }, { autoAlpha: 0, x: 220, y: -260, duration: 0.45, ease: "power2.in", immediateRender: false }, E("write") + 0.05);
+        // the line under it, word by word (whole words)
+        document.querySelectorAll("#tag .w").forEach(function (w, i) {
+          tl.fromTo(w, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, C("tag") + i * 0.18);
+        });
+        // Fudool peeks over the page, paws on the edge
+        tl.fromTo("#cat", { y: 250 }, { y: 0, duration: E("cat") - C("cat"), ease: "back.out(1.6)" }, C("cat"));
+        tl.fromTo("#pawL", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25, ease: "power3.out" }, C("paws"));
+        tl.fromTo("#pawR", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25, ease: "power3.out" }, C("paws") + 0.08);
+        // the writer, sketched in the corner
+        var each = (E("writer") - C("writer")) / strokes.length;
+        strokes.forEach(function (p, i) {
+          tl.fromTo(p, { strokeDashoffset: lens[i] }, { strokeDashoffset: 0, duration: each, ease: "power1.inOut" }, C("writer") + i * each);
+        });
+        // a blink and an ear twitch
+        tl.fromTo("#eyes", { scaleY: 1 }, { keyframes: { scaleY: [1, 0.1, 1] }, duration: E("blink") - C("blink"), ease: "none" }, C("blink"));
+        tl.fromTo("#earR", { rotation: 0 }, { keyframes: { rotation: [0, 12, 0] }, duration: E("ear") - C("ear"), ease: "sine.inOut" }, C("ear"));
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["main"] = tl;
+      })();
+    </script>
+  </body>
+</html>

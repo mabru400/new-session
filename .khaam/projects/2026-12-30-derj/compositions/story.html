@@ -1,0 +1,805 @@
+<template>
+  <!--
+    درج: the drawn story in twelve places, timed from the words (cue()); reading pace until there is a voice.
+    A stairs: a mud stair climbs to a bright arch, Fudool sits on it · B town: the arch opens on the walled town and its palms · C map:
+    the notebook map of the west (Natural Earth), Ghadames, the Hamada, the road to Tripoli · D wall: the town from above, its ring wall and
+    three gates · E tower: «قصبة دياب» at dusk, a watchman on top · F hilal: the caravan of Bani Hilal arrives, a tower half built ·
+    G under: the earth cut open, the spring's channel runs under the ground · H basin: الجابية among the palms · I carved: a boy's lamp on
+    the carved rock · J crafts: leather, wool, palm on a woven mat · K night: the small town lights up · L end: the notebook and Fudool.
+    People are faceless; no speck over a head.
+  -->
+  <style>
+    #st-root { position: absolute; inset: 0; overflow: hidden; background: #1a1410; }
+    #places { position: absolute; inset: 0; }
+  </style>
+  <div id="st-root" data-composition-id="story" data-width="1080" data-height="1920">
+    <div id="places" data-layout-allow-overflow data-layout-allow-overlap></div>
+  </div>
+  <script>
+    (function () {
+      var PH = window.DERJ_PHOTOS, K = Khaam, E = K.el, H = K.LIBH, Q = K.GHD, X = K.DERJ, C = X.C, f1 = K.f1, cue = window.cue;
+      var D = window.KHAAM_DURATION || 45, tl = gsap.timeline({ paused: true });
+      var T = { B: cue("لكن") - 0.1, C: cue("شرق") - 0.1, D: cue("المدينة") - 0.1, E: cue("وحواليها") - 0.1, F: cue("بنوها") - 0.1, G: cue("لكن#2") - 0.1,
+                H: cue("وتتجمّع") - 0.1, I: cue("وفيها") - 0.1, J: cue("وناسها") - 0.1, K: cue("مدينة#2") - 0.1, L: cue("وانتوا") - 0.1 };
+      // مهرجان التمور (v2): drawn only when the narration speaks of it, so the v1 timing still gives v1
+      var FAIR = window.KHAAM_WORDS.some(function (w) { return w.text === "مهرجان"; });
+      if (FAIR) T.M = cue("أكتوبر") - 0.42;
+      T.Je = FAIR ? T.M : T.K;
+      // سهرة «مهرجان درج السياحي»: two night shots, only when the narration names it
+      var SAHRA = window.KHAAM_WORDS.some(function (w) { return w.text === "سهرة"; });
+      if (SAHRA) { T.N = cue("وعندهم") - 0.12; T.N2 = cue("والناس") + 0.025; }
+      T.Me = SAHRA ? T.N : T.K;   // the dates square ends here
+      var NAME = "مهرجان درج السياحي", BOX = [-1, 604, -88, 35, 603.7];
+      var P = K.places(tl, document.getElementById("places"), { duration: D, wind: 0.2 });
+      function tw(target, from, to, at) { to.immediateRender = false; tl.fromTo(target, from, to, at); }
+      var INK = "#5a3a1e", ORG = "#e07b2a", RED = "#b8322a";
+      function ink(g, d, w, op, col) { return H.Pa(g, d, "none", { stroke: col || INK, "stroke-width": w || 6, "stroke-linecap": "round", "stroke-linejoin": "round", opacity: op === undefined ? 0.9 : op }); }
+      function txt(g, s, x, y, size, fill, extra) {
+        var a = { x: x, y: y, "text-anchor": "middle", "font-family": "Display", "font-size": size, fill: fill, direction: "rtl" }, k;
+        for (k in extra || {}) a[k] = extra[k];
+        var t = E("text", a, g); t.textContent = s; return t;
+      }
+      // the ink of each label in the display font at 100 px: left, right, top, bottom, advance (measured once, tools: PIL + raqm)
+      var INKBOX = {"درج": [-0.5, 126.0, -56.5, 35.0, 127.5], "٥٥٠ كيلو": [-0.5, 240.5, -117.0, 0.0, 242.5], "باب سيدي بدر": [-0.5, 455.0, -69.0, 22.5, 455.5], "باب سيدي إبراهيم": [-0.5, 555.5, -115.5, 34.5, 556.5], "باب المكاسي": [-0.5, 313.5, -82.0, 22.5, 314.5], "قصبة دياب": [6.5, 305.0, -73.5, 26.0, 310.0], "عين ماي حلوة": [-0.5, 386.5, -87.0, 17.0, 389.0], "الجابية": [-1.0, 151.5, -87.5, 24.5, 157.0], "قبل الميلاد": [-1.0, 296.5, -98.0, 23.5, 296.0], "معرض درج الدولي للتمور": [-1, 739, -128, 35, 738.5], "جلد": [-0.5, 115.5, -66.0, 18.5, 117.5], "صوف": [1.5, 170.0, -75.0, 0.0, 175.5], "نخل": [-1.0, 102.5, -111.5, 0.0, 105.0], "٦٠٠٠ ساكن": [-1.0, 287.0, -112.0, 0.5, 289.0]};
+      function pop(S, el, at, ox, oy, dur) { S.svgMove(el, at, dur || 0.35, { s: 0.3, op: 0 }, { s: 1, op: 1 }, "back.out(2)", [ox, oy]); }
+      function fadeIn(el, at, dur, to) { el.style.opacity = 0; tw(el, { opacity: 0 }, { opacity: to === undefined ? 1 : to, duration: dur || 0.4, ease: "power1.out" }, at); }
+      function drawOn(S, g, d, at, dur, w, col) { return S.ink({ d: d, parent: g, at: at, dur: dur || 0.6, width: w || 6, color: col || INK }); }
+      function circleD(cx, cy, rx, ry) { return "M" + (cx + rx) + " " + cy + "C" + (cx + rx) + " " + (cy - ry * 1.1) + " " + (cx - rx * 1.05) + " " + (cy - ry * 1.05) + " " + (cx - rx) + " " + (cy - ry * 0.05) + "C" + (cx - rx * 0.95) + " " + (cy + ry * 1.1) + " " + (cx + rx * 1.1) + " " + (cy + ry) + " " + (cx + rx * 0.9) + " " + (cy - ry * 0.4); }
+      /** a paper label fixed to the frame */
+      function tag(S, s, x, y, at, o) {
+        o = o || {};
+        var size = o.size || 52, k = size / 100, b = INKBOX[s], g = H.G(S.L("weather")), w = (b[1] - b[0]) * k + 76, h = (b[3] - b[2]) * k + 46;
+        var rot = o.rot === undefined ? -1.5 : o.rot, inner = H.G(g, { transform: "rotate(" + rot + " " + x + " " + y + ")" });
+        H.R(inner, x - w / 2 + 6, y - h / 2 + 8, w, h, "#000", { opacity: 0.32, rx: 10, filter: S.blur(7) });
+        H.R(inner, x - w / 2, y - h / 2, w, h, o.fill || "#f3e6c8", { rx: 10 }); X.tex(S, inner, X.rect(x - w / 2, y - h / 2, w, h), "paper", { s: 0.6, k: 0.8 });
+        txt(inner, s, x - ((b[0] + b[1]) / 2 - b[4] / 2) * k, y - (b[2] + b[3]) / 2 * k, size, o.color || INK);
+        pop(S, g, at, x, y);
+        return g;
+      }
+      /** the channel's wooden table, now with a real grain */
+      function table(S, g) {
+        var d = X.rect(-500, -500, 2100, 2950);
+        H.Pa(g, d, H.grad(S, [[0, "#2f1d12"], [0.5, "#5a3a25"], [1, "#2c1b11"]], 0, 0, 0, 1920));
+        for (var i = 0; i < 9; i++) { var x = -420 + i * 232; H.R(g, x, -500, 5, 2950, "#1a0e07", { opacity: 0.75 }); H.R(g, x + 5, -500, 3, 2950, "#8a6040", { opacity: 0.35 }); }
+        X.tex(S, g, d, "wood", { s: 1.15, sy: 2.4, k: 0.95 });
+      }
+      function notebook(S, top, h, rot) {
+        table(S, S.L("mid"));
+        var page = E("g", { transform: "rotate(" + rot + " 540 " + (top + h / 2) + ")" }, S.L("near"));
+        H.R(page, 116, top + 30, 872, h, "#000", { opacity: 0.45, filter: S.blur(20) });
+        H.R(page, 92, top + 8, 896, h + 4, "#7a4a28", { rx: 18 });
+        for (var s = 0; s < 3; s++) H.R(page, 98 + s * 1.5, top + 4 - s * 2, 884 - s * 2, h, s % 2 ? "#d8c8a4" : "#e8dab8", { rx: 14 });
+        H.R(page, 100, top - 4, 880, h, "#f0e4c8", { rx: 14 }); X.tex(S, page, X.rect(100, top - 4, 880, h), "paper", { s: 1, k: 0.9 });
+        for (var y = top + 120; y < top + h - 20; y += 64) H.R(page, 130, y, 820, 2.5, "#aebfca", { opacity: 0.6 });
+        H.R(page, 872, top + 10, 3, h - 24, "#d49a8a", { opacity: 0.8 });
+        H.R(page, 930, top - 4, 50, h, H.grad(S, [[0, "#8a6a40", 0], [1, "#8a6a40", 0.35]], 930, 0, 980, 0));
+        return page;
+      }
+
+      // the owner's photos: loaded from frame 0 so none decodes late
+      (function () {
+        var strip = document.createElement("div"); strip.style.cssText = "position:absolute;left:0;top:0;width:2px;height:2px;overflow:hidden;opacity:0.01;pointer-events:none;z-index:1";
+        ["palms", "tower", "pool", "house", "above", "gate", "tray", "jar"].forEach(function (k) { var im = document.createElement("img"); im.src = PH[k].src; im.style.cssText = "width:2px;height:2px"; strip.appendChild(im); });
+        document.getElementById("st-root").appendChild(strip);
+      })();
+      /** the real place seen through a tear in the drawing: the whole photo, untouched, with a torn paper edge round it.
+          It lives in the scene's own world and moves with its camera; the drawing stays whole round it. */
+      function real(S, key, x, y, w, rot, at, o) {
+        o = o || {};
+        var p = PH[key], h = w * p.h / p.w, x0 = x - w / 2, y0 = y - h / 2, r = S.rng(o.seed || 71), g = H.G(S.L(o.layer || "actors")), n = H.G(g, { transform: "rotate(" + rot + " " + x + " " + y + ")" });
+        function torn(a, b) {   // a ragged outline, a..b px outside the photo
+          var pts = [], step = 17, i;
+          function out() { return a + (b - a) * r(); }
+          for (i = 0; i < w; i += step * (0.6 + r() * 0.8)) pts.push([x0 + i, y0 - out()]);
+          for (i = 0; i < h; i += step * (0.6 + r() * 0.8)) pts.push([x0 + w + out(), y0 + i]);
+          for (i = w; i > 0; i -= step * (0.6 + r() * 0.8)) pts.push([x0 + i, y0 + h + out()]);
+          for (i = h; i > 0; i -= step * (0.6 + r() * 0.8)) pts.push([x0 - out(), y0 + i]);
+          return X.poly(pts);
+        }
+        var d1 = torn(13, 27), d2 = torn(6, 13);
+        H.Pa(n, d1, "#1a0c06", { opacity: 0.55, filter: S.blur(14), transform: "translate(6 12)" });
+        H.Pa(n, d1, "#d9c6a0"); H.Pa(n, d2, "#fbf4e4"); X.tex(S, n, d1, "paper", { s: 0.6, k: 0.6 });
+        E("image", { href: p.src, x: f1(x0), y: f1(y0), width: f1(w), height: f1(h), preserveAspectRatio: "none" }, n);
+        if (o.big) {   // first at a medium size, clear to read; then it shrinks into its place in the drawing
+          var b = o.big, k = b.w / w, there = { x: b.x - x, y: b.y - y, s: k, op: 1 };
+          S.svgMove(g, at, 0.34, { x: b.x - x, y: b.y - y + 50, s: k * 0.86, op: 0 }, there, "power3.out", [x, y]);
+          S.svgMove(g, b.until, 0.46, there, { x: 0, y: 0, s: 1, op: 1 }, "power2.inOut", [x, y]);
+        } else S.svgMove(g, at, o.dur || 0.4, { s: 0.55, op: 0 }, { s: 1, op: 1 }, "power3.out", [x, y]);
+        return g;
+      }
+
+      // palettes
+      var mornP = K.palette("dawn", { sky0: "#4a74ae", sky1: "#8fb0d2", sky2: "#f2cda4", sky3: "#ffe3b2", glow: "#fff0cc", sun: "#fff8e0", sunGlow: "#ffd08a",
+        cloud: "#fbe6cc", cloudShade: "#d8b8a8", cloudLit: "#fff4e2", haze: "#f0ceac", far: "#c98e6c", ground: "#c98658", groundTop: "#dca070",
+        duneLit: "#e8b080", duneShade: "#b87850", foliage: "#466a32", foliageLit: "#86a04c", trunk: "#6e4c30", rim: "#ffd9a0", rimLevel: 0.8, ambientK: 0.06 });
+      var duskP = K.palette("dusk", { sky0: "#22305e", sky1: "#6a4a78", sky2: "#d87a58", sky3: "#ffc070", glow: "#ffd890", sun: "#fff0c0", sunGlow: "#ff9a50",
+        cloud: "#8a5668", cloudShade: "#5c3c58", cloudLit: "#ffb078", haze: "#d88060", far: "#8a4c50", ground: "#7a4434", groundTop: "#a86040",
+        duneLit: "#e08c58", duneShade: "#7a4038", foliage: "#33331f", foliageLit: "#6e6432", trunk: "#4a2f22", rim: "#ffc880", rimLevel: 1, ambient: "#7a4650", ambientK: 0.18, stars: 0.3 });
+      var noonP = K.palette("day", { sky0: "#3b7cc4", sky1: "#68a6da", sky2: "#a8cfe8", sky3: "#f2efdc", glow: "#fffbe8", haze: "#e8e2d2", foliage: "#48753a", foliageLit: "#7ea850", trunk: "#74532f" });
+      var gardenP = K.palette("day", { sky0: "#7fb0c8", sky1: "#b8d4c4", sky2: "#f2ecc0", sky3: "#fff2c0", foliage: "#3f6c32", foliageLit: "#8ab04c", trunk: "#5e4228", haze: "#e2dc9c", glow: "#fff6cc", ambientK: 0.06, rim: "#fff0b0", rimLevel: 0.9 });
+      var caveP = K.palette("night", { ambient: "#4a2a1c", ambientK: 0.34, light: "#ffcf86", rim: "#ffc070", rimLevel: 1 });
+      var nightP = K.palette("night", { sky0: "#070d22", sky1: "#101d44", sky2: "#25346a", sky3: "#5a4a70", glow: "#8a6a78", haze: "#2c3660", far: "#1e2648", foliage: "#121d2c", foliageLit: "#27384a", trunk: "#1a2030", ground: "#1c2038", groundTop: "#2c3050" });
+
+      // ================= A · the stairs: a mud stair to a bright arch, Fudool on it =================
+      var As = P.place("stairs", { palette: mornP, horizon: 1300, light: { x: 540, y: 900 }, seed: 3 });
+      (function () {
+        var F = 1700, HY = 1235, EYE = 1.65, Z0 = 3.0, TR = 0.36, RI = 0.17, N = 10, HW = 1.32, CX = 540;
+        function px(X0, h, z) { return [CX + X0 * F / z, HY + (EYE - h) * F / z]; }
+        var ZE = Z0 + N * TR + 0.5, HE = N * RI, nr = As.L("near"), k0 = F / ZE;
+        // outside, seen through the arch
+        var far = As.L("far"), ab = px(0, HE, ZE), aw = 1.42 * k0, ah = 1.96 * k0;
+        H.R(far, 200, 500, 680, 900, H.grad(As, [[0, "#6ea6d8"], [0.5, "#cfe2ea"], [0.8, "#fff2d2"], [1, "#ffe6b4"]], 0, 700, 0, 1240));
+        var pl = H.G(far); X.house(As, pl, 610, 1262, 120, 120, { seed: 4, lit: "#f2cc98", low: "#e0ac74", shadeK: 0.16, tex: 0.5, beams: false });
+        X.house(As, pl, 500, 1262, 118, 92, { seed: 5, lit: "#f6d6a6", low: "#e4b27a", shadeK: 0.14, tex: 0.5, beams: false });
+        As.palm({ layer: "far", x: 452, y: 1262, h: 330, seed: 31, lean: 5, tone: 0.12 }); As.palm({ layer: "far", x: 668, y: 1262, h: 250, seed: 32, lean: -6, tone: 0.2 });
+        X.blend(H.El(far, 540, 1000, 330, 420, H.rgrad(As, [[0, "#fff6da", 0.42], [1, "#fff0c8", 0]])), "screen");
+        // the end wall with the arch cut in it
+        var L1 = px(-HW, HE, ZE), R1 = px(HW, HE, ZE);
+        var ew = X.rect(-300, -300, 1700, ab[1] + 300) + X.arch(CX, ab[1], aw, ah);
+        H.Pa(nr, ew, H.grad(As, [[0, "#3a2114"], [0.5, "#7a4c30"], [0.85, "#b07848"], [1, "#a06c42"]], 0, 100, 0, ab[1]), { "fill-rule": "evenodd" });
+        X.tex(As, nr, ew, "adobe", { s: 0.42, k: 0.6, rule: "evenodd" }); X.tex(As, nr, ew, "plaster", { s: 0.8, k: 0.9, rule: "evenodd" });
+        // the arch's thickness, lit on its left cheek, and its lime edge
+        var ai = X.arch(CX, ab[1], aw, ah), ao = X.arch(CX, ab[1], aw + 46, ah + 26);
+        H.Pa(nr, ao + ai, "#ecd6ae", { "fill-rule": "evenodd", opacity: 0.95 }); X.tex(As, nr, ao + ai, "plaster", { s: 0.4, k: 0.9, rule: "evenodd" });
+        ink(nr, ao, 3, 0.45, "#3a2012"); ink(nr, ai, 4, 0.5, "#6a3c1e");
+        // the side walls
+        [-1, 1].forEach(function (s) {
+          var a = px(s * HW, HE, ZE), b = px(s * HW, -0.6, 2.1), d = X.poly([[a[0], -300], a, b, [b[0], -300]]);
+          H.Pa(nr, d, H.grad(As, s < 0 ? [[0, "#2c180e"], [0.72, "#8a5836"], [1, "#c48a56"]] : [[0, "#a56e42"], [0.3, "#74472b"], [1, "#24130b"]], s < 0 ? b[0] : a[0], 0, s < 0 ? a[0] : b[0], 0));
+          X.tex(As, nr, d, "plaster", { s: 1.1, k: 1 }); X.tex(As, nr, d, "adobe", { s: 0.6, k: 0.28 });
+          X.crack(As, nr, s < 0 ? 96 : 985, 900, 240, s < 0 ? 5 : 8); X.crack(As, nr, s < 0 ? 40 : 1040, 1250, 180, s < 0 ? 6 : 9);
+          ink(nr, "M" + f1(a[0]) + " -300V" + f1(a[1]), 5, 0.35, "#2a150b");
+          // a niche with a clay lamp in each wall
+        });
+        var ceil = H.R(nr, -300, -300, 1700, 1000, H.grad(As, [[0, "#120a06", 0.85], [0.75, "#1a0e08", 0.55], [1, "#1a0e08", 0]], 0, -300, 0, 700));
+        // the treads and risers, from the back to the front
+        for (var i = N - 1; i >= -2; i--) {
+          var z = Z0 + i * TR, h0 = i * RI, h1 = h0 + RI, r = As.rng(200 + i), j = function (k) { return (r() - 0.5) * k; }, lw = HW;
+          var tA = px(-lw, h1, z), tB = px(lw, h1, z), tC = px(lw, h1, z + TR + (i === N - 1 ? 0.5 : 0)), tD = px(-lw, h1, z + TR + (i === N - 1 ? 0.5 : 0)), rA = px(-lw, h0, z), rB = px(lw, h0, z);
+          var near = (N - i) / (N + 2), tread = X.poly([tA, tB, tC, tD]);
+          var n = 14, top = [];
+          for (var q = 0; q <= n; q++) { var u = q / n; top.push([tA[0] + (tB[0] - tA[0]) * u, tA[1] + Math.sin(u * Math.PI) * 7 * (0.4 + near) + (q % n ? j(3 + near * 4) : 0)]); }
+          tread = X.poly(top.concat([tC, tD]));
+          H.Pa(nr, tread, H.grad(As, [[0, "#ffe9bc"], [1, "#d8a066"]], 0, tD[1], 0, tA[1])); X.tex(As, nr, tread, "plaster", { s: 0.45 + near * 0.6, k: 0.8 });
+          // the worn front edge of the step: a hand-made line, dipping in the middle
+          var ris = X.poly(top.concat([rB, rA]));
+          H.Pa(nr, ris, H.grad(As, [[0, "#a8693e"], [0.35, "#8a5230"], [1, "#4e2c1a"]], 0, tA[1], 0, rA[1]));
+          X.tex(As, nr, ris, "adobe", { s: 0.42 + near * 0.55, k: 0.9 }); X.tex(As, nr, ris, "plaster", { s: 0.6 + near * 0.6, k: 0.8 });
+          D_edge(nr, top, near);
+          // the shade the wall drops along both ends of the step
+          [[tA, rA, 1], [tB, rB, -1]].forEach(function (q) { H.R(nr, q[2] > 0 ? q[0][0] : q[0][0] - 90, q[0][1] + 3, 90, q[1][1] - q[0][1] - 3, H.grad(As, [[0, "#1c0c06", q[2] > 0 ? 0.5 : 0], [1, "#1c0c06", q[2] > 0 ? 0 : 0.6]], q[2] > 0 ? q[0][0] : q[0][0] - 90, 0, q[2] > 0 ? q[0][0] + 90 : q[0][0], 0)); });
+        }
+        function D_edge(g, top, near) { var d = "M" + top.map(function (p) { return f1(p[0]) + " " + f1(p[1]); }).join("L"); ink(g, d, 3 + near * 6, 0.9, "#ffdca4"); }
+        // the light from the arch runs down the middle of the stair
+        var lt = As.L("under");
+        var beam = X.poly([[CX - aw * 0.42, ab[1]], [CX + aw * 0.42, ab[1]], [CX + 330, 1990], [CX - 520, 1990]]);
+        X.blend(H.Pa(lt, beam, H.grad(As, [[0, "#ffe7b0", 0.75], [0.6, "#ffcf86", 0.34], [1, "#ffbe6e", 0.12]], 0, ab[1], 0, 1920), { filter: As.blur(26) }), "soft-light");
+        X.blend(H.Pa(lt, X.poly([[CX - aw * 0.4, ab[1] - ah * 0.8], [CX + aw * 0.4, ab[1] - ah * 0.8], [CX + 210, 1850], [CX - 420, 1850]]), H.grad(As, [[0, "#fff2cc", 0.42], [1, "#ffd890", 0]], 0, ab[1] - ah * 0.7, 0, 1800), { filter: As.blur(34) }), "screen");
+        H.R(lt, -300, 1640, 1700, 400, H.grad(As, [[0, "#1a0c06", 0], [1, "#1a0c06", 0.5]], 0, 1640, 0, 1960));
+        // Fudool on the third step, his long shade falling toward us
+        var fs = px(-0.38, 3 * RI, Z0 + 2.45 * TR);
+        H.Pa(As.L("actors"), "M" + (fs[0] - 66) + " " + fs[1] + "L" + (fs[0] + 66) + " " + fs[1] + "L" + (fs[0] + 60) + " " + (fs[1] + 60) + "L" + (fs[0] - 130) + " " + (fs[1] + 60) + "Z", "#2a1208", { opacity: 0.45, filter: As.blur(9) });
+        var fud = As.catSit({ x: fs[0], y: fs[1], s: 1.62, layer: "actors" });
+        ink(fud.g, "M" + (fs[0] - 92) + " " + (fs[1] - 372) + "l-8 0", 0.1, 0);
+        As.wave(fud.tail, "rotation", 0, 12, 1.3, 0, 0, T.B + 0.3, { svgOrigin: "40 -10" });
+        tw(fud.eyes, { scaleY: 1, svgOrigin: "0 -162" }, { scaleY: 0.1, svgOrigin: "0 -162", duration: 0.08, ease: "power1.in", yoyo: true, repeat: 1 }, 1.3);
+        tw(fud.earR, { rotation: 0, svgOrigin: "30 -180" }, { rotation: 14, svgOrigin: "30 -180", duration: 0.12, yoyo: true, repeat: 1 }, cue("السلّم"));
+      })();
+      As.push({ from: 1, to: 1.1, at: 0, dur: T.B - 0.45, ease: "sine.inOut", origin: [540, 1060] });
+      As.push({ from: 1.1, to: 2.6, at: T.B - 0.45, dur: 0.6, ease: "power2.in", origin: [540, 1060] });
+      As.film({ grain: 0.05, vignette: 0.42 });
+      P.show("stairs", 0, null);
+
+      // ================= B and K · the walled town, in the morning and at night =================
+      function town(S, night) {
+        var c = night ? { mud: "#4a4058", mudL: "#6a5a70", mudXL: "#8a7a92", mudSh: "#322c48", mudD: "#1e1c34", hole: "#0c0e20", wood: "#3a2c34", woodD: "#1c1826", woodL: "#54445a" } : C;
+        var ho = night ? { c: c, lit: "#66587a", low: "#40385a", shade: "#0c0e24", shadeK: 0.4, rim: "#9a8ab0", glow: "#ffc866", tex: 0.6 } : { shadeK: 0.24 };
+        function hz(o, k) { var q = {}, i; for (i in ho) q[i] = ho[i]; for (i in o) q[i] = o[i]; return q; }
+        var far = S.L("far"), mid = S.L("mid"), gnd = S.L("ground"), dc = night ? "#4c3444" : undefined;
+        // the Hamada: a long flat plateau of dark red stone
+        var mesa = "M-400 1420V1196L-120 1188L-60 1204L210 1198L270 1172L560 1168L640 1192L900 1186L1000 1160L1500 1156V1420H-400Z";
+        H.Pa(far, mesa, night ? "#1c2246" : H.grad(S, [[0, "#c8815e"], [1, "#e0a988"]], 0, 1160, 0, 1262)); X.tex(S, far, mesa, "rock", { s: 0.5, k: night ? 0.35 : 0.5 });
+        // two far towers on the plateau
+        [[196, 1200, 34, 74], [962, 1166, 30, 66]].forEach(function (q) { X.tower(S, far, q[0], q[1], q[2], q[3], { c: night ? c : { mud: "#b0704a", mudL: "#d09468", mudXL: "#f0be90", mudSh: "#8c543a", mudD: "#6e402c", hole: "#4a2a1c" }, light: -1, slits: [[0, 0.4]] }); });
+        X.row(S, mid, -240, 1340, 1352, 0.62, 11, hz({ minH: 70, varH: 80 }));
+        [[40, 330, 5], [330, 300, -5], [470, 350, 4], [760, 320, -4], [1030, 350, 5]].forEach(function (p, i) { S.palm({ layer: "mid", x: p[0], y: 1372, h: p[1], seed: 40 + i, lean: p[2], tone: night ? 0.05 : 0.16, dateCol: dc }); });
+        X.row(S, mid, -300, 1400, 1446, 0.95, 12, hz({ minH: 80, varH: 95 }));
+        S.haze({ layer: "mid", y: 1400, h: 120, alpha: night ? 0.25 : 0.3 });
+        var gx = 600, wt = 1424, wb = 1572, nr = S.L("near");
+        X.plain(S, gnd, 1556, night ? "#30304e" : "#cf8a5c", night ? "#15172c" : "#9a5436", { seed: 6, k: night ? 0.5 : 0.8, stone: night ? "#23223c" : "#83432c", stoneL: night ? "#4a4668" : "#c4754e", stones: 90, keep: [gx, 330, -0.35] });
+        // the path to the gate
+        var path = "M" + (gx - 44) + " 1562Q" + (gx - 120) + " 1700 200 1960H760Q" + (gx + 90) + " 1700 " + (gx + 46) + " 1562Z";
+        H.Pa(gnd, path, night ? "#454262" : "#e6b27e", { opacity: 0.8, filter: S.blur(5) }); X.tex(S, gnd, path, "sand", { s: 0.8, sy: 0.4, k: 0.7 });
+        X.wall(S, nr, -300, 1400, wt, wb, { seed: 4, c: c, step: 40, cren: 17, ts: 0.36, stops: night ? [[0, "#6e6084"], [1, "#322c4a"]] : null });
+        H.R(nr, -300, wb - 26, 1700, 40, "#2a120a", { opacity: 0.3, filter: S.blur(8) });
+        // the gate in its block
+        var gb = X.rect(gx - 105, wt - 66, 210, wb - wt + 68); H.Pa(nr, gb, H.grad(S, night ? [[0, "#8070a0"], [1, "#443a5e"]] : [[0, "#e4b680"], [0.7, "#c89058"], [1, "#9a6840"]], gx - 105, 0, gx + 105, 0)); X.tex(S, nr, gb, "plaster", { s: 0.6, k: 0.85 }); X.tex(S, nr, gb, "adobe", { s: 0.34, k: 0.5 });
+        for (var i = 0; i < 5; i++) H.Pa(nr, "M" + (gx - 104 + i * 43) + " " + (wt - 64) + "v-16q15 -9 30 0v16z", night ? "#8a7aa6" : "#e8bd88");
+        H.Pa(nr, H.archD(gx, wb, 112, 152), night ? "#9484ac" : "#f2dcb4"); H.Pa(nr, H.archD(gx, wb, 90, 138), night ? H.grad(S, [[0, "#d87a34"], [0.55, "#ffb850"], [1, "#fff0b8"]], 0, wb - 138, 0, wb) : "#2a160c");
+        if (night) X.blend(H.El(nr, gx, wb - 40, 190, 170, H.rgrad(S, [[0, "#ffb850", 0.6], [1, "#ffb850", 0]])), "screen");
+        else { H.Pa(nr, "M" + (gx - 45) + " " + wb + "V" + (wb - 92) + "Q" + (gx - 44) + " " + (wb - 128) + " " + (gx - 16) + " " + (wb - 134) + "L" + (gx - 20) + " " + (wb + 8) + "Z", C.wood); H.Pa(nr, "M" + (gx + 45) + " " + wb + "V" + (wb - 92) + "Q" + (gx + 44) + " " + (wb - 128) + " " + (gx + 16) + " " + (wb - 134) + "L" + (gx + 20) + " " + (wb + 8) + "Z", C.woodL); }
+        // the near watch tower on its rise, and the palms in front
+        var rise = "M700 1700Q820 1560 960 1540Q1120 1530 1500 1570V1960H620Q640 1790 700 1700Z";
+        S.palm({ layer: "ground", x: 34, y: 1690, h: 600, seed: 61, lean: 3, tone: 0, dateCol: dc }); S.palm({ layer: "ground", x: 172, y: 1740, h: 392, seed: 62, lean: -5, tone: 0, crown: 0.92, dateCol: dc });
+        H.El(gnd, 60, 1692, 120, 16, "#2a120a", { opacity: 0.35, filter: S.blur(8) }); H.El(gnd, 190, 1742, 100, 14, "#2a120a", { opacity: 0.35, filter: S.blur(8) });
+        H.Pa(gnd, rise, H.grad(S, night ? [[0, "#3c3856"], [1, "#1a1a32"]] : [[0, "#cc8456"], [1, "#8e4a30"]], 0, 1540, 0, 1900)); X.tex(S, gnd, rise, "rock", { s: 0.8, k: night ? 0.6 : 0.95 });
+        X.tower(S, gnd, 915, 1626, 178, 520, { c: c, light: -1, rim: night ? "#a898c8" : "#ffe2b0", slits: [[-0.12, 0.32], [0.12, 0.55]], slit: night ? "#ffc866" : undefined });
+        return { gx: gx, base: wb };
+      }
+      var Bt = P.place("town", { palette: mornP, horizon: 1262, light: { x: 140, y: 1090 }, seed: 5 });
+      Bt.sky({ glowX: 140, glowW: 1100, glowH: 760 }); Bt.sun({ x: 150, y: 1090, r: 46 });
+      Bt.clouds({ y: 960, count: 3, seed: 8, minW: 260, maxW: 440, driftSpeed: -10, alpha: 0.65 });
+      Bt.birds({ count: 5, x: 1150, y: 860, dx: -620, dy: -60, at: T.B, dur: 6, size: 1 });
+      var tb = town(Bt, false);
+      (function () {
+        // a man and his donkey-less walk to the gate, for scale
+        var m = Bt.figure({ who: "man", outfit: "thobe", head: "kufi", skin: "tan", x: 330, y: 1770, h: 262, facing: "right", pose: "stand", layer: "actors", rim: true });
+        var sp = m.speedFor("walk", { cycle: 1.5 }); m.walk({ at: T.B - 0.2, dur: T.C - T.B + 0.5, cycle: 1.5 }); m.move({ x: 330 + sp * (T.C - T.B + 0.5), at: T.B - 0.2, dur: T.C - T.B + 0.5 });
+      })();
+      real(Bt, "palms", 234, 1064, 340, -3, cue("لكن") + 0.05, { seed: 72, big: { x: 272, y: 1150, w: 430, until: cue("درج#2") + 0.22 } });
+      real(Bt, "gate", 866, 905, 316, 3, cue("ليبيا") - 0.42, { seed: 77, big: { x: 795, y: 1150, w: 460, until: cue("درج#2") + 0.26 } });
+      tag(Bt, "درج", 566, 846, cue("درج#2") - 0.08, { size: 104, rot: -3, w: 300, color: RED });
+      Bt.push({ from: 1.16, to: 1, at: T.B - 0.1, dur: 1.1, ease: "power2.out", origin: [560, 1400] });
+      Bt.push({ from: 1, to: 1.05, at: T.B + 1, dur: T.C - T.B - 0.8, origin: [600, 1500] });
+      Bt.film({ grain: 0.05, vignette: 0.36 });
+      P.fade("stairs", "town", T.B - 0.05, 0.22);
+
+      // ================= C · the notebook map: Ghadames, the Hamada, the road to Tripoli =================
+      var Cm = P.place("map", { palette: "day", horizon: 1700, light: { x: 540, y: 400 }, seed: 10 });
+      var pgC = notebook(Cm, 690, 1190, -1.0);
+      (function () {
+        var M = window.DERJ_MAP, mg = X.clip(Cm, pgC, X.rect(104, 692, 872, 1178));
+        var dj = M.pt.derj, gd = M.pt.ghadames, tr = M.pt.tripoli;
+        // the sea, hatched in blue ink; the neighbours pale; Libya in sand
+        H.R(mg, 100, 680, 880, 1200, "#b9d2d8", { opacity: 0.8 });
+        for (var y = 706; y < 1130; y += 22) ink(mg, "M100 " + y + "q36 -9 72 0t72 0t72 0t72 0t72 0t72 0t72 0t72 0t72 0t72 0t72 0t72 0t72 0", 2.5, 0.35, "#4a86a0");
+        H.Pa(mg, M.tunisia, "#e6dcc4"); H.Pa(mg, M.algeria, "#e2d6bc"); X.tex(Cm, mg, M.algeria, "paper", { s: 0.7, k: 1 });
+        H.Pa(mg, M.libya, "#ecca90"); X.tex(Cm, mg, M.libya, "sand", { s: 0.5, k: 0.5 }); X.tex(Cm, mg, M.libya, "paper", { s: 0.9, k: 1 });
+        ink(mg, M.libya, 16, 0.16, "#8a5a2a");
+        ink(mg, M.tunisia, 3.5, 0.55); ink(mg, M.algeria, 3.5, 0.55); drawOn(Cm, mg, M.libya, T.C - 0.05, 0.9, 6.5, INK);
+        // the Hamada al-Hamra: a field of little red stones
+        var hg = H.G(mg), r = Cm.rng(12), blob = "M452 1610C480 1540 560 1506 650 1520C760 1512 850 1560 872 1640C884 1740 800 1812 690 1806C580 1822 468 1764 448 1690Z";
+        H.Pa(hg, blob, "#c2562f", { opacity: 0.34, filter: Cm.blur(8) });
+        for (var i = 0; i < 90; i++) { var a = r() * 6.283, q = Math.sqrt(r()), sx = 662 + Math.cos(a) * 196 * q, sy = 1664 + Math.sin(a) * 132 * q, s = 4 + r() * 8; if (Math.abs(sy - 1668) < 44 && Math.abs(sx - 662) < 176) continue; H.Pa(hg, "M" + f1(sx - s) + " " + f1(sy + s * 0.4) + "L" + f1(sx - s * 0.4) + " " + f1(sy - s * 0.6) + "L" + f1(sx + s * 0.6) + " " + f1(sy - s * 0.5) + "L" + f1(sx + s) + " " + f1(sy + s * 0.4) + "Z", r() < 0.5 ? "#a8421f" : "#c86236", { opacity: 0.85 }); }
+        txt(hg, "الحمادة الحمرا", 662, 1688, 58, "#8a2f14");
+        fadeIn(hg, cue("الحمادة") - 0.1, 0.35);
+        // names
+        txt(mg, "تونس", 300, 1010, 46, INK, { opacity: 0.75 }); txt(mg, "الجزاير", 176, 1790, 46, INK, { opacity: 0.75 }); txt(mg, "البحر", 560, 800, 46, "#2f6a86", { opacity: 0.8 }); txt(mg, "ليبيا", 830, 1330, 92, INK, { opacity: 0.3 });
+        // Ghadames
+        var g1 = H.G(mg); H.Ci(g1, gd[0], gd[1], 13, INK); txt(g1, "غدامس", gd[0] - 84, gd[1] + 62, 48, INK); pop(Cm, g1, cue("غدامس") - 0.1, gd[0], gd[1]);
+        // the road to Tripoli
+        var road = "M" + dj[0] + " " + dj[1] + "C470 1440 520 1390 600 1330C690 1262 740 1190 " + tr[0] + " " + (tr[1] + 10);
+        var rg = H.G(mg), rd = ink(rg, road, 7, 0.95, RED); rd.setAttribute("stroke-dasharray", "4 20"); fadeIn(rg, cue("وبعيدة") - 0.05, 0.4);
+        var g3 = H.G(mg); H.Pa(g3, X.rect(tr[0] - 13, tr[1] - 13, 26, 26), INK); txt(g3, "طرابلس", tr[0] + 2, tr[1] - 36, 58, INK); pop(Cm, g3, cue("طرابلس") - 0.1, tr[0], tr[1]);
+        // Derj
+        var g2 = H.G(mg); H.Ci(g2, dj[0], dj[1], 17, RED); H.Ci(g2, dj[0], dj[1], 28, "none", { stroke: RED, "stroke-width": 5 }); txt(g2, "درج", dj[0] + 4, dj[1] + 92, 76, RED); pop(Cm, g2, T.C + 0.1, dj[0], dj[1]);
+        drawOn(Cm, mg, circleD(dj[0] + 4, dj[1] + 44, 98, 122), T.C + 0.4, 0.5, 8, ORG);
+      })();
+      tag(Cm, "٥٥٠ كيلو", 480, 1270, cue("خمسمية") - 0.05, { size: 60, rot: -4, w: 290 });
+      Cm.push({ from: 1, to: 1.14, at: T.C, dur: T.D - T.C + 0.2, origin: [500, 1450] });
+      Cm.film({ grain: 0.05, vignette: 0.36 });
+      P.whip("town", "map", T.C, { dir: "left" });
+
+      // ================= D · from above: the ring wall and its three gates =================
+      var Dw = P.place("wall", { palette: mornP, horizon: 2200, light: { x: 0, y: 700 }, seed: 14 });
+      (function () {
+        var g = Dw.L("ground"), CX = 540, CY = 1270, RX = 452, RY = 286, WH = 78, r = Dw.rng(15);
+        var all = X.rect(-600, -500, 2300, 3000);
+        H.Pa(g, all, H.grad(Dw, [[0, "#b06a44"], [0.45, "#d08e60"], [1, "#a85e3c"]], 0, 200, 0, 1920)); X.tex(Dw, g, all, "earth", { s: 1.3, sy: 0.85, k: 0.34 }); X.tex(Dw, g, all, "sand", { s: 2.2, sy: 1.4, k: 0.5 });
+        // tracks that meet at the gates
+        [["M-200 1420Q40 1340 " + (CX - RX) + " " + (CY + 8), 40], ["M150 2050Q250 1780 " + (CX - 236) + " " + (CY + 250), 44], ["M1000 2050Q860 1790 " + (CX + 236) + " " + (CY + 250), 44]].forEach(function (q) { var p = ink(g, q[0], q[1], 0.75, "#ecc394"); p.setAttribute("filter", Dw.blur(5)); });
+        // the long morning shade of the ring
+        H.El(g, CX + 40, CY + 26, RX + 34, RY + 26, "#2e130a", { opacity: 0.5, filter: Dw.blur(16) });
+        H.El(g, CX, CY, RX, RY, "#cf9764"); var fl = circ(RX, RY, 0); X.tex(Dw, g, fl, "earth", { s: 0.5, sy: 0.35, k: 0.6 });
+        function circ(rx, ry, dy) { return "M" + (CX - rx) + " " + (CY + dy) + "A" + rx + " " + ry + " 0 1 0 " + (CX + rx) + " " + (CY + dy) + "A" + rx + " " + ry + " 0 1 0 " + (CX - rx) + " " + (CY + dy) + "Z"; }
+        function pt(a, k) { return [CX + Math.cos(a) * RX * (k || 1), CY + Math.sin(a) * RY * (k || 1)]; }
+        function arcWall(a0, a1, back) {
+          var n = 46, up = [], dn = [], tp = [], k0 = back ? 0.972 : 1;
+          for (var i = 0; i <= n; i++) { var a = a0 + (a1 - a0) * i / n, p = pt(a, k0), q = pt(a, 0.955), w = (r() - 0.5) * 4; up.push([p[0], p[1] - WH + w]); dn.unshift([p[0], p[1]]); tp.push([p[0], p[1] - WH + w]); q[1] -= WH - 2; dn._q = dn._q || []; dn._q.unshift(q); }
+          var face = X.poly(up.concat(dn));
+          H.Pa(g, face, back ? H.grad(Dw, [[0, "#dfaa72"], [0.5, "#c98f5a"], [1, "#a86c40"]], CX + RX, 0, CX - RX, 0) : H.grad(Dw, [[0, "#eebb82"], [0.35, "#cf945c"], [0.7, "#a5693f"], [1, "#6e4028"]], CX - RX, 0, CX + RX, 0));
+          X.tex(Dw, g, face, "adobe", { s: 0.2, k: 0.7 }); X.tex(Dw, g, face, "plaster", { s: 0.5, k: 0.8 });
+          var cap = X.poly(tp.concat(dn._q)); H.Pa(g, cap, back ? "#efc38c" : "#f4cd98"); X.tex(Dw, g, cap, "plaster", { s: 0.4, k: 0.6 });
+          for (i = 0; i <= n * 1.5; i++) { var b = a0 + (a1 - a0) * i / (n * 1.5), c = pt(b, back ? 0.96 : 1), cw = 9 * (0.45 + 0.55 * Math.abs(Math.sin(b))); H.Pa(g, "M" + f1(c[0] - cw) + " " + f1(c[1] - WH + 2) + "v-11q" + f1(cw) + " -7 " + f1(cw * 2) + " 0v11z", back ? "#e2b07a" : (c[0] < CX - 100 ? "#f2c48c" : c[0] < CX + 200 ? "#d39a62" : "#a86e44")); }
+        }
+        arcWall(Math.PI, 2 * Math.PI, true);
+        // the houses, row by row from the back; lanes between them and one square (الساحة)
+        var sq = [560, 1290];
+        for (var Y = -0.8; Y < 0.86; Y += 0.148) {
+          var half = Math.sqrt(Math.max(0, 1 - Y * Y)) * 0.9 * RX, x = CX - half + 8, gy = CY + Y * RY;
+          while (x < CX + half - 46) {
+            var w = 50 + r() * 46, h = 30 + r() * 40, dd = 27, by = gy + (r() - 0.5) * 8;
+            if (x + w > CX + half) w = CX + half - x;
+            if (!(Math.abs(x + w / 2 - sq[0]) < 92 && Math.abs(by - sq[1]) < 40) && r() > 0.05) {
+              H.Pa(g, X.poly([[x + w, by - h * 0.5], [x + w + 20, by - 4], [x + w + 20, by + 3], [x + w * 0.2, by + 5], [x, by]]), "#3a180c", { opacity: 0.42 });
+              var tone = r(), ft = X.rect(x, by - h, w, h), tpD = X.rect(x, by - h - dd, w, dd + 1);
+              H.Pa(g, ft, tone < 0.3 ? "#b87a4a" : tone < 0.7 ? "#aa6c40" : "#c48a58"); H.Pa(g, tpD, tone < 0.2 ? "#f6dfb6" : tone < 0.7 ? "#eec290" : "#f2cd9e");
+              H.R(g, x + 3, by - h - dd + 3, w - 6, dd - 6, "#c8935e", { opacity: 0.55, rx: 2 }); H.R(g, x + 3, by - h - dd + 3, w - 6, 5, "#7a4628", { opacity: 0.45 });
+              X.tex(Dw, g, ft, "plaster", { s: 0.3, k: 0.8 });
+              if (r() < 0.6) H.Pa(g, H.archD(x + w * (0.3 + r() * 0.4), by, 11, 20), "#321a0e"); if (r() < 0.7) H.R(g, x + w * (0.15 + r() * 0.6), by - h * 0.72, 6, 8, "#321a0e");
+              if (r() < 0.14) H.El(g, x + w * 0.5, by - h - dd * 0.5, 11, 6, "#8a9a4c");
+            }
+            x += w + (r() < 0.24 ? 17 : 1);
+          }
+          if (Y > -0.05 && Y < 0.12) { Dw.palm({ layer: "ground", x: sq[0] - 34, y: sq[1] + 16, h: 112, seed: 91, lean: 4, crown: 0.8, fronds: 17, sway: false, dates: false }); Dw.palm({ layer: "ground", x: sq[0] + 40, y: sq[1] + 20, h: 92, seed: 92, lean: -6, crown: 0.8, fronds: 17, sway: false, dates: false }); sq[1] += 0.001; if (Y > 0.0) Y += 0; }
+        }
+        arcWall(Math.PI, 0, false);
+        drawOn(Dw, g, "M88 1192C88 1034 290 906 540 906C790 906 992 1034 992 1192C992 1350 790 1478 540 1478C290 1478 88 1350 88 1192", cue("سور") + 0.05, 0.6, 13, ORG);
+        // the three gates: west (left), and two to the south (the front)
+        function gate(a, w) {
+          var p = pt(a, 1), x = p[0], y = p[1] + 6, h = WH + 46, d = X.rect(x - w / 2, y - h, w, h);
+          H.El(g, x + 24, y + 2, w * 0.8, 12, "#2e130a", { opacity: 0.45, filter: Dw.blur(6) });
+          H.Pa(g, d, H.grad(Dw, [[0, "#ffd9a2"], [0.6, "#dba066"], [1, "#a86c40"]], x - w / 2, 0, x + w / 2, 0)); X.tex(Dw, g, d, "adobe", { s: 0.24, k: 0.7 }); X.tex(Dw, g, d, "plaster", { s: 0.5, k: 0.8 });
+          H.R(g, x - w / 2 - 3, y - h - 20, w + 6, 22, "#fbe0b2", { rx: 3 }); for (var i = 0; i < 4; i++) H.R(g, x - w / 2 + i * (w - 14) / 3, y - h - 32, 14, 14, "#ffe6bc", { rx: 3 });
+          H.Pa(g, H.archD(x, y, w * 0.62, h * 0.7), "#fff0cc"); H.Pa(g, H.archD(x, y, w * 0.48, h * 0.62), "#2a140a");
+          return [x, y - h];
+        }
+        gate(Math.PI, 84); gate(Math.PI * 0.68, 96); gate(Math.PI * 0.32, 96);
+        // the palm gardens outside: small green plots with mud banks and a thread of water
+        [[-10, 1010, 200, 70], [250, 906, 210, 56], [690, 908, 200, 56], [900, 1010, 240, 74], [960, 1500, 190, 90], [880, 1640, 230, 90], [-20, 1640, 210, 84], [40, 1744, 220, 80], [410, 1768, 260, 84], [1000, 1180, 160, 74]].forEach(function (q, qi) {
+          var gx = q[0], gy = q[1], gw = q[2], gh = q[3], sk = gh * 0.5, pd = X.poly([[gx + sk, gy - gh / 2], [gx + gw + sk, gy - gh / 2], [gx + gw, gy + gh / 2], [gx, gy + gh / 2]]);
+          H.Pa(g, pd, "#8a4e30", { stroke: "#e0a672", "stroke-width": 9, "stroke-linejoin": "round" }); H.Pa(g, pd, ["#6a7a38", "#7c8a40", "#5c7034"][qi % 3], { opacity: 0.85 }); X.tex(Dw, g, pd, "earth", { s: 0.4, k: 0.8 });
+          for (var l = 1; l < 5; l++) { var ly = gy - gh / 2 + gh * l / 5, lx = gx + sk * (1 - l / 5); ink(g, "M" + f1(lx + 8) + " " + f1(ly) + "H" + f1(lx + gw - 8), 5, 0.6, l === 3 ? "#6fc0cc" : "#a4b45a").setAttribute("stroke-dasharray", l === 3 ? "none" : "9 7"); }
+        });
+[[46, 1012, 190], [142, 1020, 150], [318, 910, 150], [402, 916, 126], [742, 912, 150], [836, 916, 128], [958, 1014, 176], [1058, 1030, 200], [1054, 1194, 170], [1012, 1520, 190], [1090, 1560, 210], [930, 1664, 168], [1040, 1690, 200], [20, 1668, 190], [92, 1770, 180], [196, 1764, 150], [470, 1790, 170], [560, 1776, 140], [640, 1796, 176]].forEach(function (p, i) {
+          H.El(g, p[0] + 46, p[1] + 6, 60, 11, "#2e130a", { opacity: 0.4, filter: Dw.blur(5) }); Dw.palm({ layer: "ground", x: p[0], y: p[1], h: p[2], seed: 130 + i, lean: (i % 5 - 2) * 3, dates: false, crown: 0.82, fronds: 19 });
+        });
+      })();
+      real(Dw, "above", 573, 780, 178, 2, T.D + 0.1, { seed: 73, layer: "front", big: { x: 540, y: 1030, w: 420, until: cue("سور") + 0.2 } });
+      tag(Dw, "باب سيدي بدر", 214, 1062, cue("تلاتة") - 0.1, { size: 46, rot: -3, w: 310 });
+      tag(Dw, "باب سيدي إبراهيم", 282, 1640, cue("تلاتة") + 0.12, { size: 46, rot: 2, w: 372 });
+      tag(Dw, "باب المكاسي", 780, 1640, cue("أبواب") - 0.05, { size: 46, rot: -2, w: 300 });
+      Dw.push({ from: 1.1, to: 1, at: T.D - 0.1, dur: T.E - T.D + 0.3, origin: [540, 1300] });
+      Dw.film({ grain: 0.05, vignette: 0.38 });
+      P.whip("map", "wall", T.D, { dir: "up" });
+
+      // ================= E · «قصبة دياب»: the watch tower at dusk =================
+      var Et = P.place("tower", { palette: duskP, horizon: 1480, light: { x: 170, y: 1380 }, seed: 21 });
+      Et.sky({ glowX: 170, glowW: 1100, glowH: 760 }); Et.stars({ count: 46, seed: 5, bottom: 760 }); Et.sun({ x: 170, y: 1404, r: 62 });
+      Et.clouds({ y: 1180, count: 4, seed: 11, minW: 320, maxW: 560, driftSpeed: 9, alpha: 0.6 });
+      Et.birds({ count: 6, x: -120, y: 1010, dx: 1000, dy: -160, at: T.E, dur: 6, size: 0.9 });
+      (function () {
+        var far = Et.L("far"), mid = Et.L("mid"), gnd = Et.L("ground");
+        var m1 = "M-400 1490V1428L-90 1420L-20 1436L260 1430L330 1392L640 1386L720 1418L1000 1410L1090 1380L1500 1374V1490Z";
+        H.Pa(far, m1, H.grad(Et, [[0, "#9a4e4a"], [1, "#c8705a"]], 0, 1380, 0, 1490)); X.tex(Et, far, m1, "rock", { s: 0.5, k: 0.5 });
+        var tc = { mud: "#8a4a40", mudL: "#c07850", mudXL: "#ffc078", mudSh: "#5e3238", mudD: "#3e2230", hole: "#2a141c" };
+        X.tower(Et, far, 232, 1434, 40, 104, { c: tc, light: -1, slits: [[0, 0.4]] }); X.tower(Et, far, 418, 1396, 26, 66, { c: tc, light: -1, slits: [[0, 0.4]] });
+        X.plain(Et, gnd, 1470, "#a65a3e", "#4e2a2a", { seed: 23, k: 0.9, stone: "#5e2e28", stoneL: "#e08a54", stones: 110 });
+        var hill = "M250 1960Q330 1690 520 1640Q700 1600 860 1640Q1060 1680 1180 1960Z";
+        H.Pa(gnd, hill, H.grad(Et, [[0, "#d07a4a"], [0.4, "#8e4a34"], [1, "#4a2624"]], 300, 1600, 1080, 1800)); X.tex(Et, gnd, hill, "rock", { s: 1, k: 1 });
+        // the tower's long shade, falling away from the sun
+        H.Pa(gnd, "M760 1690L1400 1800V1960L640 1760Z", "#1e0e16", { opacity: 0.42, filter: Et.blur(14) });
+        var tw1 = X.tower(Et, Et.L("actors"), 690, 1700, 330, 720, { light: -1, rim: "#ffd890", c: { mud: "#b06c42", mudL: "#e09a58", mudXL: "#ffc880", mudSh: "#6e3c30", mudD: "#40222a", hole: "#1c0e14" }, slits: [[-0.14, 0.26], [0.1, 0.42], [-0.08, 0.6]] });
+        // the door at the foot, and the stones round it
+        H.Pa(Et.L("actors"), H.archD(640, 1706, 92, 142), "#ffd090", { opacity: 0.7 }); H.Pa(Et.L("actors"), H.archD(642, 1708, 72, 126), "#1a0d10");
+        // the watchman on the roof, behind the near crenels
+        var who = Et.figure({ who: "man", outfit: "bisht", head: "ghutra", skin: "tan", x: 664, y: 1022, h: 262, facing: "left", pose: "stand", layer: "near", rim: { width: 5, strength: 1 } });
+        who.hold(X.staff(0.42, 0.44, "#4a2c1c"), { hand: "near", at: 0 });
+        who.pose("look_up", { at: cue("للمراقبة") - 0.2, dur: 0.5 });
+        X.blend(H.El(Et.L("light"), 170, 1400, 620, 420, H.rgrad(Et, [[0, "#ffb45e", 0.5], [1, "#ff8a40", 0]])), "screen");
+      })();
+      drawOn(Et, Et.L("actors"), circleD(668, 900, 148, 176), cue("للمراقبة") - 0.1, 0.55, 10, ORG);
+      real(Et, "tower", 246, 912, 352, -2, cue("أبراج") - 0.1, { seed: 74, big: { x: 310, y: 1045, w: 430, until: cue("يسمّوها") - 0.3 } });
+      tag(Et, "قصبة دياب", 250, 1250, cue("قصبة") - 0.08, { size: 68, rot: -3, w: 370, color: RED });
+      Et.push({ from: 1.14, to: 1, at: T.E - 0.1, dur: T.F - T.E + 0.3, origin: [690, 1050] });
+      Et.film({ grain: 0.05, vignette: 0.4 });
+      P.fade("wall", "tower", T.E - 0.12, 0.3);
+
+      // ================= F · Bani Hilal arrive, a tower rises =================
+      var Fh = P.place("hilal", { palette: duskP, horizon: 1420, light: { x: 860, y: 1310 }, seed: 26, span: [-500, 1700] });
+      Fh.sky({ glowX: 860, glowW: 1200, glowH: 820 }); Fh.sun({ x: 850, y: 1290, r: 84 });
+      Fh.clouds({ y: 1090, count: 3, seed: 14, minW: 320, maxW: 540, driftSpeed: -8, alpha: 0.5 });
+      (function () {
+        var far = Fh.L("far"), gnd = Fh.L("ground"), act = Fh.L("actors");
+        var m1 = "M-600 1430V1372L-200 1364L-120 1384L240 1376L300 1340L620 1334L700 1364L1100 1358L1180 1330L1800 1326V1430Z";
+        H.Pa(far, m1, H.grad(Fh, [[0, "#a2524a"], [1, "#d87c5c"]], 0, 1330, 0, 1430)); X.tex(Fh, far, m1, "rock", { s: 0.5, k: 0.45 });
+        // far camels in a line, small, in the haze
+        for (var i = 0; i < 6; i++) { var fc = X.camel(Fh, far, 90 + i * 98, 1428 + (i % 2) * 3, 0.17, 1, { col: "#8a4440", dark: "#6e343a", lit: "#c86a50", cloth: "#7a3438", phase: i * 0.21 }); }
+        X.plain(Fh, gnd, 1418, "#cc7448", "#5c3028", { seed: 28, k: 0.8, kind: "sand", s: 1.5, sy: 0.5, stone: "#70382c", stoneL: "#ee9a5e", stones: 60 });
+        // the half-built tower, with its scaffold of palm trunks and a ramp of bricks
+        var bx = 196, base = 1586, tcol = { mud: "#a06040", mudL: "#d08c56", mudXL: "#ffc682", mudSh: "#6a3a30", mudD: "#42242a", hole: "#1c0e14" };
+        var tt = X.tower(Fh, gnd, bx, base, 236, 330, { light: 1, c: tcol, done: false, taper: 0.86, rim: "#ffd48c", slits: [[0.1, 0.5]] });
+        H.El(gnd, bx, tt.top, tt.tw / 2, 16, "#2c161a"); H.El(gnd, bx, tt.top, tt.tw / 2, 16, "none", { stroke: "#ffc682", "stroke-width": 7, opacity: 0.85 });
+        for (var b = 0; b < 7; b++) { var an = Math.PI * (0.1 + 0.8 * b / 6); if (b === 2 || b === 5) continue; H.R(gnd, bx - Math.cos(an) * tt.tw / 2 - 15, tt.top + Math.sin(an) * 16 - 20, 30, 19, b > 3 ? "#f2b270" : "#a86844", { rx: 3 }); }
+        [-150, 148].forEach(function (dx) { ink(gnd, "M" + (bx + dx) + " " + (base + 14) + "L" + (bx + dx * 0.86) + " " + (tt.top - 70), 13, 1, "#4a2a1e"); ink(gnd, "M" + (bx + dx + 4) + " " + (base + 14) + "L" + (bx + dx * 0.86 + 4) + " " + (tt.top - 70), 4, 0.7, "#d8925a"); });
+        [0.12, 0.46, 0.8].forEach(function (q) { var y = tt.top - 26 + (base - tt.top) * q; ink(gnd, "M" + (bx - 160) + " " + (y + 5) + "L" + (bx + 160) + " " + (y - 5), 10, 1, "#54301f"); ink(gnd, "M" + (bx - 160) + " " + (y + 1) + "L" + (bx + 160) + " " + (y - 9), 3, 0.6, "#e8a062"); });
+        var bl = Fh.figure({ who: "man", outfit: "thobe", head: "kufi", skin: "tan", x: bx - 34, y: tt.top + 2, h: 150, facing: "right", pose: "stoop_pour", layer: "ground", rim: true });
+        bl.hold(function (hg) { H.R(hg, -4, -16, 38, 20, "#e8a862", { rx: 3 }); }, { hand: "near", at: 0 });
+        for (var r0 = 0; r0 < 4; r0++) for (var q0 = 0; q0 < 5 - r0; q0++) H.R(gnd, 330 + q0 * 34 + r0 * 17, 1606 - r0 * 19, 32, 17, (q0 + r0) % 2 ? "#d8925a" : "#b87446", { rx: 3 });
+        // the caravan, close
+        var walk = function (c, at, d) { Fh.svgMove(c, T.F - 0.2, T.G - T.F + 0.4, { x: 0 }, { x: d }, "none"); };
+        var cam2 = X.camel(Fh, act, 1030, 1690, 0.8, -1, { rim: "#ffd48c", phase: 0.62, cloth: "#2f5a62" }), cam1 = X.camel(Fh, act, 700, 1786, 1.06, -1, { rim: "#ffd48c", phase: 0.1 });
+        walk(cam1.g, 0, -60); walk(cam2.g, 0, -46);
+        var ld = Fh.figure({ who: "man", outfit: "bisht", head: "ghutra", skin: "tan", x: 338, y: 1812, h: 430, facing: "left", pose: "stand", layer: "actors", rim: true });
+        ld.hold(X.staff(0.3, 0.44, "#4a2c1c"), { hand: "near", at: 0 });
+        ink(act, "M" + cam1.rope[0] + " " + cam1.rope[1] + "Q420 1560 374 1610", 5, 0.95, "#4a2a1e");
+        ld.walk({ at: T.F - 0.2, dur: T.G - T.F + 0.4, cycle: 1.25 });
+        var wo = Fh.figure({ who: "woman", outfit: "dress", head: "hijab", skin: "tan", x: 896, y: 1842, h: 395, facing: "left", pose: "stand", layer: "actors", rim: true, colors: { robe: "#8c2f3a", head: "#e6d2ac" } });
+        var bo = Fh.figure({ who: "boy", outfit: "thobe", head: "kufi", skin: "tan", x: 994, y: 1862, h: 262, facing: "left", pose: "stand", layer: "actors", rim: true });
+        wo.walk({ at: T.F - 0.2, dur: T.G - T.F + 0.4, cycle: 1.2 }); bo.walk({ at: T.F - 0.2, dur: T.G - T.F + 0.4, cycle: 0.95 });
+        X.blend(H.El(Fh.L("light"), 850, 1290, 700, 460, H.rgrad(Fh, [[0, "#ffc070", 0.5], [1, "#ff9040", 0]])), "screen");
+      })();
+      Fh.push({ from: 1.1, to: 1, at: T.F - 0.1, dur: T.G - T.F + 0.3, origin: [540, 1500] });
+      Fh.film({ grain: 0.05, vignette: 0.4 });
+      P.whip("tower", "hilal", T.F, { dir: "left" });
+
+      // ================= G · the earth cut open: the channel under the ground =================
+      var Gu = P.place("under", { palette: noonP, horizon: 1010, light: { x: 250, y: 500 }, seed: 31 });
+      Gu.sky({ glowW: 1100, glowH: 460 });
+      (function () {
+        var mid = Gu.L("mid"), g = Gu.L("ground"), GY = 1040, r = Gu.rng(33);
+        X.row(Gu, mid, 470, 1300, GY + 4, 0.6, 34, { minH: 70, varH: 70, shadeK: 0.2 });
+        [[60, 236, 5], [196, 262, -4], [452, 224, -5], [300, 176, 5]].forEach(function (p, i) { Gu.palm({ layer: "mid", x: p[0], y: GY + 6, h: p[1], seed: 140 + i, lean: p[2], tone: i % 2 ? 0 : 0.12 }); });
+        // strata: warm soil on top, red clay, grey stone with the spring in it
+        var top = "M-300 " + (GY + 6) + "Q-60 " + (GY - 8) + " 200 " + (GY + 4) + "T700 " + GY + "T1400 " + (GY + 4);
+        var bands = [["#c98a56", "#a8683e", 0, "plaster", 0.8], ["#9c5234", "#7e3e2a", 150, "rock", 0.7], ["#74503c", "#5a3c30", 420, "rock", 0.9], ["#4e3a34", "#2c2220", 640, "rock", 1.3]];
+        bands.forEach(function (b, i) {
+          var y = GY + b[2], d = i === 0 ? top + "V2300H-300Z" : "M-300 " + (y + 20) + "C-100 " + (y - 26) + " 120 " + (y + 34) + " 340 " + (y + 4) + "S760 " + (y - 30) + " 940 " + (y + 12) + "S1240 " + (y + 30) + " 1400 " + (y - 6) + "V2300H-300Z";
+          H.Pa(g, d, H.grad(Gu, [[0, b[0]], [1, b[1]]], 0, y, 0, y + 320)); X.tex(Gu, g, d, b[3], { s: b[4], sy: b[4] * 0.8, k: 0.95 });
+          if (i) ink(g, d.split("V")[0], 5, 0.35, "#ffcf98");
+        });
+        // embedded stones
+        for (var i = 0; i < 46; i++) { var sx = -80 + r() * 1240, sy = GY + 60 + r() * 760, s = 8 + r() * 24; El2(sx, sy, s); }
+        function El2(x, y, s) { H.El(g, x + 3, y + 5, s, s * 0.66, "#1c0e0a", { opacity: 0.4 }); H.El(g, x, y, s, s * 0.62, ["#8a6a54", "#a07c60", "#6e5448"][Math.floor(r() * 3)]); H.El(g, x - s * 0.24, y - s * 0.2, s * 0.5, s * 0.2, "#e2be96", { opacity: 0.55 }); }
+        // roots of the palms
+        [60, 196, 300, 452].forEach(function (x, k) { for (var j = 0; j < 7; j++) { var a = (j - 3) * 0.34 + (r() - 0.5) * 0.2, l = 70 + r() * 90; ink(g, "M" + (x + (j - 3) * 4) + " " + (GY + 2) + "q" + f1(Math.sin(a) * l * 0.3) + " " + f1(l * 0.5) + " " + f1(Math.sin(a) * l) + " " + f1(Math.cos(a) * l), 6 - Math.abs(j - 3), 0.9, "#4a2a18"); } });
+        // grass and a lip of light on the ground
+        ink(g, top, 9, 1, "#f0c58c"); for (i = 0; i < 40; i++) { var gx = -60 + r() * 640; ink(g, "M" + gx + " " + (GY + 2) + "q" + f1((r() - 0.5) * 16) + " -14 " + f1((r() - 0.5) * 30) + " -" + f1(18 + r() * 16), 4, 0.95, r() < 0.5 ? "#5e8a3a" : "#86a84a"); }
+        // the spring rises through cracks from water held in the gravel, deep on the right
+        [[838, 1690, 872, 1540, 17], [944, 1676, 922, 1530, 25], [1040, 1668, 1002, 1520, 16]].forEach(function (c, j) {
+          var bw = c[4]; H.Pa(g, "M" + (c[0] - bw * 1.7) + " " + (c[1] + 14) + "C" + (c[0] - bw * 0.9) + " " + (c[1] - 40) + " " + (c[2] - bw * 2.1) + " " + (c[1] - 50) + " " + (c[2] - bw * 1.1) + " " + (c[3] - 22) + "H" + (c[2] + bw * 1.1) + "C" + (c[2] + bw * 0.2) + " " + (c[1] - 44) + " " + (c[0] + bw * 1.7) + " " + (c[1] - 30) + " " + (c[0] + bw * 1.7) + " " + (c[1] + 14) + "Z", "#24120c", { opacity: 0.75 });
+          H.Pa(g, "M" + (c[0] - bw) + " " + (c[1] + 14) + "C" + (c[0] - bw * 0.4) + " " + (c[1] - 40) + " " + (c[2] - bw * 1.6) + " " + (c[1] - 50) + " " + (c[2] - bw * 0.7) + " " + (c[3] - 22) + "H" + (c[2] + bw * 0.7) + "C" + (c[2] - bw * 0.2) + " " + (c[1] - 44) + " " + (c[0] + bw * 1.1) + " " + (c[1] - 30) + " " + (c[0] + bw) + " " + (c[1] + 14) + "Z", H.grad(Gu, [[0, "#2c84aa"], [1, "#49acc8"]], 0, c[3], 0, c[1]));
+          for (var b = 0; b < 6; b++) { var by = c[1] - (c[1] - c[3]) * b / 6, bx = c[0] + (c[2] - c[0]) * b / 6 + (r() - 0.5) * bw * 0.6, bb = H.Ci(g, bx, by, 2.5 + r() * 3.5, "#e8fbff", { opacity: 0.85 }); Gu.wave(bb, "y", -8, 8, 0.9 + r() * 0.6, r(), T.G - 0.2, T.H + 0.3); }
+        });
+        var aq = "M628 1742C640 1700 700 1712 742 1682C780 1656 838 1676 884 1656C930 1634 984 1664 1040 1642C1090 1624 1140 1644 1240 1630V1872C1150 1880 1090 1850 1010 1866C950 1878 900 1850 838 1856C780 1862 742 1826 690 1822C640 1816 616 1784 628 1742Z";
+        H.Pa(g, aq, "#e0a86c", { opacity: 0.5, transform: "translate(0 -7)" }); var ac = X.clip(Gu, g, aq); H.Pa(ac, aq, H.grad(Gu, [[0, "#4fb0cc"], [1, "#14486a"]], 0, 1630, 0, 1850));
+        for (i = 0; i < 120; i++) { var qx = 620 + r() * 560, qy = 1630 + r() * 220, qs = 7 + r() * 13; H.El(ac, qx, qy, qs, qs * 0.72, ["#8a7a68", "#6e6256", "#a89880"][i % 3]); H.El(ac, qx - qs * 0.25, qy - qs * 0.25, qs * 0.45, qs * 0.2, "#e6f6f4", { opacity: 0.55 }); }
+        // the gallery: a dug tunnel from the spring (right, deep) to the light (left), water along its floor
+        var tun = "M1500 1486C1240 1470 1130 1500 1010 1540C900 1580 800 1560 690 1512C560 1452 470 1430 350 1424C230 1418 140 1424 -300 1410V1236C120 1244 240 1238 356 1246C500 1254 610 1290 730 1340C840 1384 920 1370 1010 1330C1110 1290 1240 1262 1500 1262Z";
+        H.Pa(g, tun, "#1a0e0a"); var tc = X.clip(Gu, g, tun);
+        H.Pa(tc, tun, H.grad(Gu, [[0, "#8a5a38"], [0.5, "#4a2c1e"], [1, "#24140e"]], 0, 1236, 0, 1500)); X.tex(Gu, tc, tun, "rock", { s: 0.7, k: 1 });
+        var wtr = "M1500 1430C1240 1414 1130 1444 1010 1484C900 1524 800 1504 690 1456C560 1396 470 1376 350 1370C230 1364 140 1370 -300 1356V1660H1500Z";
+        H.Pa(tc, wtr, H.grad(Gu, [[0, "#8fdcf0"], [0.25, "#3fa6cc"], [1, "#123f60"]], 0, 1360, 0, 1600));
+        var surf = wtr.split("V")[0]; ink(tc, surf, 9, 0.95, "#d8f6ff");
+        for (var k = 0; k < 5; k++) { var fl = ink(tc, surf, 5 - k * 0.6, 0.55 - k * 0.07, "#c4eefa"); fl.setAttribute("transform", "translate(0 " + (16 + k * 15) + ")"); fl.setAttribute("stroke-dasharray", (60 + k * 22) + " " + (44 + k * 26)); tw(fl, { attr: { "stroke-dashoffset": 0 } }, { attr: { "stroke-dashoffset": -520 }, duration: T.H - T.G + 0.4, ease: "none" }, T.G - 0.2); }
+        ink(g, tun.split("V")[0], 7, 0.75, "#e8a86c"); ink(g, "M-300 1236C120 1244 240 1238 356 1246C500 1254 610 1290 730 1340C840 1384 920 1370 1010 1330C1110 1290 1240 1262 1500 1262", 9, 0.6, "#140a08");
+        // two shafts that let light and buckets down; the light falls on the water
+        [[356, 74, 1372, 1250], [742, 68, 1482, 1350]].forEach(function (s, j) {
+          var x = s[0], w = s[1], yb = s[2], yr = s[3], d = "M" + (x - w / 2) + " " + (GY - 6) + "L" + (x - w / 2 - 4) + " " + yr + "H" + (x + w / 2 + 4) + "L" + (x + w / 2) + " " + (GY - 6) + "Z";
+          H.Pa(g, d, H.grad(Gu, [[0, "#ffd8a0"], [0.4, "#b87444"], [1, "#4a2a1c"]], x - w / 2, 0, x + w / 2, 0)); X.tex(Gu, g, d, "adobe", { s: 0.22, k: 0.9 });
+          H.Pa(g, d, H.grad(Gu, [[0, "#fff2cc", 0.35], [0.5, "#2a140c", 0.1], [1, "#1a0c08", 0.6]], 0, GY, 0, yr)); ink(g, "M" + (x - w / 2 - 1) + " " + GY + "L" + (x - w / 2 - 5) + " " + yr + "M" + (x + w / 2 + 1) + " " + GY + "L" + (x + w / 2 + 5) + " " + yr, 5, 0.55, "#1c0e0a");
+          X.blend(H.Pa(tc, "M" + (x - w * 0.46) + " " + (yr - 30) + "H" + (x + w * 0.46) + "L" + (x + w * 1.05) + " " + (yb + 8) + "H" + (x - w * 0.7) + "Z", H.grad(Gu, [[0, "#fff0c4", 0.75], [1, "#fff0c0", 0.3]], 0, yr, 0, yb), { filter: Gu.blur(5) }), "screen");
+          X.blend(H.El(tc, x + 12, yb + 8, w * 0.9, 13, "#f4fdff", { opacity: 0.8, filter: Gu.blur(4) }), "screen");
+          H.Pa(g, "M" + (x - w / 2 - 22) + " " + (GY + 6) + "V" + (GY - 40) + "Q" + x + " " + (GY - 54) + " " + (x + w / 2 + 22) + " " + (GY - 40) + "V" + (GY + 6) + "Z", "#dcae78"); X.tex(Gu, g, X.rect(x - w / 2 - 22, GY - 46, w + 44, 52), "adobe", { s: 0.22, k: 0.8 });
+          H.El(g, x, GY - 41, w / 2 + 6, 9, "#2a160e");
+        });
+        // the way the water goes
+        var arrow = H.G(Gu.L("weather")); ink(arrow, "M660 1406C560 1362 480 1338 400 1332", 11, 1, ORG); ink(arrow, "M438 1302L396 1332L436 1364", 11, 1, ORG); fadeIn(arrow, cue("تمشي") - 0.05, 0.3);
+      })();
+      real(Gu, "jar", 850, 800, 170, 3, cue("عيون") - 0.1, { seed: 78, big: { x: 780, y: 850, w: 300, until: cue("تمشي") - 0.05 } });
+      tag(Gu, "عين ماي حلوة", 372, 1752, cue("عيون") - 0.08, { size: 54, rot: 2, w: 330 });
+      Gu.push({ from: 1.12, to: 1, at: T.G - 0.1, dur: T.H - T.G + 0.3, origin: [560, 1080] });
+      Gu.film({ grain: 0.05, vignette: 0.36 });
+      P.whip("hilal", "under", T.G, { dir: "up" });
+
+      // ================= H · الجابية, the basin among the palms =================
+      var Hj = P.place("basin", { palette: gardenP, horizon: 1360, light: { x: 760, y: 840 }, seed: 41 });
+      (function () {
+        var sky = Hj.L("sky"), far = Hj.L("far"), mid = Hj.L("mid"), gnd = Hj.L("ground"), act = Hj.L("actors"), r = Hj.rng(43);
+        H.R(sky, -500, -600, 2100, 3000, H.grad(Hj, [[0, "#3e6a4a"], [0.35, "#8aa860"], [0.55, "#f0e2a0"], [0.68, "#ffefb8"], [1, "#c8a868"]], 0, 0, 0, 1920));
+        X.blend(H.El(sky, 760, 1020, 620, 560, H.rgrad(Hj, [[0, "#fff8d8", 0.95], [0.5, "#ffeaa0", 0.4], [1, "#ffe08a", 0]])), "screen");
+        for (var i = 0; i < 9; i++) Hj.palm({ layer: "far", x: -40 + i * 142 + (r() - 0.5) * 50, y: 1380, h: 250 + r() * 170, seed: 160 + i, lean: (r() - 0.5) * 12, tone: 0.42 });
+        Hj.haze({ layer: "far", y: 1340, h: 220, alpha: 0.5 });
+        [[20, 560, 5], [168, 440, -5], [436, 400, 4], [1000, 590, -4], [1110, 470, 5]].forEach(function (p, i) { Hj.palm({ layer: "mid", x: p[0], y: 1420, h: p[1], seed: 180 + i, lean: p[2], tone: 0.06 }); });
+        var gd = "M-600 1396Q200 1376 540 1392T1700 1388V2400H-600Z"; H.Pa(gnd, gd, H.grad(Hj, [[0, "#c8a45e"], [1, "#7e5634"]], 0, 1390, 0, 1920)); X.tex(Hj, gnd, gd, "earth", { s: 0.9, sy: 0.5, k: 0.8 });
+        for (i = 0; i < 110; i++) { var gx = -80 + r() * 1240, gy = 1402 + r() * 60, gh = 16 + r() * 30; ink(gnd, "M" + f1(gx) + " " + f1(gy) + "q" + f1((r() - 0.5) * 16) + " " + f1(-gh * 0.6) + " " + f1((r() - 0.5) * 34) + " " + f1(-gh), 4.5, 0.95, ["#4e7a34", "#7aa044", "#a8b850"][Math.floor(r() * 3)]); }
+        // the basin: a mud-walled tank in perspective, brim full
+        var out = X.poly([[150, 1482], [930, 1482], [1090, 1790], [-10, 1790]]), wat = X.poly([[190, 1506], [890, 1506], [1030, 1752], [50, 1752]]);
+        H.Pa(gnd, X.poly([[-10, 1790], [1090, 1790], [1086, 1880], [-4, 1880]]), H.grad(Hj, [[0, "#a87448"], [1, "#5a3822"]], 0, 1790, 0, 1880)); X.tex(Hj, gnd, X.poly([[-10, 1790], [1090, 1790], [1086, 1880], [-4, 1880]]), "adobe", { s: 0.42, k: 0.9 });
+        H.Pa(gnd, out, "#e8c48c"); X.tex(Hj, gnd, out, "plaster", { s: 0.6, k: 0.9 });
+        H.Pa(gnd, X.poly([[176, 1500], [904, 1500], [1048, 1764], [34, 1764]]), "#6a4428");
+        H.Pa(gnd, wat, H.grad(Hj, [[0, "#d8e6a0"], [0.3, "#7cc0b0"], [0.7, "#2f86a0"], [1, "#1c5c7c"]], 0, 1506, 0, 1752));
+        var wc = X.clip(Hj, gnd, wat);
+        // reflections: the palms upside down, soft; the sun's path
+        [[60, 150], [200, 110], [440, 90], [960, 140], [1040, 100]].forEach(function (p) { ink(wc, "M" + p[0] + " 1500V" + (1500 + p[1]), 13, 0.4, "#1e4a34").setAttribute("filter", Hj.blur(4)); for (var j = 0; j < 4; j++) H.El(wc, p[0] + (r() - 0.5) * 60, 1500 + p[1] + j * 17, 105 - j * 14, 9, "#1e4a34", { opacity: 0.32, filter: Hj.blur(4) }); });
+        H.R(wc, 800, 1504, 66, 96, "#a83a28", { opacity: 0.35, filter: Hj.blur(6) });
+        X.blend(H.Pa(wc, "M700 1500H830L900 1760H560Z", H.grad(Hj, [[0, "#fff6c8", 0.95], [1, "#ffeaa0", 0.25]], 0, 1500, 0, 1760), { filter: Hj.blur(14) }), "screen");
+        for (i = 0; i < 40; i++) { var t = r(), y = 1512 + t * 236, w = (20 + r() * 90) * (0.5 + t), x = 60 + r() * 940; ink(wc, "M" + f1(x) + " " + f1(y) + "q" + f1(w / 2) + " " + f1(3 + 4 * t) + " " + f1(w) + " 0", 2 + 3 * t, 0.65, "#f2fce8"); }
+        // the channel's mouth pours into it, from under the ground
+        H.Pa(act, H.archD(300, 1500, 170, 126), "#ecca94"); X.tex(Hj, act, H.archD(300, 1500, 170, 126), "adobe", { s: 0.3, k: 0.8 }); H.Pa(act, H.archD(300, 1502, 108, 88), "#1c100a");
+        H.Pa(act, "M262 1470H338Q346 1510 356 1560H244Q254 1510 262 1470Z", H.grad(Hj, [[0, "#7cc8dc"], [1, "#e8faff"]], 0, 1470, 0, 1560), { opacity: 0.95 });
+        for (var k = 0; k < 6; k++) { var st = ink(act, "M" + (270 + k * 12) + " 1474Q" + (268 + k * 12.6) + " 1520 " + (258 + k * 17) + " 1556", 3.5, 0.85, "#ffffff"); st.setAttribute("stroke-dasharray", "26 14"); tw(st, { attr: { "stroke-dashoffset": 0 } }, { attr: { "stroke-dashoffset": -240 }, duration: T.I - T.H + 0.4, ease: "none" }, T.H - 0.2); }
+        X.blend(H.El(act, 300, 1562, 92, 17, "#ffffff", { opacity: 0.75, filter: Hj.blur(5) }), "screen");
+        for (k = 0; k < 4; k++) { var rg = H.El(act, 300, 1566, 70, 12, "none", { stroke: "#f4ffff", "stroke-width": 4, opacity: 0 }); tw(rg, { attr: { rx: 60, ry: 10 }, opacity: 0.85 }, { attr: { rx: 250, ry: 40 }, opacity: 0, duration: 1.5, ease: "power1.out" }, T.H - 0.6 + k * 0.6); }
+        // a woman comes to fill her jar
+        var wm = Hj.figure({ who: "woman", outfit: "dress", head: "hijab", skin: "tan", x: 836, y: 1500, h: 400, facing: "left", pose: "carry", layer: "actors", rim: true, colors: { robe: "#b0432f", head: "#f0dcb4" } });
+        wm.hold("jug", { hand: "near", at: 0 });
+        H.El(gnd, 862, 1500, 90, 9, "#3a2410", { opacity: 0.35, filter: Hj.blur(6) });
+        // sun shafts through the fronds, and motes away from her
+        [[700, 520, -34], [860, 420, -30], [540, 380, -38], [1010, 500, -26]].forEach(function (p, j) { X.blend(H.Pa(Hj.L("light"), "M" + p[0] + " -100h" + (60 + j * 16) + "L" + (p[0] - 420 + j * 40) + " 1760h-" + (170 + j * 20) + "Z", H.grad(Hj, [[0, "#fff4c0", 0.42], [1, "#fff0b0", 0]], 0, 200, 0, 1700), { filter: Hj.blur(16) }), "screen"); });
+      })();
+      real(Hj, "pool", 304, 896, 420, -3, T.H + 0.1, { seed: 75, layer: "front", big: { x: 374, y: 990, w: 590, until: cue("وسط") } });
+      tag(Hj, "الجابية", 560, 1838, cue("الجوابي") - 0.08, { size: 66, rot: -2, w: 270 });
+      Hj.push({ from: 1, to: 1.09, at: T.H - 0.1, dur: T.I - T.H + 0.3, origin: [560, 1450] });
+      Hj.film({ grain: 0.05, vignette: 0.4 });
+      P.fade("under", "basin", T.H - 0.12, 0.3);
+
+      // ================= I · the carved rock, in lamp light =================
+      var Ic = P.place("carved", { palette: caveP, horizon: 1700, light: { x: 330, y: 1420 }, seed: 51 });
+      (function () {
+        var g = Ic.L("near"), all = X.rect(-500, -500, 2100, 3000), r = Ic.rng(52), LX = 330, LY = 1520;
+        H.Pa(g, all, H.grad(Ic, [[0, "#6e3a22"], [0.5, "#b87044"], [1, "#6a3820"]], 0, 200, 0, 1920));
+        X.tex(Ic, g, all, "rock", { s: 1.9, sy: 1.2, k: 1, rot: -8 }); X.tex(Ic, g, all, "plaster", { s: 1.3, k: 0.7 });
+        [[-60, 860, 1200, 40], [-60, 1690, 1240, -50]].forEach(function (q) { ink(g, "M" + q[0] + " " + q[1] + "q300 " + q[3] + " 560 " + (q[3] * 0.4) + "t" + q[2] / 2 + " " + q[3], 7, 0.5, "#24100a"); ink(g, "M" + q[0] + " " + (q[1] + 7) + "q300 " + q[3] + " 560 " + (q[3] * 0.4) + "t" + q[2] / 2 + " " + q[3], 4, 0.4, "#ffce94"); });
+        X.crack(Ic, g, 948, 880, 520, 3); X.crack(Ic, g, 70, 1010, 340, 6);
+        var cg = H.G(g);
+        // generic old marks only: a spiral, a sun, zigzags, rows of dots, a hand, a cross in a ring, a palm
+        var sp = "M540 1110"; for (var a = 0; a < 6.283 * 3.1; a += 0.22) { var rr = 6 + a * 6.7; sp += "L" + f1(540 + Math.cos(a) * rr) + " " + f1(1110 + Math.sin(a) * rr * 0.96); }
+        X.carve(cg, sp, 15);
+        X.carve(cg, "M836 1040a56 54 0 1 0 .1 0", 14); var ray = ""; for (var i = 0; i < 10; i++) { var t = i * 0.6283; ray += "M" + f1(836 + Math.cos(t) * 76) + " " + f1(1094 + Math.sin(t) * 74) + "L" + f1(836 + Math.cos(t) * 108) + " " + f1(1094 + Math.sin(t) * 108); } X.carve(cg, ray, 12);
+        X.carve(cg, "M620 1330l44 -48l44 48l44 -48l44 48l44 -48l44 48l44 -48M620 1384l44 -48l44 48l44 -48l44 48l44 -48l44 48l44 -48", 12);
+        for (i = 0; i < 16; i++) { var dx = 640 + (i % 8) * 40, dy = 1438 + Math.floor(i / 8) * 40; X.carve(cg, "M" + dx + " " + dy + "l.1 .1", 19); }
+        X.carve(cg, "M284 978a70 68 0 1 0 .1 0M284 1012a36 34 0 1 0 .1 0", 13); X.carve(cg, "M284 1046l.1 .1", 20);
+        X.carve(cg, "M812 1720V1600M812 1610q-48 -34 -86 6M812 1610q48 -34 86 6M812 1602q-28 -52 -76 -40M812 1602q28 -52 76 -40M812 1600q-4 -44 0 -58M770 1722h84", 12);
+        // a red ochre hand (a print: palm and fingers)
+        var hd = H.G(cg, { transform: "translate(556 1610) rotate(-9)", opacity: 0.82 }), OC = "#8e2414"; H.Pa(hd, "M-44 40Q-56 -8 -44 -34Q0 -56 44 -34Q54 0 42 44Q22 70 -14 68Q-36 64 -44 40Z", OC); [[-34, -36, -46, -112], [-11, -46, -15, -136], [13, -46, 17, -134], [35, -36, 47, -108], [-46, 14, -92, -30]].forEach(function (f) { ink(hd, "M" + f[0] + " " + f[1] + "L" + f[2] + " " + f[3], 21, 1, OC); }); X.tex(Ic, hd, X.rect(-120, -160, 240, 260), "rock", { s: 0.5, k: 0 });
+        // the dark round the lamp's pool of light
+        H.R(g, -500, -500, 2100, 3000, H.rgrad(Ic, [[0, "#140806", 0], [0.32, "#140806", 0.05], [0.62, "#120706", 0.55], [1, "#0a0404", 0.94]], 0.43, 0.65, 0.55));
+        X.blend(H.El(g, LX, LY, 640, 600, H.rgrad(Ic, [[0, "#ffc060", 0.62], [0.4, "#ff9a40", 0.24], [1, "#ff8a30", 0]])), "soft-light");
+        X.blend(H.El(g, LX, LY, 300, 280, H.rgrad(Ic, [[0, "#ffd890", 0.6], [1, "#ffb050", 0]])), "screen");
+        // a boy with a lamp, his back to the dark, close to the wall
+        var b = Ic.figure({ who: "boy", outfit: "thobe", head: "kufi", skin: "tan", x: 176, y: 1866, h: 560, facing: "right", pose: "carry_lamp", prop: "lantern", layer: "actors", rim: { width: 7, strength: 1 }, light: { x: 330, y: 1500 } });
+        Ic.wave(g.lastChild, "opacity", 0.86, 0.12, 0.7, 0, T.I - 0.2, T.J + 0.3);
+      })();
+      tag(Ic, "قبل الميلاد", 806, 868, cue("قبل") - 0.05, { size: 62, rot: 3, w: 330 });
+      Ic.push({ from: 1, to: 1.1, at: T.I - 0.1, dur: T.J - T.I + 0.3, origin: [600, 1280] });
+      Ic.film({ grain: 0.06, vignette: 0.45 });
+      P.fade("basin", "carved", T.I - 0.12, 0.3);
+
+      // ================= J · leather, wool, palm: a mat seen from above =================
+      var Jc = P.place("crafts", { palette: "day", horizon: 2200, light: { x: 200, y: 700 }, seed: 61 });
+      (function () {
+        var g = Jc.L("mid"), act = Jc.L("near"), all = X.rect(-500, -500, 2100, 3000), r = Jc.rng(62);
+        H.Pa(g, all, "#d4ab68"); X.tex(Jc, g, all, "weave", { s: 0.62, k: 0.95 }); H.R(g, -500, -500, 2100, 3000, H.rgrad(Jc, [[0, "#fff0c4", 0.35], [0.45, "#6a3c1a", 0], [1, "#3a1c0c", 0.6]], 0.42, 0.5, 0.62));
+        for (var i = 0; i < 6; i++) ink(g, "M-100 " + (640 + i * 4) + "H1200", 2, 0.4, i % 2 ? "#7a1f1a" : "#3a5a2e");
+        // wool: a rug with bands, diamonds and a fringe
+        var wool = H.G(act), rg = H.G(wool, { transform: "translate(724 1130) rotate(9)" });
+        H.R(rg, -238, -262, 492, 552, "#2a120a", { opacity: 0.45, filter: Jc.blur(16) });
+        var RW = 480, RH = 540, rd = X.rect(-240, -270, RW, RH); H.Pa(rg, rd, "#a02c26");
+        var bands = [["#f0e0bc", 16], ["#2a1a18", 12], ["#a02c26", 74], ["#e0a040", 14], ["#22404a", 84], ["#e0a040", 14], ["#a02c26", 112], ["#e0a040", 14], ["#22404a", 84], ["#e0a040", 14], ["#a02c26", 74], ["#2a1a18", 12], ["#f0e0bc", 16]], y = -270;
+        bands.forEach(function (b) { H.R(rg, -240, y, RW, b[1] + 0.6, b[0]); if (b[1] > 60) { var n = b[1] > 100 ? 5 : 8, w = RW / n; for (var k = 0; k < n; k++) { var cx = -240 + w * (k + 0.5), cy = y + b[1] / 2, h = b[1] * 0.38, ww = w * 0.38; H.Pa(rg, "M" + f1(cx - ww) + " " + cy + "L" + f1(cx) + " " + f1(cy - h) + "L" + f1(cx + ww) + " " + cy + "L" + f1(cx) + " " + f1(cy + h) + "Z", b[0] === "#22404a" ? "#e8d2a0" : "#f0c060"); H.Pa(rg, "M" + f1(cx - ww * 0.5) + " " + cy + "L" + f1(cx) + " " + f1(cy - h * 0.5) + "L" + f1(cx + ww * 0.5) + " " + cy + "L" + f1(cx) + " " + f1(cy + h * 0.5) + "Z", b[0] === "#22404a" ? "#a02c26" : "#22404a"); } } y += b[1]; });
+        for (i = 0; i < 135; i++) ink(rg, "M-240 " + (-268 + i * 4) + "H240", 1.3, 0.16, i % 2 ? "#000" : "#fff"); X.tex(Jc, rg, rd, "leather", { s: 0.3, k: 0.9 });
+        for (i = 0; i < 44; i++) { var fx = -236 + i * 11; ink(rg, "M" + fx + " 270q" + f1((r() - 0.5) * 8) + " 18 " + f1((r() - 0.5) * 12) + " " + f1(34 + r() * 8), 4.5, 1, "#f0e0bc"); ink(rg, "M" + fx + " -270q" + f1((r() - 0.5) * 8) + " -18 " + f1((r() - 0.5) * 12) + " " + f1(-30 - r() * 8), 4.5, 1, "#f0e0bc"); }
+        Jc.svgMove(wool, cue("والصوف") - 0.12, 0.45, { x: 260, y: -120, op: 0 }, { x: 0, y: 0, op: 1 }, "power3.out");
+        // leather: a pair of stitched slippers
+        var lea = H.G(act);
+        [[232, 1100, -14], [402, 1080, 4]].forEach(function (p, k) {
+          var s = H.G(lea, { transform: "translate(" + p[0] + " " + p[1] + ") rotate(" + p[2] + ") scale(1.12)" });
+          var sole = "M0 -176C44 -166 74 -122 72 -66C70 -20 52 8 52 50C54 96 58 128 38 158C22 178 -22 178 -38 158C-58 128 -54 96 -52 50C-52 8 -70 -20 -72 -66C-74 -122 -44 -166 0 -176Z";
+          H.Pa(s, sole, "#2a120a", { opacity: 0.5, filter: Jc.blur(9), transform: "translate(16 18)" }); H.Pa(s, sole, "#6e3a1c"); H.Pa(s, sole, "#c98244", { transform: "scale(.93)" }); X.tex(Jc, s, sole, "leather", { s: 0.4, k: 0.9 });
+          H.El(s, 0, 104, 32, 50, "#8e5226", { opacity: 0.55, filter: Jc.blur(7) });
+          var up = "M-74 -70C-76 -128 -42 -170 0 -180C42 -170 76 -128 74 -70C73 -36 62 -14 56 6C30 -24 -30 -24 -56 6C-62 -14 -73 -36 -74 -70Z";
+          H.Pa(s, up, H.grad(Jc, [[0, "#e88a3c"], [0.5, "#c05a24"], [1, "#7e3416"]], -74, 0, 74, 0)); X.tex(Jc, s, up, "leather", { s: 0.35, k: 1 });
+          var st = ink(s, "M-52 -8C-30 -36 30 -36 52 -8", 5, 0.95, "#f6e2b4"); st.setAttribute("stroke-dasharray", "9 8");
+          ink(s, "M0 -160V-44M-34 -128Q0 -104 34 -128M-46 -92Q0 -62 46 -92", 5, 0.95, "#f2c860"); [[-22, -146], [22, -146], [-40, -62], [40, -62], [0, -84]].forEach(function (q) { H.Ci(s, q[0], q[1], 7, "#2e6a62"); H.Ci(s, q[0], q[1], 3, "#f6e2b4"); });
+          ink(s, "M-46 -150Q-62 -120 -62 -80", 6, 0.5, "#ffd8a0");
+        });
+        Jc.svgMove(lea, cue("الجلد") + 0.06, 0.45, { x: -260, y: 0, op: 0 }, { x: 0, y: 0, op: 1 }, "power3.out");
+        // palm: a round tray-basket with dates
+        var pal = H.G(act), cx = 372, cy = 1562, R0 = 236;
+        H.Ci(pal, cx + 20, cy + 24, R0, "#2a120a", { opacity: 0.5, filter: Jc.blur(14) }); H.Ci(pal, cx, cy, R0, "#b98440");
+        var cols = ["#dcb468", "#c89a4e", "#dcb468", "#8e2f22", "#dcb468", "#c89a4e", "#2f5a3a", "#dcb468", "#c89a4e"];
+        for (i = 0; i < 9; i++) { var rr = R0 - 13 - i * 25; if (rr < 14) break; H.Ci(pal, cx, cy, rr, "none", { stroke: cols[i], "stroke-width": 23 }); var br = H.Ci(pal, cx, cy, rr, "none", { stroke: "#5a3414", "stroke-width": 22, opacity: 0.5 }); br.setAttribute("stroke-dasharray", "2.5 11"); H.Ci(pal, cx, cy, rr + 12, "none", { stroke: "#4a280e", "stroke-width": 3, opacity: 0.65 }); H.Ci(pal, cx, cy, rr + 7, "none", { stroke: "#fff0c0", "stroke-width": 3, opacity: 0.3 }); }
+        X.blend(H.Ci(pal, cx, cy, R0, H.grad(Jc, [[0, "#fff2c8", 0.5], [0.5, "#7a4a20", 0], [1, "#2a1208", 0.6]], cx - R0, cy - R0, cx + R0, cy + R0)), "soft-light");
+        for (i = 0; i < 30; i++) { var an = r() * 6.283, q = Math.sqrt(r()) * 104, px = cx + Math.cos(an) * q, py = cy + Math.sin(an) * q * 0.92, ro = r() * 180, dg = H.G(pal, { transform: "translate(" + f1(px) + " " + f1(py) + ") rotate(" + f1(ro) + ")" }); H.El(dg, 4, 6, 28, 15, "#1a0a04", { opacity: 0.45 }); H.El(dg, 0, 0, 27, 14.5, ["#5a240e", "#7a3414", "#96481c"][i % 3]); H.El(dg, -6, -5, 14, 4, "#f0b070", { opacity: 0.6 }); H.El(dg, 25, 0, 5, 6, "#d8a860"); }
+        Jc.svgMove(pal, cue("والنخل") - 0.12, 0.45, { x: 0, y: 260, op: 0 }, { x: 0, y: 0, op: 1 }, "power3.out");
+        // fresh palm leaf strips and a needle beside it
+        var lf = H.G(act); [[700, 1690, -24], [742, 1640, -31], [770, 1720, -18], [820, 1660, -28]].forEach(function (p, k) { var s = H.G(lf, { transform: "translate(" + p[0] + " " + p[1] + ") rotate(" + p[2] + ")" }); H.Pa(s, "M-190 4Q0 -26 210 -6Q0 18 -190 4Z", "#1c1408", { opacity: 0.35, transform: "translate(8 10)" }); H.Pa(s, "M-190 4Q0 -26 210 -6Q0 18 -190 4Z", ["#9ab04e", "#c0bc60", "#7e9c42", "#b0b858"][k]); ink(s, "M-186 3Q0 -8 206 -6", 2.5, 0.6, "#4e6a24"); });
+        Jc.svgMove(lf, cue("والنخل") + 0.05, 0.4, { x: 220, y: 60, op: 0 }, { x: 0, y: 0, op: 1 }, "power3.out");
+        X.blend(H.Pa(Jc.L("light"), "M-200 500L420 500L1300 1900L620 1900Z", H.grad(Jc, [[0, "#fff4cc", 0.16], [1, "#fff0c0", 0.04]], 0, 500, 0, 1900), { filter: Jc.blur(30) }), "screen");
+      })();
+      real(Jc, "tray", 902, 1716, 236, 3, T.J - 0.1, { seed: 79, big: { x: 540, y: 1080, w: 480, until: cue("الجلد") + 0.02 } });
+      tag(Jc, "جلد", 300, 832, cue("الجلد") + 0.3, { size: 58, rot: -3, w: 190 });
+      tag(Jc, "صوف", 900, 1478, cue("والصوف") + 0.1, { size: 58, rot: 4, w: 210 });
+      tag(Jc, "نخل", 372, 1826, cue("والنخل") + 0.1, { size: 58, rot: -2, w: 190 });
+      Jc.push({ from: 1.08, to: 1, at: T.J - 0.1, dur: T.Je - T.J + 0.3, origin: [540, 1300] });
+      Jc.film({ grain: 0.05, vignette: 0.36 });
+      P.whip("carved", "crafts", T.J, { dir: "up" });
+
+      // ================= M · مهرجان التمور: the square at sunset, the date stall and the craft stall =================
+      if (FAIR) (function () {
+        var fairP = K.palette("dusk", { sky0: "#34437e", sky1: "#8a608c", sky2: "#ec9660", sky3: "#ffd48a", glow: "#ffe2a0", sun: "#fff4cc", sunGlow: "#ffae5c", cloud: "#b87078", cloudShade: "#7a4c6c", cloudLit: "#ffc490",
+          haze: "#f0a878", far: "#a8646a", ground: "#b06e48", groundTop: "#d8925c", foliage: "#3c5a2c", foliageLit: "#8a9440", trunk: "#5e3c26", rim: "#ffd698", rimLevel: 1, ambient: "#8a5450", ambientK: 0.1, stars: 0 });
+        var Fr = P.place("fair", { palette: fairP, horizon: 1300, light: { x: 180, y: 1080 }, seed: 91 });
+        var far = Fr.L("far"), mid = Fr.L("mid"), nr = Fr.L("near"), gnd = Fr.L("ground"), act = Fr.L("actors"), i;
+        Fr.sky({ glowX: 200, glowW: 1200, glowH: 780 }); Fr.sun({ x: 190, y: 1096, r: 50 });
+        Fr.clouds({ y: 880, count: 4, seed: 22, minW: 200, maxW: 340, driftSpeed: 10, alpha: 0.32 });
+        var ho = { shadeK: 0.3, lit: "#e0a070", low: "#a8683e", rim: "#ffd8a0" };
+        X.row(Fr, far, -260, 1340, 1372, 0.72, 31, { shadeK: 0.2, lit: "#d88e6c", low: "#c07a58", rim: "#ffc89a", tex: 0.5, minH: 80, varH: 90 });
+        [[60, 420, 4], [330, 330, -4], [560, 380, 4], [790, 330, -5], [1030, 440, -3]].forEach(function (p, k) { Fr.palm({ layer: "mid", x: p[0], y: 1410, h: p[1], seed: 210 + k, lean: p[2], tone: 0.12, dateCol: "#d8852a" }); });
+        X.row(Fr, mid, -280, 1380, 1440, 0.9, 32, { shadeK: 0.3, lit: "#dc9c6a", low: "#a4623c", rim: "#ffd8a0", minH: 70, varH: 80, doors: true });
+        Fr.haze({ layer: "mid", y: 1410, h: 130, alpha: 0.35 });
+        X.plain(Fr, gnd, 1420, "#dc9a62", "#8e4f34", { seed: 16, kind: "sand", k: 0.8, stones: 46, stone: "#8e5236", stoneL: "#d08c5c" });
+        // long evening shadows on the ground
+        [[60, 1600, 460], [610, 1600, 440]].forEach(function (q) { H.Pa(gnd, X.poly([[q[0], q[1] - 6], [q[0] + q[2], q[1] - 6], [q[0] + q[2] + 120, q[1] + 74], [q[0] + 90, q[1] + 74]]), "#3a140c", { opacity: 0.34, filter: Fr.blur(12) }); });
+        /** a stall: posts, shade, its keeper, a counter with a woven front, an awning */
+        function stall(x, w, base, cols, who) {
+          var g = H.G(act), top = base - 470, ct = base - 172;
+          H.R(g, x + 14, top + 60, w - 28, base - top - 70, H.grad(Fr, [[0, "#3a1810", 0.86], [0.7, "#5a2a18", 0.62], [1, "#5a2a18", 0.4]], 0, top + 60, 0, base));
+          [x + 6, x + w - 24].forEach(function (px) { H.R(g, px, top + 40, 18, base - top - 36, H.grad(Fr, [[0, "#b07c4a"], [1, "#4e2e18"]], px, 0, px + 18, 0), { rx: 4 }); for (var k = 0; k < 13; k++) ink(g, "M" + (px + 1) + " " + (top + 80 + k * 30) + "l8 7l8 -7", 2, 0.5, "#2e160a"); });
+          var f = Fr.figure({ who: who.who, outfit: who.outfit, head: who.head, skin: "tan", x: who.x, y: base - 6, h: who.h || 336, facing: who.facing, pose: "explain", layer: "actors", rim: true, shadow: false, colors: who.colors });
+          f.alternate("explain", "explain2", { at: T.M - 0.2, dur: T.Me - T.M + 0.4, every: 0.7 });
+          var c = H.G(act), fd = X.rect(x - 6, ct + 16, w + 12, base - ct - 14);
+          H.Pa(c, fd, H.grad(Fr, [[0, who.front || "#c88a4c"], [1, "#7a4826"]], 0, ct, 0, base)); X.tex(Fr, c, fd, "weave", { s: 0.42, k: 0.95 });
+          for (var k = 0; k < 7; k++) { var u = (w + 12) / 7, xx = x - 6 + u * (k + 0.5); H.Pa(c, "M" + f1(xx - u * 0.36) + " " + (ct + 92) + "L" + f1(xx) + " " + (ct + 56) + "L" + f1(xx + u * 0.36) + " " + (ct + 92) + "L" + f1(xx) + " " + (ct + 128) + "Z", who.dia || "#a02c26"); H.Pa(c, "M" + f1(xx - u * 0.17) + " " + (ct + 92) + "L" + f1(xx) + " " + (ct + 74) + "L" + f1(xx + u * 0.17) + " " + (ct + 92) + "L" + f1(xx) + " " + (ct + 110) + "Z", "#f0dcae"); }
+          H.Pa(c, X.poly([[x + 8, ct - 14], [x + w - 8, ct - 14], [x + w + 16, ct + 16], [x - 16, ct + 16]]), H.grad(Fr, [[0, "#8a5a34"], [1, "#c08a54"]], 0, ct - 14, 0, ct + 16)); H.R(c, x - 16, ct + 14, w + 32, 9, "#5a3420"); H.R(c, x - 6, ct + 23, w + 12, 14, "#2a0e08", { opacity: 0.35 });
+          var goods = H.G(act), aw = H.G(act); X.awning(Fr, aw, x, top, w, 84, cols);
+          return { goods: goods, aw: aw, ct: ct, top: top };
+        }
+        // the date stall
+        var s1 = stall(34, 470, 1602, ["#b03a28", "#f6e6c4"], { who: "man", outfit: "thobe", head: "ghutra", x: 268, facing: "right", dia: "#8e2f22" });
+        [["gold", 104], ["red", 216], ["dark", 328], ["amber", 438]].forEach(function (q, k) {
+          var b = H.G(s1.goods), y = s1.ct - 26; H.El(b, q[1], y + 22, 54, 12, "#1c0a06", { opacity: 0.45 }); X.basket(Fr, b, q[1], y, 52, 26, q[0], { heap: 34, s: 17, seed: 300 + k, band: k % 2 ? "#2a5a58" : "#a02c26" });
+          Fr.svgMove(b, cue("الفلاحين") - 0.1 + k * 0.12, 0.35, { y: 34, s: 0.6, op: 0 }, { y: 0, s: 1, op: 1 }, "back.out(1.7)", [q[1], y + 26]);
+        });
+        [[92, "gold", 128], [446, "red", 122]].forEach(function (q, k) { var b = X.bunch(Fr, H.G(s1.goods), q[0], s1.top + 108, q[2], q[1], 320 + k); Fr.wave(b, "rotation", 0, 3, 1.9, k * 0.4, T.M - 0.2, T.Me + 0.3, { svgOrigin: q[0] + " " + (s1.top + 108) }); });
+        // the craft stall
+        var s2 = stall(590, 456, 1602, ["#22585c", "#f6e6c4"], { who: "woman", outfit: "dress", head: "hijab", x: 868, facing: "left", h: 322, colors: { robe: "#7a2f4a", head: "#f2dcb0" }, front: "#b87a44", dia: "#22585c" });
+        [[650, 40, ["#dcb468", "#8e2f22", "#dcb468", "#2f5a3a", "#dcb468"]], [742, 34, ["#f2e4c4", "#22404a", "#e0a040", "#a02c26"]], [1012, 36, ["#dcb468", "#22404a", "#f2e4c4", "#a02c26", "#dcb468"]]].forEach(function (q, k) {
+          var y = s2.top + 124 + q[1] + (k === 1 ? 6 : 0), b = H.G(s2.goods); ink(b, "M" + q[0] + " " + (s2.top + 100) + "V" + (y - q[1]), 3, 0.9, "#e0c080"); X.tray(Fr, b, q[0], y, q[1], q[2]);
+          Fr.wave(b, "rotation", 0, 3, 2.1, k * 0.3, T.M - 0.2, T.Me + 0.3, { svgOrigin: q[0] + " " + (s2.top + 100) });
+        });
+        (function () {
+          var y = s2.ct - 8, b = H.G(s2.goods), k;
+          // folded rugs, their fringes at the ends, and one hung over the counter
+          [["#a02c26", 0, 616, 146], ["#22404a", 1, 622, 134], ["#d8983a", 2, 628, 122]].forEach(function (q) { var yy = y - 24 - q[1] * 24, m; H.R(b, q[2], yy, q[3], 24, q[0], { rx: 5 }); H.R(b, q[2], yy + 4, q[3], 3, "#f0dcae", { opacity: 0.8 }); for (m = 0; m < 7; m++) { var mx = q[2] + q[3] * (m + 0.5) / 7; H.Pa(b, "M" + f1(mx - 7) + " " + (yy + 14) + "l7 -6l7 6l-7 6z", "#f0dcae"); } H.R(b, q[2], yy + 21, q[3], 3, "#1c0a06", { opacity: 0.4 }); for (m = 0; m < 5; m++) { ink(b, "M" + q[2] + " " + (yy + 3 + m * 4.6) + "h-9", 2.4, 0.95, "#f0dcae"); ink(b, "M" + (q[2] + q[3]) + " " + (yy + 3 + m * 4.6) + "h9", 2.4, 0.95, "#f0dcae"); } });
+          var hx = 636, hy = s2.ct + 14, hw = 150, hh = 118, m;
+          H.R(b, hx + 5, hy + 4, hw, hh + 6, "#1c0a06", { opacity: 0.4, filter: Fr.blur(5) }); H.R(b, hx, hy, hw, hh, "#a02c26"); H.R(b, hx, hy + 10, hw, 8, "#e0a040"); H.R(b, hx, hy + 24, hw, 34, "#22404a"); H.R(b, hx, hy + 64, hw, 6, "#f0dcae"); H.R(b, hx, hy + 100, hw, 8, "#e0a040");
+          for (m = 0; m < 5; m++) { var rx = hx + hw * (m + 0.5) / 5; H.Pa(b, "M" + f1(rx - 11) + " " + (hy + 41) + "l11 -13l11 13l-11 13z", "#f0dcae"); H.Pa(b, "M" + f1(rx - 11) + " " + (hy + 85) + "l11 -11l11 11l-11 11z", "#f0dcae"); }
+          for (m = 0; m < 17; m++) ink(b, "M" + (hx + 3 + m * 9) + " " + (hy + hh) + "v16", 3, 1, "#f0dcae");
+          X.tex(Fr, b, X.rect(hx, hy, hw, hh), "leather", { s: 0.25, k: 0.7 });
+          // a clay jar
+          H.Pa(b, "M958 " + y + "C926 " + (y - 14) + " 922 " + (y - 62) + " 956 " + (y - 74) + "V" + (y - 92) + "H992V" + (y - 74) + "C1026 " + (y - 62) + " 1022 " + (y - 14) + " 990 " + y + "Z", H.grad(Fr, [[0, "#e09a60"], [0.5, "#b8683a"], [1, "#6e3418"]], 922, 0, 1026, 0)); H.R(b, 950, y - 98, 48, 9, "#e8a870", { rx: 4 }); ink(b, "M932 " + (y - 44) + "q14 -12 28 0t28 0t28 0", 4, 0.9, "#f6e2b4");
+          Fr.svgMove(b, cue("والحرفيين") - 0.1, 0.4, { y: 30, op: 0 }, { y: 0, op: 1 }, "back.out(1.5)", [820, y]);
+        })();
+        // the banner and the bunting over the square
+        var over = H.G(Fr.L("actors"));
+        X.bunting(Fr, over, [-20, 1020], [540, 1000], 34, 7, ["#e07b2a", "#f6e6c4", "#22585c", "#b03a28"], 62, { from: T.M - 0.2, to: T.Me + 0.3 });
+        X.bunting(Fr, over, [540, 1000], [1100, 1020], 34, 7, ["#b03a28", "#22585c", "#f6e6c4", "#e07b2a"], 62, { from: T.M - 0.2, to: T.Me + 0.3 });
+        var ban = H.G(over), bw = 700, bx = 540 - bw / 2, by = 812, bh = 158, s = "معرض درج الدولي للتمور", bb = INKBOX[s], k = 0.7;
+        ink(ban, "M" + (bx + 6) + " " + (by + 8) + "L-20 " + (by - 26) + "M" + (bx + bw - 6) + " " + (by + 8) + "L1100 " + (by - 26), 4, 0.9, "#4a2416");
+        var bd = "M" + bx + " " + by + "Q540 " + (by + 20) + " " + (bx + bw) + " " + by + "L" + (bx + bw - 6) + " " + (by + bh) + "Q540 " + (by + bh + 22) + " " + (bx + 6) + " " + (by + bh) + "Z";
+        H.Pa(ban, bd, "#1c0a06", { opacity: 0.4, filter: Fr.blur(9), transform: "translate(6 12)" }); H.Pa(ban, bd, "#f6ead0"); X.tex(Fr, ban, bd, "paper", { s: 0.7, k: 0.8 });
+        ink(ban, "M" + (bx + 18) + " " + (by + 17) + "Q540 " + (by + 36) + " " + (bx + bw - 18) + " " + (by + 17) + "M" + (bx + 22) + " " + (by + bh - 15) + "Q540 " + (by + bh + 6) + " " + (bx + bw - 22) + " " + (by + bh - 15), 5, 0.9, "#b03a28");
+        txt(ban, s, 540 - ((bb[0] + bb[1]) / 2 - bb[4] / 2) * k, by + bh / 2 + 11 - (bb[2] + bb[3]) / 2 * k, 70, "#8e2f22");
+        Fr.svgMove(ban, cue("مهرجان") - 0.12, 0.5, { y: -70, op: 0 }, { y: 0, op: 1 }, "power3.out", [540, by]);
+        // in front: big baskets on the ground, and the people who came
+        var fr = H.G(act);
+        X.basket(Fr, fr, 356, 1724, 92, 84, "red", { s: 27, seed: 341, band: "#2a5a58", heap: 54 });
+        X.basket(Fr, fr, 162, 1764, 124, 112, "gold", { s: 34, seed: 342, heap: 74 });
+        var mn = Fr.figure({ who: "man", outfit: "thobe_navy", head: "kufi", skin: "tan", x: 548, y: 1838, h: 424, facing: "left", pose: "point", layer: "actors", rim: true });
+        mn.alternate("explain", "explain2", { at: cue("الفلاحين"), dur: T.Me - cue("الفلاحين") + 0.4, every: 0.8 });
+        Fr.figure({ who: "woman", outfit: "dress", head: "hijab", skin: "tan", x: 826, y: 1846, h: 398, facing: "right", pose: "carry_low", layer: "actors", rim: true, colors: { robe: "#c0602c", head: "#fbe8c4" } }).hold("jug", { hand: "both", at: 0 });
+        var bo = Fr.figure({ who: "boy", outfit: "thobe", head: "kufi", skin: "tan", x: 958, y: 1866, h: 262, facing: "left", pose: "stand", layer: "actors", rim: true }); bo.pose("look_up", { at: cue("والحرفيين"), dur: 0.5 });
+        Fr.push({ from: 1, to: 1.1, at: T.M - 0.1, dur: T.Me - T.M + 0.3, origin: [470, 1480] });
+        Fr.film({ grain: 0.05, vignette: 0.38 });
+        P.whip("crafts", "fair", T.M, { dir: "left" });
+      })();
+
+      // ================= N · سهرة مهرجان درج السياحي: the round stage and the crowd, then the band close =================
+      var sahraP = K.palette("night", { sky0: "#0a1030", sky1: "#172558", sky2: "#3a3a72", sky3: "#8a5a68", glow: "#ffb070", haze: "#4a3a60", far: "#2a2a50", foliage: "#2c4a2e", foliageLit: "#a89a48", trunk: "#6a4630", ground: "#3a2838", groundTop: "#7a4c48", rim: "#ffc888", rimLevel: 0.9, ambient: "#6a4a58", ambientK: 0.12 });
+      // ١ · the round stage, the town behind it, the crowd in front
+      if (SAHRA) (function () {
+        var S = P.place("sahra", { palette: sahraP, horizon: 1150, light: { x: 540, y: 860 }, seed: 141 });
+        var far = S.L("far"), mid = S.L("mid"), gnd = S.L("ground"), act = S.L("actors"), i;
+        S.sky({ glowX: 540, glowW: 900, glowH: 520 }); S.stars({ count: 130, top: 40, bottom: 900, seed: 9 });
+        X.row(S, far, -260, 1340, 1130, 0.7, 31, { shadeK: 0.45, lit: "#6a4a62", low: "#4a3452", rim: "#c08a78", tex: 0.4, minH: 60, varH: 70 });
+        [[84, 520, 6], [250, 440, -4], [430, 470, 5], [668, 480, -5], [842, 430, 4], [1000, 540, -6]].forEach(function (p, k) { S.palm({ layer: "mid", x: p[0], y: 1130, h: p[1], seed: 410 + k, lean: p[2], tone: 0.05, dateCol: "#f09030" }); });
+        // the front of the old town, with its dome and two horned towers
+        var g = H.G(mid), top = 890, base = 1190;
+        X.dome(S, g, 540, top + 12, 118, 0.8);
+        X.front(S, g, -40, 1120, top, base, 0.8, { seed: 7 });
+        X.horned(S, g, 146, base, 168, 410, 0.8, { light: 1, wins: [0.27, 0.5] }); X.horned(S, g, 934, base, 168, 410, 0.8, { light: -1, wins: [0.27, 0.5] });
+        X.door(S, g, 540, base, 92, 158, 0.82, { horn: true, seed: 8 });
+        [[318, 1030], [420, 1036], [660, 1036], [762, 1030]].forEach(function (w, k) { X.win(S, g, w[0], w[1], 34, 42, 0.74, 60 + k); });
+        [-10, 1090].forEach(function (x, k) { X.win(S, g, x + (k ? -40 : 40), 1040, 30, 40, 0.7, 70 + k); });
+        // warm stage light on the wall
+        X.blend(H.El(g, 540, 1130, 720, 330, H.rgrad(S, [[0, "#ffc070", 0.5], [0.55, "#ff9a48", 0.2], [1, "#ff8a38", 0]])), "screen");
+        // the round stage: floor, pale rim, jars on it
+        X.roundStage(S, gnd, 540, 1250, 650, 120, 76);
+        // the band
+        var y = 1262, h = 262, L = { x: 540, y: 1000 };
+        [[92, "right", "accordion", "#4a2620", "hair", "tan"], [224, "right", "oud", "#22303e", "kufi", "brown"], [356, "right", "drum", "#5a2c1c", "hair", "tan"]].forEach(function (q, k) { X.play(X.player(S, { x: q[0], y: y + k * 5, h: h, facing: q[1], plays: q[2], vest: q[3], head: q[4], skin: q[5], light: L }), q[2], T.N - 0.2, T.N2 + 0.1); });
+        X.play(X.organist(S, { x: 1008, y: y - 4, h: 292, w: 126, k: 0.88, vest: "#4a2620", light: L }), "organ", T.N - 0.2, T.N2 + 0.1);
+        [[806, "left", "clap", "#5a2c1c", "kufi", "tan"], [682, "left", "darbuka", "#22303e", "hair", "brown"]].forEach(function (q, k) { X.play(X.player(S, { x: q[0], y: y + 4 + k * 5, h: h, facing: q[1], plays: q[2], vest: q[3], head: q[4], skin: q[5], light: L }), q[2], T.N - 0.2, T.N2 + 0.1); });
+        X.play(X.standSinger(S, { x: 526, y: y + 26, h: 296, vest: "#4a2620", light: L }), "sing", T.N - 0.2, T.N2 + 0.1);
+        X.stageRim(S, act, 540, 1250, 650, 120, 76, [[52, 0.95], [210, 1.05], [870, 1.05], [1028, 0.95]]);
+        // strings of lamps, and the festival's name where the old banner was
+        var ov = H.G(act); X.lamps(S, ov, [-30, 620], [540, 770], 40, 11, 1); X.lamps(S, ov, [540, 770], [1110, 620], 40, 11, 1);
+        X.nameCloth(S, H.G(act), NAME, BOX, 540, 430, 800, 210, 110, [-20, 370, 1100, 370]);
+        // the crowd, seen from behind
+        var c = H.G(act);
+        X.crowdBack(S, c, [{ y: 1530, s: 0.52, n: 15, up: 0.42, dark: 0.2 }, { y: 1650, s: 0.72, n: 11, up: 0.4, dark: 0.34 }, { y: 1810, s: 0.98, n: 8, up: 0.42, dark: 0.5 }, { y: 2010, s: 1.28, n: 6, up: 0, arms: false, dark: 0.66 }], 77, { from: T.N - 0.2, to: T.N2 + 0.1 });
+        S.push({ from: 1, to: 1.07, at: T.N - 0.2, dur: T.N2 - T.N + 0.3, origin: [540, 1150] });
+        S.film({ grain: 0.05, vignette: 0.4 });
+      })();
+
+      // ٢ · the band, close
+      if (SAHRA) (function () {
+        var S = P.place("sahra2", { palette: sahraP, horizon: 1500, light: { x: 540, y: 900 }, seed: 151 });
+        var mid = S.L("mid"), gnd = S.L("ground"), act = S.L("actors");
+        S.sky({ glowX: 540, glowW: 900, glowH: 700 }); S.stars({ count: 90, top: 20, bottom: 760, seed: 19 });
+        [[60, 900, 5], [330, 820, -4], [770, 840, 4], [1030, 930, -5]].forEach(function (p, k) { S.palm({ layer: "far", x: p[0], y: 1400, h: p[1], seed: 430 + k, lean: p[2], tone: 0.05, dateCol: "#f09030" }); });
+        var g = H.G(mid), top = 800, base = 1420;
+        X.front(S, g, -60, 1140, top, base, 1.5, { seed: 17 });
+        X.horned(S, g, 30, base, 270, 800, 1.45, { light: 1, wins: [0.2, 0.42] }); X.horned(S, g, 1050, base, 270, 800, 1.45, { light: -1, wins: [0.2, 0.42] });
+        X.door(S, g, 540, base, 176, 330, 1.5, { horn: true, seed: 18 });
+        [[300, 1040], [780, 1040]].forEach(function (w, k) { X.win(S, g, w[0], w[1], 62, 74, 1.4, 80 + k); });
+        X.blend(H.El(g, 540, 1260, 800, 520, H.rgrad(S, [[0, "#ffc070", 0.46], [0.55, "#ff9a48", 0.18], [1, "#ff8a38", 0]])), "screen");
+        X.roundStage(S, gnd, 540, 1560, 980, 210, 120);
+        var L = { x: 540, y: 1000 }, h = 440;
+        // the second row, then the front row
+        X.play(X.player(S, { x: 246, y: 1500, h: h * 0.93, facing: "right", plays: "clap", vest: "#5a2c1c", head: "kufi", light: L }), "clap", T.N2 - 0.1, T.K + 0.3);
+        X.play(X.organist(S, { x: 902, y: 1490, h: 480, w: 214, k: 1.5, vest: "#22303e", skin: "brown", light: L }), "organ", T.N2 - 0.1, T.K + 0.3);
+        X.play(X.player(S, { x: 86, y: 1610, h: h, facing: "right", plays: "accordion", vest: "#4a2620", head: "hair", light: L }), "accordion", T.N2 - 0.1, T.K + 0.3);
+        X.play(X.player(S, { x: 322, y: 1650, h: h, facing: "right", plays: "oud", vest: "#22303e", head: "hair", skin: "brown", light: L }), "oud", T.N2 - 0.1, T.K + 0.3);
+        X.play(X.player(S, { x: 1010, y: 1616, h: h, facing: "left", plays: "drum", vest: "#5a2c1c", head: "hair", light: L }), "drum", T.N2 - 0.1, T.K + 0.3);
+        X.play(X.player(S, { x: 778, y: 1656, h: h, facing: "left", plays: "darbuka", vest: "#4a2620", head: "kufi", light: L }), "darbuka", T.N2 - 0.1, T.K + 0.3);
+        X.play(X.standSinger(S, { x: 520, y: 1640, h: 500, vest: "#4a2620", light: L }), "sing", T.N2 - 0.1, T.K + 0.3);
+        X.stageRim(S, act, 540, 1560, 980, 210, 120, [[130, 1.6], [950, 1.6]]);
+        var ov = H.G(act); X.lamps(S, ov, [-30, 610], [540, 740], 40, 9, 1.3); X.lamps(S, ov, [540, 740], [1110, 610], 40, 9, 1.3);
+        X.nameCloth(S, H.G(act), NAME, BOX, 540, 390, 820, 214, 113, [-20, 330, 1100, 330]);
+        S.push({ from: 1, to: 1.06, at: T.N2 - 0.1, dur: T.K - T.N2 + 0.4, origin: [540, 1300] });
+        S.film({ grain: 0.05, vignette: 0.4 });
+      })();
+      if (SAHRA) { P.fade("fair", "sahra", T.N + 0.08, 0.25); P.cut("sahra", "sahra2", T.N2); }
+
+      // ================= K · the small town at night, its windows lit =================
+      var Kn = P.place("night", { palette: nightP, horizon: 1262, light: { x: 800, y: 700 }, seed: 5 });
+      Kn.sky({ glowX: 540, glowW: 1100, glowH: 520 }); Kn.stars({ count: 150, seed: 9, bottom: 1130 }); Kn.moon({ x: 846, y: 836, r: 56 });
+      town(Kn, true);
+      real(Kn, "house", 292, 1106, 410, -2, T.K + 0.12, { seed: 76, big: { x: 540, y: 1050, w: 700, until: cue("ستة") - 0.36 } });
+      tag(Kn, "٦٠٠٠ ساكن", 400, 853, cue("ستة") - 0.08, { size: 68, rot: -3, w: 390 });
+      Kn.push({ from: 1, to: 1.12, at: T.K - 0.1, dur: T.L - T.K + 0.3, origin: [600, 1480] });
+      Kn.film({ grain: 0.05, vignette: 0.42 });
+      if (SAHRA) P.fade("sahra2", "night", T.K - 0.25, 0.2); else P.fade(FAIR ? "fair" : "crafts", "night", T.K - 0.15, 0.35);
+
+      // ================= L · the notebook: which town next? =================
+      var Ns = P.place("end", { palette: "day", horizon: 1700, light: { x: 540, y: 400 }, seed: 30 });
+      (function () {
+        var page = notebook(Ns, 700, 1120, -2);
+        txt(page, "دفتر فضول", 520, 1762, 64, INK);
+        // Derj in the page's corner: the stair and the tower
+        var ac = H.G(page, { transform: "translate(6 -14) rotate(-3 270 1560)" });
+        ink(ac, "M150 1652h52v-34h42v-34h42v-34h42v-34h40", 7, 0.9); ink(ac, "M150 1652V1660H452", 6, 0.8);
+        ink(ac, "M376 1470L384 1652M452 1470L446 1652M368 1470v-22h18v12h16v-12h18v12h16v-12h20v22Z", 6, 0.9); ink(ac, "M404 1540v26M424 1590v24", 6, 0.8);
+      })();
+      var bub = E("g", null, Ns.L("near"));
+      var bd = "M300 900H780Q840 900 840 960V1180Q840 1240 780 1240H480L380 1330L400 1240H300Q240 1240 240 1180V960Q240 900 300 900Z";
+      var bubFill = H.Pa(bub, bd, "#fff8ea", { opacity: 0 });
+      var bubLine = H.Pa(bub, bd, "none", { stroke: INK, "stroke-width": 12, "stroke-linejoin": "round", "stroke-linecap": "round" });
+      var BL = 2300;
+      bubLine.setAttribute("stroke-dasharray", BL + " " + (BL + 40)); bubLine.setAttribute("stroke-dashoffset", BL + 20); bubLine.style.opacity = 0;
+      tw(bubLine, { opacity: 1, attr: { "stroke-dashoffset": BL + 20 } }, { opacity: 1, attr: { "stroke-dashoffset": 0 }, duration: 1.1, ease: "power2.inOut" }, T.L + 0.15);
+      tw(bubFill, { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power1.out" }, T.L + 0.9);
+      // inside the bubble: a map pin with a question
+      var pin = H.G(H.G(bub, { transform: "translate(0 -14)" }));
+      pin.setAttribute("data-pin", 1); H.Pa(pin, "M540 1206C500 1140 462 1100 462 1040A78 78 0 0 1 618 1040C618 1100 580 1140 540 1206Z", RED); H.Ci(pin, 540, 1040, 46, "#fff8ea"); txt(pin, "؟", 540, 1066, 76, RED);
+      Ns.svgMove(pin, T.L + 1.0, 0.4, { s: 0.2, op: 0, y: -40 }, { s: 1, op: 1, y: 0 }, "back.out(1.8)", [540, 1206]);
+      Ns.wave(bub, "scale", 1, 0.03, 1.3, 0, T.L + 1.5, D, { svgOrigin: "540 1070" });
+      var fudM = Ns.catSit({ x: 820, y: 1700, s: 1.4, layer: "front" });
+      tl.fromTo(fudM.outer, { y: 300 }, { y: 0, duration: 0.7, ease: "back.out(1.4)", immediateRender: false }, T.L + 0.4);
+      tw(fudM.eyes, { scaleY: 1, svgOrigin: "0 -162" }, { scaleY: 0.1, svgOrigin: "0 -162", duration: 0.08, ease: "power1.in", yoyo: true, repeat: 1 }, cue("اكتبوها"));
+      tw(fudM.eyes, { scaleY: 1, svgOrigin: "0 -162" }, { scaleY: 0.1, svgOrigin: "0 -162", duration: 0.08, ease: "power1.in", yoyo: true, repeat: 1 }, D - 1.2);
+      tw(fudM.earR, { rotation: 0, svgOrigin: "30 -180" }, { rotation: 14, svgOrigin: "30 -180", duration: 0.12, yoyo: true, repeat: 1 }, cue("التعليقات") + 0.3);
+      Ns.wave(fudM.tail, "rotation", 0, 14, 1.2, 0, T.L, D, { svgOrigin: "40 -10" });
+      Ns.push({ from: 1, to: 1.1, at: T.L, dur: D - T.L, ease: "sine.out", origin: [540, 720] });
+      Ns.film({ grain: 0.05, vignette: 0.35 });
+      P.fade("night", "end", T.L - 0.2, 0.4);
+
+      window.__khaamCamera = function () { return P.cameraReport({ duration: D }).text; };
+      window.__timelines = window.__timelines || {};
+      window.__timelines["story"] = tl;
+    })();
+  </script>
+</template>

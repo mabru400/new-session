@@ -1,0 +1,38 @@
+{
+  "provider": "ElevenLabs",
+  "endpoint": "text-to-speech with-timestamps",
+  "model_id": "eleven_v4",
+  "purpose": "production",
+  "voice_id": "AKLtAW8QXFHS88KfCdv6",
+  "voice": {
+    "voice_id": "AKLtAW8QXFHS88KfCdv6",
+    "name": "الكاتب - دفتر فضول",
+    "category": "generated",
+    "own_voice": true
+  },
+  "voice_settings_sent": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+  },
+  "seed": 11,
+  "language_code": "ar",
+  "apply_text_normalization": "server default",
+  "previous_request_ids": [
+    "IvVxD8Wt0zcTWk3rxnym"
+  ],
+  "text": "بس القصة ما كمّلتش زي ما حلم إيتون.\nفي نفس الوقت، الأمريكان كانوا يتفاوضوا مع يوسف باشا في طرابلس.\nوفي يونيو، اتفقوا: الحرب توقف، وأمريكا تدفع ستين ألف دولار، والأسرى يروّحوا، بعد تسعتاشر شهر في طرابلس.\nوأحمد؟ ما خذاش الحكم، ورجع لمصر.\nوإيتون رجع لبلاده، زعلان من الاتفاق.\nأما المارينز، فخذوا معاهم الحكاية، وولّت سطر في نشيدهم.\nولين اليوم، ضباطهم يشيلوا سيف معقوف اسمه سيف المماليك، والحكاية المشهورة عندهم تربطه بهالرحلة.",
+  "text_sha256": "4d901b0cbe95e6dad6450988c2a6c20cf9552943038fe218c14a622820494983",
+  "characters": 423,
+  "plan_warnings": [],
+  "request_id": "TkjCWPf1av4o6cwEy6cg",
+  "reported_character_cost": "169",
+  "output_format": "mp3_44100_128",
+  "audio_file": "ch6.mp3",
+  "audio_bytes": 563034,
+  "audio_sha256": "b947b8cc903ebe34c1a526fc8fb0c97bc869a95c7987b42eb36b5a72fbd850a2",
+  "words_file": "ch6.words.json",
+  "alignment_available": true,
+  "created_utc": "2026-12-22T17:14:03.922637+00:00",
+  "review_status": "unreviewed take: listen in full (no spoken tags, pronunciation, seams, clipping) before approval",
+  "rights": "Check current ElevenLabs plan terms for commercial use; an AI voice is posted with the platform's AI label; clones need the speaker's consent."
+}

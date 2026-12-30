@@ -1,0 +1,38 @@
+{
+  "provider": "ElevenLabs",
+  "endpoint": "text-to-speech with-timestamps",
+  "model_id": "eleven_v4",
+  "purpose": "production",
+  "voice_id": "TzmKct9wn8R4HWZmEvsU",
+  "voice": {
+    "voice_id": "TzmKct9wn8R4HWZmEvsU",
+    "name": "أحمد - ليبي (مكتبة)",
+    "category": "professional",
+    "own_voice": false
+  },
+  "voice_settings_sent": {
+    "stability": 0.5,
+    "similarity_boost": 0.6
+  },
+  "seed": 11,
+  "language_code": "ar",
+  "apply_text_normalization": "server default",
+  "previous_request_ids": null,
+  "text": "اسمها غْدَامِس، جوهرة الصحرا.",
+  "text_sha256": "1819402d0eb8a6f21dfa3f5c52a875d3d485ecbd4b1623a2c65137b692ae9759",
+  "characters": 29,
+  "plan_warnings": [
+    "Very short text: v4 performs better with context; send the full sentence or scene."
+  ],
+  "request_id": "CDSurFFvgucIwdlK2kT7",
+  "reported_character_cost": "12",
+  "output_format": "mp3_44100_128",
+  "audio_file": "b.mp3",
+  "audio_bytes": 57303,
+  "audio_sha256": "66c2df9f236cbf30420c1dcacd13c030d40f933a7640310d85d5721d66aa9c25",
+  "words_file": "b.words.json",
+  "alignment_available": true,
+  "created_utc": "2026-12-29T10:52:43.979486+00:00",
+  "review_status": "unreviewed take: listen in full (no spoken tags, pronunciation, seams, clipping) before approval",
+  "rights": "Check current ElevenLabs plan terms for commercial use; an AI voice is posted with the platform's AI label; clones need the speaker's consent."
+}

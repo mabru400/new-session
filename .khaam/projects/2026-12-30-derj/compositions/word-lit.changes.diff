@@ -1,0 +1,67 @@
+--- template
++++ video
+@@ -50 +50 @@
+-        size: 80,            // Arabic size in px (60-90; two lines must fit 980 px). A sentence can set its own size.
++        size: 84,            // Arabic size in px (60-90; two lines must fit 980 px). A sentence can set its own size.
+@@ -62 +62 @@
+-        plate: 0,            // a soft dark ground under the words over a moving or bright scene (P12): 0 = none,
++        plate: 0.5,            // a soft dark ground under the words over a moving or bright scene (P12): 0 = none,
+@@ -65 +65 @@
+-        keyGlow: "0 0 26px rgba(242,196,109,0.55), 0 4px 24px rgba(0,0,0,0.55)",
++        keyGlow: "0 0 26px rgba(255,178,92,0.5), 0 4px 24px rgba(0,0,0,0.6)",
+@@ -88 +88,17 @@
+-        { text: "اكتب فكرتك بسطر / وكلود يسوي الباقي", keys: ["فكرتك", "الباقي"] },
++        { text: "لما تسمع كلمة «درج»، / يجي في بالك السلّم", keys: ["درج", "السلّم"], lit: true, size: 96 },
++        { text: "لكن في ليبيا، / درج مدينة!", keys: ["مدينة"], size: 112 },
++        { text: "شرق غدامس، / على طرف الحمادة الحمرا", keys: ["غدامس", "الحمادة"], size: 92 },
++        { text: "وبعيدة على طرابلس / حوالي ٥٥٠{خمسمية_وخمسين} كيلو", keys: ["٥٥٠"], size: 92 },
++        { text: "المدينة داير بيها سور، / وليه ٣{تلاتة} أبواب", keys: ["سور", "٣"], size: 96 },
++        { text: "وحواليها أبراج قديمة / للمراقبة", keys: ["أبراج"], size: 96 },
++        { text: "يسمّوها قصبة دياب", keys: ["قصبة", "دياب"], size: 104 },
++        { text: "بنوها بني هلال / لما وصلوا للمنطقة", keys: ["هلال"], size: 100 },
++        { text: "لكن أحلى حاجة فيها / تحت الأرض", keys: ["تحت"], size: 100 },
++        { text: "عيون ماي حلوة، / تمشي في مسالك تحت الأرض", keys: ["عيون", "مسالك"], size: 88 },
++        { text: "وتتجمّع في الجوابي / وسط النخل", keys: ["الجوابي"], size: 100 },
++        { text: "وفيها نقوش ورسومات / من قبل الميلاد", keys: ["نقوش", "الميلاد"], size: 96 },
++        { text: "وناسها يخدموا الجلد / والصوف والنخل بيديهم", keys: ["بيديهم"], size: 92 },
++        { text: "مدينة صغيرة، / فيها حوالي ٦٠٠٠{ستة_آلاف} بس", keys: ["٦٠٠٠"], size: 96 },
++        { text: "وحكايتها كبيرة", keys: ["كبيرة"], size: 112 },
++        { text: "وانتوا، شن المدينة / اللي تبونا نحكوا عليها؟", keys: ["المدينة"], size: 92 },
++        { text: "اكتبوها في التعليقات", keys: ["التعليقات"], size: 96 },
+@@ -89,0 +106,10 @@
++      // مهرجان التمور (v2): only when the narration has it
++      if (window.KHAAM_WORDS.some(function (w) { return w.text === "مهرجان"; })) SENTENCES.splice(13, 0,
++        { text: "وفي أكتوبر، / يديروا مهرجان التمور", keys: ["مهرجان", "التمور"], size: 100 },
++        { text: "الفلاحين والحرفيين / يعرضوا فيه خير النخلة", keys: ["النخلة"], size: 92 });
++      // سهرة مهرجان درج السياحي (v2): the name is written on the cloth itself; these lines sit in the sky above it (top)
++      var SAHRA = window.KHAAM_WORDS.some(function (w) { return w.text === "سهرة"; });
++      if (SAHRA) { SENTENCES[14].until = window.cue("وعندهم") - 0.04; SENTENCES[14].fade = 0.15; }
++      if (SAHRA) SENTENCES.splice(15, 0,
++        { text: "سهرة كبيرة", keys: ["سهرة"], size: 100, top: 194, from: "سهرة", until: "والناس", fade: 0.06 },
++        { text: "والناس يصفّقوا على العود والدربوكة", keys: ["العود", "والدربوكة"], size: 72, top: 212 });
+@@ -155,2 +181,2 @@
+-        plate.style.background = "radial-gradient(ellipse 620px 270px at 540px 300px, rgba(" + rgb + "," + pa + "), rgba(" + rgb + "," +
+-          (pa * 0.56).toFixed(3) + ") 55%, rgba(" + rgb + ",0) 100%)";
++        var st = []; for (var q = 0; q <= 12; q++) { var u = q / 12, b = Math.pow(Math.cos(u * Math.PI / 2), 2); st.push("rgba(" + rgb + "," + (pa * 0.9 * b).toFixed(4) + ") " + (u * 100).toFixed(1) + "%"); }
++        plate.style.background = "radial-gradient(ellipse 760px 318px at 540px 312px, " + st.join(", ") + ")";
+@@ -177 +203 @@
+-        block.className = "wl-block"; block.style.top = CONFIG.top + "px";
++        block.className = "wl-block"; block.style.top = (s.top || CONFIG.top) + "px";
+@@ -223 +249 @@
+-        blocks.push({ el: block, words: timed,
++        blocks.push({ el: block, words: timed, fade: s.fade,
+@@ -237 +263,2 @@
+-          fade = 0.25; off = Math.max(last.end + 0.05, b.until - fade);
++          fade = b.fade || 0.25; off = Math.max(last.end + 0.05, b.until - fade);
++          if (bi + 1 < blocks.length && off + fade > ons[bi + 1]) ons[bi + 1] = off + fade;   // two sentences never share the frame
+@@ -272,0 +300,10 @@
++      if (SAHRA && plate) {   // the plate leaves the name cloth clear
++        tl.fromTo(plate, { opacity: 1 }, { opacity: 0, duration: 0.25, ease: "power1.in", immediateRender: false }, window.cue("وعندهم") - 0.3);
++        // a smaller soft ground for the line over the palms, clear of the cloth under it
++        var sky = document.createElement("div"); sky.className = "wl-plate"; sky.setAttribute("data-layout-allow-overlap", ""); sky.style.top = "120px"; sky.style.height = "300px";
++        sky.style.background = "radial-gradient(ellipse 640px 128px at 540px 142px, rgba(4,7,15,0.62) 0%, rgba(4,7,15,0.55) 45%, rgba(4,7,15,0.2) 78%, rgba(4,7,15,0) 100%)"; root.insertBefore(sky, root.firstChild);
++        tl.set(sky, { visibility: "visible" }, window.cue("والناس") - 0.1);
++        tl.fromTo(sky, { opacity: 0 }, { opacity: 1, duration: 0.15, immediateRender: false }, window.cue("والناس") - 0.1);
++        tl.to(sky, { opacity: 0, duration: 0.25 }, window.cue("مدينة#2") - 0.35); tl.set(sky, { visibility: "hidden" }, window.cue("مدينة#2"));
++        tl.fromTo(plate, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.out", immediateRender: false }, window.cue("مدينة#2") - 0.3);
++      }

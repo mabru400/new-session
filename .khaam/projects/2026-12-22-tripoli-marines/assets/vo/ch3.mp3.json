@@ -1,0 +1,38 @@
+{
+  "provider": "ElevenLabs",
+  "endpoint": "text-to-speech with-timestamps",
+  "model_id": "eleven_v4",
+  "purpose": "production",
+  "voice_id": "AKLtAW8QXFHS88KfCdv6",
+  "voice": {
+    "voice_id": "AKLtAW8QXFHS88KfCdv6",
+    "name": "الكاتب - دفتر فضول",
+    "category": "generated",
+    "own_voice": true
+  },
+  "voice_settings_sent": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+  },
+  "seed": 11,
+  "language_code": "ar",
+  "apply_text_normalization": "server default",
+  "previous_request_ids": [
+    "iIvc9DUNtTumP2SioGt7"
+  ],
+  "text": "أمريكا بعتت سفنها الحربية، وحاصرت طرابلس من البحر.\nوفيهم سفينة كبيرة اسمها فيلادلفيا.\nفي آخر يوم من أكتوبر، سنة ألف وثمانمية وتلاتة، فيلادلفيا كانت تطارد مركب طرابلسي، قريب من المرسى.\nوالبحر هناك ضحل، وفيه صخر تحت الماية ما يبانش.\nوفجأة… فيلادلفيا علقت.\nرموا مدافعهم في البحر باش تخف، وقصّوا الصاري، وما نفعش.\nوجت قوارب طرابلس ودارت بيها، والقبطان سلّم.\nتلتمية وسبعة أمريكان، صاروا أسرى في طرابلس.\nوبعد يومين، الطرابلسية عوّموا السفينة، وجرّوها لداخل المرسى.\nيعني سفينة حربية أمريكية كاملة، ولّت في إيد يوسف باشا.",
+  "text_sha256": "16f59fd29848f4fe4104bc77c52981156e2995acb6b39edb2c078826b27aad4a",
+  "characters": 513,
+  "plan_warnings": [],
+  "request_id": "s0wjISf3Q0iXPE5ziS0l",
+  "reported_character_cost": "205",
+  "output_format": "mp3_44100_128",
+  "audio_file": "ch3.mp3",
+  "audio_bytes": 680898,
+  "audio_sha256": "f508d1c87152db3a7e3d2c22978efa14a145ee001fcbe849d9a384bda0172897",
+  "words_file": "ch3.words.json",
+  "alignment_available": true,
+  "created_utc": "2026-12-22T17:13:06.931630+00:00",
+  "review_status": "unreviewed take: listen in full (no spoken tags, pronunciation, seams, clipping) before approval",
+  "rights": "Check current ElevenLabs plan terms for commercial use; an AI voice is posted with the platform's AI label; clones need the speaker's consent."
+}

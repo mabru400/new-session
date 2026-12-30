@@ -1,0 +1,259 @@
+{
+ "source": "ElevenLabs alignment, audio tags removed; edges snapped, silence cut, speech untouched (voice_edit.py tighten)",
+ "words": [
+  {
+   "word": "في",
+   "raw": "في",
+   "start": 0.075,
+   "end": 0.16
+  },
+  {
+   "word": "ليبيا",
+   "raw": "ليبيا",
+   "start": 0.24,
+   "end": 0.52
+  },
+  {
+   "word": "فيه",
+   "raw": "فيه",
+   "start": 0.56,
+   "end": 0.72
+  },
+  {
+   "word": "مدينة",
+   "raw": "مدينة،",
+   "start": 0.96,
+   "end": 1.29
+  },
+  {
+   "word": "النسوان",
+   "raw": "النسوان",
+   "start": 1.34,
+   "end": 1.78
+  },
+  {
+   "word": "فيها",
+   "raw": "فيها",
+   "start": 1.86,
+   "end": 2.1
+  },
+  {
+   "word": "يمشوا",
+   "raw": "يمشوا",
+   "start": 2.18,
+   "end": 2.42
+  },
+  {
+   "word": "فوڨ",
+   "raw": "فوڨ",
+   "start": 2.5,
+   "end": 2.62
+  },
+  {
+   "word": "السطوح",
+   "raw": "السطوح!",
+   "start": 2.66,
+   "end": 3.23
+  },
+  {
+   "word": "اسمها",
+   "raw": "اسمها",
+   "start": 3.48,
+   "end": 3.76
+  },
+  {
+   "word": "غَدَامِس",
+   "raw": "غَدَامِس،",
+   "start": 3.8,
+   "end": 4.49
+  },
+  {
+   "word": "جوهرة",
+   "raw": "جوهرة",
+   "start": 4.64,
+   "end": 5.12
+  },
+  {
+   "word": "الصحرا",
+   "raw": "الصحرا،",
+   "start": 5.16,
+   "end": 5.65
+  },
+  {
+   "word": "جنب",
+   "raw": "جنب",
+   "start": 5.74,
+   "end": 5.98
+  },
+  {
+   "word": "حدود",
+   "raw": "حدود",
+   "start": 6.14,
+   "end": 6.3
+  },
+  {
+   "word": "تونس",
+   "raw": "تونس",
+   "start": 6.42,
+   "end": 6.62
+  },
+  {
+   "word": "والجزاير",
+   "raw": "والجزاير.",
+   "start": 6.7,
+   "end": 7.74
+  },
+  {
+   "word": "البيوت",
+   "raw": "البيوت",
+   "start": 7.82,
+   "end": 8.22
+  },
+  {
+   "word": "لاصڨة",
+   "raw": "لاصڨة",
+   "start": 8.3,
+   "end": 8.62
+  },
+  {
+   "word": "في",
+   "raw": "في",
+   "start": 8.7,
+   "end": 8.78
+  },
+  {
+   "word": "بعضها",
+   "raw": "بعضها،",
+   "start": 8.86,
+   "end": 9.25
+  },
+  {
+   "word": "والزناڨي",
+   "raw": "والزناڨي",
+   "start": 9.36,
+   "end": 9.84
+  },
+  {
+   "word": "مسڨوفة",
+   "raw": "مسڨوفة،",
+   "start": 9.96,
+   "end": 10.72
+  },
+  {
+   "word": "ضلمة",
+   "raw": "ضلمة",
+   "start": 10.8,
+   "end": 11.2
+  },
+  {
+   "word": "وباردة",
+   "raw": "وباردة",
+   "start": 11.28,
+   "end": 11.76
+  },
+  {
+   "word": "حتى",
+   "raw": "حتى",
+   "start": 11.88,
+   "end": 12.08
+  },
+  {
+   "word": "في",
+   "raw": "في",
+   "start": 12.12,
+   "end": 12.16
+  },
+  {
+   "word": "الڨايلة",
+   "raw": "الڨايلة.",
+   "start": 12.2,
+   "end": 13.12
+  },
+  {
+   "word": "التريس",
+   "raw": "التريس",
+   "start": 13.24,
+   "end": 13.6
+  },
+  {
+   "word": "يمشوا",
+   "raw": "يمشوا",
+   "start": 13.68,
+   "end": 13.92
+  },
+  {
+   "word": "تحت",
+   "raw": "تحت،",
+   "start": 14.04,
+   "end": 14.37
+  },
+  {
+   "word": "والنسوان",
+   "raw": "والنسوان",
+   "start": 14.48,
+   "end": 14.96
+  },
+  {
+   "word": "فوڨ",
+   "raw": "فوڨ:",
+   "start": 15.08,
+   "end": 15.35
+  },
+  {
+   "word": "من",
+   "raw": "من",
+   "start": 15.52,
+   "end": 15.6
+  },
+  {
+   "word": "سطح",
+   "raw": "سطح",
+   "start": 15.68,
+   "end": 16.0
+  },
+  {
+   "word": "لسطح",
+   "raw": "لسطح،",
+   "start": 16.08,
+   "end": 16.7
+  },
+  {
+   "word": "ومفيش",
+   "raw": "ومفيش",
+   "start": 16.83,
+   "end": 17.27
+  },
+  {
+   "word": "حد",
+   "raw": "حد",
+   "start": 17.39,
+   "end": 17.51
+  },
+  {
+   "word": "يشوف",
+   "raw": "يشوف",
+   "start": 17.59,
+   "end": 17.83
+  },
+  {
+   "word": "فيهم",
+   "raw": "فيهم.",
+   "start": 17.91,
+   "end": 18.23
+  }
+ ],
+ "audio_file": "vo3.dn.wav",
+ "audio_sha256": "dda9f7bbaa0074ec9ce2ffba8db189f0e85cc1c56015380cb03cb0d96bfd8543",
+ "duration_s": 18.39,
+ "voice_edit": {
+  "job": "tighten",
+  "from_audio": "take3.dn.wav",
+  "from_audio_sha256": "347c4bb0f08f95bc26bce89fe02c736b7a12b263f7c08069c6283ed56f4dd3dc",
+  "words_from": "take3.words.json",
+  "cuts": 6,
+  "removed_s": 0.57,
+  "head_cut_s": 0.0,
+  "report": "vo3.tighten.json",
+  "created_utc": "2026-12-29T11:11:35.819561+00:00"
+ }
+}

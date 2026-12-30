@@ -1,0 +1,36 @@
+{
+  "provider": "ElevenLabs",
+  "endpoint": "text-to-speech with-timestamps",
+  "model_id": "eleven_v4",
+  "purpose": "production",
+  "voice_id": "AKLtAW8QXFHS88KfCdv6",
+  "voice": {
+    "voice_id": "AKLtAW8QXFHS88KfCdv6",
+    "name": "الكاتب - دفتر فضول",
+    "category": "generated",
+    "own_voice": true
+  },
+  "voice_settings_sent": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+  },
+  "seed": null,
+  "language_code": "ar",
+  "apply_text_normalization": "server default",
+  "previous_request_ids": null,
+  "text": "توّا نحكيلكم حكاية من طرابلس… راجل اسمه سالم، كل ليلة يقعد على العتبة ويستنّى. شن يستنّى؟ هذا اللي بنعرفوه الليلة.",
+  "text_sha256": "ce93f9d7861e25f396be7ef9d0dbf2d9ed65c68c304a797976207550e19d4ffc",
+  "characters": 114,
+  "plan_warnings": [],
+  "request_id": "AvvlB4BDQcUZyuoMHCZy",
+  "reported_character_cost": "46",
+  "output_format": "mp3_44100_128",
+  "audio_file": "تجربة v4 - 1.mp3",
+  "audio_bytes": 158449,
+  "audio_sha256": "c51fd2fb3cdd1d954481296a6f3711399de2fa62de83c056a823ec58df9c952a",
+  "words_file": "تجربة v4 - 1.words.json",
+  "alignment_available": true,
+  "created_utc": "2026-12-19T16:25:38.085783+00:00",
+  "review_status": "unreviewed take: listen in full (no spoken tags, pronunciation, seams, clipping) before approval",
+  "rights": "Check current ElevenLabs plan terms for commercial use; an AI voice is posted with the platform's AI label; clones need the speaker's consent."
+}

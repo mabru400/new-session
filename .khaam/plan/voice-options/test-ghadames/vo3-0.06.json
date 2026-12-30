@@ -1,0 +1,672 @@
+{
+ "take": "take2.dn.wav",
+ "rate": 48000,
+ "channels": 1,
+ "take_s": 20.64,
+ "out_s": 19.52,
+ "removed_s": 1.12,
+ "cuts": 8,
+ "head_cut_s": 0.0,
+ "tail_cut_s": 0.0,
+ "peak_dbfs": -7.62,
+ "band_ref_db_take": 16.4,
+ "band_ref_db_measured_against": 16.8,
+ "true_silence_under_db": 24.0,
+ "pause_floor_vs_ref_db": {
+  "band": -30.7,
+  "full": -27.2
+ },
+ "quiet_floor": {
+  "pause_depth_db": 55.9,
+  "quiet_under_db": 38.0,
+  "floor": "take"
+ },
+ "min_silent_s": 0.12,
+ "margin_s": 0.02,
+ "crossfade_s": 0.01,
+ "script": "voice2.txt",
+ "marks": "40 of 40 words matched to the script",
+ "ellipsis": "«…» 0.30 s (--ellipsis)",
+ "targets_s": {
+  "ellipsis": 0.3,
+  "stop": 0.14,
+  "comma": 0.1,
+  "none": 0.06
+ },
+ "floors_true_s": {
+  "sentence_end": 0.15,
+  "turn": 0.25
+ },
+ "snapped_edges": [
+  "في start (first sound) 0.00->0.04",
+  "غَدَامِس end 5.68->5.59",
+  "والجزاير end 8.88->8.80",
+  "بعضها end 11.04->10.88",
+  "الڨايلة end 15.12->15.09",
+  "لسطح end 18.96->18.87",
+  "فيهم end 20.64->20.50",
+  "الصحرا end (band) 7.04->6.82",
+  "مسڨوفة end (band) 12.56->12.31",
+  "فوڨ end (band) 17.68->17.54"
+ ],
+ "inserted": [],
+ "gain": [],
+ "gaps": [
+  {
+   "before": "ليبيا",
+   "i": 1,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.06,
+   "removed_s": 0.0
+  },
+  {
+   "before": "فيه",
+   "i": 2,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.06,
+   "removed_s": 0.0
+  },
+  {
+   "before": "مدينة",
+   "i": 3,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.06,
+   "removed_s": 0.0
+  },
+  {
+   "before": "النسوان",
+   "i": 4,
+   "mark": "ellipsis",
+   "turn": false,
+   "pause_s": 0.28,
+   "target_s": 0.3,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.05,
+   "floor_s": 0.23
+  },
+  {
+   "before": "فيها",
+   "i": 5,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.06,
+   "removed_s": 0.0
+  },
+  {
+   "before": "يمشوا",
+   "i": 6,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.06,
+   "removed_s": 0.0
+  },
+  {
+   "before": "فوڨ",
+   "i": 7,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.06,
+   "removed_s": 0.0
+  },
+  {
+   "before": "السطوح",
+   "i": 8,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.06,
+   "removed_s": 0.0
+  },
+  {
+   "before": "اسمها",
+   "i": 9,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.36,
+   "target_s": 0.14,
+   "removed_s": 0.17,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.27,
+   "floor_s": 0.09,
+   "cut_take_s": [
+    4.155,
+    4.325
+   ],
+   "short_by_s": 0.05
+  },
+  {
+   "before": "غَدَامِس",
+   "i": 10,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.06,
+   "removed_s": 0.0
+  },
+  {
+   "before": "جوهرة",
+   "i": 11,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.36,
+   "target_s": 0.1,
+   "removed_s": 0.07,
+   "keep_true_s": 0.06,
+   "silence_cuttable_s": 0.08,
+   "floor_s": 0.28,
+   "cut_take_s": [
+    5.62,
+    5.69
+   ],
+   "short_by_s": 0.19
+  },
+  {
+   "before": "الصحرا",
+   "i": 12,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.1,
+   "target_s": 0.06,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.1
+  },
+  {
+   "before": "جنب",
+   "i": 13,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.32,
+   "target_s": 0.1,
+   "removed_s": 0.17,
+   "silence_cuttable_s": 0.17,
+   "floor_s": 0.15,
+   "cut_take_s": [
+    6.845,
+    7.015
+   ],
+   "short_by_s": 0.05
+  },
+  {
+   "before": "حدود",
+   "i": 14,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.06,
+   "removed_s": 0.0
+  },
+  {
+   "before": "تونس",
+   "i": 15,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.06,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "والجزاير",
+   "i": 16,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.02,
+   "target_s": 0.06,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.02
+  },
+  {
+   "before": "البيوت",
+   "i": 17,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.52,
+   "target_s": 0.14,
+   "removed_s": 0.27,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.37,
+   "floor_s": 0.15,
+   "cut_take_s": [
+    8.875,
+    9.145
+   ],
+   "short_by_s": 0.11
+  },
+  {
+   "before": "لاصڨة",
+   "i": 18,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.06,
+   "removed_s": 0.0
+  },
+  {
+   "before": "في",
+   "i": 19,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.06,
+   "removed_s": 0.0
+  },
+  {
+   "before": "بعضها",
+   "i": 20,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.06,
+   "removed_s": 0.0
+  },
+  {
+   "before": "والزناڨي",
+   "i": 21,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.26,
+   "target_s": 0.1,
+   "removed_s": 0.13,
+   "silence_cuttable_s": 0.13,
+   "floor_s": 0.13,
+   "cut_take_s": [
+    10.905,
+    11.035
+   ],
+   "short_by_s": 0.03
+  },
+  {
+   "before": "مسڨوفة",
+   "i": 22,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.06,
+   "removed_s": 0.0
+  },
+  {
+   "before": "ضلمة",
+   "i": 23,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.36,
+   "target_s": 0.1,
+   "removed_s": 0.16,
+   "silence_cuttable_s": 0.16,
+   "floor_s": 0.2,
+   "cut_take_s": [
+    12.335,
+    12.495
+   ],
+   "short_by_s": 0.1
+  },
+  {
+   "before": "وباردة",
+   "i": 24,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.06,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "حتى",
+   "i": 25,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.06,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "في",
+   "i": 26,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.06,
+   "removed_s": 0.0
+  },
+  {
+   "before": "الڨايلة",
+   "i": 27,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.06,
+   "removed_s": 0.0
+  },
+  {
+   "before": "التريس",
+   "i": 28,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.54,
+   "target_s": 0.14,
+   "removed_s": 0.0,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.54,
+   "short_by_s": 0.4
+  },
+  {
+   "before": "يمشوا",
+   "i": 29,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.06,
+   "removed_s": 0.0
+  },
+  {
+   "before": "تحت",
+   "i": 30,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.06,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "والنسوان",
+   "i": 31,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.26,
+   "target_s": 0.1,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.26
+  },
+  {
+   "before": "فوڨ",
+   "i": 32,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.06,
+   "removed_s": 0.0
+  },
+  {
+   "before": "من",
+   "i": 33,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.22,
+   "target_s": 0.1,
+   "removed_s": 0.09,
+   "silence_cuttable_s": 0.09,
+   "floor_s": 0.13,
+   "cut_take_s": [
+    17.565,
+    17.655
+   ],
+   "short_by_s": 0.03
+  },
+  {
+   "before": "سطح",
+   "i": 34,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.06,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "لسطح",
+   "i": 35,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.06,
+   "removed_s": 0.0
+  },
+  {
+   "before": "ومفيش",
+   "i": 36,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.16,
+   "target_s": 0.1,
+   "removed_s": 0.06,
+   "silence_cuttable_s": 0.06,
+   "floor_s": 0.1,
+   "cut_take_s": [
+    18.895,
+    18.955
+   ]
+  },
+  {
+   "before": "حد",
+   "i": 37,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.06,
+   "removed_s": 0.0
+  },
+  {
+   "before": "يشوف",
+   "i": 38,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.06,
+   "removed_s": 0.0
+  },
+  {
+   "before": "فيهم",
+   "i": 39,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.1,
+   "target_s": 0.06,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.1
+  }
+ ],
+ "cuts_vs_words": [
+  {
+   "take_s": [
+    4.155,
+    4.325
+   ],
+   "len_s": 0.17,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.075,
+   "peak_dbfs_removed": -72.2
+  },
+  {
+   "take_s": [
+    5.62,
+    5.69
+   ],
+   "len_s": 0.07,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.03,
+   "peak_dbfs_removed": -58.5
+  },
+  {
+   "take_s": [
+    6.845,
+    7.015
+   ],
+   "len_s": 0.17,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.025,
+   "peak_dbfs_removed": -68.7
+  },
+  {
+   "take_s": [
+    8.875,
+    9.145
+   ],
+   "len_s": 0.27,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.075,
+   "peak_dbfs_removed": -51.3
+  },
+  {
+   "take_s": [
+    10.905,
+    11.035
+   ],
+   "len_s": 0.13,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.025,
+   "peak_dbfs_removed": -60.0
+  },
+  {
+   "take_s": [
+    12.335,
+    12.495
+   ],
+   "len_s": 0.16,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.025,
+   "peak_dbfs_removed": -71.8
+  },
+  {
+   "take_s": [
+    17.565,
+    17.655
+   ],
+   "len_s": 0.09,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.025,
+   "peak_dbfs_removed": -71.3
+  },
+  {
+   "take_s": [
+    18.895,
+    18.955
+   ],
+   "len_s": 0.06,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.025,
+   "peak_dbfs_removed": -61.5
+  }
+ ],
+ "pace_after": {
+  "first_word_s": 0.045,
+  "spoken_span_s": 19.335,
+  "words": 40,
+  "words_per_s": 2.07,
+  "true_silence_s": 0.26,
+  "true_silence_share": 0.013,
+  "all_true_silence_share": 0.034,
+  "band_pause_s": 1.68,
+  "band_pause_share": 0.087,
+  "band_ref_db": 16.8,
+  "held_beats": [],
+  "gaps_over_0_25": [
+   {
+    "before": "النسوان",
+    "i": 4,
+    "at_s": 1.64,
+    "pause_s": 0.28,
+    "true_silence_s": 0.12
+   },
+   {
+    "before": "جوهرة",
+    "i": 11,
+    "at_s": 5.16,
+    "pause_s": 0.3,
+    "true_silence_s": 0.06
+   },
+   {
+    "before": "البيوت",
+    "i": 17,
+    "at_s": 8.34,
+    "pause_s": 0.26,
+    "true_silence_s": 0.14
+   },
+   {
+    "before": "التريس",
+    "i": 28,
+    "at_s": 13.6,
+    "pause_s": 0.56,
+    "true_silence_s": 0.26
+   },
+   {
+    "before": "والنسوان",
+    "i": 31,
+    "at_s": 15.24,
+    "pause_s": 0.28,
+    "true_silence_s": 0.04
+   }
+  ],
+  "measure": "check_pace.py (voice_measure): the pace check prints the same numbers for this file",
+  "checks": [
+   {
+    "rule": "P1 first word (in this file)",
+    "value": "0.04 s",
+    "limit": "<= 0.1 s of the video",
+    "ok": true
+   },
+   {
+    "rule": "P2 words/s over the spoken span",
+    "value": 2.07,
+    "limit": "1.9-2.4",
+    "ok": true
+   },
+   {
+    "rule": "P3 true silence share (pauses of 0.25 s or more)",
+    "value": "1.3%",
+    "limit": "<= 10%",
+    "ok": true,
+    "note": "all true silence of 0.10 s or more: 3.4%"
+   },
+   {
+    "rule": "P3 band-measure share (word tails count as pause)",
+    "value": "8.7%",
+    "limit": "<= 18% (a warning in the check)",
+    "ok": true,
+    "note": "counts a word's last consonant and its release as pause, so it reads higher than true silence"
+   },
+   {
+    "rule": "P3 gaps over 0.35 s of true silence",
+    "value": "0",
+    "limit": "none but 1 held beat(s) of 0.5-0.8 s",
+    "ok": true
+   },
+   {
+    "rule": "P3 held beat",
+    "value": "none",
+    "limit": "one of 0.5-0.8 s per 30 s (1 here)",
+    "ok": true,
+    "note": "none held: name one with --hold WORD=0.6 (WORD = the word after the pause)"
+   },
+   {
+    "rule": "P3 longest other gap",
+    "value": "0.26 s true silence (0.56 s by the band) before «التريس»",
+    "limit": "<= 0.35 s",
+    "ok": true,
+    "note": "the band measure counts the word's tail too"
+   }
+  ]
+ },
+ "warnings": [],
+ "rule": "only true silence: the 250-3800 Hz band and the full band both 24 dB or more under the voice's median, in silent runs of 0.12 s or more, 20 ms or more from where the silence ends; one 10 ms equal-power crossfade per cut; no stretch, no pitch change"
+}

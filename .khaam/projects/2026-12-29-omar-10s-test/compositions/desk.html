@@ -1,0 +1,37 @@
+<template>
+  <!-- المكتب: مشهد واحد متصل بمنظور حقيقي (src/desk3d.js). كل صورة تنرسم من الثانية t بس. -->
+  <style>
+    #desk-root { position: absolute; inset: 0; overflow: hidden; background: #1a1410; }
+    #desk-root canvas { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; display: block; }
+    #desk-root .tx { position: absolute; left: 0; top: 0; width: 4px; height: 4px; opacity: 0; pointer-events: none; }
+  </style>
+  <div id="desk-root" data-composition-id="desk" data-width="1080" data-height="1920">
+    <canvas id="desk-canvas" width="1080" height="1920"></canvas>
+    <img class="tx" data-k="wood" src="assets/tex/wood.jpg" alt="" />
+    <img class="tx" data-k="cover" src="assets/tex/cover.jpg" alt="" />
+    <img class="tx" data-k="coverh" src="assets/tex/coverh.jpg" alt="" />
+    <img class="tx" data-k="page" src="assets/tex/page.jpg" alt="" />
+    <img class="tx" data-k="inkA" src="assets/tex/inkA.png" alt="" />
+    <img class="tx" data-k="landA" src="assets/tex/landA.jpg" alt="" />
+    <img class="tx" data-k="inkB" src="assets/tex/inkB.png" alt="" />
+    <img class="tx" data-k="markB" src="assets/tex/markB.png" alt="" />
+    <img class="tx" data-k="landB" src="assets/tex/landB.jpg" alt="" />
+    <img class="tx" data-k="photo" src="assets/tex/photo.jpg" alt="" />
+    <img class="tx" data-k="note" src="assets/tex/note.jpg" alt="" />
+    <img class="tx" data-k="noteink" src="assets/tex/noteink.png" alt="" />
+    <img class="tx" data-k="tag" src="assets/tex/tag.jpg" alt="" />
+    <img class="tx" data-k="paw" src="assets/tex/paw.png" alt="" />
+  </div>
+  <script>
+    (function () {
+      var root = document.getElementById("desk-root"), cv = document.getElementById("desk-canvas"), tex = {}, wait = [];
+      Array.prototype.forEach.call(root.querySelectorAll("img.tx"), function (i) { tex[i.getAttribute("data-k")] = i; wait.push(i.decode ? i.decode().catch(function () {}) : null); });
+      var desk = window.Desk(cv, { tex: tex, paths: window.DESK_PATHS, times: window.DESK_TIMES(window.cue), ss: 1.5 });
+      var clock = { t: 0 }, tl = gsap.timeline({ paused: true });
+      function paint() { desk.draw(clock.t); }
+      tl.fromTo(clock, { t: 0 }, { t: 10, duration: 10, ease: "none", onUpdate: paint }, 0);
+      Promise.all(wait).then(paint); paint();
+      window.__timelines = window.__timelines || {}; window.__timelines["desk"] = tl;
+    })();
+  </script>
+</template>

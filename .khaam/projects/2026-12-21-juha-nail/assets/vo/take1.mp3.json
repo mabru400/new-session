@@ -1,0 +1,36 @@
+{
+  "provider": "ElevenLabs",
+  "endpoint": "text-to-speech with-timestamps",
+  "model_id": "eleven_v4",
+  "purpose": "production",
+  "voice_id": "AKLtAW8QXFHS88KfCdv6",
+  "voice": {
+    "voice_id": "AKLtAW8QXFHS88KfCdv6",
+    "name": "الكاتب - دفتر فضول",
+    "category": "generated",
+    "own_voice": true
+  },
+  "voice_settings_sent": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+  },
+  "seed": 11,
+  "language_code": "ar",
+  "apply_text_normalization": "server default",
+  "previous_request_ids": null,
+  "text": "جحا باع حوشه كامل… إلا مسمار واحد في الحيط!\nيحكوا إن جحا احتاج فلوس، فقرر يبيع حوشه.\nجاه راجل يبي يشريه، قاله جحا: باهي، بس بشرط.\nالمسمار اللي في الحيط هذا، يقعد ليا أنا.\nضحك الراجل وقال: مسمار؟ خوذه، مبروك عليك!\nوكتبوها في العقد.\nتاني يوم، طق طق، جحا عند الباب: جيت نطّمن على مسماري.\nعلّق فيه جرده، وقعد لين حضر الغدا، وتغدّى معاهم.\nوولّى كل يوم يجي: الصبح، والعشية، ونص الليل!\nونهار، جاب حمار ميت، وربطه في المسمار.\nالريحة عبّت الحوش، والراجل ما قدرش يقعد.\nخلّى الحوش كامل لجحا، وراح.\nومن يومها، اللي يخلّي حجّة صغيرة باش يتدخل في حياتك، يقولوا عليها: مسمار جحا.\nوانتوا، عندكم مسمار جحا في حياتكم؟ اكتبوا في التعليقات.",
+  "text_sha256": "6a5f94bcfb1f4fbb9141f990f840ecd7d8f55ff73521ddff4eb77c5ad3eda5a3",
+  "characters": 620,
+  "plan_warnings": [],
+  "request_id": "NjnkNc1HY6Y8JD0hiznt",
+  "reported_character_cost": "248",
+  "output_format": "mp3_44100_128",
+  "audio_file": "take1.mp3",
+  "audio_bytes": 889460,
+  "audio_sha256": "53297d9cd5eb28d515cfcb002019044d1b2c424c85b42501071caeafd7073610",
+  "words_file": "take1.words.json",
+  "alignment_available": true,
+  "created_utc": "2026-12-21T22:30:41.841174+00:00",
+  "review_status": "unreviewed take: listen in full (no spoken tags, pronunciation, seams, clipping) before approval",
+  "rights": "Check current ElevenLabs plan terms for commercial use; an AI voice is posted with the platform's AI label; clones need the speaker's consent."
+}

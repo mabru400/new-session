@@ -1,0 +1,174 @@
+{
+ "duration": 44.2,
+ "user_asked": [
+  "music"
+ ],
+ "voice": {
+  "file": "assets/vo/vo.wav",
+  "at": 0.0
+ },
+ "bed": [
+  {
+   "lib": "amb-night-crickets",
+   "from": 0.0,
+   "to": 3.18,
+   "offset": 0
+  },
+  {
+   "lib": "amb-night-crickets",
+   "from": 10.48,
+   "to": 16.48,
+   "offset": 4
+  },
+  {
+   "lib": "amb-night-crickets",
+   "from": 31.19,
+   "to": 38.04,
+   "offset": 12
+  }
+ ],
+ "music": {
+  "file": "assets/music/playful-pizzicato.mp3",
+  "from": 0.254,
+  "to": 44.7,
+  "gain_db": 1,
+  "fade_out": 1.6,
+  "mood": [
+   "playful",
+   "curious",
+   "light"
+  ],
+  "why": "خرّافة ليبية فيها خوف خفيف وحيلة مضحكة: نفس لحن القناة، ينزل تحت لحظات الخوف",
+  "shelf": "playful-pizzicato",
+  "title": "Celestial Journey Of Phaethon (Mythology, Pizzicato)",
+  "author": "younoise",
+  "licence": "CC0 1.0",
+  "dips": [
+   {
+    "from": 10.3,
+    "to": 16.6,
+    "db": 9
+   },
+   {
+    "from": 17.9,
+    "to": 18.9,
+    "db": 6
+   },
+   {
+    "from": 20.6,
+    "to": 21.7,
+    "db": 6
+   },
+   {
+    "from": 21.8,
+    "to": 27.7,
+    "db": 8
+   }
+  ],
+  "beat_s": 0.4616,
+  "first_beat_s": 0.254
+ },
+ "effects": [
+  {
+   "t": 2.62,
+   "lib": "cloth-rustle",
+   "align": "attack",
+   "gain_db": 0,
+   "pan": -0.4,
+   "cut": [
+    0,
+    0.7
+   ],
+   "why": "the ghoula's robe as she rears back from the cat"
+  },
+  {
+   "t": 11.5,
+   "why": "«طق طق» two knocks on the door",
+   "pan": 0.35,
+   "layers": [
+    {
+     "file": "assets/sfx/door-knock-1.flac",
+     "at": 0,
+     "align": "attack"
+    },
+    {
+     "file": "assets/sfx/door-knock-2.flac",
+     "at": 0.22,
+     "align": "attack",
+     "gain_db": -1
+    }
+   ]
+  },
+  {
+   "t": 12.14,
+   "lib": "sit-on-bed",
+   "align": "attack",
+   "gain_db": 0,
+   "pan": -0.3,
+   "cut": [
+    0,
+    1.4
+   ],
+   "why": "the old woman sits up on her mattress"
+  },
+  {
+   "t": 14.24,
+   "file": "assets/sfx/door-knock-2.flac",
+   "align": "attack",
+   "gain_db": 1,
+   "pan": 0.3,
+   "why": "the ghoula bangs the door on «يا عجوز»"
+  },
+  {
+   "t": 18.25,
+   "lib": "match-strike-and-light",
+   "align": "peak",
+   "gain_db": 0,
+   "pan": 0.1,
+   "why": "she lights the lantern"
+  },
+  {
+   "t": 20.69,
+   "lib": "door-creak",
+   "align": "start",
+   "gain_db": 2,
+   "pan": -0.5,
+   "cut": [
+    0,
+    0.9
+   ],
+   "why": "she opens the door a crack"
+  },
+  {
+   "t": 27.22,
+   "lib": "cloth-rustle",
+   "align": "attack",
+   "gain_db": 0,
+   "pan": -0.6,
+   "cut": [
+    0,
+    0.6
+   ],
+   "why": "the ghoula snaps back from the door when the eyes shine"
+  },
+  {
+   "t": 31.3,
+   "lib": "footsteps-sand",
+   "align": "attack",
+   "gain_db": -1,
+   "pan": 0.2,
+   "cut": [
+    0,
+    1.3
+   ],
+   "why": "she runs over the sand"
+  },
+  {
+   "t": 38.06,
+   "lib": "page-flip",
+   "align": "attack",
+   "gain_db": 0,
+   "why": "the notebook page for the question"
+  }
+ ]
+}

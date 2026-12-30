@@ -1,0 +1,7 @@
+{
+  "files": ["door-knock-1.flac", "door-knock-2.flac"],
+  "from": ["impact_wood_heavy_000.ogg", "impact_wood_heavy_002.ogg"],
+  "pack": "Kenney Impact Sounds (kenney.nl), via github.com/Boyquotes/kenney-impact-sounds-for-godot",
+  "licence": "CC0 1.0",
+  "use": "the knocks on the wooden door («طق طق», the ghoula banging)"
+}

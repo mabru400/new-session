@@ -1,0 +1,20 @@
+# PROGRESS – طرابلس في نشيد المارينز   (updated 2026-12-22)
+Phase: delivered (جاهز/طرابلس في نشيد المارينز v1.mp4 + غلاف + غلاف - شبكة + كابشن)
+Format: 16:9 1920×1080 (YouTube long), 267.4 s, voice «الكاتب» (Eleven v4, seed 11, 0.5/0.75, ar)
+Done: sources (plan/facts.md), script in 8 chunks (plan/vo/ch1..ch7 + ch4b, 595 words)
+Done: narration takes paid (8 chunks, 1403 credits): assets/vo/ch1..ch7 + ch4b .mp3 (ids 5zMaqwgWL8o0DLAblgzF, iIvc9DUNtTumP2SioGt7, s0wjISf3Q0iXPE5ziS0l, OFm2toQlLkI4aDZIYBeZ, pt9DNfrbqRk989Uqu16A, IvVxD8Wt0zcTWk3rxnym, TkjCWPf1av4o6cwEy6cg, 7jT1KvUUsg2soHu6JuOU). NEVER generate again.
+Done: assets/vo/vo.wav 264.78 s (tightened, levels even); timing.js (duration 267.4)
+Done: scenes, 62 places (compositions/story.html, src/barbary.js), every chapter checked on harness sheets; lint 0 errors
+Done: subtitles (compositions/word-lit.html, 109 segments)
+Done: sound: plan/sound.json → assets/mix.wav (check_mix PASSED; WARN static floor = the sea and desert beds the picture shows). Music: «duduk, kanun. loop» by muri_kuri (Freesound 690455, CC0), looped. 50 real effects + 8 bed spans, all CC0: library + Freesound (assets/sfx/*.source.json). Freesound/Openverse hosts were allowed in the environment (user approved).
+Done: draft v1 «renders/previews/طرابلس في نشيد المارينز - معاينة v1.mp4» (4 workers, 10 min): check_frames PASSED; check_pace FAIL P5 (no big change 109.5–131.9 s: four night-sea places alike) + WARNs (P5 gaps 12 s at 4.3, 9.8 at 172.8, 10.9 at 182.6; P4 10.6 at 120.6; P3 11 gaps over 0.35 s)
+Fixed (story.html; the v1 copy is cache/story.v1.html): hymn push dives into «Tripoli» on «لين شطوط طرابلس»; disguise = a notebook page with the ketch cut open; boarding = a low close shot of the frigate's flank, ropes, climbers seen from behind (faceless), fire on the rail; Eaton's plan on a kraft card; the army in warm late light, the column mostly Arabs and Greeks with 3 Marines. sound.json + page-flip 114.30 → mix PASSED again
+Done: check_workers on v1 found the flagpole axe man (48.9–49.4 s): fixed (he walks in earlier, stands, then chops; axe sound on the two blows 49.52/50.52). Mix PASSED again. Span check one worker vs four on the changed spans (46.4–52, 9–11.6, 114–121, 125.5–132.2, 178.4–183, 186–194): all PASSED. Draft v2: check_frames PASSED, check_pace PASSED (WARNs with reasons in TASTE.md)
+Done: final v1 rendered (renders/final/طرابلس في نشيد المارينز v1.mp4, 4 workers); check_final: all 55 sheets + cover/opening frames looked at; changed span vs preview 46.5–50 = the flagpole fix (OK)
+Fixed after looking at final v1 (copy before: cache/story.final1.html): (1) hymn: the ring held «of» → a 22 px gap before «Tripoli», ring centred on it; the dive cut «من قاعات مونتيزوما…» at the edge → push to 1.6 framing both pages whole; (2) reef 70–72 s: «صخر ما يبانش» sat under the subtitle → moved over the rock (1390, 455); (3) ketch page 105–110 s: words on the gutter → boat + «صغير» on the left page, «مركب طرابلسي» + strike + «إنتربيد» on the right; (4) dream map 222 s: the red cross was cut mid-draw by the next scene → drawn stroke by stroke right after «ما كمّلتش» (221.92–222.39), pen sound moved to 221.92. Harness frames checked, lint 0 errors
+Done: final rendered again with the fixes (3 workers, 18 min); check_layout PASSED on this code (2673 times, 11033 texts), check_frames PASSED, check_mix --plan PASSED (-14.0 LUFS, -2.1 dBTP; the 2 WARNs accepted in TASTE.md); check_final: changed spans vs preview v2 = exactly the 5 fixes, looked at full size; --looked recorded
+Done: delivered with workspace.py --deliver; beside it the designed cover (cache/cover_v1.png → 1280×720 JPEG), a small-size check tile (320×180 and 168×94) and the caption (plan/caption.txt: YouTube title, description, chapters, 12 sources, music credit; TikTok; Instagram)
+Next step: wait for the user's opinion after they watch and listen (nobody has listened yet: the sound passed by numbers only)
+Open issues / user feedback not yet fixed: -
+Approvals: user picked the idea (wrote the title), whole video at once like the others
+Key files: plan/facts.md, plan/vo/script.txt, plan/sound.json, TASTE.md

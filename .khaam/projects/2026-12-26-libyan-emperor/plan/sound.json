@@ -1,0 +1,104 @@
+{
+ "duration": 50.4,
+ "user_asked": [
+  "music"
+ ],
+ "voice": {
+  "file": "assets/vo/vo.wav",
+  "at": 0.0
+ },
+ "bed": [],
+ "music": {
+  "file": "assets/music/imperial-orchestra.mp3",
+  "from": 0.0,
+  "to": 50.4,
+  "gain_db": 0,
+  "fade_in": 0.2,
+  "fade_out": 1.6,
+  "mood": [
+   "majestic",
+   "ancient",
+   "imperial"
+  ],
+  "why": "إمبراطور روما اللي جا من لبدة: جو فخم وقديم ومهيب، أوركسترا إمبراطورية بطبول وأوتار تناسب الجيش والعرش والقوس، مو أبواق «استقلال ليبيا» ولا كاليمبا أكاكوس ولا قانون طرابلس ولا كمان جحا",
+  "title": "Imperial Orchestra",
+  "author": "Tomentum+",
+  "licence": "CC0 1.0",
+  "dips": [
+   {
+    "from": 19.4,
+    "to": 21.6,
+    "db": 5
+   }
+  ]
+ },
+ "effects": [
+  {
+   "t": 18.29,
+   "file": "assets/sfx/gavel-knock.mp3",
+   "cut": [
+    0.12,
+    0.6
+   ],
+   "align": "attack",
+   "gain_db": 0,
+   "why": "«مزاد»: the gavel's first strike on its block"
+  },
+  {
+   "t": 18.97,
+   "file": "assets/sfx/gavel-knock.mp3",
+   "cut": [
+    1.12,
+    1.6
+   ],
+   "align": "attack",
+   "gain_db": 0,
+   "why": "«لأعلى»: the second strike"
+  },
+  {
+   "t": 19.49,
+   "file": "assets/sfx/gavel-knock.mp3",
+   "cut": [
+    2.18,
+    2.9
+   ],
+   "align": "attack",
+   "gain_db": 2,
+   "why": "«سعر»: sold, the last strike"
+  },
+  {
+   "t": 19.55,
+   "file": "assets/sfx/coin-spill.mp3",
+   "cut": [
+    0.5,
+    3.0
+   ],
+   "align": "start",
+   "gain_db": 2,
+   "why": "the gold coins rain onto the marble floor"
+  },
+  {
+   "t": 23.2,
+   "file": "assets/sfx/war-cry.mp3",
+   "cut": [
+    0.0,
+    2.68
+   ],
+   "align": "start",
+   "gain_db": -3,
+   "why": "«نادوه إمبراطور»: the legion on the Danube shouts and raises its spears"
+  },
+  {
+   "t": 33.3,
+   "file": "assets/sfx/seagulls.mp3",
+   "cut": [
+    4.0,
+    8.0
+   ],
+   "align": "start",
+   "gain_db": -6,
+   "pan": 0.3,
+   "why": "«وميناء»: gulls over the new harbour as the ship sails in"
+  }
+ ]
+}

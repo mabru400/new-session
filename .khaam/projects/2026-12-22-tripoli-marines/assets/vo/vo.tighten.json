@@ -1,0 +1,9409 @@
+{
+ "take": "take_all.wav",
+ "rate": 44100,
+ "channels": 1,
+ "take_s": 299.96,
+ "out_s": 264.779,
+ "removed_s": 35.181,
+ "cuts": 157,
+ "head_cut_s": 0.0,
+ "tail_cut_s": 0.0,
+ "peak_dbfs": 0.3,
+ "band_ref_db_take": 26.0,
+ "band_ref_db_measured_against": 27.2,
+ "true_silence_under_db": 24.0,
+ "pause_floor_vs_ref_db": {
+  "band": -37.5,
+  "full": -29.8
+ },
+ "quiet_floor": {
+  "pause_depth_db": 73.3,
+  "quiet_under_db": 38.0,
+  "floor": "take"
+ },
+ "min_silent_s": 0.12,
+ "margin_s": 0.02,
+ "crossfade_s": 0.01,
+ "script": "script.txt",
+ "marks": "595 of 595 words matched to the script",
+ "ellipsis": "«…» 0.55 s: the held beat (4 in the script)",
+ "targets_s": {
+  "ellipsis": 0.55,
+  "stop": 0.24,
+  "comma": 0.16,
+  "none": 0.12
+ },
+ "floors_true_s": {
+  "sentence_end": 0.15,
+  "turn": 0.25
+ },
+ "snapped_edges": [
+  "جنود start (first sound) 0.00->0.04",
+  "الأمريكان end 2.00->1.60",
+  "سنة end 4.96->4.50",
+  "فيه end 6.40->6.10",
+  "ليبية end 8.40->7.79",
+  "شطوط end 12.16->12.14",
+  "طرابلس end 15.28->14.96",
+  "سنة end 18.48->18.09",
+  "نرجعوا start 19.00->19.02",
+  "وواحد end 21.72->21.35",
+  "الكبير end 25.72->25.33",
+  "أسطول end 29.40->29.12",
+  "البحر end 30.84->30.76",
+  "يحكمها start 31.08->31.06",
+  "القرمانلي end 33.24->32.94",
+  "والسفن start 33.32->33.30",
+  "بسلام end 35.96->35.75",
+  "سنة end 37.88->37.84",
+  "تنمسك end 40.52->40.33",
+  "وبحّارته start 40.56->40.54",
+  "فدية end 43.76->43.57",
+  "أمريكا start 43.96->43.94",
+  "جديدة end 45.72->45.44",
+  "تدفع start 46.20->46.18",
+  "غيرها end 47.64->47.55",
+  "بس start 47.96->47.94",
+  "طلب start 49.08->49.11",
+  "أكثر end 50.12->49.81",
+  "رفض end 52.92->52.75",
+  "فبعت start 53.08->53.06",
+  "الأمريكية end 58.28->58.24",
+  "ورقة end 60.84->60.54",
+  "تعلنت start 60.92->60.90",
+  "الحرب end 62.20->62.01",
+  "أمريكا start 62.72->62.77",
+  "الحربية end 64.88->64.60",
+  "طرابلس start 65.52->65.54",
+  "البحر end 66.76->66.56",
+  "وفيهم start 66.96->66.98",
+  "اسمها start 68.32->68.34",
+  "فيلادلفيا end 69.76->69.46",
+  "ألف start 71.88->71.86",
+  "المرسى end 77.28->76.85",
+  "ضحل end 78.72->78.50",
+  "تحت start 79.44->79.42",
+  "يبانش end 81.12->80.69",
+  "وفجأة end 81.76->81.73",
+  "علقت end 83.60->83.39",
+  "تخف end 86.00->85.78",
+  "الصاري end 87.20->86.98",
+  "نفعش end 88.32->87.95",
+  "طرابلس start 89.12->89.10",
+  "سلّم end 92.24->91.84",
+  "طرابلس end 95.60->95.58",
+  "وبعد start 96.00->95.98",
+  "يومين end 97.04->96.78",
+  "المرسى end 100.64->100.25",
+  "باشا end 105.28->104.98",
+  "الأمريكان start 105.80->105.84",
+  "يرجّعوها end 108.72->108.53",
+  "فقرروا start 108.92->108.90",
+  "يحرقوها end 110.44->110.15",
+  "ضدهم end 111.96->111.93",
+  "والمهمة start 112.36->112.38",
+  "سنة end 115.48->115.19",
+  "صغير end 118.84->118.46",
+  "الأمريكان end 121.40->121.24",
+  "إنتربيد end 122.96->122.77",
+  "وفي start 123.16->123.18",
+  "ألف start 125.40->125.38",
+  "المرسى end 128.36->128.11",
+  "المركب start 128.60->128.58",
+  "مالطا end 131.88->131.61",
+  "بريطاني end 133.48->133.20",
+  "والجنود start 133.56->133.54",
+  "تحت start 134.76->134.74",
+  "تحت end 135.48->135.10",
+  "للحراس end 136.64->136.49",
+  "الصبح end 141.48->141.08",
+  "فيها end 143.16->143.13",
+  "طلعوا end 144.04->143.93",
+  "فيلادلفيا end 146.68->146.41",
+  "النار end 148.08->147.86",
+  "كل start 148.28->148.26",
+  "دقيقة end 151.00->150.64",
+  "طرابلس end 153.80->153.53",
+  "هرب start 155.16->155.14",
+  "الضلمة end 156.36->155.98",
+  "وولّى end 158.76->158.72",
+  "الأمريكية end 161.72->161.45",
+  "وبعد start 162.24->162.28",
+  "شهور end 163.76->163.39",
+  "نفسه end 165.28->165.14",
+  "إنتربيد end 166.16->165.94",
+  "الليل end 167.76->167.47",
+  "طرابلس end 170.88->170.86",
+  "داخل end 172.80->172.58",
+  "للسفن end 174.32->174.05",
+  "بدري end 177.52->177.12",
+  "طرابلس end 183.84->183.60",
+  "بس start 184.36->184.43",
+  "خلصتش end 186.04->185.79",
+  "طرابلس end 188.12->187.75",
+  "إيتون end 190.84->190.52",
+  "قنصل start 191.08->191.11",
+  "تونس end 192.84->192.52",
+  "غريبة end 194.12->194.06",
+  "أحمد end 197.88->197.44",
+  "الحكم end 199.56->199.31",
+  "مصر end 201.00->200.94",
+  "إيتون end 202.32->202.17",
+  "للحكم end 204.04->203.96",
+  "الأسرى end 205.72->205.29",
+  "مارس end 206.52->206.45",
+  "ألف start 206.92->206.90",
+  "وخمسة end 208.44->208.20",
+  "راجل end 213.08->212.88",
+  "ومرتزقة end 215.64->215.38",
+  "تمانية start 216.60->216.58",
+  "المارينز end 218.04->217.82",
+  "البحر end 221.80->221.58",
+  "وجوع end 225.00->224.83",
+  "وخناقات end 226.12->225.83",
+  "درنة end 230.28->229.81",
+  "أبريل end 231.96->231.72",
+  "البر end 236.12->235.80",
+  "إيده end 238.68->238.22",
+  "سقطت end 241.00->240.79",
+  "الأمريكي end 243.24->242.80",
+  "استقلالهم start 247.92->247.90",
+  "استقلالهم end 248.68->248.38",
+  "بس start 249.20->249.24",
+  "إيتون end 252.08->251.84",
+  "الوقت end 253.28->253.10",
+  "الأمريكان start 253.36->253.34",
+  "وفي start 256.64->256.68",
+  "يونيو end 257.40->257.31",
+  "اتفقوا start 257.52->257.50",
+  "اتفقوا end 258.08->258.04",
+  "توقف end 259.76->259.46",
+  "دولار end 262.32->261.98",
+  "تسعتاشر start 263.84->263.82",
+  "طرابلس end 265.52->265.49",
+  "وأحمد end 266.56->266.50",
+  "ما start 266.88->266.86",
+  "الحكم end 268.00->267.77",
+  "ورجع start 268.08->268.06",
+  "لمصر end 269.20->268.83",
+  "الاتفاق end 272.24->272.19",
+  "الحكاية end 275.20->274.93",
+  "نشيدهم end 276.72->276.68",
+  "اليوم end 277.92->277.73",
+  "المماليك end 281.44->281.15",
+  "عندهم end 282.96->282.89",
+  "بهالرحلة end 284.40->284.11",
+  "وطرابلس start 284.92->284.95",
+  "النشيد end 286.60->286.33",
+  "بس end 287.80->287.78",
+  "كلها end 290.28->290.03",
+  "منها end 291.16->291.11",
+  "نشيدهم end 293.72->293.48",
+  "هالشطوط end 295.16->294.79",
+  "شطوطنا end 295.88->295.78",
+  "وانتوا end 297.08->296.73",
+  "هالقصة end 298.60->298.19",
+  "التعليقات start 299.12->299.14",
+  "التعليقات end 300.04->299.78",
+  "مونتيزوما end (band) 11.36->11.09",
+  "هني end (band) 16.56->16.40",
+  "يدفعش end (band) 39.32->39.09",
+  "يتأسروا end (band) 42.12->41.85",
+  "رجاله end (band) 54.92->54.68",
+  "وهكي end (band) 59.40->59.11",
+  "وتلاتة end (band) 73.44->73.12",
+  "بيها end (band) 90.72->90.47",
+  "أمريكان end (band) 94.08->93.93",
+  "كاملة end (band) 103.36->103.10",
+  "ديكاتور end (band) 117.40->116.97",
+  "وأربعة end (band) 127.08->126.75",
+  "العاصفة end (band) 138.76->138.47",
+  "لقبطان end (band) 158.28->158.01",
+  "بارود end (band) 168.88->168.69",
+  "فيه end (band) 176.08->175.56",
+  "اليوم end (band) 179.20->178.79",
+  "بحّارته end (band) 181.28->181.10",
+  "الإسكندرية end (band) 210.20->209.69",
+  "غريب end (band) 211.40->211.06",
+  "الصحرا end (band) 220.68->220.44",
+  "يوم end (band) 223.56->223.12",
+  "عطش end (band) 224.28->224.13",
+  "يكمّلوا end (band) 228.68->228.24",
+  "البحر end (band) 234.36->234.08",
+  "اليوم end (band) 239.88->239.63",
+  "يروّحوا end (band) 263.52->263.29",
+  "لبلاده end (band) 270.96->270.71",
+  "المارينز end (band) 273.60->273.42"
+ ],
+ "inserted": [],
+ "gain": [
+  {
+   "words": "اكتبوا..التعليقات",
+   "db": 1.5,
+   "from_s": 298.395,
+   "to_s": 299.85
+  }
+ ],
+ "gaps": [
+  {
+   "before": "المارينز",
+   "i": 1,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "الأمريكان",
+   "i": 2,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.02,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.02
+  },
+  {
+   "before": "عندهم",
+   "i": 3,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.54,
+   "target_s": 0.16,
+   "removed_s": 0.38,
+   "silence_cuttable_s": 0.39,
+   "floor_s": 0.15,
+   "cut_take_s": [
+    1.63,
+    2.01
+   ]
+  },
+  {
+   "before": "نشيد",
+   "i": 4,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "رسمي",
+   "i": 5,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "من",
+   "i": 6,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "حوالي",
+   "i": 7,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "ميّة",
+   "i": 8,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "سنة",
+   "i": 9,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.16,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.16
+  },
+  {
+   "before": "وأول",
+   "i": 10,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.56,
+   "target_s": 0.24,
+   "removed_s": 0.32,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.45,
+   "floor_s": 0.11,
+   "cut_take_s": [
+    4.59,
+    4.91
+   ]
+  },
+  {
+   "before": "سطر",
+   "i": 11,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "فيه",
+   "i": 12,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.1,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.1
+  },
+  {
+   "before": "فيه",
+   "i": 13,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.4,
+   "target_s": 0.16,
+   "removed_s": 0.24,
+   "silence_cuttable_s": 0.29,
+   "floor_s": 0.11,
+   "cut_take_s": [
+    6.15,
+    6.39
+   ]
+  },
+  {
+   "before": "اسم",
+   "i": 14,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "مدينة",
+   "i": 15,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "ليبية",
+   "i": 16,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "طرابلس",
+   "i": 17,
+   "mark": "ellipsis",
+   "turn": false,
+   "pause_s": 0.72,
+   "target_s": 0.55,
+   "removed_s": 0.17,
+   "silence_cuttable_s": 0.61,
+   "floor_s": 0.11,
+   "cut_take_s": [
+    8.045,
+    8.215
+   ]
+  },
+  {
+   "before": "من",
+   "i": 18,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.72,
+   "target_s": 0.24,
+   "removed_s": 0.33,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.43,
+   "floor_s": 0.29,
+   "cut_take_s": [
+    9.195,
+    9.525
+   ],
+   "short_by_s": 0.15
+  },
+  {
+   "before": "قاعات",
+   "i": 19,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "مونتيزوما",
+   "i": 20,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "لين",
+   "i": 21,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.34,
+   "target_s": 0.16,
+   "removed_s": 0.18,
+   "silence_cuttable_s": 0.2,
+   "floor_s": 0.14,
+   "cut_take_s": [
+    11.125,
+    11.305
+   ]
+  },
+  {
+   "before": "شطوط",
+   "i": 22,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "طرابلس",
+   "i": 23,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.14,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.14
+  },
+  {
+   "before": "طيب",
+   "i": 24,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.88,
+   "target_s": 0.24,
+   "removed_s": 0.49,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.59,
+   "floor_s": 0.29,
+   "cut_take_s": [
+    12.955,
+    13.445
+   ],
+   "short_by_s": 0.15
+  },
+  {
+   "before": "ليش",
+   "i": 25,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.24,
+   "target_s": 0.12,
+   "removed_s": 0.07,
+   "silence_cuttable_s": 0.07,
+   "floor_s": 0.17,
+   "cut_take_s": [
+    13.945,
+    14.015
+   ],
+   "short_by_s": 0.05
+  },
+  {
+   "before": "طرابلس",
+   "i": 26,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "وإيش",
+   "i": 27,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.5,
+   "target_s": 0.24,
+   "removed_s": 0.19,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.29,
+   "floor_s": 0.21,
+   "cut_take_s": [
+    15.035,
+    15.225
+   ],
+   "short_by_s": 0.07
+  },
+  {
+   "before": "اللي",
+   "i": 28,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "صار",
+   "i": 29,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "هني",
+   "i": 30,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "قبل",
+   "i": 31,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.26,
+   "target_s": 0.16,
+   "removed_s": 0.1,
+   "silence_cuttable_s": 0.11,
+   "floor_s": 0.15,
+   "cut_take_s": [
+    16.43,
+    16.53
+   ]
+  },
+  {
+   "before": "أكثر",
+   "i": 32,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "من",
+   "i": 33,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "ميتين",
+   "i": 34,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "سنة",
+   "i": 35,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.12,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.12
+  },
+  {
+   "before": "نرجعوا",
+   "i": 36,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 1.0,
+   "target_s": 0.8,
+   "removed_s": 0.2,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.87,
+   "floor_s": 0.13,
+   "cut_take_s": [
+    18.46,
+    18.66
+   ]
+  },
+  {
+   "before": "لسنة",
+   "i": 37,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "ألف",
+   "i": 38,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.16,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.16
+  },
+  {
+   "before": "وثمانمية",
+   "i": 39,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "وواحد",
+   "i": 40,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "البحر",
+   "i": 41,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.54,
+   "target_s": 0.24,
+   "removed_s": 0.26,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.36,
+   "floor_s": 0.18,
+   "cut_take_s": [
+    21.425,
+    21.685
+   ],
+   "short_by_s": 0.04
+  },
+  {
+   "before": "الأبيض",
+   "i": 42,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "المتوسط",
+   "i": 43,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "وقتها",
+   "i": 44,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "كان",
+   "i": 45,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.22,
+   "target_s": 0.12,
+   "removed_s": 0.1,
+   "silence_cuttable_s": 0.11,
+   "floor_s": 0.11,
+   "cut_take_s": [
+    23.67,
+    23.77
+   ]
+  },
+  {
+   "before": "طريق",
+   "i": 46,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "التجارة",
+   "i": 47,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.1,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.1
+  },
+  {
+   "before": "الكبير",
+   "i": 48,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "وطرابلس",
+   "i": 49,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.46,
+   "target_s": 0.16,
+   "removed_s": 0.3,
+   "silence_cuttable_s": 0.37,
+   "floor_s": 0.09,
+   "cut_take_s": [
+    25.4,
+    25.7
+   ]
+  },
+  {
+   "before": "كانت",
+   "i": 50,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.4,
+   "target_s": 0.12,
+   "removed_s": 0.21,
+   "silence_cuttable_s": 0.21,
+   "floor_s": 0.19,
+   "cut_take_s": [
+    26.445,
+    26.655
+   ],
+   "short_by_s": 0.07
+  },
+  {
+   "before": "من",
+   "i": 51,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "مدن",
+   "i": 52,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "الساحل",
+   "i": 53,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.14,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.14
+  },
+  {
+   "before": "اللي",
+   "i": 54,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "عندها",
+   "i": 55,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "أسطول",
+   "i": 56,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.02,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.02
+  },
+  {
+   "before": "وكلمة",
+   "i": 57,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.38,
+   "target_s": 0.16,
+   "removed_s": 0.22,
+   "silence_cuttable_s": 0.25,
+   "floor_s": 0.13,
+   "cut_take_s": [
+    29.16,
+    29.38
+   ]
+  },
+  {
+   "before": "في",
+   "i": 58,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.32,
+   "target_s": 0.12,
+   "removed_s": 0.15,
+   "silence_cuttable_s": 0.15,
+   "floor_s": 0.17,
+   "cut_take_s": [
+    30.025,
+    30.175
+   ],
+   "short_by_s": 0.05
+  },
+  {
+   "before": "البحر",
+   "i": 59,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "يحكمها",
+   "i": 60,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.36,
+   "target_s": 0.24,
+   "removed_s": 0.12,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.25,
+   "floor_s": 0.11,
+   "cut_take_s": [
+    30.85,
+    30.97
+   ]
+  },
+  {
+   "before": "يوسف",
+   "i": 61,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "باشا",
+   "i": 62,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.16,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.16
+  },
+  {
+   "before": "القرمانلي",
+   "i": 63,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "والسفن",
+   "i": 64,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.42,
+   "target_s": 0.16,
+   "removed_s": 0.26,
+   "silence_cuttable_s": 0.31,
+   "floor_s": 0.11,
+   "cut_take_s": [
+    32.99,
+    33.25
+   ]
+  },
+  {
+   "before": "الأجنبية",
+   "i": 65,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "اللي",
+   "i": 66,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "تبي",
+   "i": 67,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "تعدّي",
+   "i": 68,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "بسلام",
+   "i": 69,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "لازم",
+   "i": 70,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.3,
+   "target_s": 0.16,
+   "removed_s": 0.14,
+   "silence_cuttable_s": 0.2,
+   "floor_s": 0.1,
+   "cut_take_s": [
+    35.805,
+    35.945
+   ]
+  },
+  {
+   "before": "تدفع",
+   "i": 71,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "له",
+   "i": 72,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "فلوس",
+   "i": 73,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.12,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.12
+  },
+  {
+   "before": "كل",
+   "i": 74,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "سنة",
+   "i": 75,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.1,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.1
+  },
+  {
+   "before": "واللي",
+   "i": 76,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.44,
+   "target_s": 0.24,
+   "removed_s": 0.2,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.31,
+   "floor_s": 0.13,
+   "cut_take_s": [
+    37.92,
+    38.12
+   ]
+  },
+  {
+   "before": "ما",
+   "i": 77,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "يدفعش",
+   "i": 78,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "سفنه",
+   "i": 79,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.28,
+   "target_s": 0.16,
+   "removed_s": 0.12,
+   "silence_cuttable_s": 0.16,
+   "floor_s": 0.12,
+   "cut_take_s": [
+    39.135,
+    39.255
+   ]
+  },
+  {
+   "before": "تنمسك",
+   "i": 80,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.1,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.1
+  },
+  {
+   "before": "وبحّارته",
+   "i": 81,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.36,
+   "target_s": 0.16,
+   "removed_s": 0.16,
+   "silence_cuttable_s": 0.16,
+   "floor_s": 0.2,
+   "cut_take_s": [
+    40.355,
+    40.515
+   ],
+   "short_by_s": 0.04
+  },
+  {
+   "before": "يتأسروا",
+   "i": 82,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "لين",
+   "i": 83,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.32,
+   "target_s": 0.16,
+   "removed_s": 0.16,
+   "silence_cuttable_s": 0.22,
+   "floor_s": 0.1,
+   "cut_take_s": [
+    41.905,
+    42.065
+   ]
+  },
+  {
+   "before": "تندفع",
+   "i": 84,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "فيهم",
+   "i": 85,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.1,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.1
+  },
+  {
+   "before": "فدية",
+   "i": 86,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "أمريكا",
+   "i": 87,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.44,
+   "target_s": 0.24,
+   "removed_s": 0.2,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.31,
+   "floor_s": 0.13,
+   "cut_take_s": [
+    43.66,
+    43.86
+   ]
+  },
+  {
+   "before": "كانت",
+   "i": 88,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "دولة",
+   "i": 89,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.1,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.1
+  },
+  {
+   "before": "جديدة",
+   "i": 90,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "وكانت",
+   "i": 91,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.38,
+   "target_s": 0.16,
+   "removed_s": 0.22,
+   "silence_cuttable_s": 0.29,
+   "floor_s": 0.09,
+   "cut_take_s": [
+    45.5,
+    45.72
+   ]
+  },
+  {
+   "before": "تدفع",
+   "i": 92,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.1,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.1
+  },
+  {
+   "before": "زيها",
+   "i": 93,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "زي",
+   "i": 94,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "غيرها",
+   "i": 95,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.02,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.02
+  },
+  {
+   "before": "بس",
+   "i": 96,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.46,
+   "target_s": 0.24,
+   "removed_s": 0.22,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.33,
+   "floor_s": 0.13,
+   "cut_take_s": [
+    47.64,
+    47.86
+   ]
+  },
+  {
+   "before": "يوسف",
+   "i": 97,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "باشا",
+   "i": 98,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.12,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.12
+  },
+  {
+   "before": "طلب",
+   "i": 99,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.26,
+   "target_s": 0.12,
+   "removed_s": 0.14,
+   "silence_cuttable_s": 0.14,
+   "floor_s": 0.12,
+   "cut_take_s": [
+    48.945,
+    49.085
+   ]
+  },
+  {
+   "before": "أكثر",
+   "i": 100,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "والرئيس",
+   "i": 101,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.44,
+   "target_s": 0.16,
+   "removed_s": 0.28,
+   "silence_cuttable_s": 0.33,
+   "floor_s": 0.11,
+   "cut_take_s": [
+    49.87,
+    50.15
+   ]
+  },
+  {
+   "before": "الأمريكي",
+   "i": 102,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "توماس",
+   "i": 103,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.1,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.1
+  },
+  {
+   "before": "جيفرسون",
+   "i": 104,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.12,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.12
+  },
+  {
+   "before": "رفض",
+   "i": 105,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.2,
+   "target_s": 0.12,
+   "removed_s": 0.08,
+   "silence_cuttable_s": 0.11,
+   "floor_s": 0.09,
+   "cut_take_s": [
+    52.2,
+    52.28
+   ]
+  },
+  {
+   "before": "فبعت",
+   "i": 106,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.52,
+   "target_s": 0.24,
+   "removed_s": 0.15,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.25,
+   "floor_s": 0.27,
+   "cut_take_s": [
+    52.835,
+    52.985
+   ],
+   "short_by_s": 0.13
+  },
+  {
+   "before": "يوسف",
+   "i": 107,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.1,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.1
+  },
+  {
+   "before": "باشا",
+   "i": 108,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.12,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.12
+  },
+  {
+   "before": "رجاله",
+   "i": 109,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "وقطعوا",
+   "i": 110,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.34,
+   "target_s": 0.16,
+   "removed_s": 0.18,
+   "silence_cuttable_s": 0.19,
+   "floor_s": 0.15,
+   "cut_take_s": [
+    54.71,
+    54.89
+   ]
+  },
+  {
+   "before": "سارية",
+   "i": 111,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "العلم",
+   "i": 112,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "اللي",
+   "i": 113,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "قدام",
+   "i": 114,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "القنصلية",
+   "i": 115,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "الأمريكية",
+   "i": 116,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "وهكي",
+   "i": 117,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.42,
+   "target_s": 0.24,
+   "removed_s": 0.18,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.31,
+   "floor_s": 0.11,
+   "cut_take_s": [
+    58.33,
+    58.51
+   ]
+  },
+  {
+   "before": "بدون",
+   "i": 118,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.42,
+   "target_s": 0.16,
+   "removed_s": 0.24,
+   "silence_cuttable_s": 0.24,
+   "floor_s": 0.18,
+   "cut_take_s": [
+    59.135,
+    59.375
+   ],
+   "short_by_s": 0.02
+  },
+  {
+   "before": "ولا",
+   "i": 119,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "ورقة",
+   "i": 120,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "تعلنت",
+   "i": 121,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.44,
+   "target_s": 0.16,
+   "removed_s": 0.28,
+   "silence_cuttable_s": 0.31,
+   "floor_s": 0.13,
+   "cut_take_s": [
+    60.58,
+    60.86
+   ]
+  },
+  {
+   "before": "الحرب",
+   "i": 122,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "أمريكا",
+   "i": 123,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.96,
+   "target_s": 0.8,
+   "removed_s": 0.16,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.71,
+   "floor_s": 0.25,
+   "cut_take_s": [
+    62.31,
+    62.47
+   ]
+  },
+  {
+   "before": "بعتت",
+   "i": 124,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "سفنها",
+   "i": 125,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.1,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.1
+  },
+  {
+   "before": "الحربية",
+   "i": 126,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "وحاصرت",
+   "i": 127,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.4,
+   "target_s": 0.16,
+   "removed_s": 0.24,
+   "silence_cuttable_s": 0.29,
+   "floor_s": 0.11,
+   "cut_take_s": [
+    64.65,
+    64.89
+   ]
+  },
+  {
+   "before": "طرابلس",
+   "i": 128,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.12,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.12
+  },
+  {
+   "before": "من",
+   "i": 129,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "البحر",
+   "i": 130,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "وفيهم",
+   "i": 131,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.56,
+   "target_s": 0.24,
+   "removed_s": 0.27,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.37,
+   "floor_s": 0.19,
+   "cut_take_s": [
+    66.635,
+    66.905
+   ],
+   "short_by_s": 0.05
+  },
+  {
+   "before": "سفينة",
+   "i": 132,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "كبيرة",
+   "i": 133,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "اسمها",
+   "i": 134,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "فيلادلفيا",
+   "i": 135,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "في",
+   "i": 136,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.7,
+   "target_s": 0.24,
+   "removed_s": 0.46,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.57,
+   "floor_s": 0.13,
+   "cut_take_s": [
+    69.54,
+    70.0
+   ]
+  },
+  {
+   "before": "آخر",
+   "i": 137,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.02,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.02
+  },
+  {
+   "before": "يوم",
+   "i": 138,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "من",
+   "i": 139,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "أكتوبر",
+   "i": 140,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "سنة",
+   "i": 141,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.2,
+   "target_s": 0.16,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.2
+  },
+  {
+   "before": "ألف",
+   "i": 142,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.12,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.12
+  },
+  {
+   "before": "وثمانمية",
+   "i": 143,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "وتلاتة",
+   "i": 144,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "فيلادلفيا",
+   "i": 145,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.42,
+   "target_s": 0.16,
+   "removed_s": 0.25,
+   "silence_cuttable_s": 0.25,
+   "floor_s": 0.17,
+   "cut_take_s": [
+    73.145,
+    73.395
+   ]
+  },
+  {
+   "before": "كانت",
+   "i": 146,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "تطارد",
+   "i": 147,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.12,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.12
+  },
+  {
+   "before": "مركب",
+   "i": 148,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "طرابلسي",
+   "i": 149,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "قريب",
+   "i": 150,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.14,
+   "target_s": 0.16,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.14
+  },
+  {
+   "before": "من",
+   "i": 151,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "المرسى",
+   "i": 152,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "والبحر",
+   "i": 153,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.48,
+   "target_s": 0.24,
+   "removed_s": 0.24,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.37,
+   "floor_s": 0.11,
+   "cut_take_s": [
+    76.95,
+    77.19
+   ]
+  },
+  {
+   "before": "هناك",
+   "i": 154,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "ضحل",
+   "i": 155,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "وفيه",
+   "i": 156,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.34,
+   "target_s": 0.16,
+   "removed_s": 0.18,
+   "silence_cuttable_s": 0.23,
+   "floor_s": 0.11,
+   "cut_take_s": [
+    78.55,
+    78.73
+   ]
+  },
+  {
+   "before": "صخر",
+   "i": 157,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "تحت",
+   "i": 158,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "الماية",
+   "i": 159,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "ما",
+   "i": 160,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "يبانش",
+   "i": 161,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "وفجأة",
+   "i": 162,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.52,
+   "target_s": 0.24,
+   "removed_s": 0.28,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.41,
+   "floor_s": 0.11,
+   "cut_take_s": [
+    80.79,
+    81.07
+   ]
+  },
+  {
+   "before": "فيلادلفيا",
+   "i": 163,
+   "mark": "ellipsis",
+   "turn": false,
+   "pause_s": 0.5,
+   "target_s": 0.55,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.35,
+   "floor_s": 0.15
+  },
+  {
+   "before": "علقت",
+   "i": 164,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "رموا",
+   "i": 165,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.7,
+   "target_s": 0.24,
+   "removed_s": 0.27,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.37,
+   "floor_s": 0.33,
+   "cut_take_s": [
+    83.475,
+    83.745
+   ],
+   "short_by_s": 0.19
+  },
+  {
+   "before": "مدافعهم",
+   "i": 166,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "في",
+   "i": 167,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "البحر",
+   "i": 168,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "باش",
+   "i": 169,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "تخف",
+   "i": 170,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "وقصّوا",
+   "i": 171,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.48,
+   "target_s": 0.16,
+   "removed_s": 0.23,
+   "silence_cuttable_s": 0.23,
+   "floor_s": 0.25,
+   "cut_take_s": [
+    85.805,
+    86.035
+   ],
+   "short_by_s": 0.09
+  },
+  {
+   "before": "الصاري",
+   "i": 172,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.1,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.1
+  },
+  {
+   "before": "وما",
+   "i": 173,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.28,
+   "target_s": 0.16,
+   "removed_s": 0.12,
+   "silence_cuttable_s": 0.19,
+   "floor_s": 0.09,
+   "cut_take_s": [
+    87.04,
+    87.16
+   ]
+  },
+  {
+   "before": "نفعش",
+   "i": 174,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "وجت",
+   "i": 175,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.46,
+   "target_s": 0.24,
+   "removed_s": 0.22,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.35,
+   "floor_s": 0.11,
+   "cut_take_s": [
+    88.05,
+    88.27
+   ]
+  },
+  {
+   "before": "قوارب",
+   "i": 176,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "طرابلس",
+   "i": 177,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.1,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.1
+  },
+  {
+   "before": "ودارت",
+   "i": 178,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "بيها",
+   "i": 179,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.14,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.14
+  },
+  {
+   "before": "والقبطان",
+   "i": 180,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.32,
+   "target_s": 0.16,
+   "removed_s": 0.16,
+   "silence_cuttable_s": 0.2,
+   "floor_s": 0.12,
+   "cut_take_s": [
+    90.515,
+    90.675
+   ]
+  },
+  {
+   "before": "سلّم",
+   "i": 181,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.12,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.12
+  },
+  {
+   "before": "تلتمية",
+   "i": 182,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.56,
+   "target_s": 0.24,
+   "removed_s": 0.27,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.37,
+   "floor_s": 0.19,
+   "cut_take_s": [
+    91.915,
+    92.185
+   ],
+   "short_by_s": 0.05
+  },
+  {
+   "before": "وسبعة",
+   "i": 183,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "أمريكان",
+   "i": 184,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.02,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.02
+  },
+  {
+   "before": "صاروا",
+   "i": 185,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.32,
+   "target_s": 0.16,
+   "removed_s": 0.06,
+   "silence_cuttable_s": 0.06,
+   "floor_s": 0.26,
+   "cut_take_s": [
+    93.955,
+    94.015
+   ],
+   "short_by_s": 0.1
+  },
+  {
+   "before": "أسرى",
+   "i": 186,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.12,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.12
+  },
+  {
+   "before": "في",
+   "i": 187,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "طرابلس",
+   "i": 188,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "وبعد",
+   "i": 189,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.66,
+   "target_s": 0.24,
+   "removed_s": 0.25,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.35,
+   "floor_s": 0.31,
+   "cut_take_s": [
+    95.655,
+    95.905
+   ],
+   "short_by_s": 0.17
+  },
+  {
+   "before": "يومين",
+   "i": 190,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "الطرابلسية",
+   "i": 191,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.34,
+   "target_s": 0.16,
+   "removed_s": 0.18,
+   "silence_cuttable_s": 0.23,
+   "floor_s": 0.11,
+   "cut_take_s": [
+    96.83,
+    97.01
+   ]
+  },
+  {
+   "before": "عوّموا",
+   "i": 192,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "السفينة",
+   "i": 193,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "وجرّوها",
+   "i": 194,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.14,
+   "target_s": 0.16,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.14
+  },
+  {
+   "before": "لداخل",
+   "i": 195,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "المرسى",
+   "i": 196,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "يعني",
+   "i": 197,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.48,
+   "target_s": 0.24,
+   "removed_s": 0.24,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.36,
+   "floor_s": 0.12,
+   "cut_take_s": [
+    100.335,
+    100.575
+   ]
+  },
+  {
+   "before": "سفينة",
+   "i": 198,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "حربية",
+   "i": 199,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "أمريكية",
+   "i": 200,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "كاملة",
+   "i": 201,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "ولّت",
+   "i": 202,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.34,
+   "target_s": 0.16,
+   "removed_s": 0.18,
+   "silence_cuttable_s": 0.21,
+   "floor_s": 0.13,
+   "cut_take_s": [
+    103.14,
+    103.32
+   ]
+  },
+  {
+   "before": "في",
+   "i": 203,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.14,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.14
+  },
+  {
+   "before": "إيد",
+   "i": 204,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "يوسف",
+   "i": 205,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "باشا",
+   "i": 206,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.14,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.14
+  },
+  {
+   "before": "الأمريكان",
+   "i": 207,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.94,
+   "target_s": 0.8,
+   "removed_s": 0.14,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.81,
+   "floor_s": 0.13,
+   "cut_take_s": [
+    105.34,
+    105.48
+   ]
+  },
+  {
+   "before": "عرفوا",
+   "i": 208,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "إنهم",
+   "i": 209,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "ما",
+   "i": 210,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "يقدروش",
+   "i": 211,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "يرجّعوها",
+   "i": 212,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "فقرروا",
+   "i": 213,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.48,
+   "target_s": 0.24,
+   "removed_s": 0.22,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.32,
+   "floor_s": 0.16,
+   "cut_take_s": [
+    108.605,
+    108.825
+   ],
+   "short_by_s": 0.02
+  },
+  {
+   "before": "يحرقوها",
+   "i": 214,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "قبل",
+   "i": 215,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.42,
+   "target_s": 0.16,
+   "removed_s": 0.25,
+   "silence_cuttable_s": 0.25,
+   "floor_s": 0.17,
+   "cut_take_s": [
+    110.185,
+    110.435
+   ]
+  },
+  {
+   "before": "ما",
+   "i": 216,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "تنستعمل",
+   "i": 217,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "ضدهم",
+   "i": 218,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.16,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.16
+  },
+  {
+   "before": "والمهمة",
+   "i": 219,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.56,
+   "target_s": 0.24,
+   "removed_s": 0.29,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.39,
+   "floor_s": 0.17,
+   "cut_take_s": [
+    112.015,
+    112.305
+   ],
+   "short_by_s": 0.03
+  },
+  {
+   "before": "خذاها",
+   "i": 220,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "ضابط",
+   "i": 221,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "عمره",
+   "i": 222,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "خمسة",
+   "i": 223,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.02,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.02
+  },
+  {
+   "before": "وعشرين",
+   "i": 224,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "سنة",
+   "i": 225,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.1,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.1
+  },
+  {
+   "before": "اسمه",
+   "i": 226,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.36,
+   "target_s": 0.16,
+   "removed_s": 0.2,
+   "silence_cuttable_s": 0.26,
+   "floor_s": 0.1,
+   "cut_take_s": [
+    115.245,
+    115.445
+   ]
+  },
+  {
+   "before": "ستيفن",
+   "i": 227,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.16,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.16
+  },
+  {
+   "before": "ديكاتور",
+   "i": 228,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "خذا",
+   "i": 229,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.54,
+   "target_s": 0.24,
+   "removed_s": 0.28,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.38,
+   "floor_s": 0.16,
+   "cut_take_s": [
+    117.045,
+    117.325
+   ],
+   "short_by_s": 0.02
+  },
+  {
+   "before": "مركب",
+   "i": 230,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.02,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.02
+  },
+  {
+   "before": "صغير",
+   "i": 231,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "أصله",
+   "i": 232,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.5,
+   "target_s": 0.16,
+   "removed_s": 0.34,
+   "silence_cuttable_s": 0.35,
+   "floor_s": 0.15,
+   "cut_take_s": [
+    118.49,
+    118.83
+   ]
+  },
+  {
+   "before": "مركب",
+   "i": 233,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "طرابلسي",
+   "i": 234,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.12,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.12
+  },
+  {
+   "before": "مسكوه",
+   "i": 235,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "الأمريكان",
+   "i": 236,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "وسمّوه",
+   "i": 237,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.28,
+   "target_s": 0.16,
+   "removed_s": 0.12,
+   "silence_cuttable_s": 0.17,
+   "floor_s": 0.11,
+   "cut_take_s": [
+    121.29,
+    121.41
+   ]
+  },
+  {
+   "before": "إنتربيد",
+   "i": 238,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.18,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.18
+  },
+  {
+   "before": "وفي",
+   "i": 239,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.56,
+   "target_s": 0.24,
+   "removed_s": 0.26,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.36,
+   "floor_s": 0.2,
+   "cut_take_s": [
+    122.845,
+    123.105
+   ],
+   "short_by_s": 0.06
+  },
+  {
+   "before": "ليلة",
+   "i": 240,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "ستّاشر",
+   "i": 241,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.12,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.12
+  },
+  {
+   "before": "فبراير",
+   "i": 242,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "سنة",
+   "i": 243,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.26,
+   "target_s": 0.16,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.26
+  },
+  {
+   "before": "ألف",
+   "i": 244,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.16,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.16
+  },
+  {
+   "before": "وثمانمية",
+   "i": 245,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "وأربعة",
+   "i": 246,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "دخل",
+   "i": 247,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.42,
+   "target_s": 0.16,
+   "removed_s": 0.26,
+   "silence_cuttable_s": 0.26,
+   "floor_s": 0.16,
+   "cut_take_s": [
+    126.775,
+    127.035
+   ]
+  },
+  {
+   "before": "بيه",
+   "i": 248,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "المرسى",
+   "i": 249,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "المركب",
+   "i": 250,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.54,
+   "target_s": 0.24,
+   "removed_s": 0.3,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.41,
+   "floor_s": 0.13,
+   "cut_take_s": [
+    128.2,
+    128.5
+   ]
+  },
+  {
+   "before": "متنكّر",
+   "i": 251,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "في",
+   "i": 252,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "شكل",
+   "i": 253,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "مركب",
+   "i": 254,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "تجاري",
+   "i": 255,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.12,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.12
+  },
+  {
+   "before": "من",
+   "i": 256,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "مالطا",
+   "i": 257,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "رافع",
+   "i": 258,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.36,
+   "target_s": 0.16,
+   "removed_s": 0.2,
+   "silence_cuttable_s": 0.24,
+   "floor_s": 0.12,
+   "cut_take_s": [
+    131.655,
+    131.855
+   ]
+  },
+  {
+   "before": "علم",
+   "i": 259,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "بريطاني",
+   "i": 260,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "والجنود",
+   "i": 261,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.44,
+   "target_s": 0.16,
+   "removed_s": 0.28,
+   "silence_cuttable_s": 0.29,
+   "floor_s": 0.15,
+   "cut_take_s": [
+    133.23,
+    133.51
+   ]
+  },
+  {
+   "before": "مخبّيين",
+   "i": 262,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "تحت",
+   "i": 263,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "قالوا",
+   "i": 264,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.6,
+   "target_s": 0.24,
+   "removed_s": 0.25,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.35,
+   "floor_s": 0.25,
+   "cut_take_s": [
+    135.175,
+    135.425
+   ],
+   "short_by_s": 0.11
+  },
+  {
+   "before": "للحراس",
+   "i": 265,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "ضيّعنا",
+   "i": 266,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.56,
+   "target_s": 0.16,
+   "removed_s": 0.27,
+   "silence_cuttable_s": 0.27,
+   "floor_s": 0.29,
+   "cut_take_s": [
+    136.525,
+    136.795
+   ],
+   "short_by_s": 0.13
+  },
+  {
+   "before": "مراسينا",
+   "i": 267,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "في",
+   "i": 268,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "العاصفة",
+   "i": 269,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "خلّونا",
+   "i": 270,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.38,
+   "target_s": 0.16,
+   "removed_s": 0.22,
+   "silence_cuttable_s": 0.24,
+   "floor_s": 0.14,
+   "cut_take_s": [
+    138.505,
+    138.725
+   ]
+  },
+  {
+   "before": "نربطوا",
+   "i": 271,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "جنب",
+   "i": 272,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.02,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.02
+  },
+  {
+   "before": "السفينة",
+   "i": 273,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.12,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.12
+  },
+  {
+   "before": "لين",
+   "i": 274,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "الصبح",
+   "i": 275,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.12,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.12
+  },
+  {
+   "before": "وأول",
+   "i": 276,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.66,
+   "target_s": 0.24,
+   "removed_s": 0.27,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.37,
+   "floor_s": 0.29,
+   "cut_take_s": [
+    141.175,
+    141.445
+   ],
+   "short_by_s": 0.15
+  },
+  {
+   "before": "ما",
+   "i": 277,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.02,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.02
+  },
+  {
+   "before": "لصقوا",
+   "i": 278,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "فيها",
+   "i": 279,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "طلعوا",
+   "i": 280,
+   "mark": "ellipsis",
+   "turn": false,
+   "pause_s": 0.54,
+   "target_s": 0.55,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.38,
+   "floor_s": 0.16
+  },
+  {
+   "before": "رجال",
+   "i": 281,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.5,
+   "target_s": 0.24,
+   "removed_s": 0.26,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.37,
+   "floor_s": 0.13,
+   "cut_take_s": [
+    144.02,
+    144.28
+   ]
+  },
+  {
+   "before": "ديكاتور",
+   "i": 282,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "طلعوا",
+   "i": 283,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "على",
+   "i": 284,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "فيلادلفيا",
+   "i": 285,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "وولّعوا",
+   "i": 286,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.34,
+   "target_s": 0.16,
+   "removed_s": 0.18,
+   "silence_cuttable_s": 0.21,
+   "floor_s": 0.13,
+   "cut_take_s": [
+    146.46,
+    146.64
+   ]
+  },
+  {
+   "before": "فيها",
+   "i": 287,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.1,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.1
+  },
+  {
+   "before": "النار",
+   "i": 288,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "كل",
+   "i": 289,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.52,
+   "target_s": 0.24,
+   "removed_s": 0.23,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.33,
+   "floor_s": 0.19,
+   "cut_take_s": [
+    147.955,
+    148.185
+   ],
+   "short_by_s": 0.05
+  },
+  {
+   "before": "شي",
+   "i": 290,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "خلص",
+   "i": 291,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.02,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.02
+  },
+  {
+   "before": "في",
+   "i": 292,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.1,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.1
+  },
+  {
+   "before": "حوالي",
+   "i": 293,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.02,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.02
+  },
+  {
+   "before": "عشرين",
+   "i": 294,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "دقيقة",
+   "i": 295,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "والسفينة",
+   "i": 296,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.44,
+   "target_s": 0.24,
+   "removed_s": 0.2,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.35,
+   "floor_s": 0.09,
+   "cut_take_s": [
+    150.74,
+    150.94
+   ]
+  },
+  {
+   "before": "تحترق",
+   "i": 297,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "في",
+   "i": 298,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "نص",
+   "i": 299,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.14,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.14
+  },
+  {
+   "before": "مرسى",
+   "i": 300,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.14,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.14
+  },
+  {
+   "before": "طرابلس",
+   "i": 301,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "والمركب",
+   "i": 302,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.48,
+   "target_s": 0.16,
+   "removed_s": 0.27,
+   "silence_cuttable_s": 0.27,
+   "floor_s": 0.21,
+   "cut_take_s": [
+    153.565,
+    153.835
+   ],
+   "short_by_s": 0.05
+  },
+  {
+   "before": "الصغير",
+   "i": 303,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.12,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.12
+  },
+  {
+   "before": "هرب",
+   "i": 304,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.3,
+   "target_s": 0.12,
+   "removed_s": 0.17,
+   "silence_cuttable_s": 0.17,
+   "floor_s": 0.13,
+   "cut_take_s": [
+    154.945,
+    155.115
+   ]
+  },
+  {
+   "before": "في",
+   "i": 305,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.14,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.14
+  },
+  {
+   "before": "الضلمة",
+   "i": 306,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.1,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.1
+  },
+  {
+   "before": "وديكاتور",
+   "i": 307,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.48,
+   "target_s": 0.24,
+   "removed_s": 0.24,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.37,
+   "floor_s": 0.11,
+   "cut_take_s": [
+    156.07,
+    156.31
+   ]
+  },
+  {
+   "before": "ترقّى",
+   "i": 308,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "لقبطان",
+   "i": 309,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "وولّى",
+   "i": 310,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.4,
+   "target_s": 0.16,
+   "removed_s": 0.24,
+   "silence_cuttable_s": 0.24,
+   "floor_s": 0.16,
+   "cut_take_s": [
+    158.035,
+    158.275
+   ]
+  },
+  {
+   "before": "أصغر",
+   "i": 311,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "قبطان",
+   "i": 312,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "في",
+   "i": 313,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "تاريخ",
+   "i": 314,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "البحرية",
+   "i": 315,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "الأمريكية",
+   "i": 316,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "وبعد",
+   "i": 317,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.9,
+   "target_s": 0.8,
+   "removed_s": 0.1,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.77,
+   "floor_s": 0.13,
+   "cut_take_s": [
+    161.82,
+    161.92
+   ]
+  },
+  {
+   "before": "سبع",
+   "i": 318,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "شهور",
+   "i": 319,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "المركب",
+   "i": 320,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.56,
+   "target_s": 0.16,
+   "removed_s": 0.39,
+   "silence_cuttable_s": 0.39,
+   "floor_s": 0.17,
+   "cut_take_s": [
+    163.425,
+    163.815
+   ]
+  },
+  {
+   "before": "الصغير",
+   "i": 321,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.14,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.14
+  },
+  {
+   "before": "نفسه",
+   "i": 322,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "إنتربيد",
+   "i": 323,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.2,
+   "target_s": 0.16,
+   "removed_s": 0.04,
+   "silence_cuttable_s": 0.11,
+   "floor_s": 0.09,
+   "cut_take_s": [
+    165.2,
+    165.24
+   ]
+  },
+  {
+   "before": "رجع",
+   "i": 324,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.36,
+   "target_s": 0.16,
+   "removed_s": 0.19,
+   "silence_cuttable_s": 0.19,
+   "floor_s": 0.17,
+   "cut_take_s": [
+    165.965,
+    166.155
+   ]
+  },
+  {
+   "before": "للمرسى",
+   "i": 325,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "في",
+   "i": 326,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "الليل",
+   "i": 327,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "معبّي",
+   "i": 328,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.4,
+   "target_s": 0.16,
+   "removed_s": 0.24,
+   "silence_cuttable_s": 0.26,
+   "floor_s": 0.14,
+   "cut_take_s": [
+    167.505,
+    167.745
+   ]
+  },
+  {
+   "before": "بارود",
+   "i": 329,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "باش",
+   "i": 330,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.42,
+   "target_s": 0.16,
+   "removed_s": 0.14,
+   "silence_cuttable_s": 0.14,
+   "floor_s": 0.28,
+   "cut_take_s": [
+    168.715,
+    168.855
+   ],
+   "short_by_s": 0.12
+  },
+  {
+   "before": "ينفجر",
+   "i": 331,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "وسط",
+   "i": 332,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "سفن",
+   "i": 333,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.18,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.18
+  },
+  {
+   "before": "طرابلس",
+   "i": 334,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "بس",
+   "i": 335,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.6,
+   "target_s": 0.24,
+   "removed_s": 0.23,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.33,
+   "floor_s": 0.27,
+   "cut_take_s": [
+    170.935,
+    171.165
+   ],
+   "short_by_s": 0.13
+  },
+  {
+   "before": "انفجر",
+   "i": 336,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "وهو",
+   "i": 337,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.02,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.02
+  },
+  {
+   "before": "داخل",
+   "i": 338,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "قبل",
+   "i": 339,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.36,
+   "target_s": 0.16,
+   "removed_s": 0.19,
+   "silence_cuttable_s": 0.19,
+   "floor_s": 0.17,
+   "cut_take_s": [
+    172.605,
+    172.795
+   ]
+  },
+  {
+   "before": "ما",
+   "i": 340,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "يوصل",
+   "i": 341,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "للسفن",
+   "i": 342,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "ومات",
+   "i": 343,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.4,
+   "target_s": 0.16,
+   "removed_s": 0.23,
+   "silence_cuttable_s": 0.23,
+   "floor_s": 0.17,
+   "cut_take_s": [
+    174.085,
+    174.315
+   ]
+  },
+  {
+   "before": "كل",
+   "i": 344,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.1,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.1
+  },
+  {
+   "before": "اللي",
+   "i": 345,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "فيه",
+   "i": 346,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.1,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.1
+  },
+  {
+   "before": "وليش",
+   "i": 347,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.58,
+   "target_s": 0.24,
+   "removed_s": 0.34,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.47,
+   "floor_s": 0.11,
+   "cut_take_s": [
+    175.65,
+    175.99
+   ]
+  },
+  {
+   "before": "انفجر",
+   "i": 348,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "بدري",
+   "i": 349,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "محد",
+   "i": 350,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.48,
+   "target_s": 0.24,
+   "removed_s": 0.24,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.37,
+   "floor_s": 0.11,
+   "cut_take_s": [
+    177.21,
+    177.45
+   ]
+  },
+  {
+   "before": "يعرف",
+   "i": 351,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "لين",
+   "i": 352,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.12,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.12
+  },
+  {
+   "before": "اليوم",
+   "i": 353,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.02,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.02
+  },
+  {
+   "before": "ويقولوا",
+   "i": 354,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.54,
+   "target_s": 0.24,
+   "removed_s": 0.26,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.36,
+   "floor_s": 0.18,
+   "cut_take_s": [
+    178.865,
+    179.125
+   ],
+   "short_by_s": 0.04
+  },
+  {
+   "before": "إن",
+   "i": 355,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.02,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.02
+  },
+  {
+   "before": "خمسة",
+   "i": 356,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "من",
+   "i": 357,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "بحّارته",
+   "i": 358,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "مدفونين",
+   "i": 359,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.24,
+   "target_s": 0.16,
+   "removed_s": 0.07,
+   "silence_cuttable_s": 0.07,
+   "floor_s": 0.17,
+   "cut_take_s": [
+    181.125,
+    181.195
+   ]
+  },
+  {
+   "before": "في",
+   "i": 360,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "مقبرة",
+   "i": 361,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "قديمة",
+   "i": 362,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "في",
+   "i": 363,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "طرابلس",
+   "i": 364,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "بس",
+   "i": 365,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 1.1,
+   "target_s": 0.8,
+   "removed_s": 0.3,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.78,
+   "floor_s": 0.32,
+   "cut_take_s": [
+    183.865,
+    184.165
+   ]
+  },
+  {
+   "before": "الحرب",
+   "i": 366,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "ما",
+   "i": 367,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.1,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.1
+  },
+  {
+   "before": "خلصتش",
+   "i": 368,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "والأسرى",
+   "i": 369,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.36,
+   "target_s": 0.16,
+   "removed_s": 0.2,
+   "silence_cuttable_s": 0.21,
+   "floor_s": 0.15,
+   "cut_take_s": [
+    185.83,
+    186.03
+   ]
+  },
+  {
+   "before": "لسّا",
+   "i": 370,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "في",
+   "i": 371,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.14,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.14
+  },
+  {
+   "before": "طرابلس",
+   "i": 372,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "وهني",
+   "i": 373,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.66,
+   "target_s": 0.24,
+   "removed_s": 0.28,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.38,
+   "floor_s": 0.28,
+   "cut_take_s": [
+    187.825,
+    188.105
+   ],
+   "short_by_s": 0.14
+  },
+  {
+   "before": "طلع",
+   "i": 374,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "أمريكي",
+   "i": 375,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "اسمه",
+   "i": 376,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "ويليام",
+   "i": 377,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "إيتون",
+   "i": 378,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "كان",
+   "i": 379,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.42,
+   "target_s": 0.16,
+   "removed_s": 0.26,
+   "silence_cuttable_s": 0.29,
+   "floor_s": 0.13,
+   "cut_take_s": [
+    190.56,
+    190.82
+   ]
+  },
+  {
+   "before": "قنصل",
+   "i": 380,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "لبلاده",
+   "i": 381,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "في",
+   "i": 382,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "تونس",
+   "i": 383,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "وعنده",
+   "i": 384,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.56,
+   "target_s": 0.16,
+   "removed_s": 0.33,
+   "silence_cuttable_s": 0.33,
+   "floor_s": 0.23,
+   "cut_take_s": [
+    192.545,
+    192.875
+   ],
+   "short_by_s": 0.07
+  },
+  {
+   "before": "فكرة",
+   "i": 385,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "غريبة",
+   "i": 386,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.02,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.02
+  },
+  {
+   "before": "يوسف",
+   "i": 387,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.64,
+   "target_s": 0.24,
+   "removed_s": 0.4,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.55,
+   "floor_s": 0.09,
+   "cut_take_s": [
+    194.16,
+    194.56
+   ]
+  },
+  {
+   "before": "باشا",
+   "i": 388,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.12,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.12
+  },
+  {
+   "before": "عنده",
+   "i": 389,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.18,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.18
+  },
+  {
+   "before": "أخ",
+   "i": 390,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "كبير",
+   "i": 391,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "اسمه",
+   "i": 392,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "أحمد",
+   "i": 393,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "يوسف",
+   "i": 394,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.54,
+   "target_s": 0.24,
+   "removed_s": 0.3,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.43,
+   "floor_s": 0.11,
+   "cut_take_s": [
+    197.53,
+    197.83
+   ]
+  },
+  {
+   "before": "خذا",
+   "i": 395,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.1,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.1
+  },
+  {
+   "before": "منه",
+   "i": 396,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "الحكم",
+   "i": 397,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.02,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.02
+  },
+  {
+   "before": "وأحمد",
+   "i": 398,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.36,
+   "target_s": 0.16,
+   "removed_s": 0.2,
+   "silence_cuttable_s": 0.24,
+   "floor_s": 0.12,
+   "cut_take_s": [
+    199.355,
+    199.555
+   ]
+  },
+  {
+   "before": "عايش",
+   "i": 399,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "في",
+   "i": 400,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "مصر",
+   "i": 401,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.26,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.26
+  },
+  {
+   "before": "قال",
+   "i": 402,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.7,
+   "target_s": 0.24,
+   "removed_s": 0.37,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.47,
+   "floor_s": 0.23,
+   "cut_take_s": [
+    201.015,
+    201.385
+   ],
+   "short_by_s": 0.09
+  },
+  {
+   "before": "إيتون",
+   "i": 403,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "نرجّعوا",
+   "i": 404,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.4,
+   "target_s": 0.16,
+   "removed_s": 0.24,
+   "silence_cuttable_s": 0.27,
+   "floor_s": 0.13,
+   "cut_take_s": [
+    202.22,
+    202.46
+   ]
+  },
+  {
+   "before": "أحمد",
+   "i": 405,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "للحكم",
+   "i": 406,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "وهو",
+   "i": 407,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.18,
+   "target_s": 0.16,
+   "removed_s": 0.02,
+   "silence_cuttable_s": 0.07,
+   "floor_s": 0.11,
+   "cut_take_s": [
+    204.01,
+    204.03
+   ]
+  },
+  {
+   "before": "يطلّق",
+   "i": 408,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "الأسرى",
+   "i": 409,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "وفي",
+   "i": 410,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.52,
+   "target_s": 0.24,
+   "removed_s": 0.28,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.43,
+   "floor_s": 0.09,
+   "cut_take_s": [
+    205.4,
+    205.68
+   ]
+  },
+  {
+   "before": "مارس",
+   "i": 411,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "سنة",
+   "i": 412,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.34,
+   "target_s": 0.16,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.34
+  },
+  {
+   "before": "ألف",
+   "i": 413,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.14,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.14
+  },
+  {
+   "before": "وثمانمية",
+   "i": 414,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "وخمسة",
+   "i": 415,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "طلعوا",
+   "i": 416,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.34,
+   "target_s": 0.16,
+   "removed_s": 0.18,
+   "silence_cuttable_s": 0.23,
+   "floor_s": 0.11,
+   "cut_take_s": [
+    208.25,
+    208.43
+   ]
+  },
+  {
+   "before": "من",
+   "i": 417,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "الإسكندرية",
+   "i": 418,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "جيش",
+   "i": 419,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.62,
+   "target_s": 0.24,
+   "removed_s": 0.34,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.44,
+   "floor_s": 0.18,
+   "cut_take_s": [
+    209.765,
+    210.105
+   ],
+   "short_by_s": 0.04
+  },
+  {
+   "before": "غريب",
+   "i": 420,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "حوالي",
+   "i": 421,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.54,
+   "target_s": 0.16,
+   "removed_s": 0.29,
+   "silence_cuttable_s": 0.29,
+   "floor_s": 0.25,
+   "cut_take_s": [
+    211.085,
+    211.375
+   ],
+   "short_by_s": 0.09
+  },
+  {
+   "before": "أربعمية",
+   "i": 422,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.02,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.02
+  },
+  {
+   "before": "راجل",
+   "i": 423,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "فيهم",
+   "i": 424,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.36,
+   "target_s": 0.16,
+   "removed_s": 0.2,
+   "silence_cuttable_s": 0.21,
+   "floor_s": 0.15,
+   "cut_take_s": [
+    212.91,
+    213.11
+   ]
+  },
+  {
+   "before": "عرب",
+   "i": 425,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.18,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.18
+  },
+  {
+   "before": "وإغريق",
+   "i": 426,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.2,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.2
+  },
+  {
+   "before": "ومرتزقة",
+   "i": 427,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.1,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.1
+  },
+  {
+   "before": "ومعاهم",
+   "i": 428,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.36,
+   "target_s": 0.16,
+   "removed_s": 0.2,
+   "silence_cuttable_s": 0.27,
+   "floor_s": 0.09,
+   "cut_take_s": [
+    215.44,
+    215.64
+   ]
+  },
+  {
+   "before": "بس",
+   "i": 429,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.2,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.2
+  },
+  {
+   "before": "تمانية",
+   "i": 430,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.24,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.24
+  },
+  {
+   "before": "من",
+   "i": 431,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "المارينز",
+   "i": 432,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "مشوا",
+   "i": 433,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.7,
+   "target_s": 0.24,
+   "removed_s": 0.29,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.39,
+   "floor_s": 0.31,
+   "cut_take_s": [
+    217.895,
+    218.185
+   ],
+   "short_by_s": 0.17
+  },
+  {
+   "before": "حوالي",
+   "i": 434,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "تمانمية",
+   "i": 435,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "كيلو",
+   "i": 436,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.12,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.12
+  },
+  {
+   "before": "في",
+   "i": 437,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "الصحرا",
+   "i": 438,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.12,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.12
+  },
+  {
+   "before": "قريب",
+   "i": 439,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.32,
+   "target_s": 0.16,
+   "removed_s": 0.16,
+   "silence_cuttable_s": 0.19,
+   "floor_s": 0.13,
+   "cut_take_s": [
+    220.48,
+    220.64
+   ]
+  },
+  {
+   "before": "من",
+   "i": 440,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "البحر",
+   "i": 441,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "حوالي",
+   "i": 442,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.34,
+   "target_s": 0.16,
+   "removed_s": 0.18,
+   "silence_cuttable_s": 0.21,
+   "floor_s": 0.13,
+   "cut_take_s": [
+    221.62,
+    221.8
+   ]
+  },
+  {
+   "before": "خمسين",
+   "i": 443,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.1,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.1
+  },
+  {
+   "before": "يوم",
+   "i": 444,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "عطش",
+   "i": 445,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.58,
+   "target_s": 0.24,
+   "removed_s": 0.29,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.39,
+   "floor_s": 0.19,
+   "cut_take_s": [
+    223.195,
+    223.485
+   ],
+   "short_by_s": 0.05
+  },
+  {
+   "before": "وجوع",
+   "i": 446,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.24,
+   "target_s": 0.16,
+   "removed_s": 0.08,
+   "silence_cuttable_s": 0.1,
+   "floor_s": 0.14,
+   "cut_take_s": [
+    224.165,
+    224.245
+   ]
+  },
+  {
+   "before": "وخناقات",
+   "i": 447,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.3,
+   "target_s": 0.16,
+   "removed_s": 0.14,
+   "silence_cuttable_s": 0.16,
+   "floor_s": 0.14,
+   "cut_take_s": [
+    224.865,
+    225.005
+   ]
+  },
+  {
+   "before": "ومرات",
+   "i": 448,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.5,
+   "target_s": 0.16,
+   "removed_s": 0.27,
+   "silence_cuttable_s": 0.27,
+   "floor_s": 0.23,
+   "cut_take_s": [
+    225.865,
+    226.135
+   ],
+   "short_by_s": 0.07
+  },
+  {
+   "before": "المرتزقة",
+   "i": 449,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "يرفضوا",
+   "i": 450,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "يكمّلوا",
+   "i": 451,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "لين",
+   "i": 452,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.5,
+   "target_s": 0.24,
+   "removed_s": 0.26,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.37,
+   "floor_s": 0.13,
+   "cut_take_s": [
+    228.32,
+    228.58
+   ]
+  },
+  {
+   "before": "وصلوا",
+   "i": 453,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "درنة",
+   "i": 454,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "في",
+   "i": 455,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.6,
+   "target_s": 0.24,
+   "removed_s": 0.36,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.47,
+   "floor_s": 0.13,
+   "cut_take_s": [
+    229.9,
+    230.26
+   ]
+  },
+  {
+   "before": "سبعة",
+   "i": 456,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "وعشرين",
+   "i": 457,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "أبريل",
+   "i": 458,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.02,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.02
+  },
+  {
+   "before": "السفن",
+   "i": 459,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.34,
+   "target_s": 0.16,
+   "removed_s": 0.18,
+   "silence_cuttable_s": 0.25,
+   "floor_s": 0.09,
+   "cut_take_s": [
+    231.78,
+    231.96
+   ]
+  },
+  {
+   "before": "الأمريكية",
+   "i": 460,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "ضربت",
+   "i": 461,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "من",
+   "i": 462,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.1,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.1
+  },
+  {
+   "before": "البحر",
+   "i": 463,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "والجيش",
+   "i": 464,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.36,
+   "target_s": 0.16,
+   "removed_s": 0.2,
+   "silence_cuttable_s": 0.23,
+   "floor_s": 0.13,
+   "cut_take_s": [
+    234.12,
+    234.32
+   ]
+  },
+  {
+   "before": "هجم",
+   "i": 465,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "من",
+   "i": 466,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "البر",
+   "i": 467,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "وإيتون",
+   "i": 468,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.44,
+   "target_s": 0.16,
+   "removed_s": 0.28,
+   "silence_cuttable_s": 0.31,
+   "floor_s": 0.13,
+   "cut_take_s": [
+    235.84,
+    236.12
+   ]
+  },
+  {
+   "before": "نفسه",
+   "i": 469,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "تصاوب",
+   "i": 470,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.2,
+   "target_s": 0.12,
+   "removed_s": 0.08,
+   "silence_cuttable_s": 0.09,
+   "floor_s": 0.11,
+   "cut_take_s": [
+    237.13,
+    237.21
+   ]
+  },
+  {
+   "before": "في",
+   "i": 471,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.12,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.12
+  },
+  {
+   "before": "إيده",
+   "i": 472,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "وفي",
+   "i": 473,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.56,
+   "target_s": 0.24,
+   "removed_s": 0.32,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.47,
+   "floor_s": 0.09,
+   "cut_take_s": [
+    238.32,
+    238.64
+   ]
+  },
+  {
+   "before": "نفس",
+   "i": 474,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "اليوم",
+   "i": 475,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "درنة",
+   "i": 476,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.38,
+   "target_s": 0.16,
+   "removed_s": 0.18,
+   "silence_cuttable_s": 0.18,
+   "floor_s": 0.2,
+   "cut_take_s": [
+    239.655,
+    239.835
+   ],
+   "short_by_s": 0.04
+  },
+  {
+   "before": "سقطت",
+   "i": 477,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "وانرفع",
+   "i": 478,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.38,
+   "target_s": 0.16,
+   "removed_s": 0.2,
+   "silence_cuttable_s": 0.2,
+   "floor_s": 0.18,
+   "cut_take_s": [
+    240.815,
+    241.015
+   ],
+   "short_by_s": 0.02
+  },
+  {
+   "before": "فيها",
+   "i": 479,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "العلم",
+   "i": 480,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.02,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.02
+  },
+  {
+   "before": "الأمريكي",
+   "i": 481,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "ويقولوا",
+   "i": 482,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.7,
+   "target_s": 0.24,
+   "removed_s": 0.33,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.43,
+   "floor_s": 0.27,
+   "cut_take_s": [
+    242.875,
+    243.205
+   ],
+   "short_by_s": 0.13
+  },
+  {
+   "before": "إنها",
+   "i": 483,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "أول",
+   "i": 484,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.1,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.1
+  },
+  {
+   "before": "معركة",
+   "i": 485,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "برية",
+   "i": 486,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "للأمريكان",
+   "i": 487,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "برّا",
+   "i": 488,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.1,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.1
+  },
+  {
+   "before": "بلادهم",
+   "i": 489,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.02,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.02
+  },
+  {
+   "before": "من",
+   "i": 490,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.2,
+   "target_s": 0.16,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.2
+  },
+  {
+   "before": "بعد",
+   "i": 491,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "استقلالهم",
+   "i": 492,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.12,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.12
+  },
+  {
+   "before": "بس",
+   "i": 493,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 1.16,
+   "target_s": 0.8,
+   "removed_s": 0.36,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.81,
+   "floor_s": 0.35,
+   "cut_take_s": [
+    248.63,
+    248.99
+   ]
+  },
+  {
+   "before": "القصة",
+   "i": 494,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "ما",
+   "i": 495,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.14,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.14
+  },
+  {
+   "before": "كمّلتش",
+   "i": 496,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.02,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.02
+  },
+  {
+   "before": "زي",
+   "i": 497,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "ما",
+   "i": 498,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "حلم",
+   "i": 499,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "إيتون",
+   "i": 500,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "في",
+   "i": 501,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.64,
+   "target_s": 0.24,
+   "removed_s": 0.33,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.43,
+   "floor_s": 0.21,
+   "cut_take_s": [
+    251.915,
+    252.245
+   ],
+   "short_by_s": 0.07
+  },
+  {
+   "before": "نفس",
+   "i": 502,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "الوقت",
+   "i": 503,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "الأمريكان",
+   "i": 504,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.46,
+   "target_s": 0.16,
+   "removed_s": 0.19,
+   "silence_cuttable_s": 0.19,
+   "floor_s": 0.27,
+   "cut_take_s": [
+    253.125,
+    253.315
+   ],
+   "short_by_s": 0.11
+  },
+  {
+   "before": "كانوا",
+   "i": 505,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "يتفاوضوا",
+   "i": 506,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "مع",
+   "i": 507,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "يوسف",
+   "i": 508,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "باشا",
+   "i": 509,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.12,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.12
+  },
+  {
+   "before": "في",
+   "i": 510,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "طرابلس",
+   "i": 511,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "وفي",
+   "i": 512,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.56,
+   "target_s": 0.24,
+   "removed_s": 0.21,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.31,
+   "floor_s": 0.25,
+   "cut_take_s": [
+    256.395,
+    256.605
+   ],
+   "short_by_s": 0.11
+  },
+  {
+   "before": "يونيو",
+   "i": 513,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "اتفقوا",
+   "i": 514,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.24,
+   "target_s": 0.16,
+   "removed_s": 0.08,
+   "silence_cuttable_s": 0.13,
+   "floor_s": 0.11,
+   "cut_take_s": [
+    257.37,
+    257.45
+   ]
+  },
+  {
+   "before": "الحرب",
+   "i": 515,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.48,
+   "target_s": 0.16,
+   "removed_s": 0.32,
+   "silence_cuttable_s": 0.39,
+   "floor_s": 0.09,
+   "cut_take_s": [
+    258.1,
+    258.42
+   ]
+  },
+  {
+   "before": "توقف",
+   "i": 516,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "وأمريكا",
+   "i": 517,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.5,
+   "target_s": 0.16,
+   "removed_s": 0.27,
+   "silence_cuttable_s": 0.27,
+   "floor_s": 0.23,
+   "cut_take_s": [
+    259.485,
+    259.755
+   ],
+   "short_by_s": 0.07
+  },
+  {
+   "before": "تدفع",
+   "i": 518,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "ستين",
+   "i": 519,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.1,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.1
+  },
+  {
+   "before": "ألف",
+   "i": 520,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "دولار",
+   "i": 521,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.16,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.16
+  },
+  {
+   "before": "والأسرى",
+   "i": 522,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.42,
+   "target_s": 0.16,
+   "removed_s": 0.26,
+   "silence_cuttable_s": 0.31,
+   "floor_s": 0.11,
+   "cut_take_s": [
+    262.03,
+    262.29
+   ]
+  },
+  {
+   "before": "يروّحوا",
+   "i": 523,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "بعد",
+   "i": 524,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.32,
+   "target_s": 0.16,
+   "removed_s": 0.16,
+   "silence_cuttable_s": 0.18,
+   "floor_s": 0.14,
+   "cut_take_s": [
+    263.325,
+    263.485
+   ]
+  },
+  {
+   "before": "تسعتاشر",
+   "i": 525,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.14,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.14
+  },
+  {
+   "before": "شهر",
+   "i": 526,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "في",
+   "i": 527,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "طرابلس",
+   "i": 528,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "وأحمد",
+   "i": 529,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.74,
+   "target_s": 0.24,
+   "removed_s": 0.33,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.43,
+   "floor_s": 0.31,
+   "cut_take_s": [
+    265.575,
+    265.905
+   ],
+   "short_by_s": 0.17
+  },
+  {
+   "before": "ما",
+   "i": 530,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.52,
+   "target_s": 0.24,
+   "removed_s": 0.21,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.31,
+   "floor_s": 0.21,
+   "cut_take_s": [
+    266.575,
+    266.785
+   ],
+   "short_by_s": 0.07
+  },
+  {
+   "before": "خذاش",
+   "i": 531,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "الحكم",
+   "i": 532,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "ورجع",
+   "i": 533,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.36,
+   "target_s": 0.16,
+   "removed_s": 0.2,
+   "silence_cuttable_s": 0.24,
+   "floor_s": 0.12,
+   "cut_take_s": [
+    267.815,
+    268.015
+   ]
+  },
+  {
+   "before": "لمصر",
+   "i": 534,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "وإيتون",
+   "i": 535,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.64,
+   "target_s": 0.24,
+   "removed_s": 0.25,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.35,
+   "floor_s": 0.29,
+   "cut_take_s": [
+    268.915,
+    269.165
+   ],
+   "short_by_s": 0.15
+  },
+  {
+   "before": "رجع",
+   "i": 536,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "لبلاده",
+   "i": 537,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "زعلان",
+   "i": 538,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.32,
+   "target_s": 0.16,
+   "removed_s": 0.16,
+   "silence_cuttable_s": 0.2,
+   "floor_s": 0.12,
+   "cut_take_s": [
+    270.755,
+    270.915
+   ]
+  },
+  {
+   "before": "من",
+   "i": 539,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "الاتفاق",
+   "i": 540,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "أما",
+   "i": 541,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.58,
+   "target_s": 0.24,
+   "removed_s": 0.29,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.39,
+   "floor_s": 0.19,
+   "cut_take_s": [
+    272.275,
+    272.565
+   ],
+   "short_by_s": 0.05
+  },
+  {
+   "before": "المارينز",
+   "i": 542,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "فخذوا",
+   "i": 543,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.36,
+   "target_s": 0.16,
+   "removed_s": 0.17,
+   "silence_cuttable_s": 0.17,
+   "floor_s": 0.19,
+   "cut_take_s": [
+    273.445,
+    273.615
+   ],
+   "short_by_s": 0.03
+  },
+  {
+   "before": "معاهم",
+   "i": 544,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "الحكاية",
+   "i": 545,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "وولّت",
+   "i": 546,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.32,
+   "target_s": 0.16,
+   "removed_s": 0.16,
+   "silence_cuttable_s": 0.24,
+   "floor_s": 0.08,
+   "cut_take_s": [
+    274.995,
+    275.155
+   ]
+  },
+  {
+   "before": "سطر",
+   "i": 547,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.14,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.14
+  },
+  {
+   "before": "في",
+   "i": 548,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "نشيدهم",
+   "i": 549,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "ولين",
+   "i": 550,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.46,
+   "target_s": 0.24,
+   "removed_s": 0.21,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.31,
+   "floor_s": 0.15,
+   "cut_take_s": [
+    276.755,
+    276.965
+   ]
+  },
+  {
+   "before": "اليوم",
+   "i": 551,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "ضباطهم",
+   "i": 552,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.34,
+   "target_s": 0.16,
+   "removed_s": 0.17,
+   "silence_cuttable_s": 0.17,
+   "floor_s": 0.17,
+   "cut_take_s": [
+    277.765,
+    277.935
+   ]
+  },
+  {
+   "before": "يشيلوا",
+   "i": 553,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "سيف",
+   "i": 554,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "معقوف",
+   "i": 555,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "اسمه",
+   "i": 556,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.2,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.2
+  },
+  {
+   "before": "سيف",
+   "i": 557,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "المماليك",
+   "i": 558,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "والحكاية",
+   "i": 559,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.5,
+   "target_s": 0.16,
+   "removed_s": 0.28,
+   "silence_cuttable_s": 0.28,
+   "floor_s": 0.22,
+   "cut_take_s": [
+    281.175,
+    281.455
+   ],
+   "short_by_s": 0.06
+  },
+  {
+   "before": "المشهورة",
+   "i": 560,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "عندهم",
+   "i": 561,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "تربطه",
+   "i": 562,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.28,
+   "target_s": 0.12,
+   "removed_s": 0.16,
+   "silence_cuttable_s": 0.18,
+   "floor_s": 0.1,
+   "cut_take_s": [
+    282.925,
+    283.085
+   ]
+  },
+  {
+   "before": "بهالرحلة",
+   "i": 563,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "وطرابلس",
+   "i": 564,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.9,
+   "target_s": 0.8,
+   "removed_s": 0.1,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.78,
+   "floor_s": 0.12,
+   "cut_take_s": [
+    284.485,
+    284.585
+   ]
+  },
+  {
+   "before": "اللي",
+   "i": 565,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.02,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.02
+  },
+  {
+   "before": "في",
+   "i": 566,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "النشيد",
+   "i": 567,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "ما",
+   "i": 568,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.48,
+   "target_s": 0.16,
+   "removed_s": 0.26,
+   "silence_cuttable_s": 0.26,
+   "floor_s": 0.22,
+   "cut_take_s": [
+    286.355,
+    286.615
+   ],
+   "short_by_s": 0.06
+  },
+  {
+   "before": "هيش",
+   "i": 569,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "المدينة",
+   "i": 570,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "بس",
+   "i": 571,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.28,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.28
+  },
+  {
+   "before": "وقتها",
+   "i": 572,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.6,
+   "target_s": 0.24,
+   "removed_s": 0.25,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.35,
+   "floor_s": 0.25,
+   "cut_take_s": [
+    287.855,
+    288.105
+   ],
+   "short_by_s": 0.11
+  },
+  {
+   "before": "كان",
+   "i": 573,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.14,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.14
+  },
+  {
+   "before": "اسم",
+   "i": 574,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "البلاد",
+   "i": 575,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "كلها",
+   "i": 576,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.14,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.14
+  },
+  {
+   "before": "ودرنة",
+   "i": 577,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.34,
+   "target_s": 0.16,
+   "removed_s": 0.18,
+   "silence_cuttable_s": 0.26,
+   "floor_s": 0.08,
+   "cut_take_s": [
+    290.095,
+    290.275
+   ]
+  },
+  {
+   "before": "منها",
+   "i": 578,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.1,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.1
+  },
+  {
+   "before": "يعني",
+   "i": 579,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.48,
+   "target_s": 0.24,
+   "removed_s": 0.24,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.38,
+   "floor_s": 0.1,
+   "cut_take_s": [
+    291.205,
+    291.445
+   ]
+  },
+  {
+   "before": "كل",
+   "i": 580,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "مرة",
+   "i": 581,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "يغنّوا",
+   "i": 582,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "فيها",
+   "i": 583,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "نشيدهم",
+   "i": 584,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "يذكروا",
+   "i": 585,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.32,
+   "target_s": 0.16,
+   "removed_s": 0.16,
+   "silence_cuttable_s": 0.23,
+   "floor_s": 0.09,
+   "cut_take_s": [
+    293.54,
+    293.7
+   ]
+  },
+  {
+   "before": "هالشطوط",
+   "i": 586,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "شطوطنا",
+   "i": 587,
+   "mark": "ellipsis",
+   "turn": false,
+   "pause_s": 0.56,
+   "target_s": 0.55,
+   "removed_s": 0.01,
+   "silence_cuttable_s": 0.34,
+   "floor_s": 0.22,
+   "cut_take_s": [
+    294.98,
+    294.99
+   ]
+  },
+  {
+   "before": "وانتوا",
+   "i": 588,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.64,
+   "target_s": 0.24,
+   "removed_s": 0.4,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.53,
+   "floor_s": 0.11,
+   "cut_take_s": [
+    295.87,
+    296.27
+   ]
+  },
+  {
+   "before": "كنتوا",
+   "i": 589,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.42,
+   "target_s": 0.16,
+   "removed_s": 0.26,
+   "silence_cuttable_s": 0.34,
+   "floor_s": 0.08,
+   "cut_take_s": [
+    296.795,
+    297.055
+   ]
+  },
+  {
+   "before": "تعرفوا",
+   "i": 590,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "هالقصة",
+   "i": 591,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "اكتبوا",
+   "i": 592,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.5,
+   "target_s": 0.24,
+   "removed_s": 0.26,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.39,
+   "floor_s": 0.11,
+   "cut_take_s": [
+    298.29,
+    298.55
+   ]
+  },
+  {
+   "before": "في",
+   "i": 593,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "التعليقات",
+   "i": 594,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  }
+ ],
+ "cuts_vs_words": [
+  {
+   "take_s": [
+    1.63,
+    2.01
+   ],
+   "len_s": 0.38,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.03,
+   "peak_dbfs_removed": -55.2
+  },
+  {
+   "take_s": [
+    4.59,
+    4.91
+   ],
+   "len_s": 0.32,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.09,
+   "peak_dbfs_removed": -56.9
+  },
+  {
+   "take_s": [
+    6.15,
+    6.39
+   ],
+   "len_s": 0.24,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.05,
+   "peak_dbfs_removed": -54.7
+  },
+  {
+   "take_s": [
+    8.045,
+    8.215
+   ],
+   "len_s": 0.17,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.255,
+   "peak_dbfs_removed": -74.7
+  },
+  {
+   "take_s": [
+    9.195,
+    9.525
+   ],
+   "len_s": 0.33,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.075,
+   "peak_dbfs_removed": -63.9
+  },
+  {
+   "take_s": [
+    11.125,
+    11.305
+   ],
+   "len_s": 0.18,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.035,
+   "peak_dbfs_removed": -52.9
+  },
+  {
+   "take_s": [
+    12.955,
+    13.445
+   ],
+   "len_s": 0.49,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.075,
+   "peak_dbfs_removed": -63.5
+  },
+  {
+   "take_s": [
+    13.945,
+    14.015
+   ],
+   "len_s": 0.07,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.065,
+   "peak_dbfs_removed": -52.8
+  },
+  {
+   "take_s": [
+    15.035,
+    15.225
+   ],
+   "len_s": 0.19,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.075,
+   "peak_dbfs_removed": -61.7
+  },
+  {
+   "take_s": [
+    16.43,
+    16.53
+   ],
+   "len_s": 0.1,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.03,
+   "peak_dbfs_removed": -51.0
+  },
+  {
+   "take_s": [
+    18.46,
+    18.66
+   ],
+   "len_s": 0.2,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.36,
+   "peak_dbfs_removed": -74.7
+  },
+  {
+   "take_s": [
+    21.425,
+    21.685
+   ],
+   "len_s": 0.26,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.075,
+   "peak_dbfs_removed": -64.3
+  },
+  {
+   "take_s": [
+    23.67,
+    23.77
+   ],
+   "len_s": 0.1,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.03,
+   "peak_dbfs_removed": -48.4
+  },
+  {
+   "take_s": [
+    25.4,
+    25.7
+   ],
+   "len_s": 0.3,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.07,
+   "peak_dbfs_removed": -58.5
+  },
+  {
+   "take_s": [
+    26.445,
+    26.655
+   ],
+   "len_s": 0.21,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.025,
+   "peak_dbfs_removed": -53.2
+  },
+  {
+   "take_s": [
+    29.16,
+    29.38
+   ],
+   "len_s": 0.22,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.04,
+   "peak_dbfs_removed": -52.2
+  },
+  {
+   "take_s": [
+    30.025,
+    30.175
+   ],
+   "len_s": 0.15,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.025,
+   "peak_dbfs_removed": -30.0
+  },
+  {
+   "take_s": [
+    30.85,
+    30.97
+   ],
+   "len_s": 0.12,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.09,
+   "peak_dbfs_removed": -61.7
+  },
+  {
+   "take_s": [
+    32.99,
+    33.25
+   ],
+   "len_s": 0.26,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.05,
+   "peak_dbfs_removed": -54.5
+  },
+  {
+   "take_s": [
+    35.805,
+    35.945
+   ],
+   "len_s": 0.14,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.055,
+   "peak_dbfs_removed": -51.9
+  },
+  {
+   "take_s": [
+    37.92,
+    38.12
+   ],
+   "len_s": 0.2,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.08,
+   "peak_dbfs_removed": -57.8
+  },
+  {
+   "take_s": [
+    39.135,
+    39.255
+   ],
+   "len_s": 0.12,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.045,
+   "peak_dbfs_removed": -57.6
+  },
+  {
+   "take_s": [
+    40.355,
+    40.515
+   ],
+   "len_s": 0.16,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.025,
+   "peak_dbfs_removed": -54.5
+  },
+  {
+   "take_s": [
+    41.905,
+    42.065
+   ],
+   "len_s": 0.16,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.055,
+   "peak_dbfs_removed": -56.7
+  },
+  {
+   "take_s": [
+    43.66,
+    43.86
+   ],
+   "len_s": 0.2,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.08,
+   "peak_dbfs_removed": -63.9
+  },
+  {
+   "take_s": [
+    45.5,
+    45.72
+   ],
+   "len_s": 0.22,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.06,
+   "peak_dbfs_removed": -57.1
+  },
+  {
+   "take_s": [
+    47.64,
+    47.86
+   ],
+   "len_s": 0.22,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.08,
+   "peak_dbfs_removed": -59.9
+  },
+  {
+   "take_s": [
+    48.945,
+    49.085
+   ],
+   "len_s": 0.14,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.025,
+   "peak_dbfs_removed": -43.9
+  },
+  {
+   "take_s": [
+    49.87,
+    50.15
+   ],
+   "len_s": 0.28,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.05,
+   "peak_dbfs_removed": -55.8
+  },
+  {
+   "take_s": [
+    52.2,
+    52.28
+   ],
+   "len_s": 0.08,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.08,
+   "peak_dbfs_removed": -53.3
+  },
+  {
+   "take_s": [
+    52.835,
+    52.985
+   ],
+   "len_s": 0.15,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.075,
+   "peak_dbfs_removed": -63.9
+  },
+  {
+   "take_s": [
+    54.71,
+    54.89
+   ],
+   "len_s": 0.18,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.03,
+   "peak_dbfs_removed": -54.7
+  },
+  {
+   "take_s": [
+    58.33,
+    58.51
+   ],
+   "len_s": 0.18,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.09,
+   "peak_dbfs_removed": -62.7
+  },
+  {
+   "take_s": [
+    59.135,
+    59.375
+   ],
+   "len_s": 0.24,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.025,
+   "peak_dbfs_removed": -54.3
+  },
+  {
+   "take_s": [
+    60.58,
+    60.86
+   ],
+   "len_s": 0.28,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.04,
+   "peak_dbfs_removed": -54.7
+  },
+  {
+   "take_s": [
+    62.31,
+    62.47
+   ],
+   "len_s": 0.16,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.3,
+   "peak_dbfs_removed": -71.2
+  },
+  {
+   "take_s": [
+    64.65,
+    64.89
+   ],
+   "len_s": 0.24,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.05,
+   "peak_dbfs_removed": -53.8
+  },
+  {
+   "take_s": [
+    66.635,
+    66.905
+   ],
+   "len_s": 0.27,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.075,
+   "peak_dbfs_removed": -62.4
+  },
+  {
+   "take_s": [
+    69.54,
+    70.0
+   ],
+   "len_s": 0.46,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.08,
+   "peak_dbfs_removed": -57.4
+  },
+  {
+   "take_s": [
+    73.145,
+    73.395
+   ],
+   "len_s": 0.25,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.025,
+   "peak_dbfs_removed": -49.6
+  },
+  {
+   "take_s": [
+    76.95,
+    77.19
+   ],
+   "len_s": 0.24,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.1,
+   "peak_dbfs_removed": -58.7
+  },
+  {
+   "take_s": [
+    78.55,
+    78.73
+   ],
+   "len_s": 0.18,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.05,
+   "peak_dbfs_removed": -55.5
+  },
+  {
+   "take_s": [
+    80.79,
+    81.07
+   ],
+   "len_s": 0.28,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.1,
+   "peak_dbfs_removed": -66.2
+  },
+  {
+   "take_s": [
+    83.475,
+    83.745
+   ],
+   "len_s": 0.27,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.085,
+   "peak_dbfs_removed": -61.4
+  },
+  {
+   "take_s": [
+    85.805,
+    86.035
+   ],
+   "len_s": 0.23,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.025,
+   "peak_dbfs_removed": -56.5
+  },
+  {
+   "take_s": [
+    87.04,
+    87.16
+   ],
+   "len_s": 0.12,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.06,
+   "peak_dbfs_removed": -52.6
+  },
+  {
+   "take_s": [
+    88.05,
+    88.27
+   ],
+   "len_s": 0.22,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.1,
+   "peak_dbfs_removed": -66.8
+  },
+  {
+   "take_s": [
+    90.515,
+    90.675
+   ],
+   "len_s": 0.16,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.045,
+   "peak_dbfs_removed": -56.7
+  },
+  {
+   "take_s": [
+    91.915,
+    92.185
+   ],
+   "len_s": 0.27,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.075,
+   "peak_dbfs_removed": -62.0
+  },
+  {
+   "take_s": [
+    93.955,
+    94.015
+   ],
+   "len_s": 0.06,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.025,
+   "peak_dbfs_removed": -55.2
+  },
+  {
+   "take_s": [
+    95.655,
+    95.905
+   ],
+   "len_s": 0.25,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.075,
+   "peak_dbfs_removed": -62.0
+  },
+  {
+   "take_s": [
+    96.83,
+    97.01
+   ],
+   "len_s": 0.18,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.05,
+   "peak_dbfs_removed": -51.2
+  },
+  {
+   "take_s": [
+    100.335,
+    100.575
+   ],
+   "len_s": 0.24,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.085,
+   "peak_dbfs_removed": -61.7
+  },
+  {
+   "take_s": [
+    103.14,
+    103.32
+   ],
+   "len_s": 0.18,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.04,
+   "peak_dbfs_removed": -55.8
+  },
+  {
+   "take_s": [
+    105.34,
+    105.48
+   ],
+   "len_s": 0.14,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.36,
+   "peak_dbfs_removed": -73.4
+  },
+  {
+   "take_s": [
+    108.605,
+    108.825
+   ],
+   "len_s": 0.22,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.075,
+   "peak_dbfs_removed": -59.7
+  },
+  {
+   "take_s": [
+    110.185,
+    110.435
+   ],
+   "len_s": 0.25,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.035,
+   "peak_dbfs_removed": -53.8
+  },
+  {
+   "take_s": [
+    112.015,
+    112.305
+   ],
+   "len_s": 0.29,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.075,
+   "peak_dbfs_removed": -62.4
+  },
+  {
+   "take_s": [
+    115.245,
+    115.445
+   ],
+   "len_s": 0.2,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.055,
+   "peak_dbfs_removed": -53.2
+  },
+  {
+   "take_s": [
+    117.045,
+    117.325
+   ],
+   "len_s": 0.28,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.075,
+   "peak_dbfs_removed": -65.7
+  },
+  {
+   "take_s": [
+    118.49,
+    118.83
+   ],
+   "len_s": 0.34,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.03,
+   "peak_dbfs_removed": -52.9
+  },
+  {
+   "take_s": [
+    121.29,
+    121.41
+   ],
+   "len_s": 0.12,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.05,
+   "peak_dbfs_removed": -50.4
+  },
+  {
+   "take_s": [
+    122.845,
+    123.105
+   ],
+   "len_s": 0.26,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.075,
+   "peak_dbfs_removed": -68.0
+  },
+  {
+   "take_s": [
+    126.775,
+    127.035
+   ],
+   "len_s": 0.26,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.025,
+   "peak_dbfs_removed": -48.9
+  },
+  {
+   "take_s": [
+    128.2,
+    128.5
+   ],
+   "len_s": 0.3,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.08,
+   "peak_dbfs_removed": -61.1
+  },
+  {
+   "take_s": [
+    131.655,
+    131.855
+   ],
+   "len_s": 0.2,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.045,
+   "peak_dbfs_removed": -53.8
+  },
+  {
+   "take_s": [
+    133.23,
+    133.51
+   ],
+   "len_s": 0.28,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.03,
+   "peak_dbfs_removed": -56.7
+  },
+  {
+   "take_s": [
+    135.175,
+    135.425
+   ],
+   "len_s": 0.25,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.075,
+   "peak_dbfs_removed": -65.2
+  },
+  {
+   "take_s": [
+    136.525,
+    136.795
+   ],
+   "len_s": 0.27,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.035,
+   "peak_dbfs_removed": -56.3
+  },
+  {
+   "take_s": [
+    138.505,
+    138.725
+   ],
+   "len_s": 0.22,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.035,
+   "peak_dbfs_removed": -56.2
+  },
+  {
+   "take_s": [
+    141.175,
+    141.445
+   ],
+   "len_s": 0.27,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.095,
+   "peak_dbfs_removed": -68.7
+  },
+  {
+   "take_s": [
+    144.02,
+    144.28
+   ],
+   "len_s": 0.26,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.08,
+   "peak_dbfs_removed": -64.7
+  },
+  {
+   "take_s": [
+    146.46,
+    146.64
+   ],
+   "len_s": 0.18,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.05,
+   "peak_dbfs_removed": -56.9
+  },
+  {
+   "take_s": [
+    147.955,
+    148.185
+   ],
+   "len_s": 0.23,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.075,
+   "peak_dbfs_removed": -61.1
+  },
+  {
+   "take_s": [
+    150.74,
+    150.94
+   ],
+   "len_s": 0.2,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.1,
+   "peak_dbfs_removed": -61.7
+  },
+  {
+   "take_s": [
+    153.565,
+    153.835
+   ],
+   "len_s": 0.27,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.035,
+   "peak_dbfs_removed": -58.1
+  },
+  {
+   "take_s": [
+    154.945,
+    155.115
+   ],
+   "len_s": 0.17,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.025,
+   "peak_dbfs_removed": -49.1
+  },
+  {
+   "take_s": [
+    156.07,
+    156.31
+   ],
+   "len_s": 0.24,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.09,
+   "peak_dbfs_removed": -61.1
+  },
+  {
+   "take_s": [
+    158.035,
+    158.275
+   ],
+   "len_s": 0.24,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.025,
+   "peak_dbfs_removed": -53.8
+  },
+  {
+   "take_s": [
+    161.82,
+    161.92
+   ],
+   "len_s": 0.1,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.36,
+   "peak_dbfs_removed": -76.3
+  },
+  {
+   "take_s": [
+    163.425,
+    163.815
+   ],
+   "len_s": 0.39,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.025,
+   "peak_dbfs_removed": -46.7
+  },
+  {
+   "take_s": [
+    165.2,
+    165.24
+   ],
+   "len_s": 0.04,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.06,
+   "peak_dbfs_removed": -55.3
+  },
+  {
+   "take_s": [
+    165.965,
+    166.155
+   ],
+   "len_s": 0.19,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.025,
+   "peak_dbfs_removed": -55.5
+  },
+  {
+   "take_s": [
+    167.505,
+    167.745
+   ],
+   "len_s": 0.24,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.035,
+   "peak_dbfs_removed": -37.5
+  },
+  {
+   "take_s": [
+    168.715,
+    168.855
+   ],
+   "len_s": 0.14,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.025,
+   "peak_dbfs_removed": -56.3
+  },
+  {
+   "take_s": [
+    170.935,
+    171.165
+   ],
+   "len_s": 0.23,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.075,
+   "peak_dbfs_removed": -60.2
+  },
+  {
+   "take_s": [
+    172.605,
+    172.795
+   ],
+   "len_s": 0.19,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.025,
+   "peak_dbfs_removed": -48.0
+  },
+  {
+   "take_s": [
+    174.085,
+    174.315
+   ],
+   "len_s": 0.23,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.035,
+   "peak_dbfs_removed": -54.9
+  },
+  {
+   "take_s": [
+    175.65,
+    175.99
+   ],
+   "len_s": 0.34,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.09,
+   "peak_dbfs_removed": -61.4
+  },
+  {
+   "take_s": [
+    177.21,
+    177.45
+   ],
+   "len_s": 0.24,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.09,
+   "peak_dbfs_removed": -58.3
+  },
+  {
+   "take_s": [
+    178.865,
+    179.125
+   ],
+   "len_s": 0.26,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.075,
+   "peak_dbfs_removed": -57.8
+  },
+  {
+   "take_s": [
+    181.125,
+    181.195
+   ],
+   "len_s": 0.07,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.025,
+   "peak_dbfs_removed": -53.0
+  },
+  {
+   "take_s": [
+    183.865,
+    184.165
+   ],
+   "len_s": 0.3,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.265,
+   "peak_dbfs_removed": -73.4
+  },
+  {
+   "take_s": [
+    185.83,
+    186.03
+   ],
+   "len_s": 0.2,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.04,
+   "peak_dbfs_removed": -54.3
+  },
+  {
+   "take_s": [
+    187.825,
+    188.105
+   ],
+   "len_s": 0.28,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.075,
+   "peak_dbfs_removed": -60.5
+  },
+  {
+   "take_s": [
+    190.56,
+    190.82
+   ],
+   "len_s": 0.26,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.04,
+   "peak_dbfs_removed": -53.5
+  },
+  {
+   "take_s": [
+    192.545,
+    192.875
+   ],
+   "len_s": 0.33,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.025,
+   "peak_dbfs_removed": -52.4
+  },
+  {
+   "take_s": [
+    194.16,
+    194.56
+   ],
+   "len_s": 0.4,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.1,
+   "peak_dbfs_removed": -61.4
+  },
+  {
+   "take_s": [
+    197.53,
+    197.83
+   ],
+   "len_s": 0.3,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.09,
+   "peak_dbfs_removed": -54.9
+  },
+  {
+   "take_s": [
+    199.355,
+    199.555
+   ],
+   "len_s": 0.2,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.045,
+   "peak_dbfs_removed": -53.4
+  },
+  {
+   "take_s": [
+    201.015,
+    201.385
+   ],
+   "len_s": 0.37,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.075,
+   "peak_dbfs_removed": -61.4
+  },
+  {
+   "take_s": [
+    202.22,
+    202.46
+   ],
+   "len_s": 0.24,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.05,
+   "peak_dbfs_removed": -57.6
+  },
+  {
+   "take_s": [
+    204.01,
+    204.03
+   ],
+   "len_s": 0.02,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.05,
+   "peak_dbfs_removed": -48.6
+  },
+  {
+   "take_s": [
+    205.4,
+    205.68
+   ],
+   "len_s": 0.28,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.11,
+   "peak_dbfs_removed": -63.1
+  },
+  {
+   "take_s": [
+    208.25,
+    208.43
+   ],
+   "len_s": 0.18,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.05,
+   "peak_dbfs_removed": -52.6
+  },
+  {
+   "take_s": [
+    209.765,
+    210.105
+   ],
+   "len_s": 0.34,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.075,
+   "peak_dbfs_removed": -61.1
+  },
+  {
+   "take_s": [
+    211.085,
+    211.375
+   ],
+   "len_s": 0.29,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.025,
+   "peak_dbfs_removed": -58.1
+  },
+  {
+   "take_s": [
+    212.91,
+    213.11
+   ],
+   "len_s": 0.2,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.03,
+   "peak_dbfs_removed": -24.7
+  },
+  {
+   "take_s": [
+    215.44,
+    215.64
+   ],
+   "len_s": 0.2,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.06,
+   "peak_dbfs_removed": -57.4
+  },
+  {
+   "take_s": [
+    217.895,
+    218.185
+   ],
+   "len_s": 0.29,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.075,
+   "peak_dbfs_removed": -58.1
+  },
+  {
+   "take_s": [
+    220.48,
+    220.64
+   ],
+   "len_s": 0.16,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.04,
+   "peak_dbfs_removed": -56.0
+  },
+  {
+   "take_s": [
+    221.62,
+    221.8
+   ],
+   "len_s": 0.18,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.04,
+   "peak_dbfs_removed": -55.2
+  },
+  {
+   "take_s": [
+    223.195,
+    223.485
+   ],
+   "len_s": 0.29,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.075,
+   "peak_dbfs_removed": -63.9
+  },
+  {
+   "take_s": [
+    224.165,
+    224.245
+   ],
+   "len_s": 0.08,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.035,
+   "peak_dbfs_removed": -61.4
+  },
+  {
+   "take_s": [
+    224.865,
+    225.005
+   ],
+   "len_s": 0.14,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.035,
+   "peak_dbfs_removed": -55.3
+  },
+  {
+   "take_s": [
+    225.865,
+    226.135
+   ],
+   "len_s": 0.27,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.035,
+   "peak_dbfs_removed": -54.7
+  },
+  {
+   "take_s": [
+    228.32,
+    228.58
+   ],
+   "len_s": 0.26,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.08,
+   "peak_dbfs_removed": -62.7
+  },
+  {
+   "take_s": [
+    229.9,
+    230.26
+   ],
+   "len_s": 0.36,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.09,
+   "peak_dbfs_removed": -62.0
+  },
+  {
+   "take_s": [
+    231.78,
+    231.96
+   ],
+   "len_s": 0.18,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.06,
+   "peak_dbfs_removed": -59.4
+  },
+  {
+   "take_s": [
+    234.12,
+    234.32
+   ],
+   "len_s": 0.2,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.04,
+   "peak_dbfs_removed": -58.1
+  },
+  {
+   "take_s": [
+    235.84,
+    236.12
+   ],
+   "len_s": 0.28,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.04,
+   "peak_dbfs_removed": -56.0
+  },
+  {
+   "take_s": [
+    237.13,
+    237.21
+   ],
+   "len_s": 0.08,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.03,
+   "peak_dbfs_removed": -48.8
+  },
+  {
+   "take_s": [
+    238.32,
+    238.64
+   ],
+   "len_s": 0.32,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.1,
+   "peak_dbfs_removed": -61.7
+  },
+  {
+   "take_s": [
+    239.655,
+    239.835
+   ],
+   "len_s": 0.18,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.025,
+   "peak_dbfs_removed": -53.9
+  },
+  {
+   "take_s": [
+    240.815,
+    241.015
+   ],
+   "len_s": 0.2,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.025,
+   "peak_dbfs_removed": -58.3
+  },
+  {
+   "take_s": [
+    242.875,
+    243.205
+   ],
+   "len_s": 0.33,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.075,
+   "peak_dbfs_removed": -62.4
+  },
+  {
+   "take_s": [
+    248.63,
+    248.99
+   ],
+   "len_s": 0.36,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.25,
+   "peak_dbfs_removed": -74.7
+  },
+  {
+   "take_s": [
+    251.915,
+    252.245
+   ],
+   "len_s": 0.33,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.075,
+   "peak_dbfs_removed": -59.7
+  },
+  {
+   "take_s": [
+    253.125,
+    253.315
+   ],
+   "len_s": 0.19,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.025,
+   "peak_dbfs_removed": -56.7
+  },
+  {
+   "take_s": [
+    256.395,
+    256.605
+   ],
+   "len_s": 0.21,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.075,
+   "peak_dbfs_removed": -65.2
+  },
+  {
+   "take_s": [
+    257.37,
+    257.45
+   ],
+   "len_s": 0.08,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.05,
+   "peak_dbfs_removed": -53.0
+  },
+  {
+   "take_s": [
+    258.1,
+    258.42
+   ],
+   "len_s": 0.32,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.06,
+   "peak_dbfs_removed": -58.9
+  },
+  {
+   "take_s": [
+    259.485,
+    259.755
+   ],
+   "len_s": 0.27,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.025,
+   "peak_dbfs_removed": -52.7
+  },
+  {
+   "take_s": [
+    262.03,
+    262.29
+   ],
+   "len_s": 0.26,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.05,
+   "peak_dbfs_removed": -57.4
+  },
+  {
+   "take_s": [
+    263.325,
+    263.485
+   ],
+   "len_s": 0.16,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.035,
+   "peak_dbfs_removed": -54.6
+  },
+  {
+   "take_s": [
+    265.575,
+    265.905
+   ],
+   "len_s": 0.33,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.085,
+   "peak_dbfs_removed": -63.1
+  },
+  {
+   "take_s": [
+    266.575,
+    266.785
+   ],
+   "len_s": 0.21,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.075,
+   "peak_dbfs_removed": -78.3
+  },
+  {
+   "take_s": [
+    267.815,
+    268.015
+   ],
+   "len_s": 0.2,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.045,
+   "peak_dbfs_removed": -54.9
+  },
+  {
+   "take_s": [
+    268.915,
+    269.165
+   ],
+   "len_s": 0.25,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.085,
+   "peak_dbfs_removed": -64.3
+  },
+  {
+   "take_s": [
+    270.755,
+    270.915
+   ],
+   "len_s": 0.16,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.045,
+   "peak_dbfs_removed": -53.5
+  },
+  {
+   "take_s": [
+    272.275,
+    272.565
+   ],
+   "len_s": 0.29,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.075,
+   "peak_dbfs_removed": -66.2
+  },
+  {
+   "take_s": [
+    273.445,
+    273.615
+   ],
+   "len_s": 0.17,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.025,
+   "peak_dbfs_removed": -35.6
+  },
+  {
+   "take_s": [
+    274.995,
+    275.155
+   ],
+   "len_s": 0.16,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.065,
+   "peak_dbfs_removed": -59.4
+  },
+  {
+   "take_s": [
+    276.755,
+    276.965
+   ],
+   "len_s": 0.21,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.075,
+   "peak_dbfs_removed": -61.1
+  },
+  {
+   "take_s": [
+    277.765,
+    277.935
+   ],
+   "len_s": 0.17,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.035,
+   "peak_dbfs_removed": -53.8
+  },
+  {
+   "take_s": [
+    281.175,
+    281.455
+   ],
+   "len_s": 0.28,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.025,
+   "peak_dbfs_removed": -58.9
+  },
+  {
+   "take_s": [
+    282.925,
+    283.085
+   ],
+   "len_s": 0.16,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.035,
+   "peak_dbfs_removed": -46.6
+  },
+  {
+   "take_s": [
+    284.485,
+    284.585
+   ],
+   "len_s": 0.1,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.365,
+   "peak_dbfs_removed": -78.3
+  },
+  {
+   "take_s": [
+    286.355,
+    286.615
+   ],
+   "len_s": 0.26,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.025,
+   "peak_dbfs_removed": -50.8
+  },
+  {
+   "take_s": [
+    287.855,
+    288.105
+   ],
+   "len_s": 0.25,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.075,
+   "peak_dbfs_removed": -63.1
+  },
+  {
+   "take_s": [
+    290.095,
+    290.275
+   ],
+   "len_s": 0.18,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.065,
+   "peak_dbfs_removed": -54.2
+  },
+  {
+   "take_s": [
+    291.205,
+    291.445
+   ],
+   "len_s": 0.24,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.095,
+   "peak_dbfs_removed": -59.4
+  },
+  {
+   "take_s": [
+    293.54,
+    293.7
+   ],
+   "len_s": 0.16,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.06,
+   "peak_dbfs_removed": -56.7
+  },
+  {
+   "take_s": [
+    294.98,
+    294.99
+   ],
+   "len_s": 0.01,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.19,
+   "peak_dbfs_removed": -71.2
+  },
+  {
+   "take_s": [
+    295.87,
+    296.27
+   ],
+   "len_s": 0.4,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.09,
+   "peak_dbfs_removed": -62.0
+  },
+  {
+   "take_s": [
+    296.795,
+    297.055
+   ],
+   "len_s": 0.26,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.065,
+   "peak_dbfs_removed": -63.5
+  },
+  {
+   "take_s": [
+    298.29,
+    298.55
+   ],
+   "len_s": 0.26,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.09,
+   "peak_dbfs_removed": -66.2
+  }
+ ],
+ "pace_after": {
+  "first_word_s": 0.04,
+  "spoken_span_s": 264.559,
+  "words": 595,
+  "words_per_s": 2.25,
+  "true_silence_s": 6.66,
+  "true_silence_share": 0.025,
+  "all_true_silence_share": 0.08,
+  "band_pause_s": 22.36,
+  "band_pause_share": 0.085,
+  "band_ref_db": 27.2,
+  "held_beats": [
+   {
+    "before": "طرابلس",
+    "i": 17,
+    "at_s": 6.78,
+    "pause_s": 0.56,
+    "true_silence_s": 0.48
+   },
+   {
+    "before": "نرجعوا",
+    "i": 36,
+    "at_s": 15.54,
+    "pause_s": 0.8,
+    "true_silence_s": 0.74
+   },
+   {
+    "before": "أمريكا",
+    "i": 123,
+    "at_s": 54.56,
+    "pause_s": 0.8,
+    "true_silence_s": 0.62
+   },
+   {
+    "before": "فيلادلفيا",
+    "i": 163,
+    "at_s": 72.34,
+    "pause_s": 0.5,
+    "true_silence_s": 0.42
+   },
+   {
+    "before": "الأمريكان",
+    "i": 207,
+    "at_s": 93.4,
+    "pause_s": 0.8,
+    "true_silence_s": 0.72
+   },
+   {
+    "before": "طلعوا",
+    "i": 280,
+    "at_s": 127.4,
+    "pause_s": 0.52,
+    "true_silence_s": 0.44
+   },
+   {
+    "before": "وبعد",
+    "i": 317,
+    "at_s": 143.94,
+    "pause_s": 0.8,
+    "true_silence_s": 0.74
+   },
+   {
+    "before": "بس",
+    "i": 365,
+    "at_s": 163.24,
+    "pause_s": 0.8,
+    "true_silence_s": 0.54
+   },
+   {
+    "before": "بس",
+    "i": 493,
+    "at_s": 219.96,
+    "pause_s": 0.66,
+    "true_silence_s": 0.52
+   },
+   {
+    "before": "وطرابلس",
+    "i": 564,
+    "at_s": 250.98,
+    "pause_s": 0.8,
+    "true_silence_s": 0.74
+   },
+   {
+    "before": "شطوطنا",
+    "i": 587,
+    "at_s": 260.38,
+    "pause_s": 0.54,
+    "true_silence_s": 0.4
+   }
+  ],
+  "gaps_over_0_25": [
+   {
+    "before": "طرابلس",
+    "i": 17,
+    "at_s": 6.78,
+    "pause_s": 0.56,
+    "true_silence_s": 0.48
+   },
+   {
+    "before": "من",
+    "i": 18,
+    "at_s": 7.76,
+    "pause_s": 0.4,
+    "true_silence_s": 0.16
+   },
+   {
+    "before": "طيب",
+    "i": 24,
+    "at_s": 11.04,
+    "pause_s": 0.38,
+    "true_silence_s": 0.18
+   },
+   {
+    "before": "وإيش",
+    "i": 27,
+    "at_s": 12.62,
+    "pause_s": 0.3,
+    "true_silence_s": 0.16
+   },
+   {
+    "before": "نرجعوا",
+    "i": 36,
+    "at_s": 15.54,
+    "pause_s": 0.8,
+    "true_silence_s": 0.74
+   },
+   {
+    "before": "البحر",
+    "i": 41,
+    "at_s": 18.52,
+    "pause_s": 0.3,
+    "true_silence_s": 0.24
+   },
+   {
+    "before": "بس",
+    "i": 96,
+    "at_s": 42.0,
+    "pause_s": 0.26,
+    "true_silence_s": 0.18
+   },
+   {
+    "before": "فبعت",
+    "i": 106,
+    "at_s": 46.38,
+    "pause_s": 0.36,
+    "true_silence_s": 0.3
+   },
+   {
+    "before": "أمريكا",
+    "i": 123,
+    "at_s": 54.56,
+    "pause_s": 0.8,
+    "true_silence_s": 0.62
+   },
+   {
+    "before": "وفيهم",
+    "i": 131,
+    "at_s": 58.78,
+    "pause_s": 0.28,
+    "true_silence_s": 0.16
+   },
+   {
+    "before": "فيلادلفيا",
+    "i": 163,
+    "at_s": 72.34,
+    "pause_s": 0.5,
+    "true_silence_s": 0.42
+   },
+   {
+    "before": "رموا",
+    "i": 165,
+    "at_s": 73.78,
+    "pause_s": 0.44,
+    "true_silence_s": 0.14
+   },
+   {
+    "before": "وقصّوا",
+    "i": 171,
+    "at_s": 75.96,
+    "pause_s": 0.26,
+    "true_silence_s": 0.14
+   },
+   {
+    "before": "تلتمية",
+    "i": 182,
+    "at_s": 81.38,
+    "pause_s": 0.28,
+    "true_silence_s": 0.16
+   },
+   {
+    "before": "صاروا",
+    "i": 185,
+    "at_s": 83.2,
+    "pause_s": 0.28,
+    "true_silence_s": 0.08
+   },
+   {
+    "before": "وبعد",
+    "i": 189,
+    "at_s": 84.66,
+    "pause_s": 0.42,
+    "true_silence_s": 0.18
+   },
+   {
+    "before": "الأمريكان",
+    "i": 207,
+    "at_s": 93.4,
+    "pause_s": 0.8,
+    "true_silence_s": 0.72
+   },
+   {
+    "before": "فقرروا",
+    "i": 213,
+    "at_s": 96.82,
+    "pause_s": 0.26,
+    "true_silence_s": 0.18
+   },
+   {
+    "before": "والمهمة",
+    "i": 219,
+    "at_s": 99.7,
+    "pause_s": 0.28,
+    "true_silence_s": 0.16
+   },
+   {
+    "before": "خذا",
+    "i": 229,
+    "at_s": 104.28,
+    "pause_s": 0.26,
+    "true_silence_s": 0.18
+   },
+   {
+    "before": "وفي",
+    "i": 239,
+    "at_s": 109.28,
+    "pause_s": 0.3,
+    "true_silence_s": 0.22
+   },
+   {
+    "before": "سنة",
+    "i": 243,
+    "at_s": 111.2,
+    "pause_s": 0.26,
+    "true_silence_s": 0.1
+   },
+   {
+    "before": "قالوا",
+    "i": 264,
+    "at_s": 120.26,
+    "pause_s": 0.36,
+    "true_silence_s": 0.14
+   },
+   {
+    "before": "ضيّعنا",
+    "i": 266,
+    "at_s": 121.36,
+    "pause_s": 0.28,
+    "true_silence_s": 0.04
+   },
+   {
+    "before": "وأول",
+    "i": 276,
+    "at_s": 125.46,
+    "pause_s": 0.38,
+    "true_silence_s": 0.16
+   },
+   {
+    "before": "طلعوا",
+    "i": 280,
+    "at_s": 127.4,
+    "pause_s": 0.52,
+    "true_silence_s": 0.44
+   },
+   {
+    "before": "كل",
+    "i": 289,
+    "at_s": 131.66,
+    "pause_s": 0.28,
+    "true_silence_s": 0.18
+   },
+   {
+    "before": "وبعد",
+    "i": 317,
+    "at_s": 143.94,
+    "pause_s": 0.8,
+    "true_silence_s": 0.74
+   },
+   {
+    "before": "باش",
+    "i": 330,
+    "at_s": 150.12,
+    "pause_s": 0.28,
+    "true_silence_s": 0.1
+   },
+   {
+    "before": "بس",
+    "i": 335,
+    "at_s": 152.12,
+    "pause_s": 0.38,
+    "true_silence_s": 0.16
+   },
+   {
+    "before": "وليش",
+    "i": 347,
+    "at_s": 156.28,
+    "pause_s": 0.26,
+    "true_silence_s": 0.2
+   },
+   {
+    "before": "ويقولوا",
+    "i": 354,
+    "at_s": 158.9,
+    "pause_s": 0.26,
+    "true_silence_s": 0.16
+   },
+   {
+    "before": "بس",
+    "i": 365,
+    "at_s": 163.24,
+    "pause_s": 0.8,
+    "true_silence_s": 0.54
+   },
+   {
+    "before": "وهني",
+    "i": 373,
+    "at_s": 166.9,
+    "pause_s": 0.38,
+    "true_silence_s": 0.12
+   },
+   {
+    "before": "يوسف",
+    "i": 387,
+    "at_s": 172.52,
+    "pause_s": 0.26,
+    "true_silence_s": 0.18
+   },
+   {
+    "before": "يوسف",
+    "i": 394,
+    "at_s": 175.5,
+    "pause_s": 0.26,
+    "true_silence_s": 0.2
+   },
+   {
+    "before": "مصر",
+    "i": 401,
+    "at_s": 178.32,
+    "pause_s": 0.26,
+    "true_silence_s": 0.02
+   },
+   {
+    "before": "قال",
+    "i": 402,
+    "at_s": 178.38,
+    "pause_s": 0.34,
+    "true_silence_s": 0.14
+   },
+   {
+    "before": "سنة",
+    "i": 412,
+    "at_s": 183.0,
+    "pause_s": 0.34,
+    "true_silence_s": 0.1
+   },
+   {
+    "before": "جيش",
+    "i": 419,
+    "at_s": 186.14,
+    "pause_s": 0.28,
+    "true_silence_s": 0.16
+   },
+   {
+    "before": "حوالي",
+    "i": 421,
+    "at_s": 187.04,
+    "pause_s": 0.26,
+    "true_silence_s": 0.1
+   },
+   {
+    "before": "تمانية",
+    "i": 430,
+    "at_s": 191.86,
+    "pause_s": 0.26,
+    "true_silence_s": 0.06
+   },
+   {
+    "before": "مشوا",
+    "i": 433,
+    "at_s": 193.06,
+    "pause_s": 0.42,
+    "true_silence_s": 0.14
+   },
+   {
+    "before": "عطش",
+    "i": 445,
+    "at_s": 197.86,
+    "pause_s": 0.28,
+    "true_silence_s": 0.16
+   },
+   {
+    "before": "ويقولوا",
+    "i": 482,
+    "at_s": 214.62,
+    "pause_s": 0.36,
+    "true_silence_s": 0.16
+   },
+   {
+    "before": "بس",
+    "i": 493,
+    "at_s": 219.96,
+    "pause_s": 0.66,
+    "true_silence_s": 0.52
+   },
+   {
+    "before": "في",
+    "i": 501,
+    "at_s": 223.08,
+    "pause_s": 0.3,
+    "true_silence_s": 0.22
+   },
+   {
+    "before": "الأمريكان",
+    "i": 504,
+    "at_s": 223.9,
+    "pause_s": 0.28,
+    "true_silence_s": 0.16
+   },
+   {
+    "before": "وفي",
+    "i": 512,
+    "at_s": 226.96,
+    "pause_s": 0.34,
+    "true_silence_s": 0.16
+   },
+   {
+    "before": "وأحمد",
+    "i": 529,
+    "at_s": 234.84,
+    "pause_s": 0.34,
+    "true_silence_s": 0.16
+   },
+   {
+    "before": "ما",
+    "i": 530,
+    "at_s": 235.54,
+    "pause_s": 0.32,
+    "true_silence_s": 0.2
+   },
+   {
+    "before": "وإيتون",
+    "i": 535,
+    "at_s": 237.38,
+    "pause_s": 0.4,
+    "true_silence_s": 0.16
+   },
+   {
+    "before": "أما",
+    "i": 541,
+    "at_s": 240.44,
+    "pause_s": 0.3,
+    "true_silence_s": 0.16
+   },
+   {
+    "before": "ولين",
+    "i": 550,
+    "at_s": 244.32,
+    "pause_s": 0.26,
+    "true_silence_s": 0.16
+   },
+   {
+    "before": "وطرابلس",
+    "i": 564,
+    "at_s": 250.98,
+    "pause_s": 0.8,
+    "true_silence_s": 0.74
+   },
+   {
+    "before": "بس",
+    "i": 571,
+    "at_s": 254.08,
+    "pause_s": 0.28,
+    "true_silence_s": 0.02
+   },
+   {
+    "before": "وقتها",
+    "i": 572,
+    "at_s": 254.12,
+    "pause_s": 0.38,
+    "true_silence_s": 0.14
+   },
+   {
+    "before": "يعني",
+    "i": 579,
+    "at_s": 257.18,
+    "pause_s": 0.26,
+    "true_silence_s": 0.18
+   },
+   {
+    "before": "شطوطنا",
+    "i": 587,
+    "at_s": 260.38,
+    "pause_s": 0.54,
+    "true_silence_s": 0.4
+   },
+   {
+    "before": "اكتبوا",
+    "i": 592,
+    "at_s": 263.2,
+    "pause_s": 0.26,
+    "true_silence_s": 0.2
+   }
+  ],
+  "measure": "check_pace.py (voice_measure): the pace check prints the same numbers for this file",
+  "checks": [
+   {
+    "rule": "P1 first word (in this file)",
+    "value": "0.04 s",
+    "limit": "<= 0.1 s of the video",
+    "ok": true
+   },
+   {
+    "rule": "P2 words/s over the spoken span",
+    "value": 2.25,
+    "limit": "1.9-2.4",
+    "ok": true
+   },
+   {
+    "rule": "P3 true silence share (pauses of 0.25 s or more)",
+    "value": "2.5%",
+    "limit": "<= 10%",
+    "ok": true,
+    "note": "all true silence of 0.10 s or more: 8.0%"
+   },
+   {
+    "rule": "P3 band-measure share (word tails count as pause)",
+    "value": "8.5%",
+    "limit": "<= 18% (a warning in the check)",
+    "ok": true,
+    "note": "counts a word's last consonant and its release as pause, so it reads higher than true silence"
+   },
+   {
+    "rule": "P3 gaps over 0.35 s of true silence",
+    "value": "11 (longest 0.74 s)",
+    "limit": "none but 9 held beat(s) of 0.5-0.8 s",
+    "ok": false,
+    "note": "a warning in the check"
+   },
+   {
+    "rule": "P3 held beat",
+    "value": "0.56 s by the band, 0.48 s of true silence, before «طرابلس», 0.80 s by the band, 0.74 s of true silence, before «نرجعوا», 0.80 s by the band, 0.62 s of true silence, before «أمريكا», 0.50 s by the band, 0.42 s of true silence, before «فيلادلفيا», 0.80 s by the band, 0.72 s of true silence, before «الأمريكان», 0.52 s by the band, 0.44 s of true silence, before «طلعوا», 0.80 s by the band, 0.74 s of true silence, before «وبعد», 0.80 s by the band, 0.54 s of true silence, before «بس», 0.66 s by the band, 0.52 s of true silence, before «بس», 0.80 s by the band, 0.74 s of true silence, before «وطرابلس», 0.54 s by the band, 0.40 s of true silence, before «شطوطنا»",
+    "limit": "one of 0.5-0.8 s per 30 s (9 here)",
+    "ok": false
+   },
+   {
+    "rule": "P3 longest other gap",
+    "value": "0.30 s true silence (0.36 s by the band) before «فبعت»",
+    "limit": "<= 0.35 s",
+    "ok": true,
+    "note": "the band measure counts the word's tail too"
+   }
+  ]
+ },
+ "warnings": [],
+ "rule": "only true silence: the 250-3800 Hz band and the full band both 24 dB or more under the voice's median, in silent runs of 0.12 s or more, 20 ms or more from where the silence ends; one 10 ms equal-power crossfade per cut; no stretch, no pitch change"
+}

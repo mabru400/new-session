@@ -1,0 +1,1710 @@
+{
+ "take": "take1.mp3",
+ "rate": 44100,
+ "channels": 1,
+ "take_s": 49.44,
+ "out_s": 39.88,
+ "removed_s": 9.56,
+ "cuts": 34,
+ "head_cut_s": 0.0,
+ "tail_cut_s": 0.0,
+ "peak_dbfs": -0.06,
+ "band_ref_db_take": 23.2,
+ "band_ref_db_measured_against": 25.7,
+ "true_silence_under_db": 30.0,
+ "pause_floor_vs_ref_db": {
+  "band": -53.4,
+  "full": -42.7
+ },
+ "quiet_floor": {
+  "pause_depth_db": 72.1,
+  "quiet_under_db": 38.0,
+  "floor": "take"
+ },
+ "min_silent_s": 0.12,
+ "margin_s": 0.02,
+ "crossfade_s": 0.01,
+ "script": "take1.mp3.json (the text sent)",
+ "marks": "94 of 94 words matched to the script",
+ "ellipsis": "«…» as a stop (0.24 s): the held beat is the one named with --hold",
+ "targets_s": {
+  "ellipsis": 0.24,
+  "stop": 0.24,
+  "comma": 0.16,
+  "none": 0.12
+ },
+ "floors_true_s": {
+  "sentence_end": 0.15,
+  "turn": 0.25
+ },
+ "snapped_edges": [
+  "تعرفوا start (first sound) 0.00->0.03",
+  "القايلة end 1.84->1.37",
+  "وانا start 1.92->1.95",
+  "صغير end 2.80->2.65",
+  "تقولي end 4.16->3.88",
+  "القايلة end 5.36->5.09",
+  "القايلة end 7.36->6.87",
+  "حامية end 10.88->10.55",
+  "رقدوش end 13.28->12.80",
+  "طويلة end 14.96->14.65",
+  "بعيد end 17.44->17.02",
+  "طق start 17.60->17.58",
+  "طق end 18.40->18.01",
+  "طق start 18.48->18.52",
+  "طق end 19.52->18.97",
+  "ونهار start 19.60->19.63",
+  "النهارات end 20.96->20.73",
+  "الحوش start 21.04->21.02",
+  "كله start 21.52->21.55",
+  "راقد end 22.64->22.28",
+  "أنا end 23.52->23.23",
+  "وفجأة end 24.44->24.24",
+  "طق end 26.16->25.79",
+  "طق end 26.96->26.59",
+  "الباب end 27.92->27.83",
+  "طاح end 29.28->29.21",
+  "شوية end 31.44->31.10",
+  "بشويش end 33.28->32.98",
+  "حَنّي end 34.64->34.39",
+  "السوق end 35.92->35.71",
+  "العصا end 36.88->36.79",
+  "دلاعة end 37.92->37.85",
+  "قالتلي end 38.88->38.83",
+  "توّا end 40.48->40.46",
+  "ارقد end 41.28->41.19",
+  "ومن start 41.76->41.74",
+  "القايلة end 44.84->44.51",
+  "صغار end 47.96->47.73",
+  "اكتبوه start 48.16->48.14",
+  "التعليقات end 49.52->49.30",
+  "طق end (band) 18.01->17.78",
+  "طق end (band) 25.79->25.62",
+  "وانتوا end (band) 45.84->45.49"
+ ],
+ "inserted": [],
+ "gain": [
+  {
+   "words": "قلبي..طاح",
+   "db": 2.0,
+   "from_s": 28.095,
+   "to_s": 29.505
+  }
+ ],
+ "gaps": [
+  {
+   "before": "عزوزة",
+   "i": 1,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "القايلة",
+   "i": 2,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "وانا",
+   "i": 3,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.64,
+   "target_s": 0.24,
+   "removed_s": 0.4,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.5,
+   "floor_s": 0.14,
+   "cut_take_s": [
+    1.475,
+    1.875
+   ]
+  },
+  {
+   "before": "صغير",
+   "i": 4,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "أمي",
+   "i": 5,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.28,
+   "target_s": 0.16,
+   "removed_s": 0.12,
+   "silence_cuttable_s": 0.15,
+   "floor_s": 0.13,
+   "cut_take_s": [
+    2.72,
+    2.84
+   ]
+  },
+  {
+   "before": "ديما",
+   "i": 6,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "تقولي",
+   "i": 7,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "ارقد",
+   "i": 8,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.44,
+   "target_s": 0.16,
+   "removed_s": 0.28,
+   "silence_cuttable_s": 0.29,
+   "floor_s": 0.15,
+   "cut_take_s": [
+    3.93,
+    4.21
+   ]
+  },
+  {
+   "before": "في",
+   "i": 9,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "القايلة",
+   "i": 10,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "لا",
+   "i": 11,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.36,
+   "target_s": 0.16,
+   "removed_s": 0.2,
+   "silence_cuttable_s": 0.23,
+   "floor_s": 0.13,
+   "cut_take_s": [
+    5.16,
+    5.36
+   ]
+  },
+  {
+   "before": "تجيك",
+   "i": 12,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "عزوزة",
+   "i": 13,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.02,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.02
+  },
+  {
+   "before": "القايلة",
+   "i": 14,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "يقولوا",
+   "i": 15,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.68,
+   "target_s": 0.24,
+   "removed_s": 0.44,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.57,
+   "floor_s": 0.11,
+   "cut_take_s": [
+    6.97,
+    7.41
+   ]
+  },
+  {
+   "before": "عجوز",
+   "i": 16,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "تطلع",
+   "i": 17,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.12,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.12
+  },
+  {
+   "before": "في",
+   "i": 18,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "نص",
+   "i": 19,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.1,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.1
+  },
+  {
+   "before": "النهار",
+   "i": 20,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.1,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.1
+  },
+  {
+   "before": "والشمس",
+   "i": 21,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.14,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.14
+  },
+  {
+   "before": "حامية",
+   "i": 22,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "وتدوّر",
+   "i": 23,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.46,
+   "target_s": 0.16,
+   "removed_s": 0.3,
+   "silence_cuttable_s": 0.35,
+   "floor_s": 0.11,
+   "cut_take_s": [
+    10.61,
+    10.91
+   ]
+  },
+  {
+   "before": "على",
+   "i": 24,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "الصغار",
+   "i": 25,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.1,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.1
+  },
+  {
+   "before": "اللي",
+   "i": 26,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "ما",
+   "i": 27,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "رقدوش",
+   "i": 28,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "عندها",
+   "i": 29,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.64,
+   "target_s": 0.24,
+   "removed_s": 0.4,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.53,
+   "floor_s": 0.11,
+   "cut_take_s": [
+    12.91,
+    13.31
+   ]
+  },
+  {
+   "before": "عصا",
+   "i": 30,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.12,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.12
+  },
+  {
+   "before": "طويلة",
+   "i": 31,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "وصوت",
+   "i": 32,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.44,
+   "target_s": 0.16,
+   "removed_s": 0.28,
+   "silence_cuttable_s": 0.31,
+   "floor_s": 0.13,
+   "cut_take_s": [
+    14.72,
+    15.0
+   ]
+  },
+  {
+   "before": "خطوتها",
+   "i": 33,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "تسمعه",
+   "i": 34,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.3,
+   "target_s": 0.12,
+   "removed_s": 0.09,
+   "silence_cuttable_s": 0.09,
+   "floor_s": 0.21,
+   "cut_take_s": [
+    15.985,
+    16.075
+   ],
+   "short_by_s": 0.09
+  },
+  {
+   "before": "من",
+   "i": 35,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "بعيد",
+   "i": 36,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "طق",
+   "i": 37,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.62,
+   "target_s": 0.16,
+   "removed_s": 0.41,
+   "silence_cuttable_s": 0.41,
+   "floor_s": 0.21,
+   "cut_take_s": [
+    17.145,
+    17.555
+   ],
+   "short_by_s": 0.05
+  },
+  {
+   "before": "طق",
+   "i": 38,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.58,
+   "target_s": 0.16,
+   "removed_s": 0.42,
+   "silence_cuttable_s": 0.43,
+   "floor_s": 0.15,
+   "cut_take_s": [
+    18.07,
+    18.49
+   ]
+  },
+  {
+   "before": "ونهار",
+   "i": 39,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.7,
+   "target_s": 0.24,
+   "removed_s": 0.46,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.58,
+   "floor_s": 0.12,
+   "cut_take_s": [
+    19.085,
+    19.545
+   ]
+  },
+  {
+   "before": "من",
+   "i": 40,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "النهارات",
+   "i": 41,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "الحوش",
+   "i": 42,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.44,
+   "target_s": 0.16,
+   "removed_s": 0.21,
+   "silence_cuttable_s": 0.21,
+   "floor_s": 0.23,
+   "cut_take_s": [
+    20.785,
+    20.995
+   ],
+   "short_by_s": 0.07
+  },
+  {
+   "before": "كله",
+   "i": 43,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.1,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.1
+  },
+  {
+   "before": "راقد",
+   "i": 44,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "إلا",
+   "i": 45,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.48,
+   "target_s": 0.16,
+   "removed_s": 0.29,
+   "silence_cuttable_s": 0.29,
+   "floor_s": 0.19,
+   "cut_take_s": [
+    22.405,
+    22.695
+   ],
+   "short_by_s": 0.03
+  },
+  {
+   "before": "أنا",
+   "i": 46,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.02,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.02
+  },
+  {
+   "before": "وفجأة",
+   "i": 47,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.58,
+   "target_s": 0.24,
+   "removed_s": 0.34,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.45,
+   "floor_s": 0.13,
+   "cut_take_s": [
+    23.34,
+    23.68
+   ]
+  },
+  {
+   "before": "سمعت",
+   "i": 48,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.48,
+   "target_s": 0.16,
+   "removed_s": 0.27,
+   "silence_cuttable_s": 0.27,
+   "floor_s": 0.21,
+   "cut_take_s": [
+    24.305,
+    24.575
+   ],
+   "short_by_s": 0.05
+  },
+  {
+   "before": "طق",
+   "i": 49,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.52,
+   "target_s": 0.12,
+   "removed_s": 0.31,
+   "silence_cuttable_s": 0.31,
+   "floor_s": 0.21,
+   "cut_take_s": [
+    25.105,
+    25.415
+   ],
+   "short_by_s": 0.09
+  },
+  {
+   "before": "طق",
+   "i": 50,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.5,
+   "target_s": 0.16,
+   "removed_s": 0.34,
+   "silence_cuttable_s": 0.37,
+   "floor_s": 0.13,
+   "cut_take_s": [
+    25.86,
+    26.2
+   ]
+  },
+  {
+   "before": "قدام",
+   "i": 51,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.54,
+   "target_s": 0.16,
+   "removed_s": 0.38,
+   "silence_cuttable_s": 0.39,
+   "floor_s": 0.15,
+   "cut_take_s": [
+    26.63,
+    27.01
+   ]
+  },
+  {
+   "before": "الباب",
+   "i": 52,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "قلبي",
+   "i": 53,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.74,
+   "target_s": 0.24,
+   "removed_s": 0.37,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.47,
+   "floor_s": 0.27,
+   "cut_take_s": [
+    27.915,
+    28.285
+   ],
+   "short_by_s": 0.13
+  },
+  {
+   "before": "طاح",
+   "i": 54,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "قرّبت",
+   "i": 55,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.54,
+   "target_s": 0.24,
+   "removed_s": 0.3,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.43,
+   "floor_s": 0.11,
+   "cut_take_s": [
+    29.33,
+    29.63
+   ]
+  },
+  {
+   "before": "شوية",
+   "i": 56,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.02,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.02
+  },
+  {
+   "before": "شوية",
+   "i": 57,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "وحلّيت",
+   "i": 58,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.5,
+   "target_s": 0.16,
+   "removed_s": 0.34,
+   "silence_cuttable_s": 0.35,
+   "floor_s": 0.15,
+   "cut_take_s": [
+    31.15,
+    31.49
+   ]
+  },
+  {
+   "before": "الباب",
+   "i": 59,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "بشويش",
+   "i": 60,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.12,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.12
+  },
+  {
+   "before": "لقيت",
+   "i": 61,
+   "mark": "ellipsis",
+   "turn": false,
+   "pause_s": 0.64,
+   "target_s": 0.6,
+   "removed_s": 0.04,
+   "keep_true_s": 0.15,
+   "held": true,
+   "silence_cuttable_s": 0.53,
+   "floor_s": 0.11,
+   "cut_take_s": [
+    33.27,
+    33.31
+   ]
+  },
+  {
+   "before": "حَنّي",
+   "i": 62,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "جاية",
+   "i": 63,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.52,
+   "target_s": 0.24,
+   "removed_s": 0.27,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.37,
+   "floor_s": 0.15,
+   "cut_take_s": [
+    34.495,
+    34.765
+   ]
+  },
+  {
+   "before": "من",
+   "i": 64,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "السوق",
+   "i": 65,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "في",
+   "i": 66,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.36,
+   "target_s": 0.16,
+   "removed_s": 0.17,
+   "silence_cuttable_s": 0.17,
+   "floor_s": 0.19,
+   "cut_take_s": [
+    35.745,
+    35.915
+   ],
+   "short_by_s": 0.03
+  },
+  {
+   "before": "يد",
+   "i": 67,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "العصا",
+   "i": 68,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "وفي",
+   "i": 69,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.22,
+   "target_s": 0.16,
+   "removed_s": 0.06,
+   "silence_cuttable_s": 0.11,
+   "floor_s": 0.11,
+   "cut_take_s": [
+    36.85,
+    36.91
+   ]
+  },
+  {
+   "before": "يد",
+   "i": 70,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "دلاعة",
+   "i": 71,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  },
+  {
+   "before": "قالتلي",
+   "i": 72,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.52,
+   "target_s": 0.24,
+   "removed_s": 0.27,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.37,
+   "floor_s": 0.15,
+   "cut_take_s": [
+    37.935,
+    38.205
+   ]
+  },
+  {
+   "before": "شن",
+   "i": 73,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.46,
+   "target_s": 0.16,
+   "removed_s": 0.3,
+   "silence_cuttable_s": 0.31,
+   "floor_s": 0.15,
+   "cut_take_s": [
+    38.91,
+    39.21
+   ]
+  },
+  {
+   "before": "مقعّدك",
+   "i": 74,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.02,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.02
+  },
+  {
+   "before": "لين",
+   "i": 75,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "توّا",
+   "i": 76,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "ارقد",
+   "i": 77,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.32,
+   "target_s": 0.24,
+   "removed_s": 0.08,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.19,
+   "floor_s": 0.13,
+   "cut_take_s": [
+    40.56,
+    40.64
+   ]
+  },
+  {
+   "before": "ومن",
+   "i": 78,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.7,
+   "target_s": 0.24,
+   "removed_s": 0.39,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.49,
+   "floor_s": 0.21,
+   "cut_take_s": [
+    41.275,
+    41.665
+   ],
+   "short_by_s": 0.07
+  },
+  {
+   "before": "نهارها",
+   "i": 79,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "عرفت",
+   "i": 80,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.32,
+   "target_s": 0.16,
+   "removed_s": 0.16,
+   "silence_cuttable_s": 0.21,
+   "floor_s": 0.11,
+   "cut_take_s": [
+    42.63,
+    42.79
+   ]
+  },
+  {
+   "before": "شكون",
+   "i": 81,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.12,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.12
+  },
+  {
+   "before": "عزوزة",
+   "i": 82,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "القايلة",
+   "i": 83,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "وانتوا",
+   "i": 84,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.62,
+   "target_s": 0.24,
+   "removed_s": 0.38,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.53,
+   "floor_s": 0.09,
+   "cut_take_s": [
+    44.62,
+    45.0
+   ]
+  },
+  {
+   "before": "شن",
+   "i": 85,
+   "mark": "comma",
+   "turn": false,
+   "pause_s": 0.42,
+   "target_s": 0.16,
+   "removed_s": 0.26,
+   "silence_cuttable_s": 0.3,
+   "floor_s": 0.12,
+   "cut_take_s": [
+    45.535,
+    45.795
+   ]
+  },
+  {
+   "before": "كانوا",
+   "i": 86,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.02,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.02
+  },
+  {
+   "before": "يخوّفوكم",
+   "i": 87,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.0,
+   "target_s": 0.12,
+   "removed_s": 0.0
+  },
+  {
+   "before": "بيه",
+   "i": 88,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "وانتوا",
+   "i": 89,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.02,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.02
+  },
+  {
+   "before": "صغار",
+   "i": 90,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.04,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.04
+  },
+  {
+   "before": "اكتبوه",
+   "i": 91,
+   "mark": "stop",
+   "turn": false,
+   "pause_s": 0.48,
+   "target_s": 0.24,
+   "removed_s": 0.23,
+   "keep_true_s": 0.15,
+   "silence_cuttable_s": 0.33,
+   "floor_s": 0.15,
+   "cut_take_s": [
+    47.835,
+    48.065
+   ]
+  },
+  {
+   "before": "في",
+   "i": 92,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.06,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.06
+  },
+  {
+   "before": "التعليقات",
+   "i": 93,
+   "mark": "",
+   "turn": false,
+   "pause_s": 0.08,
+   "target_s": 0.12,
+   "removed_s": 0.0,
+   "silence_cuttable_s": 0.0,
+   "floor_s": 0.08
+  }
+ ],
+ "cuts_vs_words": [
+  {
+   "take_s": [
+    1.475,
+    1.875
+   ],
+   "len_s": 0.4,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.075,
+   "peak_dbfs_removed": -59.0
+  },
+  {
+   "take_s": [
+    2.72,
+    2.84
+   ],
+   "len_s": 0.12,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.04,
+   "peak_dbfs_removed": -58.5
+  },
+  {
+   "take_s": [
+    3.93,
+    4.21
+   ],
+   "len_s": 0.28,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.03,
+   "peak_dbfs_removed": -55.1
+  },
+  {
+   "take_s": [
+    5.16,
+    5.36
+   ],
+   "len_s": 0.2,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.07,
+   "peak_dbfs_removed": -53.0
+  },
+  {
+   "take_s": [
+    6.97,
+    7.41
+   ],
+   "len_s": 0.44,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.1,
+   "peak_dbfs_removed": -57.4
+  },
+  {
+   "take_s": [
+    10.61,
+    10.91
+   ],
+   "len_s": 0.3,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.05,
+   "peak_dbfs_removed": -56.1
+  },
+  {
+   "take_s": [
+    12.91,
+    13.31
+   ],
+   "len_s": 0.4,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.11,
+   "peak_dbfs_removed": -66.4
+  },
+  {
+   "take_s": [
+    14.72,
+    15.0
+   ],
+   "len_s": 0.28,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.04,
+   "peak_dbfs_removed": -57.7
+  },
+  {
+   "take_s": [
+    15.985,
+    16.075
+   ],
+   "len_s": 0.09,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.085,
+   "peak_dbfs_removed": -53.8
+  },
+  {
+   "take_s": [
+    17.145,
+    17.555
+   ],
+   "len_s": 0.41,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.025,
+   "peak_dbfs_removed": -60.0
+  },
+  {
+   "take_s": [
+    18.07,
+    18.49
+   ],
+   "len_s": 0.42,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.03,
+   "peak_dbfs_removed": -57.0
+  },
+  {
+   "take_s": [
+    19.085,
+    19.545
+   ],
+   "len_s": 0.46,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.085,
+   "peak_dbfs_removed": -65.8
+  },
+  {
+   "take_s": [
+    20.785,
+    20.995
+   ],
+   "len_s": 0.21,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.025,
+   "peak_dbfs_removed": -54.3
+  },
+  {
+   "take_s": [
+    22.405,
+    22.695
+   ],
+   "len_s": 0.29,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.025,
+   "peak_dbfs_removed": -53.5
+  },
+  {
+   "take_s": [
+    23.34,
+    23.68
+   ],
+   "len_s": 0.34,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.08,
+   "peak_dbfs_removed": -61.7
+  },
+  {
+   "take_s": [
+    24.305,
+    24.575
+   ],
+   "len_s": 0.27,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.065,
+   "peak_dbfs_removed": -54.2
+  },
+  {
+   "take_s": [
+    25.105,
+    25.415
+   ],
+   "len_s": 0.31,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.025,
+   "peak_dbfs_removed": -54.3
+  },
+  {
+   "take_s": [
+    25.86,
+    26.2
+   ],
+   "len_s": 0.34,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.04,
+   "peak_dbfs_removed": -59.2
+  },
+  {
+   "take_s": [
+    26.63,
+    27.01
+   ],
+   "len_s": 0.38,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.03,
+   "peak_dbfs_removed": -55.6
+  },
+  {
+   "take_s": [
+    27.915,
+    28.285
+   ],
+   "len_s": 0.37,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.085,
+   "peak_dbfs_removed": -64.5
+  },
+  {
+   "take_s": [
+    29.33,
+    29.63
+   ],
+   "len_s": 0.3,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.12,
+   "peak_dbfs_removed": -65.7
+  },
+  {
+   "take_s": [
+    31.15,
+    31.49
+   ],
+   "len_s": 0.34,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.03,
+   "peak_dbfs_removed": -56.2
+  },
+  {
+   "take_s": [
+    33.27,
+    33.31
+   ],
+   "len_s": 0.04,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.29,
+   "peak_dbfs_removed": -74.2
+  },
+  {
+   "take_s": [
+    34.495,
+    34.765
+   ],
+   "len_s": 0.27,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.105,
+   "peak_dbfs_removed": -61.1
+  },
+  {
+   "take_s": [
+    35.745,
+    35.915
+   ],
+   "len_s": 0.17,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.035,
+   "peak_dbfs_removed": -55.3
+  },
+  {
+   "take_s": [
+    36.85,
+    36.91
+   ],
+   "len_s": 0.06,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.05,
+   "peak_dbfs_removed": -55.5
+  },
+  {
+   "take_s": [
+    37.935,
+    38.205
+   ],
+   "len_s": 0.27,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.085,
+   "peak_dbfs_removed": -62.2
+  },
+  {
+   "take_s": [
+    38.91,
+    39.21
+   ],
+   "len_s": 0.3,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.07,
+   "peak_dbfs_removed": -56.8
+  },
+  {
+   "take_s": [
+    40.56,
+    40.64
+   ],
+   "len_s": 0.08,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.08,
+   "peak_dbfs_removed": -61.4
+  },
+  {
+   "take_s": [
+    41.275,
+    41.665
+   ],
+   "len_s": 0.39,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.075,
+   "peak_dbfs_removed": -63.1
+  },
+  {
+   "take_s": [
+    42.63,
+    42.79
+   ],
+   "len_s": 0.16,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.07,
+   "peak_dbfs_removed": -60.3
+  },
+  {
+   "take_s": [
+    44.62,
+    45.0
+   ],
+   "len_s": 0.38,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.11,
+   "peak_dbfs_removed": -62.7
+  },
+  {
+   "take_s": [
+    45.535,
+    45.795
+   ],
+   "len_s": 0.26,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.045,
+   "peak_dbfs_removed": -56.8
+  },
+  {
+   "take_s": [
+    47.835,
+    48.065
+   ],
+   "len_s": 0.23,
+   "inside_aligned_word": [],
+   "nearest_edge_s": 0.075,
+   "peak_dbfs_removed": -62.7
+  }
+ ],
+ "pace_after": {
+  "first_word_s": 0.03,
+  "spoken_span_s": 39.71,
+  "words": 94,
+  "words_per_s": 2.37,
+  "true_silence_s": 0.56,
+  "true_silence_share": 0.014,
+  "all_true_silence_share": 0.144,
+  "band_pause_s": 2.6,
+  "band_pause_share": 0.065,
+  "band_ref_db": 25.9,
+  "held_beats": [
+   {
+    "before": "لقيت",
+    "i": 61,
+    "at_s": 25.98,
+    "pause_s": 0.62,
+    "true_silence_s": 0.56
+   }
+  ],
+  "gaps_over_0_25": [
+   {
+    "before": "طق",
+    "i": 38,
+    "at_s": 14.76,
+    "pause_s": 0.26,
+    "true_silence_s": 0.2
+   },
+   {
+    "before": "قلبي",
+    "i": 53,
+    "at_s": 21.7,
+    "pause_s": 0.38,
+    "true_silence_s": 0.16
+   },
+   {
+    "before": "قرّبت",
+    "i": 55,
+    "at_s": 22.86,
+    "pause_s": 0.26,
+    "true_silence_s": 0.2
+   },
+   {
+    "before": "لقيت",
+    "i": 61,
+    "at_s": 25.98,
+    "pause_s": 0.62,
+    "true_silence_s": 0.56
+   },
+   {
+    "before": "جاية",
+    "i": 63,
+    "at_s": 27.32,
+    "pause_s": 0.26,
+    "true_silence_s": 0.2
+   },
+   {
+    "before": "ومن",
+    "i": 78,
+    "at_s": 32.9,
+    "pause_s": 0.3,
+    "true_silence_s": 0.22
+   },
+   {
+    "before": "اكتبوه",
+    "i": 91,
+    "at_s": 38.32,
+    "pause_s": 0.26,
+    "true_silence_s": 0.18
+   }
+  ],
+  "measure": "check_pace.py (voice_measure): the pace check prints the same numbers for this file",
+  "checks": [
+   {
+    "rule": "P1 first word (in this file)",
+    "value": "0.03 s",
+    "limit": "<= 0.1 s of the video",
+    "ok": true
+   },
+   {
+    "rule": "P2 words/s over the spoken span",
+    "value": 2.37,
+    "limit": "1.9-2.4",
+    "ok": true
+   },
+   {
+    "rule": "P3 true silence share (pauses of 0.25 s or more)",
+    "value": "1.4%",
+    "limit": "<= 10%",
+    "ok": true,
+    "note": "all true silence of 0.10 s or more: 14.4%"
+   },
+   {
+    "rule": "P3 band-measure share (word tails count as pause)",
+    "value": "6.5%",
+    "limit": "<= 18% (a warning in the check)",
+    "ok": true,
+    "note": "counts a word's last consonant and its release as pause, so it reads higher than true silence"
+   },
+   {
+    "rule": "P3 gaps over 0.35 s of true silence",
+    "value": "1 (longest 0.56 s)",
+    "limit": "none but 1 held beat(s) of 0.5-0.8 s",
+    "ok": true
+   },
+   {
+    "rule": "P3 held beat",
+    "value": "0.62 s by the band, 0.56 s of true silence, before «لقيت»",
+    "limit": "one of 0.5-0.8 s per 30 s (1 here)",
+    "ok": true
+   },
+   {
+    "rule": "P3 longest other gap",
+    "value": "0.22 s true silence (0.30 s by the band) before «ومن»",
+    "limit": "<= 0.35 s",
+    "ok": true
+   }
+  ]
+ },
+ "warnings": [],
+ "rule": "only true silence: the 250-3800 Hz band and the full band both 30 dB or more under the voice's median, in silent runs of 0.12 s or more, 20 ms or more from where the silence ends; one 10 ms equal-power crossfade per cut; no stretch, no pitch change"
+}

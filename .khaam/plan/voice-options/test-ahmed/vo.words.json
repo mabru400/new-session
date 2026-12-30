@@ -1,0 +1,151 @@
+{
+ "source": "ElevenLabs alignment, audio tags removed; edges snapped, silence cut, speech untouched (voice_edit.py tighten)",
+ "words": [
+  {
+   "word": "البيوت",
+   "raw": "البيوت",
+   "start": 0.035,
+   "end": 0.48
+  },
+  {
+   "word": "لاصڨة",
+   "raw": "لاصڨة",
+   "start": 0.6,
+   "end": 0.96
+  },
+  {
+   "word": "في",
+   "raw": "في",
+   "start": 1.04,
+   "end": 1.12
+  },
+  {
+   "word": "بعضها",
+   "raw": "بعضها،",
+   "start": 1.2,
+   "end": 1.77
+  },
+  {
+   "word": "والزناڨي",
+   "raw": "والزناڨي",
+   "start": 1.86,
+   "end": 2.42
+  },
+  {
+   "word": "مسڨوفة",
+   "raw": "مسڨوفة،",
+   "start": 2.54,
+   "end": 3.22
+  },
+  {
+   "word": "ضلمة",
+   "raw": "ضلمة",
+   "start": 3.35,
+   "end": 3.75
+  },
+  {
+   "word": "وباردة",
+   "raw": "وباردة",
+   "start": 3.83,
+   "end": 4.39
+  },
+  {
+   "word": "حتى",
+   "raw": "حتى",
+   "start": 4.47,
+   "end": 4.79
+  },
+  {
+   "word": "في",
+   "raw": "في",
+   "start": 4.83,
+   "end": 4.87
+  },
+  {
+   "word": "الڨايلة",
+   "raw": "الڨايلة.",
+   "start": 4.95,
+   "end": 5.91
+  },
+  {
+   "word": "الرياجيل",
+   "raw": "الرياجيل",
+   "start": 5.99,
+   "end": 6.55
+  },
+  {
+   "word": "يمشوا",
+   "raw": "يمشوا",
+   "start": 6.63,
+   "end": 6.87
+  },
+  {
+   "word": "تحت",
+   "raw": "تحت،",
+   "start": 6.95,
+   "end": 7.43
+  },
+  {
+   "word": "والنسوان",
+   "raw": "والنسوان",
+   "start": 7.51,
+   "end": 7.99
+  },
+  {
+   "word": "فوڨ",
+   "raw": "فوڨ:",
+   "start": 8.07,
+   "end": 8.51
+  },
+  {
+   "word": "من",
+   "raw": "من",
+   "start": 8.69,
+   "end": 8.81
+  },
+  {
+   "word": "سطح",
+   "raw": "سطح",
+   "start": 8.89,
+   "end": 9.21
+  },
+  {
+   "word": "لسطح",
+   "raw": "لسطح،",
+   "start": 9.29,
+   "end": 9.93
+  },
+  {
+   "word": "وحد",
+   "raw": "وحد",
+   "start": 10.13,
+   "end": 10.33
+  },
+  {
+   "word": "ما",
+   "raw": "ما",
+   "start": 10.41,
+   "end": 10.49
+  },
+  {
+   "word": "يشوفهمش",
+   "raw": "يشوفهمش.",
+   "start": 10.53,
+   "end": 11.27
+  }
+ ],
+ "audio_file": "vo.wav",
+ "audio_sha256": "468640306544d10b4366369f6ffe30f996ccc1782243c947aeb6f4a3e2e11878",
+ "duration_s": 11.37,
+ "voice_edit": {
+  "job": "tighten",
+  "from_audio": "take1.mp3",
+  "from_audio_sha256": "468632a2aa6f0c2aea69604b8285e246f4105565e214b11e63ffd69f241284ca",
+  "words_from": "take1.words.json",
+  "cuts": 3,
+  "removed_s": 0.39,
+  "head_cut_s": 0.0,
+  "report": "vo.tighten.json",
+  "created_utc": "2026-12-29T10:27:11.663043+00:00"
+ }
+}

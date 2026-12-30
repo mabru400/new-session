@@ -1,0 +1,60 @@
+--- template
++++ video
+@@ -38 +38 @@
+-    #vc-root { position: absolute; inset: 0; pointer-events: none; }
++    #vc2-root { position: absolute; inset: 0; pointer-events: none; }
+@@ -41 +41 @@
+-      background: rgba(8, 12, 26, 0.62); border: 2px solid rgba(242, 196, 109, 0.45);
++      background: #100e16; border: 2px solid rgba(242, 196, 109, 0.45);
+@@ -68,4 +68,4 @@
+-  <div id="vc-root" data-composition-id="verified-card" data-width="1080" data-height="1920">
+-    <div class="vc-card" id="vc-card">
+-      <div class="vc-kind" id="vc-kind" dir="rtl"></div>
+-      <div class="vc-text" id="vc-text" dir="rtl"></div>
++  <div id="vc2-root" data-composition-id="verified-card-2" data-width="1080" data-height="1920">
++    <div class="vc-card" id="vc2-card">
++      <div class="vc-kind" id="vc2-kind" dir="rtl"></div>
++      <div class="vc-text" id="vc2-text" dir="rtl"></div>
+@@ -73,3 +73,3 @@
+-      <div class="vc-ref" id="vc-ref" dir="rtl"></div>
+-      <div class="vc-second" id="vc-second" dir="ltr"></div>
+-      <div class="vc-credit" id="vc-credit" dir="ltr"></div>
++      <div class="vc-ref" id="vc2-ref" dir="rtl"></div>
++      <div class="vc-second" id="vc2-second" dir="ltr"></div>
++      <div class="vc-credit" id="vc2-credit" dir="ltr"></div>
+@@ -82,3 +82,3 @@
+-        kind: "حكمة",                    // what it is: «قال الله تعالى» / «قال رسول الله ﷺ» / «حكمة» / «من كتاب …»
+-        text: "النص كما أعطاك إياه المستخدم",   // exact; line breaks with \n where the user wants them
+-        reference: "المرجع كما أعطاك إياه",     // e.g. «سورة الأنبياء: ٨٧»; a hadith on two lines with \n: «رواه البخاري (٦٤٠٧)\nصحيح» (a line break, never a «·» next to Arabic letters)
++        kind: "قال عمر المختار",                    // what it is: «قال الله تعالى» / «قال رسول الله ﷺ» / «حكمة» / «من كتاب …»
++        text: "نحن لا نستسلم،\nننتصر أو نموت",   // exact; line breaks with \n where the user wants them
++        reference: "ويكيبيديا: عمر المختار\nمن آخر كلامه",     // e.g. «سورة الأنبياء: ٨٧»; a hadith on two lines with \n: «رواه البخاري (٦٤٠٧)\nصحيح» (a line break, never a «·» next to Arabic letters)
+@@ -87 +87 @@
+-        source: "",                      // where the user copied it from (not shown; keep it in the notes)
++        source: "https://ar.wikipedia.org/wiki/عمر_المختار",                      // where the user copied it from (not shown; keep it in the notes)
+@@ -89,2 +89,2 @@
+-      var SHOW = 0.5, HIDE = 6.5;          // seconds, or a spoken word / cue name ("…", "…:end") from timing.js
+-      var TOP = 640;                      // y of the card (safe area: 250-1540)
++      var SHOW = "نحن-0.2", HIDE = "نموت:end+0.9";          // seconds, or a spoken word / cue name ("…", "…:end") from timing.js
++      var TOP = 620;                      // y of the card (safe area: 250-1540)
+@@ -100 +100 @@
+-        document.getElementById("vc-text").style.fontFamily = '"Card", "Display", serif';
++        document.getElementById("vc2-text").style.fontFamily = '"Card", "Display", serif';
+@@ -103 +103 @@
+-      var card = document.getElementById("vc-card");
++      var card = document.getElementById("vc2-card");
+@@ -106,4 +106,4 @@
+-      document.getElementById("vc-kind").textContent = CARD.kind;
+-      document.getElementById("vc-text").textContent = CARD.text;
+-      document.getElementById("vc-ref").textContent = CARD.reference;
+-      var sec = document.getElementById("vc-second"), cr = document.getElementById("vc-credit");
++      document.getElementById("vc2-kind").textContent = CARD.kind;
++      document.getElementById("vc2-text").textContent = CARD.text;
++      document.getElementById("vc2-ref").textContent = CARD.reference;
++      var sec = document.getElementById("vc2-second"), cr = document.getElementById("vc2-credit");
+@@ -112 +112 @@
+-      if (!CARD.kind) document.getElementById("vc-kind").remove();
++      if (!CARD.kind) document.getElementById("vc2-kind").remove();
+@@ -118 +118 @@
+-      window.__timelines["verified-card"] = tl;
++      window.__timelines["verified-card-2"] = tl;

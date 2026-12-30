@@ -1,0 +1,188 @@
+{
+ "mix": "../assets/mix.wav",
+ "seconds": 52.3,
+ "standard": "v2: real sounds (2026-11-12)",
+ "beds": [
+  "amb-dawn-birds"
+ ],
+ "effects": 4,
+ "spans": [
+  [
+   11.047,
+   11.446,
+   "shovel-sand"
+  ],
+  [
+   11.563,
+   12.775,
+   "horse-neigh"
+  ],
+  [
+   25.534,
+   27.183,
+   "water-pour"
+  ],
+  [
+   39.832,
+   39.988,
+   "stamp-press"
+  ]
+ ],
+ "stems": {
+  "bed": "../assets/mix.stems/bed.wav",
+  "fx": "../assets/mix.stems/fx.wav",
+  "voice": "../assets/mix.stems/voice.wav",
+  "music": "../assets/mix.stems/music.wav"
+ },
+ "music_cleared": true,
+ "master": {
+  "integrated_lufs": -14.0,
+  "true_peak_dbtp": -2.12,
+  "lra": 2.01,
+  "momentary_max": -10.4
+ },
+ "program": "voice",
+ "louder_db": 0.0,
+ "motion": false,
+ "levels": {
+  "lifted_db": 0.0,
+  "effects_top_lufs": -26.0,
+  "bed_top_lufs": -34.0,
+  "beds": [
+   {
+    "bed": "amb-dawn-birds",
+    "from": 0.0,
+    "to": 4.7,
+    "gain_db": 5.8,
+    "static_floor": null
+   }
+  ],
+  "effects_turned_down": [
+   {
+    "effect": "shovel-sand",
+    "at": 11.06,
+    "why": "2-6 kHz -0.7 dB"
+   }
+  ],
+  "loudest_lufs": -10.4,
+  "voice_lufs": -14.0
+ },
+ "music": {
+  "file": "assets/music/long-journey-sahara.mp3",
+  "from": 0.0,
+  "to": 52.3,
+  "at": 0.0,
+  "ends_at": 52.3,
+  "loops": 1,
+  "loop_s": null,
+  "level_lufs": -32.0,
+  "duck": "6 dB under every word (the flat duck, as the effects)",
+  "duck_db": 6.0,
+  "attack_ms": null,
+  "release_ms": null,
+  "dips": [
+   {
+    "from": 25.1,
+    "to": 27.4,
+    "db": 5.0
+   }
+  ],
+  "fade_in": 0.2,
+  "fade_out": 1.8,
+  "spread_db": 5.5,
+  "cleared": [],
+  "beat_s": 0.5949,
+  "beat_strength": 1.18,
+  "beats_from": "measured by the mixer",
+  "beats": [
+   0.34,
+   0.935,
+   1.53,
+   2.125,
+   2.72,
+   3.314,
+   3.909,
+   4.504,
+   5.099,
+   5.694,
+   6.289,
+   6.884,
+   7.479,
+   8.074,
+   8.669,
+   9.263,
+   9.858,
+   10.453,
+   11.048,
+   11.643,
+   12.238,
+   12.833,
+   13.428,
+   14.023,
+   14.618,
+   15.212,
+   15.807,
+   16.402,
+   16.997,
+   17.592,
+   18.187,
+   18.782,
+   19.377,
+   19.972,
+   20.567,
+   21.161,
+   21.756,
+   22.351,
+   22.946,
+   23.541,
+   24.136,
+   24.731,
+   25.326,
+   25.921,
+   26.516,
+   27.11,
+   27.705,
+   28.3,
+   28.895,
+   29.49,
+   30.085,
+   30.68,
+   31.275,
+   31.87,
+   32.465,
+   33.059,
+   33.654,
+   34.249,
+   34.844,
+   35.439,
+   36.034,
+   36.629,
+   37.224,
+   37.819,
+   38.414,
+   39.008,
+   39.603,
+   40.198,
+   40.793,
+   41.388,
+   41.983,
+   42.578,
+   43.173,
+   43.768,
+   44.363,
+   44.958,
+   45.552,
+   46.147,
+   46.742,
+   47.337,
+   47.932,
+   48.527,
+   49.122,
+   49.717,
+   50.312,
+   50.907,
+   51.501,
+   52.096
+  ]
+ }
+}

@@ -1,0 +1,36 @@
+{
+  "provider": "ElevenLabs",
+  "endpoint": "text-to-speech with-timestamps",
+  "model_id": "eleven_v4",
+  "purpose": "production",
+  "voice_id": "AKLtAW8QXFHS88KfCdv6",
+  "voice": {
+    "voice_id": "AKLtAW8QXFHS88KfCdv6",
+    "name": "الكاتب - دفتر فضول",
+    "category": "generated",
+    "own_voice": true
+  },
+  "voice_settings_sent": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+  },
+  "seed": 11,
+  "language_code": "ar",
+  "apply_text_normalization": "server default",
+  "previous_request_ids": null,
+  "text": "في ليبيا فيه مدينة… النساء فيها يمشوا فوق السطوح!\nاسمها غدامس، جوهرة الصحرا، جنب حدود تونس والجزاير.\nتقول الحكاية إن حصان حفر برجله في الرملة، وطلعت عين ماي، سمّوها عين الفرس.\nالبيوت لاصقة في بعضها، والزناقي مسقوفة، ضلمة وباردة حتى في القايلة.\nالرياجيل يمشوا تحت، والنساء فوق: من سطح لسطح، وحد ما يشوفهم.\nوالماي يقسموه بالقادوس، طاسة فيها خرم صغير.\nكل ما تفضى، يعقدوا عقدة في جريدة نخل، وكل جنان ياخذ نصيبه.\nوالدار من داخل بيضا، تزوّقها النساء بالأحمر، ومرايات ترجّع الضو.\nسنة ألف وتسعمية وستة وثمانين، دخلت التراث العالمي.\nواليوم الناس ساكنين في المدينة الجديدة، بس في الصيف يرجعوا للقديمة… لأنها أبرد.\nوانتوا، زرتوا غدامس قبل؟ اكتبوا في التعليقات.",
+  "text_sha256": "70b1ec67aa05c213628ed44402a3db4e3f36abb191321e241aece8d05c5efed8",
+  "characters": 649,
+  "plan_warnings": [],
+  "request_id": "EMAFkb2auq66TegxgPwo",
+  "reported_character_cost": "260",
+  "output_format": "mp3_44100_128",
+  "audio_file": "take1.mp3",
+  "audio_bytes": 898237,
+  "audio_sha256": "888f75b1f1e893a89ac68dbc378d1c578f5cb586eee183dc611f591611571be5",
+  "words_file": "take1.words.json",
+  "alignment_available": true,
+  "created_utc": "2026-12-28T16:28:37.006211+00:00",
+  "review_status": "unreviewed take: listen in full (no spoken tags, pronunciation, seams, clipping) before approval",
+  "rights": "Check current ElevenLabs plan terms for commercial use; an AI voice is posted with the platform's AI label; clones need the speaker's consent."
+}

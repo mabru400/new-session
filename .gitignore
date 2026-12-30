@@ -1,0 +1,63 @@
+# keys and private settings
+.env*
+*.pem
+*key*.txt
+*credential*
+*secret*
+
+# made by the tools: comes back with a render or a mix
+node_modules/
+__pycache__/
+.hyperframes/
+cache/
+renders/
+/جاهز/*.mp4
+.khaam/projects/*/cover/*.png
+.khaam/projects/*/cover/*.jpg
+.khaam/projects/*/cache-*.log
+mix.wav
+mix.stems/
+.khaam/plan/voice-options/*/replaced/
+.khaam/plan/voice-options/**/*.wav
+*.dn.wav
+take_all.wav
+
+# Khaam Motion's own files: its licence does not allow putting them in a public place
+# (install the skill again from its ZIP; the videos' own edits to its templates are in *.changes.diff)
+/.claude/skills/
+/دليل موشن خام.pdf
+/CLAUDE.md
+.khaam/projects/*/manifest.json
+.khaam/projects/2026-12-19-fudool-intro/package.json
+.khaam/projects/**/kit/
+.khaam/projects/*/collage/
+.khaam/projects/**/hyperframes.json
+.khaam/projects/*/compositions/captions.html
+.khaam/projects/*/compositions/collage-captions.html
+.khaam/projects/*/compositions/compare.html
+.khaam/projects/*/compositions/end-card.html
+.khaam/projects/*/compositions/ladder.html
+.khaam/projects/*/compositions/ladder-paper.html
+.khaam/projects/*/compositions/rewind.html
+.khaam/projects/*/compositions/title.html
+.khaam/projects/*/compositions/verified-card*.html
+.khaam/projects/*/compositions/word-lit.html
+
+# ElevenLabs library voices' own samples (not ours)
+.khaam/plan/voice-options/عينة ١*.mp3
+.khaam/plan/voice-options/عينة ٢*.mp3
+
+# waiting for the owner's answer: whose pictures these are
+.khaam/projects/2026-12-30-derj/assets/img/
+.khaam/projects/2026-12-30-derj/src/photos.js
+.khaam/projects/2026-12-30-derj/cover/index.html
+ten-dinar-front.jpg
+.khaam/projects/2026-12-29-omar-10s-test/assets/tex/note*
+.khaam/projects/2026-12-29-omar-mukhtar/src/photos.js
+/جاهز/درج*.jpg
+/جاهز/عمر المختار*.jpg
+
+# waiting for the owner's answer: private notes about the channel and our chats
+/SESSION_HANDOFF.md
+.khaam/analytics/
+.khaam/plan/channel-structure.md

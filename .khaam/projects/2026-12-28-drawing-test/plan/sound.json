@@ -1,0 +1,39 @@
+{
+ "duration": 3.0,
+ "user_asked": [
+  "music"
+ ],
+ "voice": {
+  "file": "assets/vo/vo.wav",
+  "at": 0.0,
+  "why": "the same paid take of غدامس, its words «والزناقي مسقوفة، ضلمة وباردة» (16.02–18.435 s), nothing new generated"
+ },
+ "bed": [],
+ "music": {
+  "file": "assets/music/long-journey-sahara.mp3",
+  "from": 16.02,
+  "to": 19.02,
+  "at": 0.0,
+  "gain_db": 0,
+  "fade_in": 0.15,
+  "fade_out": 0.5,
+  "mood": [
+   "calm",
+   "warm",
+   "desert"
+  ],
+  "why": "نفس موسيقى غدامس في نفس اللحظة، عشان التجربة تنسمع زي الفيديو الحقيقي: الفرق في الرسم بس",
+  "title": "Long journey Sahara - Ambient EQ Mastered",
+  "author": "szegvari",
+  "licence": "CC0 1.0"
+ },
+ "effects": [
+  {
+   "t": 2.62,
+   "lib": "footsteps-sand",
+   "align": "attack",
+   "gain_db": -3,
+   "why": "after «وباردة»: his steps on the packed earth of the alley"
+  }
+ ]
+}

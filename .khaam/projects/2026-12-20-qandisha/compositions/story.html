@@ -1,0 +1,582 @@
+<template>
+  <!--
+    عيشة قنديشة: the drawn story in thirteen places, timed from the narration (cue()).
+    The woman in white across the moonlit wadi · a Moroccan town gate · close: under the haik, hooves · she calls a lone
+    walker · the notebook: a brave fighter the Portuguese took for a jinniya, or something much older · Yassine's grandfather
+    at dusk · the reed path at night, his name called · something white behind him · he runs home, the door shuts ·
+    morning: his cousin laughing behind the reeds · the white thing: a sheet on the line · all three laughing · the notebook
+    and Fudool. Faceless people only; her hood is dark inside, never a face.
+  -->
+  <style>
+    #st-root { position: absolute; inset: 0; overflow: hidden; background: #0a0d18; }
+    #places { position: absolute; inset: 0; }
+    #beat { position: absolute; inset: 0; pointer-events: none; opacity: 0; visibility: hidden;
+      background: radial-gradient(ellipse 620px 900px at 540px 1250px, rgba(60,0,0,0) 40%, rgba(40,6,6,0.75) 100%); }
+    #scrim { position: absolute; left: 0; top: 0; width: 1080px; height: 1000px; pointer-events: none; opacity: 0; visibility: hidden;
+      background: linear-gradient(to bottom, rgba(10,13,30,0.82) 0%, rgba(10,13,30,0.78) 38%, rgba(10,13,30,0) 72%); }
+  </style>
+  <div id="st-root" data-composition-id="story" data-width="1080" data-height="1920">
+    <div id="places" data-layout-allow-overflow data-layout-allow-overlap></div>
+    <div id="scrim" data-layout-allow-overlap></div>
+    <div id="beat" data-layout-allow-overlap></div>
+  </div>
+  <script>
+    (function () {
+      var K = Khaam, E = K.el, H = K.LIBH, C = K.LIB, QN = K.QAN, cue = window.cue;
+      var D = window.KHAAM_DURATION || 49.6, tl = gsap.timeline({ paused: true });
+      var T = { A: 0, B: cue("في"), C: cue("مرا#2"), D: cue("تطلع"), E: cue("شن"), G: cue("صاحبي"), H: cue("ليلة"),
+                I: cue("شاف"), I2: cue("جرى"), J: cue("الصبح"), K: cue("والحاجة"), L: cue("ومن"), M: cue("وانتوا") };
+      var P = K.places(tl, document.getElementById("places"), { duration: D, wind: 0.25 });
+      function tw(target, from, to, at) { to.immediateRender = false; tl.fromTo(target, from, to, at); }
+      function fixedRect(S, layer, fill, op) { return H.R(S.L(layer), -200, -200, 1480, 2400, fill, { opacity: op }); }
+      function clipTo(S, parent, d) {
+        var id = S.id("cl"), cp = E("clipPath", { id: id }, S.defs), shape = E("path", { d: d }, cp);
+        var g = H.G(parent, { "clip-path": "url(#" + id + ")" }); g._clip = shape; return g;
+      }
+      // the push origin that brings a world point pt to the screen point scr at scale `to`, for a layer of this depth
+      function aim(to, depth, pt, scr) {
+        var s = 1 + (to - 1) * (0.15 + 0.85 * depth);
+        return [Math.round((scr[0] - s * pt[0]) / (1 - s)), Math.round((scr[1] - s * pt[1]) / (1 - s))];
+      }
+
+      // the colour sets the house pieces read when drawn: a Moroccan village in red earth, green doors
+      var DAYC = Object.assign({}, C);
+      var MAN = { wall: "#5e4a66", wallSh: "#46364f", wallDeep: "#352840", wallLit: "#7a6488", blue: "#2c4a48", blueD: "#1e3634", blueL: "#3e625e",
+        blueXL: "#5a807a", cob: "#463a52", cobD: "#342a3e", cobL: "#564a64", leaf: "#1e3036", leafD: "#142228", leafL: "#2a4048", trunk: "#2a2236",
+        wood: "#3a2a26", woodD: "#2a1e1a" };
+      var MAK = { wall: "#b8735a", wallSh: "#94574a", wallDeep: "#6e3c36", wallLit: "#d8936e", blue: "#2e5e52", blueD: "#21463c", blueL: "#4a7e6e",
+        blueXL: "#7aa898", cob: "#a07258", cobD: "#7e5644", cobL: "#b88a6c", wood: "#5a3a2a", woodD: "#3e2618" };
+      var MAD = { wall: "#d4906a", wallSh: "#b4724e", wallDeep: "#8e5234", wallLit: "#ecb08a", blue: "#2f6b5a", blueD: "#21503f", blueL: "#4a8a76",
+        blueXL: "#86baa6", cob: "#d8b48e", cobD: "#b89068", cobL: "#e8caa6", wood: "#6a4428", woodD: "#4a2e1a" };
+      function lib(set) { Object.assign(C, DAYC, set || {}); }
+
+      // palettes
+      var nightP = K.palette("night", { ambientK: 0.3, duneLit: "#4b5588", duneShade: "#272e54", ground: "#2a2c48", groundTop: "#44486e",
+        haze: "#3a4677", far: "#2a3360", rim: "#a9b8ee", rimLevel: 0.5, water: "#16224a", waterDeep: "#080e24", ripple: "#3e4e8a", path: "#e9e2cc" });
+      var darkP = K.palette("night", { ambient: "#1e2748", ambientK: 0.45, light: "#9fb2ff", rim: "#8e9fd8", rimLevel: 0.45 });
+      var duskP = K.palette("dusk", { ambientK: 0.12, rimLevel: 0.6 });
+      var morn = K.palette("day", { ambientK: 0.06, rim: "#fff1d0", rimLevel: 0.6 });
+
+      var BOY = { who: "boy", outfit: "shirt", head: "hair", skin: "wheat", colors: { top: "#c8553d", bottom: "#33456a" } };
+      function boy(S, o) { var f = {}, k; for (k in BOY) f[k] = BOY[k]; for (k in o) f[k] = o[k]; return S.figure(f); }
+      function girl(S, o) {
+        var f = { who: "girl", outfit: "dress", head: "hair_long", skin: "wheat", colors: { robe: "#e0a43a" } }, k;
+        for (k in o) f[k] = o[k]; return S.figure(f);
+      }
+      function grandpa(S, o) {
+        var f = { who: "man", outfit: "thobe_brown", head: "kufi", skin: "tan", pose: "sit", seat: true, colors: { robe: "#7a5a40", seat: "#9a6a50" } }, k;
+        for (k in o) f[k] = o[k]; var g = S.figure(f);
+        g.hold(K.drawStick(0.48, "#5a3a22"), { hand: "far", at: 0 });
+        return g;
+      }
+      var laugh1 = { lean: -10, head: -24, legN: { t: 3, k: 4, af: 1 }, legF: { t: -3, k: 4, af: 1 }, armN: { a: 20, e: 70, w: 0 }, armF: { a: 16, e: 74, w: 0 } };
+      var laugh2 = { lean: 6, head: 12, legN: { t: 3, k: 4, af: 1 }, legF: { t: -3, k: 4, af: 1 }, armN: { a: 24, e: 80, w: 0 }, armF: { a: 18, e: 84, w: 0 } };
+      var sitLaugh1 = { lean: -8, head: -22, legN: { t: 88, k: 92, af: 2 }, legF: { t: 82, k: 84, af: 2 }, armN: { a: 24, e: 72, w: 0 }, armF: { a: 26, e: 52, w: 6 }, seat: true };
+      var sitLaugh2 = { lean: 8, head: 10, legN: { t: 88, k: 92, af: 2 }, legF: { t: 82, k: 84, af: 2 }, armN: { a: 30, e: 84, w: 0 }, armF: { a: 26, e: 52, w: 6 }, seat: true };
+
+      // a Moroccan house: red earth, flat roof with stepped merlons, a band of small diamonds
+      function maHouse(S, o) {
+        var hs = S.libHouse({ layer: o.layer, x: o.x, base: o.base, w: o.w, h: o.h, tone: o.tone, haze: o.haze, tiles: false, flat: true,
+          door: o.door, windows: o.windows });
+        var g = hs.g, top = o.base - o.h, r = S.rng(o.seed || 3);
+        var wall = o.tone ? K.mix(C.wall, o.haze || "#cfdde8", o.tone) : C.wall, deep = o.tone ? K.mix(C.wallDeep, o.haze || "#cfdde8", o.tone) : C.wallDeep;
+        for (var mx = o.x + 8; mx < o.x + o.w - 36; mx += 66)
+          H.Pa(g, "M" + mx + " " + top + "V" + (top - 24) + "H" + (mx + 10) + "V" + (top - 38) + "H" + (mx + 28) + "V" + (top - 24) + "H" + (mx + 38) + "V" + top + "Z", wall);
+        for (var dx = o.x + 34; dx < o.x + o.w - 24; dx += 44)
+          H.Pa(g, "M" + dx + " " + (top + 46) + "l11 -11l11 11l-11 11Z", deep, { opacity: 0.5 });
+        H.R(g, o.x, top + 66, o.w, 3, deep, { opacity: 0.35 });
+        for (var i = 0; i < 10; i++) H.El(g, o.x + r() * o.w, top + 100 + r() * (o.h - 140), 30 + r() * 60, 10 + r() * 22, C.wallSh, { opacity: 0.16 + r() * 0.1 });
+        return hs;
+      }
+      // a horseshoe arch (Moorish): w = the widest, h = base to crown
+      function shoe(cx, base, w, h) {
+        var R = w / 2, a = R * 0.86, cy = base - h + R, yS = cy + R * 0.51;
+        return "M" + (cx - a) + " " + base + "V" + yS.toFixed(1) + "A" + R + " " + R + " 0 1 1 " + (cx + a) + " " + yS.toFixed(1) + "V" + base + "Z";
+      }
+      // a Moroccan lantern on a bracket: brass, a dome, pierced sides; its warm pool on the wall
+      function maLantern(S, layer, x, y, side) {
+        var g = H.G(S.L(layer)), d = side || 1;
+        H.Pa(g, "M" + (x - 46 * d) + " " + (y - 84) + "H" + x + "V" + (y - 66), "none", { stroke: "#2a201c", "stroke-width": 6 });
+        H.Pa(g, "M" + (x - 16) + " " + (y - 50) + "Q" + x + " " + (y - 76) + " " + (x + 16) + " " + (y - 50) + "Z", "#8a6a3a");
+        H.Pa(g, "M" + (x - 20) + " " + (y - 50) + "L" + (x + 20) + " " + (y - 50) + "L" + (x + 16) + " " + (y + 18) + "L" + (x - 16) + " " + (y + 18) + "Z", "#ffd890");
+        [[-8, -34], [6, -30], [-4, -12], [8, -6], [-8, 6]].forEach(function (p) { H.Ci(g, x + p[0], y + p[1], 3, "#8a6a3a"); });
+        H.R(g, x - 22, y + 16, 44, 8, "#6a4a2a"); H.Ci(g, x, y + 30, 5, "#6a4a2a");
+        var gl = H.Ci(g, x, y - 16, 280, "#ffb35a", { opacity: 0.3, filter: S.blur(70) });
+        gl.style.mixBlendMode = "screen";
+        S.wave(gl, "opacity", 0.3, 0.04, 0.33, 0.1);
+        return g;
+      }
+      // a reflection of a piece in the water: a mirrored, faint copy whose own parts are moved by the caller
+      function mirror(S, piece, waterY, op) {
+        var w = H.G(piece.g.parentNode, { transform: "translate(0 " + (2 * waterY) + ") scale(1 -1)" });
+        w.appendChild(piece.g); w.style.opacity = op; return w;
+      }
+
+      // ================= A · the hook: a woman in white across the moonlit wadi calls you =================
+      lib(MAN);
+      var A = P.place("hook", { palette: nightP, horizon: 1250, light: { x: 330, y: 800 }, seed: 3, span: [-300, 1400] });
+      A.sky({ glowX: 330, glowW: 900, glowH: 700 });
+      A.stars({ count: 70, bottom: 1100, seed: 5 });
+      A.moon({ x: 330, y: 800, r: 130, phase: "full" });
+      A.palm({ layer: "far", x: 980, y: 1250, h: 400, lean: -8, fronds: 10, seed: 4 });
+      A.palm({ layer: "far", x: 60, y: 1250, h: 330, lean: 6, fronds: 9, seed: 7 });
+      H.R(A.L("mid"), -400, 1180, 1900, 80, "#1a1f38");
+      A.reeds({ layer: "mid", x0: -100, x1: 520, base: 1256, h: 300, count: 7, seed: 3, col: "#121a30", colD: "#0c1224", plume: "#2e3656" });
+      A.reeds({ layer: "mid", x0: 840, x1: 1200, base: 1256, h: 340, count: 5, seed: 4, col: "#121a30", colD: "#0c1224", plume: "#2e3656" });
+      A.sea({ layer: "mid", y: 1254, lightX: 330, rows: 26, seed: 8 });
+      var qAr = A.qandisha({ x: 690, y: 1254, h: 470, layer: "mid", mono: "#cfd6ee", glow: false, shadow: false, facing: "left" });
+      mirror(A, qAr, 1254, 0.12);
+      var qA = A.qandisha({ x: 690, y: 1254, h: 470, layer: "mid", facing: "left", glow: 0.32 });
+      A.ground({ y: 1620, texture: "sand", seed: 6 });
+      A.reeds({ layer: "front", x0: -120, x1: 170, base: 1980, h: 980, count: 4, seed: 9, col: "#070b16", colD: "#04070f", plume: "#141a2c", sway: 2 });
+      A.reeds({ layer: "front", x0: 900, x1: 1200, base: 1980, h: 900, count: 4, seed: 10, col: "#070b16", colD: "#04070f", plume: "#141a2c", sway: 2 });
+      var callA = cue("ناداك");
+      [qA, qAr].forEach(function (q) {
+        A.svgMove(q.armN, callA, 0.7, { r: 0 }, { r: -100 }, "sine.inOut", QN.shoulder);
+        A.svgMove(q.armN, callA + 0.7, 0.45, { r: -100 }, { r: -76 }, "sine.inOut", QN.shoulder);
+        A.svgMove(q.armN, callA + 1.15, 0.45, { r: -76 }, { r: -100 }, "sine.inOut", QN.shoulder);
+        A.svgMove(q.armN, callA + 1.6, 0.45, { r: -100 }, { r: -80 }, "sine.inOut", QN.shoulder);
+      });
+      tw(qA.glow, { opacity: 0.32 }, { opacity: 0.5, duration: 0.6, ease: "power2.out" }, cue("تلتفتش"));
+      A.push({ from: 1, to: 1.1, at: 0, dur: cue("تلتفتش"), origin: [690, 1100] });
+      A.push({ from: 1.1, to: 1.16, at: cue("تلتفتش"), dur: T.B - cue("تلتفتش"), ease: "expo.out", origin: [690, 1100] });
+      A.film({ grain: 0.07, vignette: 0.5 });
+      P.show("hook", 0, null);
+
+      // ================= B · «في المغرب يقولوا عليها عيشة قنديشة»: a town gate, she stands in the lane beyond =================
+      var Bs = P.place("gate", { palette: nightP, horizon: 1640, light: { x: 540, y: 1000 }, seed: 5 });
+      Bs.sky({ glowX: 950, glowW: 600, glowH: 500 });
+      Bs.stars({ count: 40, bottom: 700, seed: 6 });
+      Bs.moon({ x: 950, y: 650, r: 40, phase: "full" });
+      (function () {
+        var g = Bs.L("near"), top = 720, base = 1640, cx = 540;
+        H.R(g, -400, top, 1900, base - top + 10, H.grad(Bs, [[0, C.wallLit], [0.25, C.wall], [1, C.wallSh]], 0, top, 0, base));
+        for (var mx = -380; mx < 1480; mx += 80)
+          H.Pa(g, "M" + mx + " " + top + "V" + (top - 30) + "H" + (mx + 14) + "V" + (top - 48) + "H" + (mx + 34) + "V" + (top - 30) + "H" + (mx + 48) + "V" + top + "Z", C.wall);
+        for (var y = top + 60; y < base; y += 46) H.R(g, -400, y, 1900, 2, C.wallDeep, { opacity: 0.3 });
+        var r = Bs.rng(4);
+        for (var i = 0; i < 30; i++) H.El(g, -300 + r() * 1700, top + 60 + r() * (base - top - 80), 30 + r() * 70, 10 + r() * 24, C.wallSh, { opacity: 0.14 + r() * 0.1 });
+        // the alfiz: a frame round the arch, with a band of small tiles (zellige)
+        var fw = 600, ft = 880;
+        H.R(g, cx - fw / 2 - 20, ft - 20, fw + 40, base - ft + 20, C.wallDeep, { opacity: 0.6 });
+        for (var k = 0, tx = cx - fw / 2; tx < cx + fw / 2; tx += 30, k++) {
+          H.R(g, tx, ft, 30, 30, k % 2 ? "#3a6e6a" : "#a89f8a");
+          H.R(g, tx, ft + 34, 30, 12, k % 2 ? "#a89f8a" : "#3a6e6a", { opacity: 0.9 });
+        }
+        for (var ty = ft + 50; ty < base; ty += 30) {
+          H.R(g, cx - fw / 2, ty, 26, 30, (ty / 30) % 2 < 1 ? "#3a6e6a" : "#a89f8a");
+          H.R(g, cx + fw / 2 - 26, ty, 26, 30, (ty / 30) % 2 < 1 ? "#a89f8a" : "#3a6e6a");
+        }
+        H.R(g, cx - fw / 2 + 26, ft + 46, fw - 52, base - ft - 46, C.wall);
+        H.Pa(g, shoe(cx, base, 440, 680), "#8a6a48");
+        H.Pa(g, shoe(cx, base, 400, 650), C.wallDeep);
+      })();
+      var laneB = clipTo(Bs, Bs.L("near"), shoe(540, 1640, 370, 630));
+      H.R(laneB, 200, 900, 700, 800, H.grad(Bs, [[0, "#182245"], [0.55, "#26305a"], [1, "#2c2a48"]], 0, 900, 0, 1640));
+      H.R(laneB, 200, 1230, 200, 420, "#3a3050"); H.R(laneB, 690, 1180, 220, 470, "#352c4a");
+      H.R(laneB, 200, 1560, 700, 100, "#3e3656");
+      var qB = Bs.qandisha({ x: 560, y: 1580, h: 330, layer: "near", facing: "left", glow: 0.25 });
+      laneB.appendChild(qB.g);
+      maLantern(Bs, "near", 180, 1060, 1); maLantern(Bs, "near", 900, 1060, -1);
+      Bs.cobbles({ y: 1636 });
+      tw(qB.glow, { opacity: 0.25 }, { opacity: 0.6, duration: 0.7, ease: "power2.out" }, cue("عيشة"));
+      Bs.svgMove(qB.travel, T.B, T.C - T.B, { x: 30 }, { x: -10 }, "sine.inOut", [0, 0]);
+      Bs.push({ from: 1.04, to: 1.16, at: T.B, dur: T.C - T.B, origin: [540, 1380] });
+      Bs.film({ grain: 0.07, vignette: 0.5 });
+      P.cut("hook", "gate", T.B);
+
+      // ================= C · «مرا حلوة لابسة أبيض، لكن رجليها حوافر!»: close, the camera goes down to the hooves =================
+      var Cs = P.place("close", { palette: nightP, horizon: 1480, light: { x: 260, y: 560 }, seed: 7 });
+      Cs.sky({ glowX: 260, glowW: 800, glowH: 700 });
+      Cs.stars({ count: 40, bottom: 1000, seed: 8 });
+      Cs.moon({ x: 230, y: 560, r: 110, phase: "full" });
+      H.R(Cs.L("far"), -400, 1420, 1900, 70, "#1a1f38");
+      Cs.reeds({ layer: "far", x0: -200, x1: 1300, base: 1486, h: 260, count: 12, seed: 11, col: "#141c34", colD: "#0e1428", plume: "#2e3656" });
+      Cs.sea({ layer: "far", y: 1484, lightX: 230, rows: 16, seed: 12 });
+      Cs.ground({ y: 1720, texture: "sand", seed: 13 });
+      Cs.reeds({ layer: "near", x0: -60, x1: 200, base: 1760, h: 760, count: 4, seed: 14, col: "#0e1528", colD: "#0a1020", plume: "#232b48" });
+      Cs.reeds({ layer: "near", x0: 900, x1: 1160, base: 1760, h: 820, count: 4, seed: 15, col: "#0e1528", colD: "#0a1020", plume: "#232b48" });
+      var qC = Cs.qandisha({ x: 560, y: 1800, h: 1240, layer: "actors", facing: "left", glow: 0.22 });
+      var hoofC = cue("رجليها"), tapC = cue("حوافر");
+      Cs.wave(qC.haik, "skewX", 0, 1.2, 2.6, 0.1, T.C, T.D, { svgOrigin: "0 -1000" });
+      Cs.svgMove(qC.legN, tapC + 0.05, 0.16, { y: 0 }, { y: -26 }, "power2.out", [0, 0]);
+      Cs.svgMove(qC.legN, tapC + 0.21, 0.14, { y: -26 }, { y: 0 }, "power2.in", [0, 0]);
+      var hoofPt = [552, 1780];
+      Cs.push({ from: 1, to: 1.05, at: T.C, dur: hoofC - 0.1 - T.C, origin: [560, 1200] });
+      Cs.push({ from: 1.05, to: 2.7, at: hoofC - 0.1, dur: 0.75, ease: "expo.out", origin: aim(2.7, 0.78, hoofPt, [540, 1260]) });
+      Cs.push({ from: 2.7, to: 2.76, at: hoofC + 0.65, dur: T.D - hoofC - 0.65, ease: "none" });
+      Cs.film({ grain: 0.07, vignette: 0.5 });
+      // in the close-up the white haik fills the top of the frame: a night scrim keeps «لكن رجليها حوافر» readable
+      var scrimEl = document.getElementById("scrim");
+      tw(scrimEl, { opacity: 0, visibility: "visible" }, { opacity: 1, duration: 0.35, ease: "power1.out" }, hoofC - 0.1);
+      tw(scrimEl, { opacity: 1 }, { opacity: 0, visibility: "hidden", duration: 0.01, ease: "none" }, T.D);
+      P.cut("gate", "close", T.C);
+
+      // ================= D · «تطلع عند الوديان، وتنادي على اللي يمشي بروحه»: a lone walker; she calls from the far bank =================
+      var Ds = P.place("bank", { palette: nightP, horizon: 1190, light: { x: 840, y: 800 }, seed: 9, span: [-300, 1400] });
+      Ds.sky({ glowX: 820, glowW: 700, glowH: 600 });
+      Ds.stars({ count: 60, bottom: 1000, seed: 10 });
+      Ds.moon({ x: 840, y: 800, r: 70, phase: "full" });
+      H.R(Ds.L("mid"), -400, 1120, 1900, 80, "#1a1f38");
+      Ds.reeds({ layer: "mid", x0: -100, x1: 1200, base: 1196, h: 240, count: 14, seed: 16, col: "#121a30", colD: "#0c1224", plume: "#2e3656" });
+      Ds.sea({ layer: "mid", y: 1194, lightX: 820, rows: 24, seed: 17 });
+      var qDr = Ds.qandisha({ x: 280, y: 1194, h: 300, layer: "mid", mono: "#cfd6ee", glow: false, shadow: false, facing: "right" });
+      mirror(Ds, qDr, 1194, 0.11);
+      var qD = Ds.qandisha({ x: 280, y: 1194, h: 300, layer: "mid", facing: "right", glow: 0.3 });
+      Ds.ground({ y: 1580, texture: "sand", seed: 18 });
+      Ds.reeds({ layer: "front", x0: 980, x1: 1220, base: 1990, h: 900, count: 3, seed: 19, col: "#070b16", colD: "#04070f", plume: "#141a2c", sway: 2 });
+      var man = Ds.figure({ who: "man", outfit: "thobe_grey", head: "kufi", skin: "tan", x: 1000, y: 1720, h: 440, facing: "left", pose: "stand", light: { x: 820, y: 620 } });
+      var callD = cue("وتنادي"), stopD = cue("بروحه");
+      man.walk({ at: T.D, dur: stopD - T.D, cycle: 1.05 });
+      man.move({ x: 640, at: T.D, dur: stopD - T.D });
+      man.pose({ lean: -2, head: -10, legN: { t: 3, k: 4, af: 1 }, legF: { t: -3, k: 4, af: 1 }, armN: { a: 6, e: 12, w: 4 }, armF: { a: -3, e: 14, w: 4 } }, { at: stopD, dur: 0.3 });
+      [qD, qDr].forEach(function (q) {
+        Ds.svgMove(q.armN, callD - 0.1, 0.6, { r: 0 }, { r: -104 }, "sine.inOut", QN.shoulder);
+        Ds.svgMove(q.armN, callD + 0.5, 0.45, { r: -104 }, { r: -80 }, "sine.inOut", QN.shoulder);
+        Ds.svgMove(q.armN, callD + 0.95, 0.45, { r: -80 }, { r: -104 }, "sine.inOut", QN.shoulder);
+      });
+      tw(qD.glow, { opacity: 0.3 }, { opacity: 0.55, duration: 0.6, ease: "power2.out" }, callD);
+      Ds.push({ from: 1.02, to: 1.12, at: T.D, dur: T.E - T.D, origin: [500, 1300] });
+      Ds.film({ grain: 0.07, vignette: 0.5 });
+      P.cut("close", "bank", T.D);
+
+      // ================= E · the notebook: where she comes from (a brave fighter… or much older) =================
+      lib();
+      var INK = "#5a3a1e", ORG = "#e07b2a";
+      var Es = P.place("page", { palette: "day", horizon: 1700, light: { x: 540, y: 400 }, seed: 10 });
+      (function () {
+        var g = Es.L("mid");
+        H.R(g, -400, -400, 1900, 2800, H.grad(Es, [[0, "#2a1b12"], [0.5, "#4a3020"], [1, "#2a1b12"]], 0, 0, 0, 1920));
+        for (var i = 0; i < 30; i++) H.R(g, -400, -380 + i * 90, 1900, 3, "#5e3e28", { opacity: 0.4 });
+        var page = E("g", { transform: "translate(0 50) rotate(-2 540 1230)" }, Es.L("near"));
+        H.R(page, 112, 628, 870, 1260, "#000", { opacity: 0.35, filter: Es.blur(18) });
+        H.R(page, 100, 600, 880, 1260, "#efe2c4", { rx: 14 });
+        for (var y = 720; y < 1840; y += 64) H.R(page, 130, y, 820, 2.5, "#b9c6cf", { opacity: 0.8 });
+        H.R(page, 860, 610, 3, 1240, "#d49a8a");
+      })();
+      var pageG = H.G(Es.L("near"), { transform: "translate(0 50) rotate(-2 540 1230)" });
+      function ink(g, d, w, op) { return H.Pa(g, d, "none", { stroke: INK, "stroke-width": w || 6, "stroke-linecap": "round", "stroke-linejoin": "round", opacity: op === undefined ? 0.9 : op }); }
+      // sketch 1: a fort on the sea, a ship, a woman with a sword on the wall
+      var wipe1 = clipTo(Es, pageG, "M0 1240H1080V1920H0Z");
+      (function () {
+        var g = wipe1;
+        ink(g, "M140 1190q40 -18 80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0", 5);
+        ink(g, "M170 1222q40 -14 80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0", 4, 0.7);
+        // the fort: a wall with merlons and a round bastion
+        ink(g, "M520 1180V990H900V1180");
+        for (var mx = 520; mx < 900; mx += 38) ink(g, "M" + mx + " 990V962H" + (mx + 20) + "V990", 5);
+        ink(g, "M820 1180V900Q860 870 900 900V1180", 6);
+        ink(g, "M806 900H914", 5);
+        for (var hx = 540; hx < 800; hx += 26) ink(g, "M" + hx + " 1010l-18 160", 2, 0.35);
+        ink(g, "M640 1180V1110Q670 1080 700 1110V1180", 5);
+      })();
+      var shipG = H.G(wipe1);
+      (function () {
+        var g = shipG;
+        ink(g, "M170 1150H440L410 1186H200Z", 6);
+        ink(g, "M260 1150V940M350 1150V960", 5);
+        ink(g, "M226 960Q262 990 296 960V1060Q262 1086 226 1060Z", 4);
+        ink(g, "M318 980Q350 1006 382 980V1070Q350 1094 318 1070Z", 4);
+        ink(g, "M260 940L300 950L260 960", 4);
+      })();
+      var qE = Es.qandisha({ x: 680, y: 990, h: 260, layer: "near", mono: "#86603f", legColor: ORG, sword: true, facing: "left", glow: false, shadow: false });
+      wipe1.appendChild(qE.g);
+      qE.legs.style.opacity = 0;
+      var orgSparks = H.G(wipe1);
+      [[620, 990, -1], [744, 986, 1], [600, 960, -1], [764, 952, 1]].forEach(function (p, i) {
+        H.Pa(orgSparks, "M" + p[0] + " " + p[1] + "q" + (p[2] * 22) + " -6 " + (p[2] * 30) + " -26", "none", { stroke: ORG, "stroke-width": 5, "stroke-linecap": "round" });
+      });
+      orgSparks.style.opacity = 0;
+      // sketch 2: older stones: columns, a broken lintel, a sun
+      var wipe2 = clipTo(Es, pageG, "M0 1820H1080V1920H0Z");
+      (function () {
+        var g = wipe2;
+        ink(g, "M150 1780H930", 6);
+        [230, 360, 490].forEach(function (x, i) {
+          var tp = 1440 + (i === 2 ? 60 : 0);
+          ink(g, "M" + (x - 24) + " 1780V" + tp + "M" + (x + 24) + " 1780V" + tp, 5);
+          ink(g, "M" + (x - 40) + " " + tp + "H" + (x + 40) + "M" + (x - 34) + " " + (tp + 16) + "H" + (x + 34), 5);
+          for (var fx = x - 12; fx <= x + 12; fx += 12) ink(g, "M" + fx + " " + (tp + 24) + "V1770", 2, 0.4);
+        });
+        ink(g, "M180 1420H420L436 1404", 6);
+        ink(g, "M660 1780V1560Q760 1440 860 1560V1780", 6);
+        ink(g, "M640 1780H700M820 1780H880", 5);
+        ink(g, "M560 1780q20 -26 50 -10q16 18 -8 10Z", 4, 0.7);
+        ink(g, "M760 1360m-44 0a44 44 0 1 0 88 0a44 44 0 1 0 -88 0", 5);
+        for (var k = 0; k < 8; k++) { var a = k * Math.PI / 4; ink(g, "M" + (760 + Math.cos(a) * 60) + " " + (1360 + Math.sin(a) * 60) + "L" + (760 + Math.cos(a) * 82) + " " + (1360 + Math.sin(a) * 82), 4, 0.8); }
+      })();
+      var q1 = cue("أصلها"), say1 = cue("يقول"), brave = cue("شجاعة"), fight = cue("حاربت"), port = cue("البرتغاليين"), jinn = cue("جنّية");
+      var older = cue("وفيه"), oldest = cue("بواجد");
+      tw(wipe1._clip, { attr: { d: "M0 1240H1080V1920H0Z" } }, { attr: { d: "M0 680H1080V1920H0Z" }, duration: 0.9, ease: "power2.inOut" }, say1 - 0.1);
+      Es.svgMove(qE.armN, fight - 0.05, 0.4, { r: 0 }, { r: -150 }, "back.out(1.4)", QN.shoulder);
+      Es.svgMove(shipG, port - 0.1, 0.9, { x: -260 }, { x: 0 }, "power2.out", [0, 0]);
+      tw(qE.legs, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.out" }, jinn - 0.05);
+      tw(orgSparks, { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power1.out" }, jinn + 0.1);
+      tw(wipe2._clip, { attr: { d: "M0 1820H1080V1920H0Z" } }, { attr: { d: "M0 1300H1080V1920H0Z" }, duration: 1.0, ease: "power2.inOut" }, older + 0.05);
+      [[q1, 445, 1010, 170, 8], [oldest, 900, 1540, 200, -10]].forEach(function (q) {
+        var t = E("text", { x: q[1], y: q[2], "text-anchor": "middle", "font-family": "Display", "font-size": q[3], fill: ORG,
+          transform: "rotate(" + q[4] + " " + q[1] + " " + q[2] + ")", opacity: 0 }, pageG);
+        t.textContent = "؟";
+        tw(t, { opacity: 0, scale: 0.3, svgOrigin: q[1] + " " + (q[2] - q[3] * 0.35) }, { opacity: 1, scale: 1, svgOrigin: q[1] + " " + (q[2] - q[3] * 0.35), duration: 0.35, ease: "back.out(2.2)" }, q[0]);
+      });
+      Es.push({ from: 1, to: 1.2, at: T.E, dur: older - T.E, ease: "sine.inOut", origin: [560, 700] });
+      Es.push({ from: 1.2, to: 1.22, at: older, dur: 0.9, ease: "power2.inOut", origin: [560, 1560] });
+      Es.push({ from: 1.22, to: 1.25, at: older + 0.9, dur: T.G - older - 0.9, ease: "none", origin: [560, 1560] });
+      Es.film({ grain: 0.05, vignette: 0.35 });
+      P.fade("bank", "page", T.E - 0.2, 0.4);
+
+      // ================= F · «وفيه اللي يقول حكايتها أقدم بواجد»: old ruins under the moon, she fades into them =================
+      lib(MAN);
+      var Fs = P.place("ruins", { palette: nightP, horizon: 1480, light: { x: 820, y: 860 }, seed: 13, span: [-300, 1400] });
+      Fs.sky({ glowX: 820, glowW: 900, glowH: 700 });
+      Fs.stars({ count: 80, bottom: 1200, seed: 14 });
+      Fs.moon({ x: 830, y: 880, r: 96, phase: "full" });
+      Fs.ground({ y: 1480, texture: "sand", seed: 15 });
+      (function () {
+        var ST = "#6c6690", SD = "#4a4668", SL = "#8e88b2", g = H.G(Fs.L("mid"));
+        // an old arch, far
+        H.Pa(H.G(Fs.L("far")), "M470 1490V1120Q590 990 710 1120V1490", "none", { stroke: "#3e3c60", "stroke-width": 46 });
+        function column(x, base, top, broken) {
+          H.R(g, x - 52, base - 30, 104, 30, SD, { rx: 4 });                       // the plinth
+          H.R(g, x - 36, top, 72, base - 30 - top, ST);                             // the shaft
+          H.R(g, x + 12, top, 24, base - 30 - top, SD, { opacity: 0.55 });          // its shaded side
+          for (var fx = x - 22; fx <= x + 22; fx += 11) H.R(g, fx, top + 6, 2, base - 42 - top, SD, { opacity: 0.5 });
+          if (broken) { H.Pa(g, "M" + (x - 36) + " " + top + "L" + (x - 10) + " " + (top - 26) + "L" + (x + 8) + " " + (top - 8) + "L" + (x + 36) + " " + (top - 30) + "V" + top + "Z", ST); return; }
+          H.R(g, x - 56, top - 40, 112, 24, SL, { rx: 4 });                         // the capital
+          H.R(g, x - 44, top - 18, 88, 18, ST);
+        }
+        column(150, 1500, 980, false);
+        column(340, 1500, 980, false);
+        H.R(g, 90, 920, 320, 36, SL, { rx: 4 });                                     // the lintel across them
+        H.R(g, 90, 952, 320, 10, SD, { opacity: 0.6 });
+        column(800, 1500, 1060, false);
+        column(980, 1500, 1260, true);
+        var n = H.G(Fs.L("actors"));                                                 // fallen drums on the sand
+        H.R(n, 600, 1610, 180, 70, ST, { rx: 10 }); H.El(n, 600, 1645, 22, 35, SL); H.El(n, 780, 1645, 22, 35, SD);
+        H.R(n, 60, 1700, 130, 60, SD, { rx: 8 });
+      })();
+      var qF = Fs.qandisha({ x: 570, y: 1490, h: 280, layer: "mid", facing: "left", glow: 0.34 });
+      var oldF = cue("وفيه"), lostF = cue("بواجد");
+      tw(qF.g, { opacity: 1 }, { opacity: 0, duration: 0.7, ease: "power1.inOut" }, lostF);
+      Fs.push({ from: 1.0, to: 1.12, at: oldF, dur: T.G - oldF, ease: "sine.inOut", origin: [570, 1300] });
+      Fs.film({ grain: 0.07, vignette: 0.5 });
+      P.cut("page", "ruins", oldF);
+
+      // ================= G · dusk: «صاحبي ياسين، وهو صغير، جدّه قاله: بالليل ما تقربش للوادي» =================
+      lib(MAK);
+      var Gs = P.place("grandpa", { palette: duskP, horizon: 1330, light: { x: 160, y: 1050 }, seed: 11, span: [-300, 1400] });
+      Gs.sky({ glowX: 160, glowW: 900, glowH: 700 });
+      Gs.sun({ x: 150, y: 1150, r: 64 });
+      Gs.sea({ layer: "far", y: 1330, bottom: 1420, lightX: 150, rows: 8, seed: 20 });
+      Gs.reeds({ layer: "far", x0: -200, x1: 640, base: 1336, h: 220, count: 9, seed: 21, col: "#4a3a3a", colD: "#3a2c2e", plume: "#c9a27a" });
+      Gs.palm({ layer: "far", x: 420, y: 1336, h: 380, lean: 4, fronds: 10, seed: 5 });
+      Gs.ground({ y: 1420, texture: "sand", seed: 22 });
+      maHouse(Gs, { layer: "near", x: 560, base: 1700, w: 760, h: 860, seed: 6, door: { at: 0.5, w: 210, h: 360 }, windows: [{ at: 0.82, y: 0.62, w: 80, h: 110 }] });
+      (function () {   // the stone bench along the wall
+        var g = Gs.L("near");
+        H.R(g, 560, 1610, 330, 90, "#94574a"); H.R(g, 560, 1606, 330, 12, "#b8735a");
+        H.El(g, 720, 1706, 200, 12, "#000", { opacity: 0.2, filter: Gs.blur(6) });
+      })();
+      var gp = grandpa(Gs, { x: 760, y: 1700, h: 520, facing: "left", light: { x: 160, y: 1050 }, colors: { robe: "#7a5a40", seat: "#94574a" } });
+      var kidG = boy(Gs, { x: 400, y: 1720, h: 360, facing: "right", pose: "stand", light: { x: 160, y: 1050 } });
+      var sitWag1 = { lean: 4, head: 6, legN: { t: 88, k: 92, af: 2 }, legF: { t: 82, k: 84, af: 2 }, armN: { a: 96, e: 70, w: -16 }, armF: { a: 26, e: 52, w: 6 }, seat: true };
+      var sitWag2 = { lean: 6, head: 10, legN: { t: 88, k: 92, af: 2 }, legF: { t: 82, k: 84, af: 2 }, armN: { a: 108, e: 46, w: -22 }, armF: { a: 26, e: 52, w: 6 }, seat: true };
+      var sitPoint = { lean: 2, head: -6, legN: { t: 88, k: 92, af: 2 }, legF: { t: 82, k: 84, af: 2 }, armN: { a: 98, e: 4, w: 0 }, armF: { a: 26, e: 52, w: 6 }, seat: true };
+      var told = cue("قاله"), warn = cue("تقربش"), wadi = cue("للوادي");
+      gp.alternate(sitWag1, sitWag2, { at: told, dur: wadi - told - 0.1, every: 0.36 });
+      gp.pose(sitPoint, { at: wadi - 0.1, dur: 0.35 });
+      kidG.pose({ lean: 2, head: 14, legN: { t: 3, k: 4, af: 1 }, legF: { t: -3, k: 4, af: 1 }, armN: { a: 6, e: 12, w: 4 }, armF: { a: -3, e: 14, w: 4 } }, { at: warn, dur: 0.25 });
+      kidG.pose({ lean: 0, head: -4, legN: { t: 3, k: 4, af: 1 }, legF: { t: -3, k: 4, af: 1 }, armN: { a: 6, e: 12, w: 4 }, armF: { a: -3, e: 14, w: 4 } }, { at: warn + 0.3, dur: 0.25 });
+      Gs.push({ from: 1.02, to: 1.12, at: T.G, dur: T.H - T.G, origin: [600, 1500] });
+      Gs.film({ grain: 0.05, vignette: 0.4 });
+      P.fade("ruins", "grandpa", T.G - 0.2, 0.4);
+
+      // ================= H · «ليلة رجع متأخر، وسمع من بين القصب: ياسين… ياسين…» =================
+      lib(MAN);
+      var Hs = P.place("path", { palette: darkP, horizon: 1440, light: { x: 800, y: 820 }, seed: 13, span: [-300, 1400] });
+      Hs.sky({ glowX: 800, glowW: 700, glowH: 600 });
+      Hs.stars({ count: 60, bottom: 1000, seed: 14 });
+      Hs.moon({ x: 800, y: 820, r: 60, phase: "full" });
+      var reedsH = Hs.reeds({ layer: "mid", x0: -200, x1: 1300, base: 1530, h: 720, count: 16, seed: 23, col: "#16203a", colD: "#0f182e", plume: "#38406a" });
+      Hs.ground({ y: 1520, texture: "sand", seed: 24 });
+      var frontH = Hs.reeds({ layer: "front", x0: -140, x1: 120, base: 1990, h: 1000, count: 3, seed: 25, col: "#060a14", colD: "#03060d", plume: "#121828", sway: 2 });
+      var kidH = boy(Hs, { x: 980, y: 1730, h: 440, facing: "left", pose: "stand", light: { x: 760, y: 620 } });
+      var heardH = cue("وسمع"), name1 = cue("ياسين#2"), name2 = cue("ياسين#3");
+      kidH.walk({ at: T.H, dur: heardH - T.H, cycle: 1.0 });
+      kidH.move({ x: 560, at: T.H, dur: heardH - T.H });
+      kidH.pose({ lean: -3, head: -18, legN: { t: 3, k: 4, af: 1 }, legF: { t: -3, k: 4, af: 1 }, armN: { a: 4, e: 20, w: 0 }, armF: { a: -2, e: 22, w: 0 } }, { at: heardH, dur: 0.3 });
+      // the reeds behind him move as his name is called
+      var near = reedsH.clumps.filter(function (c) { return c.x > 700 && c.x < 1000; });
+      if (near[0]) K.rustle(Hs, near[0], name1 - 0.05, { amp: 7, n: 5, dur: 0.11 });
+      if (near[1]) K.rustle(Hs, near[1], name2 - 0.05, { amp: 7, n: 5, dur: 0.11 });
+      Hs.push({ from: 1.02, to: 1.08, at: T.H, dur: name1 - T.H, origin: [600, 1500] });
+      Hs.push({ from: 1.08, to: 1.22, at: name1, dur: T.I - name1, ease: "sine.inOut", origin: [780, 1360] });
+      Hs.film({ grain: 0.07, vignette: 0.56 });
+      P.cut("grandpa", "path", T.H);
+
+      // ================= I · «شاف حاجة بيضا تتحرك، وما التفتش»: something white moves behind him =================
+      var Is = P.place("white", { palette: darkP, horizon: 1360, light: { x: 300, y: 600 }, seed: 15 });
+      Is.sky({ glowX: 300, glowW: 700, glowH: 600 });
+      Is.stars({ count: 50, bottom: 1000, seed: 16 });
+      Is.moon({ x: 900, y: 730, r: 50, phase: "full" });
+      var shI = Is.sheet({ layer: "far", x0: 80, x1: 520, top: 1050, base: 1380, w: 230, h: 290, poles: false, col: "#d6dbee", colD: "#a8afc8",
+        glow: 0.3, at: T.I - 0.5, until: T.I2 + 0.2, every: 0.5, skew: 4 });
+      Is.reeds({ layer: "mid", x0: -200, x1: 1300, base: 1380, h: 300, count: 14, seed: 26, col: "#141c34", colD: "#0e1428", plume: "#30385e" });
+      Is.ground({ y: 1370, texture: "sand", seed: 27 });
+      var kidI = boy(Is, { x: 600, y: 1880, h: 760, facing: "right", pose: "stand", light: { x: 300, y: 600 } });
+      var stiff = { arms: { armN: { a: 4, e: 6, w: 0 }, armF: { a: -2, e: 6, w: 0 } } };
+      kidI.walk({ at: T.I, dur: T.I2 - T.I, cycle: 0.8, arms: stiff.arms });
+      kidI.move({ x: 760, at: T.I, dur: T.I2 - T.I });
+      tw(shI.glow, { opacity: 0.3 }, { opacity: 0.6, duration: 0.5, ease: "power2.out" }, cue("بيضا"));
+      var noTurn = cue("وما");
+      Is.push({ from: 1.04, to: 1.08, at: T.I, dur: noTurn - T.I, origin: [400, 1300] });
+      Is.push({ from: 1.08, to: 1.2, at: noTurn, dur: T.I2 - noTurn, ease: "sine.inOut", origin: [660, 1500] });
+      Is.film({ grain: 0.07, vignette: 0.56 });
+      P.cut("path", "white", T.I);
+
+      // ================= I2 · «جرى للحوش وقلبه يدق»: he runs in, the door shuts =================
+      var Js = P.place("door", { palette: nightP, horizon: 1680, light: { x: 300, y: 1300 }, seed: 17, span: [-300, 1400] });
+      Js.sky({ glowX: 800, glowW: 600, glowH: 500 });
+      Js.stars({ count: 40, bottom: 700, seed: 18 });
+      maHouse(Js, { layer: "near", x: -300, base: 1690, w: 1800, h: 880, seed: 7, windows: [{ at: 0.66, y: 0.6, w: 90, h: 120 }] });
+      var doorJ = Js.libDoor({ layer: "near", cx: 270, base: 1690, w: 230, h: 400, light: true });
+      Js.svgMove(doorJ.leafWrap, T.I2, 0.01, { sx: 0.12, sy: 1 }, { sx: 0.12, sy: 1 }, "none", [doorJ.cx - doorJ.w / 2, doorJ.base]);
+      Js.ground({ y: 1686, texture: "sand", seed: 19 });
+      var spill = H.Pa(Js.L("ground"), "M155 1690L385 1690L520 1900L40 1900Z", "#ffc070", { opacity: 0.32, filter: Js.blur(16) });
+      spill.style.mixBlendMode = "screen";
+      var glowJ = H.El(Js.L("near"), 270, 1500, 260, 300, "#ffb35a", { opacity: 0.3, filter: Js.blur(60) });
+      glowJ.style.mixBlendMode = "screen";
+      var kidJ = boy(Js, { x: 1080, y: 1760, h: 420, facing: "left", pose: "stand", light: { x: 300, y: 1300 } });
+      var inJ = T.I2 + 1.15;
+      kidJ.run({ at: T.I2, dur: inJ - T.I2, cycle: 0.42 });
+      kidJ.move({ x: 300, at: T.I2, dur: inJ - T.I2 });
+      tw(kidJ.el, { opacity: 1 }, { opacity: 0, duration: 0.12, ease: "power1.in" }, inJ - 0.06);
+      var shutJ = inJ + 0.1;
+      Js.svgMove(doorJ.leafWrap, shutJ, 0.28, { sx: 0.12, sy: 1 }, { sx: 1, sy: 1 }, "power3.in", [doorJ.cx - doorJ.w / 2, doorJ.base]);
+      tw(spill, { opacity: 0.32 }, { opacity: 0, duration: 0.28, ease: "power3.in" }, shutJ);
+      tw(glowJ, { opacity: 0.3 }, { opacity: 0.05, duration: 0.28, ease: "power3.in" }, shutJ);
+      var beatEl = document.getElementById("beat"), b1 = cue("وقلبه"), b2 = cue("يدق");
+      [b1, b2].forEach(function (t) {
+        tw(beatEl, { opacity: 0, visibility: "visible" }, { opacity: 0.85, duration: 0.08, ease: "power2.out" }, t);
+        tw(beatEl, { opacity: 0.85 }, { opacity: 0.15, duration: 0.3, ease: "power2.in" }, t + 0.08);
+      });
+      tw(beatEl, { opacity: 0.15 }, { opacity: 0, visibility: "hidden", duration: 0.4 }, b2 + 0.4);
+      Js.push({ from: 1.02, to: 1.06, at: T.I2, dur: b1 - T.I2, origin: [500, 1500] });
+      Js.push({ from: 1.06, to: 1.12, at: b1, dur: 0.1, ease: "power2.out" });
+      Js.push({ from: 1.12, to: 1.08, at: b1 + 0.1, dur: 0.3, ease: "power2.in" });
+      Js.push({ from: 1.08, to: 1.14, at: b2, dur: 0.1, ease: "power2.out" });
+      Js.push({ from: 1.14, to: 1.1, at: b2 + 0.1, dur: T.J - b2 - 0.1, ease: "power2.inOut" });
+      Js.film({ grain: 0.07, vignette: 0.52 });
+      P.cut("white", "door", T.I2);
+
+      // ================= J · morning: «بنت عمه كانت تضحك عليه من ورا القصب» =================
+      lib(MAD);
+      var Rs = P.place("reveal", { palette: morn, horizon: 1320, light: { x: 880, y: 840 }, seed: 19, span: [-300, 1400] });
+      Rs.sky({ glowX: 880, glowW: 900, glowH: 600 });
+      Rs.sun({ x: 880, y: 840, r: 54 });
+      Rs.sea({ layer: "far", y: 1320, bottom: 1430, lightX: 860, rows: 8, seed: 28 });
+      Rs.palm({ layer: "far", x: 120, y: 1330, h: 420, lean: 6, fronds: 11, seed: 8 });
+      Rs.ground({ y: 1430, texture: "sand", seed: 29 });
+      var kidR = boy(Rs, { x: 250, y: 1780, h: 420, facing: "right", pose: "stand", light: { x: 860, y: 620 } });
+      var girlR = girl(Rs, { x: 920, y: 1720, h: 340, facing: "left", pose: "stand", layer: "actors", light: { x: 860, y: 620 } });
+      var reedsR = Rs.reeds({ layer: "actors", x0: 660, x1: 1220, base: 1760, h: 520, count: 8, seed: 30, col: "#6a8a3a", colD: "#4e6e2a", plume: "#efe2b0" });
+      var knew = cue("عرف"), pop = cue("بنت"), laughR = cue("تضحك");
+      kidR.pose({ lean: -4, head: -6, legN: { t: 6, k: 4, af: 1 }, legF: { t: -6, k: 4, af: 1 }, armN: { a: -30, e: 104, w: 0 }, armF: { a: -26, e: 108, w: 0 } }, { at: knew, dur: 0.3 });
+      // she was hiding in the reeds all along: on «بنت» she steps out of them toward him, then laughs
+      girlR.walk({ at: pop - 0.15, dur: laughR - pop + 0.05, cycle: 0.6 });
+      girlR.move({ x: 470, at: pop - 0.15, dur: laughR - pop + 0.05 });
+      girlR.alternate(laugh1, laugh2, { at: laughR - 0.05, dur: T.K - laughR, every: 0.2 });
+      var cl = reedsR.clumps.filter(function (c) { return c.x > 640 && c.x < 860; });
+      if (cl[0]) K.rustle(Rs, cl[0], pop - 0.1, { amp: 8, n: 4, dur: 0.12 });
+      Rs.push({ from: 1.02, to: 1.1, at: T.J, dur: T.K - T.J, ease: "sine.inOut", origin: [560, 1550] });
+      Rs.film({ grain: 0.05, vignette: 0.3 });
+      P.fade("door", "reveal", T.J - 0.25, 0.5);
+
+      // ================= K · «والحاجة البيضا؟ ملاية منشورة على الحبل»: tight on the white, then pull back =================
+      var Ks = P.place("sheet", { palette: morn, horizon: 1400, light: { x: 900, y: 820 }, seed: 21, span: [-300, 1400] });
+      Ks.sky({ glowX: 900, glowW: 900, glowH: 600 });
+      Ks.sun({ x: 900, y: 820, r: 50 });
+      Ks.reeds({ layer: "mid", x0: -200, x1: 1300, base: 1420, h: 360, count: 14, seed: 31, col: "#6a8a3a", colD: "#4e6e2a", plume: "#efe2b0" });
+      Ks.ground({ y: 1410, texture: "sand", seed: 32 });
+      var shK = Ks.sheet({ layer: "actors", x0: 180, x1: 900, top: 1000, base: 1720, w: 440, h: 460, at: T.K - 0.5, until: T.L + 0.2, every: 0.55, skew: 3 });
+      Ks.grass({ y: 1760, count: 18, h: 70, layer: "ground" });
+      var sheetName = cue("ملاية");
+      Ks.push({ from: 1.9, to: 1.96, at: T.K, dur: sheetName - T.K, ease: "none", origin: [540, 1220] });
+      Ks.push({ from: 1.96, to: 1.02, at: sheetName, dur: 1.0, ease: "power3.inOut", origin: [540, 1220] });
+      Ks.push({ from: 1.02, to: 1.04, at: sheetName + 1.0, dur: T.L - sheetName - 1.0, ease: "none" });
+      Ks.film({ grain: 0.05, vignette: 0.3 });
+      P.cut("reveal", "sheet", T.K);
+
+      // ================= L · «ومن نهارها، كل ما يسمع عيشة قنديشة، يضحك» =================
+      var Ls = P.place("laugh", { palette: morn, horizon: 1420, light: { x: 880, y: 840 }, seed: 23, span: [-300, 1400] });
+      Ls.sky({ glowX: 880, glowW: 900, glowH: 600 });
+      Ls.sun({ x: 880, y: 840, r: 52 });
+      Ls.palm({ layer: "far", x: 980, y: 1430, h: 460, lean: -6, fronds: 11, seed: 9 });
+      Ls.sheet({ layer: "mid", x0: 560, x1: 1120, top: 1080, base: 1440, w: 300, h: 300, at: T.L - 0.3, until: D, every: 0.6, skew: 2 });
+      Ls.ground({ y: 1430, texture: "sand", seed: 33 });
+      maHouse(Ls, { layer: "near", x: -300, base: 1700, w: 760, h: 820, seed: 8, door: { at: 0.6, w: 200, h: 340 } });
+      (function () {
+        var g = Ls.L("near");
+        H.R(g, 120, 1610, 330, 90, C.wallSh); H.R(g, 120, 1606, 330, 12, C.wall);
+      })();
+      var gpL = grandpa(Ls, { x: 300, y: 1700, h: 500, facing: "right", light: { x: 860, y: 640 }, colors: { robe: "#7a5a40", seat: C.wallSh } });
+      var kidL = boy(Ls, { x: 620, y: 1770, h: 400, facing: "left", pose: "stand", light: { x: 860, y: 640 } });
+      var girlL = girl(Ls, { x: 820, y: 1780, h: 350, facing: "left", pose: "stand", light: { x: 860, y: 640 } });
+      var laughL = cue("يضحك");
+      gpL.alternate(sitLaugh1, sitLaugh2, { at: cue("قنديشة#2") - 0.1, dur: T.M - cue("قنديشة#2"), every: 0.24 });
+      kidL.alternate(laugh1, laugh2, { at: laughL - 0.1, dur: T.M - laughL + 0.1, every: 0.2 });
+      girlL.alternate(laugh2, laugh1, { at: laughL - 0.05, dur: T.M - laughL + 0.05, every: 0.22 });
+      Ls.push({ from: 1.02, to: 1.1, at: T.L, dur: T.M - T.L, ease: "sine.inOut", origin: [520, 1550] });
+      Ls.film({ grain: 0.05, vignette: 0.3 });
+      P.cut("sheet", "laugh", T.L);
+
+      // ================= M · the notebook: tell us in the comments =================
+      lib();
+      var Ms = P.place("end", { palette: "day", horizon: 1700, light: { x: 540, y: 400 }, seed: 30 });
+      (function () {
+        var g = Ms.L("mid");
+        H.R(g, -400, -400, 1900, 2800, H.grad(Ms, [[0, "#2a1b12"], [0.5, "#4a3020"], [1, "#2a1b12"]], 0, 0, 0, 1920));
+        for (var i = 0; i < 30; i++) H.R(g, -400, -380 + i * 90, 1900, 3, "#5e3e28", { opacity: 0.4 });
+        var page = E("g", { transform: "rotate(-2 540 1200)" }, Ms.L("near"));
+        H.R(page, 112, 668, 870, 1110, "#000", { opacity: 0.35, filter: Ms.blur(18) });
+        H.R(page, 100, 640, 880, 1110, "#efe2c4", { rx: 14 });
+        for (var y = 760; y < 1720; y += 64) H.R(page, 130, y, 820, 2.5, "#b9c6cf", { opacity: 0.8 });
+        H.R(page, 860, 650, 3, 1090, "#d49a8a");
+        var t = E("text", { x: 540, y: 1690, "text-anchor": "middle", "font-family": "Display", "font-size": 64, fill: "#5a3a1e", direction: "rtl" }, page);
+        t.textContent = "دفتر فضول";
+      })();
+      var bub = E("g", null, Ms.L("near"));
+      var bd = "M300 900H780Q840 900 840 960V1180Q840 1240 780 1240H480L380 1330L400 1240H300Q240 1240 240 1180V960Q240 900 300 900Z";
+      var bubFill = H.Pa(bub, bd, "#fff8ea", { opacity: 0 });
+      var bubLine = H.Pa(bub, bd, "none", { stroke: "#5a3a1e", "stroke-width": 12, "stroke-linejoin": "round", "stroke-linecap": "round" });
+      var BL = 2300;
+      bubLine.setAttribute("stroke-dasharray", BL + " " + (BL + 40)); bubLine.setAttribute("stroke-dashoffset", BL + 20);
+      bubLine.style.opacity = 0;
+      tw(bubLine, { opacity: 1, attr: { "stroke-dashoffset": BL + 20 } }, { opacity: 1, attr: { "stroke-dashoffset": 0 }, duration: 1.1, ease: "power2.inOut" }, T.M + 0.15);
+      tw(bubFill, { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power1.out" }, T.M + 0.9);
+      [440, 540, 640].forEach(function (x, i) {
+        var d = H.Ci(bub, x, 1070, 30, "#e07b2a", { opacity: 0 });
+        tw(d, { opacity: 0, scale: 0.2, svgOrigin: x + " 1070" }, { opacity: 1, scale: 1, svgOrigin: x + " 1070", duration: 0.35, ease: "back.out(2)" }, T.M + 1.0 + i * 0.12);
+        for (var k = 0; k < 8; k++) {
+          var t0 = T.M + 1.6 + i * 0.16 + k * 0.62;
+          if (t0 > D - 0.5) break;
+          tw(d, { y: 0 }, { y: -22, duration: 0.18, ease: "power2.out" }, t0);
+          tw(d, { y: -22 }, { y: 0, duration: 0.22, ease: "power2.in" }, t0 + 0.18);
+        }
+      });
+      var fudM = Ms.catSit({ x: 820, y: 1660, s: 1.25, layer: "front" });
+      tl.fromTo(fudM.outer, { y: 300 }, { y: 0, duration: 0.7, ease: "back.out(1.4)" }, T.M + 0.4);
+      tw(fudM.eyes, { scaleY: 1, svgOrigin: "0 -162" }, { scaleY: 0.1, svgOrigin: "0 -162", duration: 0.08, ease: "power1.in", yoyo: true, repeat: 1 }, cue("اكتبوا"));
+      tw(fudM.eyes, { scaleY: 1, svgOrigin: "0 -162" }, { scaleY: 0.1, svgOrigin: "0 -162", duration: 0.08, ease: "power1.in", yoyo: true, repeat: 1 }, D - 1.2);
+      tw(fudM.earR, { rotation: 0, svgOrigin: "30 -180" }, { rotation: 14, svgOrigin: "30 -180", duration: 0.12, yoyo: true, repeat: 1 }, cue("التعليقات") + 0.3);
+      Ms.wave(fudM.tail, "rotation", 0, 8, 1.6, 0, T.M, D, { svgOrigin: "40 -10" });
+      Ms.push({ from: 1, to: 1.07, at: T.M, dur: D - T.M, ease: "sine.inOut", origin: [540, 1150] });
+      Ms.film({ grain: 0.05, vignette: 0.35 });
+      P.fade("laugh", "end", T.M - 0.2, 0.4);
+
+      window.__khaamCamera = function () { return P.cameraReport({ duration: D }).text; };
+      window.__timelines = window.__timelines || {};
+      window.__timelines["story"] = tl;
+    })();
+  </script>
+</template>

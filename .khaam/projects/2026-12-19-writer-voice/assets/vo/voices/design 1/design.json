@@ -1,0 +1,38 @@
+{
+  "provider": "ElevenLabs",
+  "endpoint": "text-to-voice design",
+  "designer_model": "eleven_multilingual_ttv_v2",
+  "voice_description": "Native Arabic speaker, Libyan dialect from Tripoli, thick Libyan accent. Male, 35 to 45 years old. Studio-clear. A warm storyteller who tells stories to friends late at night. Mid-low pitch, slightly husky, relaxed and curious, long connected phrases, clear and engaging.",
+  "preview_text": "توا نحكيلكم حكاية صارت في طرابلس زمان، في حوش قديم قريب من سوق الترك. كان فيه راجل اسمه سالم، كل ليلة يقعد على العتبة ويستنى في حاجة ما حد يعرفها… لين جات الليلة اللي تبدّل فيها كل شي.",
+  "guidance_scale": 5.0,
+  "loudness": 0.5,
+  "seed": null,
+  "request_id": null,
+  "trace_id": "a3bdf3d95c7e24a3bd3dab88060d1b99",
+  "reported_character_cost": null,
+  "estimated_character_cost": 184,
+  "character_cost_source": "estimate, not reported: the preview text's characters (the response had no character-cost header; measured 2026-11-11 on a Creator plan: 3 previews of a 175-character text cost 175 credits)",
+  "character_cost_note": "The account shows the charge a few minutes later: run account then to see it.",
+  "previews": [
+    {
+      "file": "preview 1.mp3",
+      "generated_voice_id": "Ye0xQ4TG35yLucjmGFRI",
+      "duration_s": 14.94475,
+      "sha256": "83d7ef2097627272cba48bf03248b6c99aa2345bd897aa280eec09c781d47d88"
+    },
+    {
+      "file": "preview 2.mp3",
+      "generated_voice_id": "HVEVkm4n9YrflqxuwwiZ",
+      "duration_s": 14.1610625,
+      "sha256": "0b21c794ebdf26416dffe2a98bc240a109adacf4fded88e29cfd18b53e9c0da4"
+    },
+    {
+      "file": "preview 3.mp3",
+      "generated_voice_id": "AKLtAW8QXFHS88KfCdv6",
+      "duration_s": 16.43375,
+      "sha256": "0b5b7bdbcc4e3eef191c0c78f7df517f8b982876547bfa0d289791ae7201bffa"
+    }
+  ],
+  "created_utc": "2026-12-19T16:20:36.585176+00:00",
+  "next": "Listen to all three with the user; save the chosen one with save --generated-voice-id (takes one voice slot). Unsaved previews are not kept by ElevenLabs for long."
+}

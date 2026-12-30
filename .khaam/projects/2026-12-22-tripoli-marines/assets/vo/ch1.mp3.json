@@ -1,0 +1,36 @@
+{
+  "provider": "ElevenLabs",
+  "endpoint": "text-to-speech with-timestamps",
+  "model_id": "eleven_v4",
+  "purpose": "production",
+  "voice_id": "AKLtAW8QXFHS88KfCdv6",
+  "voice": {
+    "voice_id": "AKLtAW8QXFHS88KfCdv6",
+    "name": "الكاتب - دفتر فضول",
+    "category": "generated",
+    "own_voice": true
+  },
+  "voice_settings_sent": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+  },
+  "seed": 11,
+  "language_code": "ar",
+  "apply_text_normalization": "server default",
+  "previous_request_ids": null,
+  "text": "جنود المارينز الأمريكان، عندهم نشيد رسمي من حوالي ميّة سنة.\nوأول سطر فيه، فيه اسم مدينة ليبية… طرابلس.\nمن قاعات مونتيزوما، لين شطوط طرابلس.\nطيب ليش طرابلس؟ وإيش اللي صار هني، قبل أكثر من ميتين سنة؟",
+  "text_sha256": "502418f7a73367c8b488cba7928da5fd86e6863e6543d48215d13b9283911e2c",
+  "characters": 197,
+  "plan_warnings": [],
+  "request_id": "5zMaqwgWL8o0DLAblgzF",
+  "reported_character_cost": "79",
+  "output_format": "mp3_44100_128",
+  "audio_file": "ch1.mp3",
+  "audio_bytes": 295540,
+  "audio_sha256": "b506ec4cd93fb9ff7bcb96963f5121ec3b5d99f041e7c20b581ea8bfa109c6bf",
+  "words_file": "ch1.words.json",
+  "alignment_available": true,
+  "created_utc": "2026-12-22T17:12:41.365757+00:00",
+  "review_status": "unreviewed take: listen in full (no spoken tags, pronunciation, seams, clipping) before approval",
+  "rights": "Check current ElevenLabs plan terms for commercial use; an AI voice is posted with the platform's AI label; clones need the speaker's consent."
+}

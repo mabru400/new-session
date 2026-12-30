@@ -1,0 +1,36 @@
+{
+  "provider": "ElevenLabs",
+  "endpoint": "text-to-speech with-timestamps",
+  "model_id": "eleven_v4",
+  "purpose": "production",
+  "voice_id": "AKLtAW8QXFHS88KfCdv6",
+  "voice": {
+    "voice_id": "AKLtAW8QXFHS88KfCdv6",
+    "name": "الكاتب - دفتر فضول",
+    "category": "generated",
+    "own_voice": true
+  },
+  "voice_settings_sent": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+  },
+  "seed": 11,
+  "language_code": "ar",
+  "apply_text_normalization": "server default",
+  "previous_request_ids": null,
+  "text": "لو ناداك صوت مرا باسمك بالليل… ما تلتفتش!\nفي المغرب يقولوا عليها عيشة قنديشة.\nمرا حلوة لابسة أبيض، لكن رجليها حوافر!\nتطلع عند الوديان، وتنادي على اللي يمشي بروحه.\nشن أصلها؟ فيه اللي يقول مرا شجاعة حاربت البرتغاليين، لين ظنّوها جنّية.\nوفيه اللي يقول حكايتها أقدم بواجد.\nصاحبي ياسين، وهو صغير، جدّه قاله: بالليل ما تقربش للوادي.\nليلة رجع متأخر، وسمع من بين القصب: ياسين… ياسين…\nشاف حاجة بيضا تتحرك، وما التفتش. جرى للحوش وقلبه يدق.\nالصبح عرف: بنت عمه كانت تضحك عليه من ورا القصب،\nوالحاجة البيضا؟ ملاية منشورة على الحبل.\nومن نهارها، كل ما يسمع عيشة قنديشة، يضحك.\nوانتوا، سمعتوا بعيشة قنديشة قبل؟ اكتبوا في التعليقات.",
+  "text_sha256": "16302d2a220ccd380530e4f56b374198416efaa1f7fa7319ed2c9bf8cfe30aa2",
+  "characters": 613,
+  "plan_warnings": [],
+  "request_id": "JoyJi9Df0s9qebU5VIKo",
+  "reported_character_cost": "245",
+  "output_format": "mp3_44100_128",
+  "audio_file": "take1.mp3",
+  "audio_bytes": 862710,
+  "audio_sha256": "a3f82d6bafaba64fda03004b99ee74d602e9069ec54f76534cd2225be96004c6",
+  "words_file": "take1.words.json",
+  "alignment_available": true,
+  "created_utc": "2026-12-20T22:23:06.739444+00:00",
+  "review_status": "unreviewed take: listen in full (no spoken tags, pronunciation, seams, clipping) before approval",
+  "rights": "Check current ElevenLabs plan terms for commercial use; an AI voice is posted with the platform's AI label; clones need the speaker's consent."
+}

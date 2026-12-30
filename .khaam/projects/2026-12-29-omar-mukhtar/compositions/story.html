@@ -1,0 +1,800 @@
+<template>
+  <!--
+    عمر المختار: the drawn story in sixteen places, timed from the narration (cue()).
+    A · the ten-dinar note on the table, a ring on the portrait · B · the ridge at dusk: the elder and his horse ·
+    B2 · the zawiya: he teaches boys with wooden boards · C · 1911 in sepia: the warships come in · C2 · the rifle by the
+    wall, he takes it up on «وشال» · D · the notebook map: the Green Mountain · D2 · riders in the hills, they strike and
+    vanish behind a hill · E · his glasses on the sand, then the empty saddle · E2 · the tent: the officer holds up the
+    glasses, his shadow grows · F · the calendar: 11 September 1931 · F2 · the capture: smoke, he is down on one knee,
+    two soldiers' shadows fall over him · G · the court: a high window, the officer asks, the verified card ·
+    H · sunset: the horse alone by a tree, the light goes · I · streets named after him · J · children watch his film ·
+    K · the notebook and Fudool.
+    People are faceless; no speck over a head; the glasses are never on a face; no hanging, no blood, no dead body.
+  -->
+  <style>
+    #st-root { position: absolute; inset: 0; overflow: hidden; background: #1a1410; }
+    #places { position: absolute; inset: 0; }
+  </style>
+  <div id="st-root" data-composition-id="story" data-width="1080" data-height="1920">
+    <div id="places" data-layout-allow-overflow data-layout-allow-overlap></div>
+  </div>
+  <script>
+    (function () {
+      var K = Khaam, E = K.el, H = K.LIBH, Q = K.GHD, I = K.IND, B = K.BAR, M = K.OMR, MC = M.COL, f1 = K.f1, cue = window.cue;
+      var D = window.KHAAM_DURATION || 58.2, tl = gsap.timeline({ paused: true });
+      var T = { R: cue("وشدّوه") - 0.1, B: cue("هادا"), N: cue("انولد"), B2: cue("وصار"), C: cue("لما"), C2: cue("كان"), D: cue("عشرين"), D2: cue("بمجموعات"), E: cue("مرة"),
+                E2: cue("وقال"), F: cue("وفي"), F2: cue("انجرح"), G: cue("شن") - 0.12, H: cue("ووطني:end+0.9"), H2: cue("يوم"), I: cue("بس"), J: cue("وانتوا"), K: cue("اكتبوا") };
+      var P = K.places(tl, document.getElementById("places"), { duration: D, wind: 0.2 });
+      function tw(target, from, to, at) { to.immediateRender = false; tl.fromTo(target, from, to, at); }
+      var INK = "#5a3a1e", ORG = "#e07b2a", RED = "#b8322a", DARK = "#24160c";
+      function ink(g, d, w, op, col) {
+        return H.Pa(g, d, "none", { stroke: col || INK, "stroke-width": w || 6, "stroke-linecap": "round", "stroke-linejoin": "round", opacity: op === undefined ? 0.9 : op });
+      }
+      function txt(g, s, x, y, size, fill, extra) {
+        var a = { x: x, y: y, "text-anchor": "middle", "font-family": "Display", "font-size": size, fill: fill, direction: "rtl" }, k;
+        for (k in extra || {}) a[k] = extra[k];
+        var t = E("text", a, g); t.textContent = s; return t;
+      }
+      function pop(S, el, at, ox, oy, dur) { S.svgMove(el, at, dur || 0.35, { s: 0.3, op: 0 }, { s: 1, op: 1 }, "back.out(2)", [ox, oy]); }
+      function fadeIn(el, at, dur, to) { el.style.opacity = 0; tw(el, { opacity: 0 }, { opacity: to === undefined ? 1 : to, duration: dur || 0.4, ease: "power1.out" }, at); }
+      function drawOn(S, g, d, at, dur, w, col) { return S.ink({ d: d, parent: g, at: at, dur: dur || 0.6, width: w || 6, color: col || INK }); }
+      function circleD(cx, cy, rx, ry) { return "M" + (cx + rx) + " " + cy + "C" + (cx + rx) + " " + (cy - ry * 1.1) + " " + (cx - rx * 1.05) + " " + (cy - ry * 1.05) + " " + (cx - rx) + " " + (cy - ry * 0.05) + "C" + (cx - rx * 0.95) + " " + (cy + ry * 1.1) + " " + (cx + rx * 1.1) + " " + (cy + ry) + " " + (cx + rx * 0.9) + " " + (cy - ry * 0.4); }
+      /** a paper label fixed to the frame */
+      function tag(S, s, x, y, at, o) {
+        o = o || {};
+        var size = o.size || 52, g = H.G(S.L("weather")), w = o.w || (s.length * size * 0.55 + 80), h = size * 1.6;
+        var rot = o.rot === undefined ? -1.5 : o.rot, inner = H.G(g, { transform: "rotate(" + rot + " " + x + " " + y + ")" });
+        H.R(inner, x - w / 2 + 6, y - h / 2 + 8, w, h, "#000", { opacity: 0.28, rx: 10, filter: S.blur(7) });
+        H.R(inner, x - w / 2, y - h / 2, w, h, o.fill || "#f3e6c8", { rx: 10 });
+        txt(inner, s, x, y + size * 0.36, size, o.color || INK);
+        pop(S, g, at, x, y);
+        return g;
+      }
+      /** the drawing-test's textures, per stage: plaster relief, fine grit, a hand-drawn wobble */
+      function fx(S) {
+        function filt(id, build) { var f = E("filter", { id: S.id(id), x: "-5%", y: "-5%", width: "110%", height: "110%", "color-interpolation-filters": "sRGB" }, S.defs); build(f); return "url(#" + f.getAttribute("id") + ")"; }
+        return {
+          relief: filt("relief", function (f) {
+            E("feTurbulence", { type: "fractalNoise", baseFrequency: "0.012 0.018", numOctaves: 4, seed: 4, result: "n" }, f);
+            var L = E("feDiffuseLighting", { in: "n", surfaceScale: 7, diffuseConstant: 1.05, "lighting-color": "#ffffff", result: "l" }, f);
+            E("feDistantLight", { azimuth: 330, elevation: 38 }, L);
+            E("feComposite", { in: "l", in2: "SourceGraphic", operator: "in" }, f);
+          }),
+          grit: filt("grit", function (f) {
+            E("feTurbulence", { type: "fractalNoise", baseFrequency: 0.75, numOctaves: 2, seed: 9, result: "n" }, f);
+            E("feColorMatrix", { in: "n", type: "matrix", values: "0 0 0 0 0.15  0 0 0 0 0.09  0 0 0 0 0.05  0 0 0 -2.4 1.45", result: "c" }, f);
+            E("feComposite", { in: "c", in2: "SourceGraphic", operator: "in" }, f);
+          }),
+          wob: filt("wob", function (f) {
+            E("feTurbulence", { type: "turbulence", baseFrequency: 0.035, numOctaves: 2, seed: 5, result: "n" }, f);
+            E("feDisplacementMap", { in: "SourceGraphic", in2: "n", scale: 5, xChannelSelector: "R", yChannelSelector: "G" }, f);
+          })
+        };
+      }
+      /** a textured wall: a shape filled, then plaster relief and grit over it in the same shape */
+      function wall(S, g, d, fill, F, rel, grit) {
+        H.Pa(g, d, fill, { "fill-rule": "evenodd" });
+        var r = H.Pa(g, d, "#fff", { "fill-rule": "evenodd", filter: F.relief, opacity: rel === undefined ? 0.3 : rel }); r.style.mixBlendMode = "multiply";
+        H.Pa(g, d, "#fff", { "fill-rule": "evenodd", filter: F.grit, opacity: grit === undefined ? 0.5 : grit });
+        ink(g, d, 3.5, 0.55, DARK);
+      }
+      // the channel's notebook: dark wood, a cream ruled page, the margin on the right
+      function notebook(S, top, h, rot) {
+        var g = S.L("mid");
+        H.R(g, -400, -400, 1900, 2800, H.grad(S, [[0, "#2a1b12"], [0.5, "#4a3020"], [1, "#2a1b12"]], 0, 0, 0, 1920));
+        for (var i = 0; i < 30; i++) H.R(g, -400, -380 + i * 90, 1900, 3, "#5e3e28", { opacity: 0.4 });
+        var page = E("g", { transform: "rotate(" + rot + " 540 " + (top + h / 2) + ")" }, S.L("near"));
+        H.R(page, 112, top + 28, 870, h, "#000", { opacity: 0.35, filter: S.blur(18) });
+        H.R(page, 100, top, 880, h, "#efe2c4", { rx: 14 });
+        for (var y = top + 120; y < top + h - 20; y += 64) H.R(page, 130, y, 820, 2.5, "#b9c6cf", { opacity: 0.8 });
+        H.R(page, 860, top + 10, 3, h - 20, "#d49a8a");
+        return page;
+      }
+      function dust(S, g, x, y, at, n, col) {
+        var r = S.rng(Math.round(at * 100 + x));
+        for (var i = 0; i < (n || 4); i++) {
+          var cx = x + (r() - 0.5) * 60, cy = y - r() * 18, c = H.Ci(g, cx, cy, 14 + r() * 10, col || "#e6cfa4", { opacity: 0 });
+          S.svgMove(c, at + i * 0.03, 0.6, { s: 0.4, op: 0.75, x: 0, y: 0 }, { s: 1.8, op: 0, x: (cx - x) * 1.2, y: -26 }, "power2.out", [cx, cy]);
+        }
+      }
+      /** a real photo as an old print: paper border, soft shadow, warm age wash, grain, tape on two corners.
+          url: a data URI; (x, y) the print's centre; w × h the picture area; crop {x, y, w, h} in the photo's own pixels;
+          iw × ih the photo's size; rot in degrees. Returns {g, pic}: g is the whole print. */
+      function photoPrint(S, layer, url, x, y, w, h, crop, iw, ih, rot) {
+        var b = 26, g = E("g", {}, S.L(layer)), inner = E("g", { transform: "rotate(" + (rot || 0) + " " + x + " " + y + ")" }, g);
+        H.R(inner, x - w / 2 - b + 14, y - h / 2 - b + 26, w + 2 * b, h + 2 * b + 70, "#000", { opacity: 0.45, filter: S.blur(20) });
+        H.R(inner, x - w / 2 - b, y - h / 2 - b, w + 2 * b, h + 2 * b + 70, "#f1e8d4", { rx: 4 });
+        var cid = "omr-ph-" + (++M._n), cp = E("clipPath", { id: cid }, inner);
+        H.R(cp, x - w / 2, y - h / 2, w, h, "#000");
+        var k = Math.max(w / crop.w, h / crop.h), pg = E("g", { "clip-path": "url(#" + cid + ")" }, inner);
+        var pic = E("image", { href: url, x: f1(x - w / 2 - crop.x * k), y: f1(y - h / 2 - crop.y * k), width: f1(iw * k), height: f1(ih * k), preserveAspectRatio: "none" }, pg);
+        var age = H.R(pg, x - w / 2, y - h / 2, w, h, "#c8a070", { opacity: 0.22 }); age.style.mixBlendMode = "multiply";
+        H.R(pg, x - w / 2, y - h / 2, w, h, "#fff", { filter: fx(S).grit, opacity: 0.35 });
+        H.R(pg, x - w / 2, y - h / 2, w, h, "none", { stroke: "#3a2a1a", "stroke-width": 3, opacity: 0.35 });
+        // tape on the top corners
+        [[-1, -8], [1, 7]].forEach(function (c) {
+          var tx = x + c[0] * (w / 2 + b * 0.2), ty = y - h / 2 - b * 0.6;
+          H.R(inner, tx - 70, ty - 22, 140, 44, "#efe6c8", { opacity: 0.72, transform: "rotate(" + (c[0] * 35 + c[1]) + " " + tx + " " + ty + ")" });
+        });
+        return { g: g, pic: pic };
+      }
+      // load both photos from frame 0 (a 2-pixel strip at the edge) so neither decodes late when its scene shows
+      (function () {
+        var strip = document.createElement("div");
+        strip.style.cssText = "position:absolute;left:0;top:0;width:2px;height:2px;overflow:hidden;opacity:0.01;pointer-events:none;z-index:1";
+        ["portrait", "arrest", "note"].forEach(function (k) { var im = document.createElement("img"); im.src = window.OMR_PHOTOS[k]; im.style.cssText = "width:2px;height:2px"; strip.appendChild(im); });
+        document.getElementById("st-root").appendChild(strip);
+      })();
+      /** the real ten-dinar note the owner sent (the side with his portrait, whole: 1500 × 743), lying on the table, untouched:
+          no tint, no grain. Returns {g, k, x0, y0, w, h} with k the scale of the crop's pixels. */
+      function realNote(S, layer, cx, cy, w, rot) {
+        var k = w / 1500, h = 743 * k, x0 = cx - w / 2, y0 = cy - h / 2;
+        var g = E("g", { transform: "rotate(" + (rot || 0) + " " + cx + " " + cy + ")" }, S.L(layer));
+        H.R(g, x0 + 14, y0 + 24, w, h, "#000", { opacity: 0.42, rx: 8, filter: S.blur(16) });
+        var cid = "omr-nt-" + (++M._n), cp = E("clipPath", { id: cid }, g);
+        H.R(cp, x0, y0, w, h, "#000", { rx: 8 });
+        E("image", { href: window.OMR_PHOTOS.note, x: f1(x0), y: f1(y0), width: f1(w), height: f1(h), preserveAspectRatio: "none", "clip-path": "url(#" + cid + ")" }, g);
+        return { g: g, k: k, x0: x0, y0: y0, w: w, h: h };
+      }
+      /** a soft warm or cool wash over a whole stage layer */
+      function wash(S, layer, col, op, blend) { var r = H.R(S.L(layer), -400, -400, 1900, 2800, col, { opacity: op }); if (blend) r.style.mixBlendMode = blend; return r; }
+
+      // palettes
+      var tableP = K.palette("night", { glow: "#ffd9a0", ambientK: 0.05 });
+      var duskP = K.palette("dusk", { sky0: "#3a3f6a", sky1: "#8a5a6a", sky2: "#e0855a", sky3: "#ffbe72", glow: "#ffd28a", sun: "#fff0c8", sunGlow: "#ffa65a",
+        cloud: "#f4b88e", cloudShade: "#9a6470", cloudLit: "#ffe0b8", haze: "#d8906e", far: "#7a5a5e", mid: "#5e4a46", near: "#43342e",
+        ground: "#8a6040", groundTop: "#b0804e", duneLit: "#e0a066", duneShade: "#9a6440", foliage: "#3a4a2c", foliageLit: "#5e6a3a", trunk: "#3a2c22",
+        rim: "#ffc884", rimLevel: 0.85, ambientK: 0.12 });
+      var roomP = K.palette("dawn", { glow: "#fff0d0", ambient: "#6a5a6a", ambientK: 0.14, light: "#ffe6b8", rim: "#ffe0a8", rimLevel: 0.7 });
+      var sepiaP = K.palette("day", { sky0: "#9c8a6c", sky1: "#b9a582", sky2: "#d4c29c", sky3: "#e6d6b2", glow: "#f2e6c8", sun: "#f6ecd2", sunGlow: "#efdcb2",
+        cloud: "#e8dcc0", cloudShade: "#bfae8c", cloudLit: "#f6ecd6", haze: "#d8c8a4", far: "#a8977a", mid: "#b8a684", near: "#9c8a6c",
+        water: "#8a7c62", waterDeep: "#5e5442", ripple: "#c8b894", path: "#f2e6c8", ground: "#b8a684", groundTop: "#cbb994",
+        wall: "#d8c8a6", wallShade: "#b0a080", roof: "#9c8466", foliage: "#7a7a58", foliageLit: "#9a9870", trunk: "#6a5a44", rimLevel: 0.25 });
+      var lateP = K.palette("dusk", { sky0: "#4a6aa0", sky1: "#b0a0a0", sky2: "#eab48a", sky3: "#ffd8a0", glow: "#ffe6ae", sun: "#fff4d4", sunGlow: "#ffbe6a",
+        haze: "#e0b896", far: "#a88a78", ground: "#c89a68", groundTop: "#dcb07a", rim: "#ffd8a0", rimLevel: 0.8, ambientK: 0.1 });
+      var greenP = K.palette("day", { sky0: "#4a80b8", sky1: "#8ab4d4", sky2: "#cfe0dc", sky3: "#f2ecd4", glow: "#fff6dc", haze: "#c8d6c4",
+        far: "#7f9a7a", mid: "#5f7f52", near: "#4a6a3e", ground: "#6a7a44", groundTop: "#8a9a58", foliage: "#2f4a2a", foliageLit: "#4f6a3a", trunk: "#4a3a2a",
+        rim: "#fff0c8", rimLevel: 0.4 });
+      var sandP = K.palette("day", { sky0: "#6a8ab4", sky1: "#a8bccc", sky2: "#e6dcc4", sky3: "#f6ead0", glow: "#fff6dc", haze: "#eadcc0",
+        ground: "#d8b484", groundTop: "#e8c898", duneLit: "#f0d0a0", duneShade: "#c89a66" });
+      var tentP = K.palette("night", { glow: "#ffd28a", ambient: "#2a2a44", ambientK: 0.25, light: "#ffd28a", rim: "#ffc070", rimLevel: 0.8 });
+      var smokeP = K.palette("dusk", { sky0: "#4a3a3a", sky1: "#7a5a4a", sky2: "#b8805a", sky3: "#d8a070", glow: "#ffc888", sun: "#ffe0b0", sunGlow: "#ff9a50",
+        haze: "#a88068", far: "#6a5248", mid: "#56443c", near: "#3e302a", ground: "#6a4e38", groundTop: "#8a6848", rim: "#ffb870", rimLevel: 0.75, ambientK: 0.18 });
+      var courtP = K.palette("dawn", { glow: "#fff2d4", ambient: "#4a5070", ambientK: 0.24, light: "#fff2d4", rim: "#fff0d0", rimLevel: 0.85,
+        wall: "#a89880", wallShade: "#6e6252" });
+      var sunsetP = K.palette("dusk", { sky0: "#2a2448", sky1: "#6a3450", sky2: "#c8503a", sky3: "#f8a050", glow: "#ffc070", sun: "#ffe2a0", sunGlow: "#ff7a3a",
+        cloud: "#e07a5a", cloudShade: "#6a3048", cloudLit: "#ffb880", haze: "#b85a48", far: "#5a2e3a", mid: "#42222e", near: "#2e1a22",
+        ground: "#3a2226", groundTop: "#5a3030", foliage: "#1e1418", foliageLit: "#3a2224", trunk: "#1e1418", rim: "#ffa060", rimLevel: 0.9, ambientK: 0.2 });
+      var streetP = K.palette("day", { sky0: "#3c7ec6", sky1: "#6aa4d8", sky2: "#a6cce6", sky3: "#eaf0e2", haze: "#d6e2e6", ground: "#d6c4a0", groundTop: "#e6d6b6" });
+      var tvP = K.palette("night", { glow: "#8ab4e0", ambient: "#1a2240", ambientK: 0.3, light: "#a8c8f0", rim: "#9ac0f0", rimLevel: 0.75 });
+
+      // ================= A · the hook: the ten-dinar note on the table =================
+      var Ah = P.place("note", { palette: tableP, horizon: 1800, light: { x: 300, y: 300 }, seed: 3 });
+      (function () {
+        var g = Ah.L("mid"), F = fx(Ah);
+        // a wooden table: planks with grain, a warm lamp from the top left
+        H.R(g, -400, -400, 1900, 2800, H.grad(Ah, [[0, "#6a4228"], [0.5, "#5a3620"], [1, "#3a2214"]], 0, 0, 0, 1920));
+        for (var i = 0; i < 9; i++) {
+          var px = -200 + i * 190;
+          H.R(g, px, -400, 4, 2800, "#2a180c", { opacity: 0.6 });
+          var r = Ah.rng(40 + i);
+          for (var k = 0; k < 7; k++) ink(g, "M" + (px + 20 + k * 24) + " -300q" + (r() * 30 - 15) + " 700 " + (r() * 20 - 10) + " 1400t" + (r() * 20 - 10) + " 1400", 1.6, 0.18, "#2a180c");
+        }
+        H.R(g, -400, -400, 1900, 2800, "#fff", { filter: F.grit, opacity: 0.35 });
+        Ah.glow({ x: 300, y: 500, r: 1100, color: "warmGlow", alpha: 0.32, layer: "mid" });
+        // a glass of Libyan tea, bottom left (the foam on top), and a pen
+        var gl = H.G(Ah.L("near"));
+        H.El(gl, 196, 1734, 80, 22, "#000", { opacity: 0.35, filter: Ah.blur(8) });
+        H.Pa(gl, "M130 1560L150 1730Q196 1746 242 1730L262 1560Z", "#7a2a14", { opacity: 0.85 });
+        H.Pa(gl, "M130 1560L134 1596H258L262 1560Z", "#f2e2c0");
+        H.Pa(gl, "M144 1600L156 1720", "none", { stroke: "#ffe0b0", "stroke-width": 6, opacity: 0.5, "stroke-linecap": "round" });
+        H.El(gl, 196, 1560, 66, 12, "#fff6e4", { opacity: 0.9 });
+        H.R(gl, 760, 1720, 360, 22, "#1e2a3a", { rx: 10, transform: "rotate(-14 760 1720)" });
+        H.R(gl, 760, 1720, 70, 22, "#c8a24a", { rx: 8, transform: "rotate(-14 760 1720)" });
+      })();
+      var note = realNote(Ah, "near", 540, 1150, 940, -3);
+      // an orange ring round his portrait on «صورته», a ring round «عشرة دنانير» on «العشرة»
+      (function () {
+        var k = note.k, ring = H.G(Ah.L("near"), { transform: "rotate(-3 540 1150)" });
+        drawOn(Ah, ring, circleD(note.x0 + 595 * k, note.y0 + 255 * k, 236 * k, 258 * k), cue("صورته") - 0.05, 0.5, 10, ORG);
+        drawOn(Ah, ring, circleD(note.x0 + 935 * k, note.y0 + 403 * k, 232 * k, 78 * k), cue("العشرة") - 0.05, 0.45, 9, ORG);
+      })();
+      // Fudool's paw slides in from the right and pats the note
+      (function () {
+        var pw = H.G(Ah.L("front"), { transform: "translate(0 -190)" }), pw2 = H.G(pw), pg = H.G(pw2);
+        H.Pa(pg, "M1180 1440C1080 1430 990 1460 940 1500C910 1530 930 1570 980 1576C1060 1584 1140 1560 1200 1550Z", "#e07b2a");
+        H.Pa(pg, "M1180 1450C1100 1446 1040 1462 1000 1484", "none", { stroke: "#b5581a", "stroke-width": 6, opacity: 0.6, "stroke-linecap": "round" });
+        [[952, 1512], [944, 1548], [972, 1574]].forEach(function (t) { H.Ci(pg, t[0], t[1], 13, "#f6d1a8"); });
+        Ah.svgMove(pw2, 0.25, 0.5, { x: 260, y: 0 }, { x: 0, y: 0 }, "power2.out", [0, 0]);
+        Ah.svgMove(pg, 0.8, 0.14, { y: 0 }, { y: 14 }, "power1.in", [0, 0]);
+        Ah.svgMove(pg, 0.94, 0.2, { y: 14 }, { y: 0 }, "power1.out", [0, 0]);
+        Ah.svgMove(pw2, 2.0, 0.5, { x: 0, y: 0 }, { x: 300, y: 0 }, "power2.in", [0, 0]);
+      })();
+      Ah.push({ from: 1.0, to: 1.07, at: 0, dur: T.B + 0.2, ease: "sine.out", origin: [540, 1150] });
+      Ah.film({ grain: 0.06, vignette: 0.5 });
+      P.show("note", 0, null);
+
+      // ================= B · «هادا عمر المختار»: his real photo (1931) lands on the table =================
+      var Bh = P.place("photo", { palette: tableP, horizon: 1800, light: { x: 300, y: 300 }, seed: 11 });
+      (function () {
+        var g = Bh.L("mid"), F = fx(Bh);
+        H.R(g, -400, -400, 1900, 2800, H.grad(Bh, [[0, "#6a4228"], [0.5, "#5a3620"], [1, "#3a2214"]], 0, 0, 0, 1920));
+        for (var i = 0; i < 9; i++) {
+          var px = -160 + i * 190;
+          H.R(g, px, -400, 4, 2800, "#2a180c", { opacity: 0.6 });
+          var r = Bh.rng(70 + i);
+          for (var k = 0; k < 7; k++) ink(g, "M" + (px + 20 + k * 24) + " -300q" + (r() * 30 - 15) + " 700 " + (r() * 20 - 10) + " 1400t" + (r() * 20 - 10) + " 1400", 1.6, 0.18, "#2a180c");
+        }
+        H.R(g, -400, -400, 1900, 2800, "#fff", { filter: F.grit, opacity: 0.35 });
+        Bh.glow({ x: 520, y: 900, r: 1100, color: "warmGlow", alpha: 0.3, layer: "mid" });
+      })();
+      // the photo: 480 × 643, cropped a little at the bottom; it drops onto the table on «هادا»
+      var ph = photoPrint(Bh, "near", window.OMR_PHOTOS.portrait, 540, 1170, 640, 820, { x: 0, y: 0, w: 480, h: 615 }, 480, 643, -3);
+      Bh.svgMove(ph.g, T.B - 0.05, 0.45, { y: -160, s: 1.12, op: 0 }, { y: 0, s: 1, op: 1 }, "power3.out", [540, 1170]);
+      tag(Bh, "أسد الصحرا", 770, 1700, cue("أسد") - 0.05, { size: 66, rot: -4 });
+      Bh.push({ from: 1, to: 1.14, at: T.B, dur: T.N - T.B + 0.2, ease: "sine.inOut", origin: [500, 1000] });
+      Bh.film({ grain: 0.06, vignette: 0.5 });
+      P.whip("note", "photo", T.B, { dir: "left" });
+
+      // ================= N · born 1858 at Zawiyat Janzur near Tobruk; studied at Jaghbub (the notebook map, the east) =================
+      var Nb = P.place("birth", { palette: "day", horizon: 1700, light: { x: 540, y: 400 }, seed: 13 });
+      var pgN = notebook(Nb, 640, 1240, 1.2);
+      (function () {
+        // the east of Libya, 2.4 × the channel's notebook map (x = 176 + (lon - 9.4)·41.5, y = 825 + (33.2 - lat)·41.2)
+        var k = 2.4, ox = -1128, oy = -956;
+        function sx(x) { return ox + k * x; } function sy(y) { return oy + k * y; }
+        var cid = "omr-nb-" + (++M._n), cp = E("clipPath", { id: cid }, pgN);
+        H.R(cp, 100, 640, 880, 1240, "#000", { rx: 14 });
+        var clip = H.G(pgN, { "clip-path": "url(#" + cid + ")" });
+        var mg = H.G(clip, { transform: "translate(" + ox + " " + oy + ") scale(" + k + ")" });
+        var land = H.Pa(mg, K.LIBYA_D, "#ead7ae", { opacity: 0.85 });
+        fadeIn(land, T.N + 0.05, 0.4, 0.85);
+        drawOn(Nb, mg, K.LIBYA_D, T.N - 0.05, 0.9, 2.2, INK);
+        // the sea above the coast
+        for (var i = 0; i < 7; i++) { var wv = ink(clip, "M" + (180 + i * 110) + " " + (1010 - (i % 2) * 26) + "q14 -14 28 0", 4, 0.45); fadeIn(wv, T.N + 0.2 + i * 0.04, 0.3, 0.45); }
+        var sea = txt(clip, "البحر", 300, 940, 40, "#5f7d90", { opacity: 0.7 }); fadeIn(sea, T.N + 0.4, 0.3, 0.7);
+        // Benghazi faint, for the reader's bearing; Egypt past the border
+        var bz = H.G(clip); H.Ci(bz, sx(614), sy(869), 9, INK); txt(bz, "بنغازي", sx(614) + 66, sy(869) + 56, 36, INK, { opacity: 0.75 });
+        fadeIn(bz, T.N + 0.5, 0.3, 0.8);
+        var eg = txt(clip, "مصر", 920, 1360, 40, INK, { opacity: 0.5 }); fadeIn(eg, T.N + 0.6, 0.3, 0.5);
+        // Tobruk, and Zawiyat Janzur just by it: an orange ring on «جنزور»
+        var tb = H.G(clip); H.Ci(tb, sx(780), sy(871), 10, INK); txt(tb, "طبرق", sx(780) + 46, sy(871) - 28, 42, INK);
+        pop(Nb, tb, cue("طبرق") - 0.1, sx(780), sy(871));
+        var jz = H.G(clip); H.Ci(jz, sx(766), sy(886), 13, ORG); txt(jz, "زاوية جنزور", sx(766) - 150, sy(886) + 62, 46, INK);
+        pop(Nb, jz, cue("جنزور") - 0.15, sx(766), sy(886));
+        drawOn(Nb, clip, circleD(sx(766), sy(886), 46, 40), cue("جنزور") + 0.05, 0.45, 7, ORG);
+        // to Jaghbub, south by the border: a dashed ink road on «الجغبوب»
+        var rd = ink(clip, "M" + sx(766) + " " + (sy(886) + 18) + "C" + (sx(770) + 10) + " " + sy(915) + " " + (sx(800) - 20) + " " + sy(940) + " " + sx(803) + " " + (sy(968) - 16), 6, 0.9, INK);
+        rd.setAttribute("stroke-dasharray", "4 18"); rd.setAttribute("pathLength", "100");
+        var rv = E("path", { d: rd.getAttribute("d"), fill: "none", stroke: "#000", "stroke-width": 12, "stroke-dasharray": "100 100", "stroke-dashoffset": 100, pathLength: 100 }, Nb.defs);
+        var mid = "omr-nbm-" + (++M._n), mk = E("mask", { id: mid, maskUnits: "userSpaceOnUse", x: -200, y: -200, width: 1500, height: 2400 }, Nb.defs);
+        rv.setAttribute("stroke", "#fff"); mk.appendChild(rv); rd.setAttribute("mask", "url(#" + mid + ")");
+        tw(rv, { attr: { "stroke-dashoffset": 100 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.6, ease: "power1.inOut" }, cue("الجغبوب") - 0.35);
+        var jg = H.G(clip); H.Ci(jg, sx(803), sy(968), 11, INK); txt(jg, "الجغبوب", sx(803) - 120, sy(968) + 14, 44, INK);
+        pop(Nb, jg, cue("الجغبوب") + 0.05, sx(803), sy(968));
+      })();
+      tag(Nb, "١٨٥٨", 300, 1640, cue("ألف") - 0.05, { size: 80, rot: -2 });
+      Nb.push({ from: 1, to: 1.16, at: T.N, dur: T.B2 - T.N + 0.2, ease: "sine.inOut", origin: [720, 1120] });
+      Nb.film({ grain: 0.05, vignette: 0.35 });
+      P.whip("photo", "birth", T.N, { dir: "left" });
+
+      // ================= B2 · the zawiya: he teaches boys with wooden boards =================
+      var Zh = P.place("zawiya", { palette: roomP, horizon: 1700, light: { x: 900, y: 600 }, seed: 12 });
+      (function () {
+        var g = Zh.L("mid"), F = fx(Zh), FY = 1500;
+        wall(Zh, g, "M-400 -400H1500V" + FY + "H-400Z", H.grad(Zh, [[0, "#6a4a30"], [0.5, "#b08a60"], [1, "#8a6844"]], 0, 0, 0, FY), F, 0.35, 0.5);
+        // the high window on the right, the light falling from it
+        H.Pa(g, H.archD(880, 860, 170, 260), "#fff4d8");
+        for (var b = 0; b < 3; b++) H.R(g, 826 + b * 48, 600, 8, 260, "#5a3a22");
+        ink(g, H.archD(880, 860, 170, 260), 4, 0.7, DARK);
+        // a niche with a book stand on the left
+        H.Pa(g, H.archD(170, 1140, 150, 220), "#3a2618");
+        ink(g, H.archD(170, 1140, 150, 220), 3, 0.6, DARK);
+        H.Pa(g, "M120 1140L170 1090L220 1140Z", "#8a5a34");
+        // the floor: a woven mat
+        H.R(Zh.L("ground"), -400, FY, 1900, 600, H.grad(Zh, [[0, "#8a6640"], [1, "#5a4028"]], 0, FY, 0, 1920));
+        var mat = H.G(Zh.L("ground"));
+        H.Pa(mat, "M60 1560L1020 1560L1100 1900L-20 1900Z", "#b8924e");
+        for (var s = 0; s < 14; s++) H.Pa(mat, "M" + (60 + s * 69) + " 1560L" + (-20 + s * 80) + " 1900", "none", { stroke: "#8a6a34", "stroke-width": 3, opacity: 0.6 });
+        for (var t = 0; t < 6; t++) H.R(mat, -40, 1600 + t * 56, 1160, 3, "#8a6a34", { opacity: 0.5 });
+        H.Pa(Zh.L("ground"), "M60 1560L1020 1560L1100 1900L-20 1900Z", "#fff", { filter: F.grit, opacity: 0.4 });
+      })();
+      Zh.rays({ x: 880, y: 720, angle: 118, spread: 14, count: 4, length: 1300, width: 130, alpha: 0.2, color: "light", layer: "mid" });
+      (function () {
+        // the boys on the left, facing him, boards on their laps; they rock a little as they learn
+        [[150, 1700, 380, 41], [330, 1740, 400, 42], [-20, 1760, 390, 43]].forEach(function (b, i) {
+          var f = Zh.figure({ who: "boy", outfit: ["thobe", "thobe_grey", "thobe_brown"][i], head: "kufi", skin: "tan", x: b[0], y: b[1], h: b[2], facing: "right", pose: "sit_cross", layer: "actors", rim: true });
+          var hd = M.headOf(f, "sit_cross");
+          var bd = H.G(Zh.L("actors")); M.board(bd, hd.cx + hd.rx * 2.3, hd.cy + hd.ry * 3.4, b[2] / 1250, -14);
+          Zh.wave(f.el, "rotation", 0, 2.2, 0.9, i * 0.3, T.B2 - 0.2, T.C + 0.3, { svgOrigin: b[0] + " " + b[1] });
+          Zh.wave(bd, "y", 0, 4, 0.9, i * 0.3, T.B2 - 0.2, T.C + 0.3);
+        });
+        var el = M.elder(Zh, "actors", 800, 1720, 600, "left", "sit_cross");
+        var bd2 = H.G(Zh.L("actors")); M.board(bd2, 676, 1590, 0.46, 8);
+        Zh.svgMove(bd2, cue("معلّم") - 0.2, 0.4, { r: 0 }, { r: -10 }, "power2.out", [676, 1650]);
+      })();
+      // dust in the light, behind the people
+      (function () {
+        var r = Zh.rng(5), dg = H.G(Zh.L("mid"));
+        for (var i = 0; i < 18; i++) {
+          var x = 500 + r() * 190, y = 860 + r() * 330, c = H.Ci(dg, x, y, 2 + r() * 2.5, "#fff6dc", { opacity: 0.6 });
+          tw(c, { attr: { cy: y } }, { attr: { cy: y - 60 - r() * 40 }, duration: T.C - T.B2 + 0.4, ease: "none" }, T.B2 - 0.2);
+        }
+      })();
+      Zh.push({ from: 1, to: 1.1, at: T.B2, dur: T.C - T.B2 + 0.2, origin: [520, 1550] });
+      Zh.film({ grain: 0.06, vignette: 0.55 });
+      P.fade("birth", "zawiya", T.B2 - 0.12, 0.3);
+
+      // ================= C · 1911 in sepia: the warships come in =================
+      var Ch = P.place("sea", { palette: sepiaP, horizon: 1280, light: { x: 300, y: 700 }, seed: 13 });
+      Ch.sky({ glowX: 300, glowW: 900, glowH: 700 });
+      Ch.clouds({ y: 820, count: 3, seed: 21, minW: 300, maxW: 520, driftSpeed: -10, alpha: 0.7 });
+      B.town(Ch, Ch.L("far"), 640, 1300, 1180, 0.62, { seed: 9, minaret: 1080, dome: 900 });
+      Ch.sea({ layer: "ground", y: 1280, seed: 12, rows: 9, shimmer: 0.4 });
+      (function () {
+        var tIn = cue("دخلوا") - 0.4;
+        [[-760, 1660, 0.85, 300, 0], [-560, 1440, 0.45, 620, 0.35]].forEach(function (s, i) {
+          var sh = I.steamer(Ch, Ch.L(i ? "actors" : "front"), s[0], s[1], s[2], { dark: true });
+          H.R(sh.inner, 186, -280, 22 * 2.6, 40 * 2.6, "#5f7a52"); H.R(sh.inner, 186 + 22 * 2.6, -280, 22 * 2.6, 40 * 2.6, "#efe6d2"); H.R(sh.inner, 186 + 44 * 2.6, -280, 22 * 2.6, 40 * 2.6, "#a8524a");
+          sh.funnels.forEach(function (f) { B.smokeCol(Ch, sh.g, f[0], f[1], s[2] * 0.75, T.C - 0.2, T.C2 + 0.4, "#5e5546"); });
+          Ch.svgMove(sh.g, T.C - 0.1, tIn - T.C + 2.4 + s[4], { x: 0 }, { x: s[3] - s[0] }, "power2.out", [0, 0]);
+          Ch.wave(sh.bob, "y", 0, 5, 2.2, i * 0.4, T.C - 0.1, T.C2 + 0.3);
+        });
+      })();
+      Ch.birds({ count: 4, x: 900, y: 900, dx: 500, dy: -200, at: T.C, dur: 3, size: 0.9 });
+      tag(Ch, "١٩١١", 760, 860, cue("ألف#2") - 0.05, { size: 76 });
+      Ch.push({ from: 1, to: 1.1, at: T.C, dur: T.C2 - T.C + 0.2, origin: [500, 1350] });
+      Ch.pan({ dx: -60, at: T.C, dur: T.C2 - T.C + 0.2 });
+      Ch.film({ grain: 0.13, vignette: 0.58 });
+      P.cut("zawiya", "sea", T.C);
+
+      // ================= C2 · the rifle by the wall: he takes it up on «وشال» =================
+      var Rh = P.place("rifle", { palette: lateP, horizon: 1500, light: { x: 980, y: 900 }, seed: 14, span: [-300, 1400] });
+      Rh.sky({ glowX: 980, glowW: 900, glowH: 700 });
+      Rh.hills({ layer: "far", y: 1480, height: 120, seed: 31, haze: 0.6 });
+      Rh.ground({ layer: "ground", y: 1700, texture: "soil", seed: 32 });
+      (function () {
+        var g = Rh.L("mid"), F = fx(Rh);
+        // a stone house wall, whitewashed, its door shut, on the left two thirds
+        var wd = "M-300 860H700V1720H-300Z";
+        wall(Rh, g, wd, H.grad(Rh, [[0, "#e8dcc4"], [0.6, "#d4c4a4"], [1, "#a8957a"]], 0, 860, 0, 1720), F, 0.4, 0.45);
+        H.R(g, -300, 840, 1000, 34, "#b8a888"); ink(g, "M-300 874H700", 3, 0.6, DARK);
+        H.Pa(g, H.archD(200, 1720, 250, 520), "#4a3020");
+        for (var p = 0; p < 5; p++) H.R(g, 75 + p * 50, 1200, 4, 520, "#2a180e", { opacity: 0.6 });
+        ink(g, H.archD(200, 1720, 250, 520), 4, 0.7, DARK);
+        H.Ci(g, 270, 1480, 12, "none", { stroke: "#2a1c14", "stroke-width": 5 });
+        // the shade of the wall on the ground, and the evening light on its edge
+        H.Pa(Rh.L("ground"), "M-300 1720H700L520 1900H-300Z", "#2a1a2a", { opacity: 0.25 });
+        H.R(g, 690, 860, 12, 860, "#ffe0a8", { opacity: 0.55 });
+      })();
+      (function () {
+        var RX = 520, RY = 1690;    // the butt on the ground by the wall, leaning back on it
+        var rw = H.G(Rh.L("actors")), rin = M.rifle(rw, RX, RY, 520, -76);
+        var el = M.elder(Rh, "actors", 820, 1830, 720, "left", "stand");
+        // on «وشال»: the rifle comes off the wall onto his back (behind him, across the shoulders)
+        var t0 = cue("وشال") - 0.15;
+        Rh.svgMove(rw, t0, 0.55, { x: 0, y: 0, r: 0 }, { x: 410, y: -80, r: -6 }, "power2.inOut", [RX, RY]);
+        // he turns his head toward the sea: the light comes up on him
+        var warm = Rh.glow({ x: 900, y: 1300, r: 520, color: "warmGlow", alpha: 0.3, layer: "light" });
+        fadeIn(warm.el, t0, 0.8, 1);
+      })();
+      Rh.wind({ dust: 12, streaks: 3, y0: 1400, y1: 1900, dir: "left", strength: 0.6 });
+      tag(Rh, "٥٣ سنة", 300, 720, cue("تلاتة") - 0.05, { size: 70, rot: -2 });
+      Rh.push({ from: 1, to: 1.12, at: T.C2, dur: T.D - T.C2 + 0.2, origin: [760, 1300] });
+      Rh.film({ grain: 0.06, vignette: 0.5 });
+      P.fade("sea", "rifle", T.C2 - 0.12, 0.3);
+
+      // ================= D · the notebook map: the Green Mountain =================
+      var Dm = P.place("map", { palette: "day", horizon: 1700, light: { x: 540, y: 400 }, seed: 15 });
+      var pgD = notebook(Dm, 690, 1180, -1.0);
+      (function () {
+        var mg = H.G(pgD, { transform: "translate(124 155)" });
+        var land = H.Pa(mg, K.LIBYA_D, "#ead7ae", { opacity: 0.85 });
+        fadeIn(land, T.D + 0.05, 0.4, 0.85);
+        drawOn(Dm, mg, K.LIBYA_D, T.D - 0.05, 0.8, 5, INK);
+        var lb = txt(mg, "ليبيا", 520, 1150, 72, INK, { opacity: 0.8 }); fadeIn(lb, T.D + 0.3, 0.35, 0.8);
+        for (var i = 0; i < 6; i++) { var wv = ink(mg, "M" + (330 + i * 80) + " " + (790 - (i % 2) * 12) + "q9 -10 18 0", 3, 0.45); fadeIn(wv, T.D + 0.2 + i * 0.04, 0.3, 0.45); }
+        // the Green Mountain: green hills along the east coast
+        var hills = H.G(mg);
+        [[640, 884], [680, 876], [720, 884], [662, 902], [702, 900]].forEach(function (p, i) {
+          var d = "M" + (p[0] - 26) + " " + p[1] + "Q" + p[0] + " " + (p[1] - 34) + " " + (p[0] + 26) + " " + p[1];
+          H.Pa(hills, d + "Z", "#7aa064", { opacity: 0.8 });
+          ink(hills, d, 4, 0.9, "#3e6a2c");
+        });
+        Dm.svgMove(hills, cue("الجبل") - 0.15, 0.4, { s: 0.2, op: 0 }, { s: 1, op: 1 }, "back.out(2)", [680, 890]);
+        var gm = txt(mg, "الجبل الأخضر", 650, 1020, 46, "#3e6a2c"); pop(Dm, gm, cue("الأخضر") - 0.05, 650, 1005);
+        // the fights: small marks round the mountain, one after another on «يحارب»
+        [[600, 925], [770, 915], [690, 935], [585, 885], [750, 870]].forEach(function (p, i) {
+          var x = H.G(mg); ink(x, "M" + (p[0] - 10) + " " + (p[1] - 10) + "L" + (p[0] + 10) + " " + (p[1] + 10) + "M" + (p[0] + 10) + " " + (p[1] - 10) + "L" + (p[0] - 10) + " " + (p[1] + 10), 5, 0.95, RED);
+          pop(Dm, x, cue("يحارب") - 0.1 + i * 0.12, p[0], p[1], 0.25);
+        });
+        var bz = H.G(mg); H.Ci(bz, 614, 869, 8, INK); txt(bz, "بنغازي", 556, 852, 32, INK, { opacity: 0.8 });
+        fadeIn(bz, T.D + 0.5, 0.3);
+      })();
+      tag(Dm, "٢٠ سنة", 330, 1580, cue("عشرين") + 0.05, { size: 72, rot: 2 });
+      Dm.push({ from: 1, to: 1.28, at: T.D, dur: T.D2 - T.D + 0.2, origin: [800, 1050] });
+      Dm.film({ grain: 0.05, vignette: 0.35 });
+      P.whip("rifle", "map", T.D, { dir: "left" });
+
+      // ================= D2 · riders in the hills: they strike and vanish =================
+      var Gh = P.place("riders", { palette: greenP, horizon: 1200, light: { x: 860, y: 700 }, seed: 16, span: [-300, 1400] });
+      Gh.sky({ glowX: 860, glowW: 900, glowH: 700 });
+      Gh.clouds({ y: 820, count: 3, seed: 41, minW: 280, maxW: 480, driftSpeed: -12, alpha: 0.85 });
+      Gh.hills({ layer: "far", y: 1200, height: 220, seed: 42, haze: 0.6 });
+      Gh.hills({ layer: "mid", y: 1420, height: 200, seed: 43, haze: 0.25 });
+      [[80, 1400, 0.8], [260, 1420, 0.6], [940, 1390, 0.9], [1120, 1410, 0.7]].forEach(function (t, i) { Gh.tree({ layer: "mid", x: t[0], y: t[1], size: t[2], seed: 70 + i, tone: 0.25 }); });
+      Gh.ground({ layer: "ground", y: 1500, texture: "grass", seed: 44 });
+      (function () {
+        var riders = [], t0 = T.D2 - 0.3, tHide = cue("وتختفي") - 0.1;
+        [[-420, 1640, 0.4, 0], [-620, 1610, 0.34, 0.12], [-300, 1590, 0.3, 0.2], [-760, 1660, 0.42, 0.3], [-520, 1700, 0.46, 0.06]].forEach(function (r, i) {
+          var rd = M.rider(Gh, Gh.L("actors"), r[0], r[1], r[2], 1);
+          var run = 760 + i * 30;
+          Gh.svgMove(rd.g, t0, tHide - t0 + 0.1, { x: 0, y: 0 }, { x: run, y: 0 }, "none", [0, 0]);
+          Gh.svgMove(rd.g, tHide + 0.1 + r[3] * 0.4, 0.5, { x: run, y: 0, op: 1 }, { x: run + 260, y: 150, op: 0 }, "power2.in", [0, 0]);
+          Gh.wave(rd.bob, "y", 0, 7, 0.32, i * 0.07, t0, tHide + 0.8);
+          Gh.wave(rd.legU, "rotation", 0, 26, 0.32, i * 0.07, t0, tHide + 0.8, { svgOrigin: rd.ELBOW.join(" ") });
+          for (var k = 0; k < 6; k++) dust(Gh, Gh.L("actors"), r[0] + (run / 6) * k + 40, r[1], t0 + k * ((tHide - t0) / 6), 3, "#c8c098");
+          riders.push(rd);
+        });
+      })();
+      // the near hill they ride behind
+      Gh.hills({ layer: "near", y: 1760, height: 240, seed: 45, haze: 0 });
+      Gh.grass({ layer: "front", y: 1880, count: 26, h: 80, seed: 46 });
+      (function () {
+        // the dust they leave: a cloud over the hill on «وتختفي»
+        var dg = H.G(Gh.L("near")), r = Gh.rng(9);
+        for (var i = 0; i < 9; i++) {
+          var x = 560 + r() * 480, y = 1640 + r() * 60, c = H.Ci(dg, x, y, 50 + r() * 40, "#d8d0b0", { opacity: 0 });
+          Gh.svgMove(c, cue("وتختفي") + i * 0.04, 1.2, { s: 0.4, op: 0.8 }, { s: 1.8, op: 0 }, "power1.out", [x, y]);
+        }
+      })();
+      Gh.push({ from: 1, to: 1.08, at: T.D2, dur: T.E - T.D2 + 0.2, origin: [600, 1500] });
+      Gh.pan({ dx: -120, at: T.D2, dur: T.E - T.D2 + 0.2 });
+      Gh.film({ grain: 0.06, vignette: 0.45 });
+      P.fade("map", "riders", T.D2 - 0.15, 0.3);
+
+      // ================= E · the glasses on the sand, then the empty saddle =================
+      var Eh = P.place("glasses", { palette: sandP, horizon: 760, light: { x: 900, y: 300 }, seed: 17, span: [-200, 1900] });
+      Eh.sky({ glowX: 900, glowW: 800, glowH: 500 });
+      Eh.dunes({ layer: "far", y: 780, height: 120, count: 3, seed: 51, tone: 0.4 });
+      Eh.ground({ layer: "ground", y: 840, texture: "sand", seed: 52 });
+      (function () {
+        var g = Eh.L("ground"), F = fx(Eh);
+        H.R(g, -300, 840, 2300, 1200, "#fff", { filter: F.grit, opacity: 0.35 });
+        // ripples in the sand
+        for (var i = 0; i < 16; i++) ink(g, "M-200 " + (980 + i * 62) + "q300 -26 600 0t600 0t600 0t600 0", 3, 0.18, "#8a6a44");
+        // hoofprints across the frame
+        [[160, 1500], [260, 1640], [420, 1460], [560, 1700], [760, 1520], [880, 1760], [1100, 1560], [1260, 1720]].forEach(function (p, k) {
+          H.Pa(g, "M" + (p[0] - 26) + " " + p[1] + "Q" + p[0] + " " + (p[1] - 44) + " " + (p[0] + 26) + " " + p[1] + "Q" + p[0] + " " + (p[1] + 14) + " " + (p[0] - 26) + " " + p[1] + "Z", "#8a6440", { opacity: 0.45 });
+        });
+        // his horse, saddled and riderless, further right (the camera pans to it on «وحصانه»)
+        var hr = Q.horse(Eh, Eh.L("actors"), 1200, 1640, 1.3, -1, { rim: 0.6, col: { horse: "#7a4a2e", horseSh: "#5a3420", horseL: "#b07a50", mane: "#2a1810", hoof: "#1e140e" } });
+        var sd = H.G(hr.inner);
+        // the saddle cloth (red with white stripes, like the earlier saddle), the leather seat, the girth and a stirrup
+        H.Pa(sd, "M-64 -276C-30 -284 30 -290 66 -294L74 -222C40 -214 -20 -210 -70 -214Z", "#a8322a");
+        [-46, -22, 2, 26, 50].forEach(function (x) { H.R(sd, x, -224, 10, 10, "#f2e6d0", { opacity: 0.95 }); });
+        H.Pa(sd, "M-48 -284C-40 -306 -16 -310 4 -304C22 -300 40 -306 52 -322C60 -316 58 -298 52 -290C30 -286 -20 -280 -48 -284Z", "#5a3620");
+        H.Pa(sd, "M-40 -286C-20 -296 10 -294 40 -300", "none", { stroke: "#8a5a34", "stroke-width": 4, "stroke-linecap": "round", opacity: 0.8 });
+        H.R(sd, 6, -290, 12, 92, "#3a2414");
+        H.Pa(sd, "M0 -284L-4 -196", "none", { stroke: "#2a1a10", "stroke-width": 4 });
+        H.Pa(sd, "M-16 -196Q-4 -176 8 -196", "none", { stroke: "#7a7a7a", "stroke-width": 5, "stroke-linecap": "round" });
+        Eh.wave(hr.tail, "rotation", 0, 7, 1.6, 0, T.E, T.E2 + 0.3, { svgOrigin: "-134 -264" });
+        // an arrow-shaped shadow of a far ridge on the ground
+        H.Pa(g, "M-300 840L2000 840L2000 900Q1000 960 -300 900Z", "#a07850", { opacity: 0.25 });
+      })();
+      var gls = M.glasses(Eh, Eh.L("actors"), 470, 1300, 1.7, -12);
+      Eh.svgMove(gls.glint, cue("نظاراته") - 0.1, 0.25, { s: 0.2, op: 0 }, { s: 1.4, op: 1 }, "power2.out", [-64, -16]);
+      Eh.svgMove(gls.glint, cue("نظاراته") + 0.15, 0.5, { s: 1.4, op: 1 }, { s: 1, op: 0.6 }, "power1.out", [-64, -16]);
+      Eh.wind({ dust: 22, streaks: 6, y0: 900, y1: 1900, dir: "left", strength: 1 });
+      Eh.push({ from: 1.05, to: 1.12, at: T.E, dur: T.E2 - T.E + 0.2, origin: [540, 1300] });
+      Eh.pan({ dx: -660, at: cue("وحصانه") - 0.3, dur: 0.9, ease: "power2.inOut" });
+      Eh.film({ grain: 0.06, vignette: 0.42 });
+      P.cut("riders", "glasses", T.E);
+
+      // ================= E2 · the tent: the officer holds up the glasses =================
+      var Th = P.place("tent", { palette: tentP, horizon: 1600, light: { x: 380, y: 1200 }, seed: 18 });
+      (function () {
+        var g = Th.L("mid"), F = fx(Th);
+        // the canvas: a sloping roof and a back wall, seams, warm near the lamp
+        H.R(g, -400, -400, 1900, 2800, "#2a2018");
+        H.Pa(g, "M-400 700L540 380L1500 700V1600H-400Z", H.grad(Th, [[0, "#6a5438"], [0.5, "#8a6c44"], [1, "#5a4630"]], 0, 380, 0, 1600));
+        for (var s = 0; s < 9; s++) ink(g, "M" + (540 + (s - 4) * 30) + " 380L" + (-300 + s * 225) + " 1600", 3, 0.3, "#3a2a1a");
+        H.Pa(g, "M-400 700L540 380L1500 700V1600H-400Z", "#fff", { filter: F.relief, opacity: 0.22 }).style.mixBlendMode = "multiply";
+        H.Pa(g, "M-400 700L540 380L1500 700", "none", { stroke: "#3a2a1a", "stroke-width": 16 });
+        // the officer's shadow on the canvas (it grows on «راسه»)
+        var shg = H.G(g), sh = H.G(shg, { opacity: 0.55, filter: Th.blur(10) });
+        H.Pa(sh, "M700 1600L700 1060Q700 960 780 940L860 930Q940 950 940 1050L940 1600Z", "#120a06");
+        H.El(sh, 820, 860, 66, 76, "#120a06");
+        H.Pa(sh, "M740 820L900 812L930 850L740 850Z", "#120a06");
+        H.Pa(sh, "M720 1000L470 990L470 1030L720 1050Z", "#120a06");
+        Th.svgMove(shg, cue("بكرة") - 0.2, 1.0, { s: 1 }, { s: 1.32 }, "power2.inOut", [380, 1300]);
+        // the floor
+        H.R(Th.L("ground"), -400, 1600, 1900, 400, H.grad(Th, [[0, "#3a2a1c"], [1, "#1e140c"]], 0, 1600, 0, 1920));
+      })();
+      (function () {
+        // the table with a map on it, the lamp
+        var g = Th.L("ground");
+        H.R(g, 80, 1560, 640, 30, "#5a3a22", { rx: 4 }); H.R(g, 110, 1590, 22, 300, "#3a2414"); H.R(g, 670, 1590, 22, 300, "#3a2414");
+        H.Pa(g, "M140 1560L660 1560L640 1540L160 1540Z", "#d8c8a0");
+        ink(g, "M200 1552q80 -8 140 0t140 -4t120 2", 3, 0.6, "#6a4a2a");
+        Th.lamp({ x: 300, y: 1420, size: 1.1, layer: "ground" });
+        Th.glow({ x: 300, y: 1400, r: 760, color: "warmGlow", alpha: 0.45, layer: "light" });
+        // the officer: faceless, khaki, a peaked cap; he holds the glasses out in the lamp's light
+        var f = Th.figure({ who: "man", outfit: "shirt", head: "hair", skin: "light", x: 700, y: 1880, h: 720, facing: "left", pose: "point", layer: "actors", rim: true,
+          colors: { top: MC.khaki, bottom: MC.khakiD, skin: "#e2c0a0", shoes: "#2a1a10", head: "#3a2a1c" } });
+        var hd = M.headOf(f, "point");
+        M.cap(Th.L("actors"), hd.cx, hd.cy, hd.rx, hd.ry, f.facing);
+        var hp = f.handAt("point", "near", { at: T.E2 });
+        var gw = H.G(Th.L("actors")), g2 = M.glasses(Th, gw, hp[0] - 6, hp[1] + 52, 0.6, -6);
+        H.Pa(gw, "M" + (hp[0] - 4) + " " + (hp[1] + 4) + "L" + (hp[0] - 8) + " " + (hp[1] + 34), "none", { stroke: "#3a3026", "stroke-width": 3 });
+        Th.svgMove(gw, cue("كبيرهم") - 0.25, 0.45, { y: 30, op: 0 }, { y: 0, op: 1 }, "power2.out", [hp[0], hp[1]]);
+        Th.svgMove(g2.glint, cue("بيجيبوا") - 0.1, 0.25, { s: 0.3, op: 0 }, { s: 1.3, op: 1 }, "power2.out", [-64, -16]);
+      })();
+      Th.push({ from: 1, to: 1.12, at: T.E2, dur: T.F - T.E2 + 0.2, origin: [560, 1300] });
+      Th.film({ grain: 0.07, vignette: 0.62 });
+      P.fade("glasses", "tent", T.E2 - 0.12, 0.3);
+
+      // ================= F · the calendar: 11 September 1931 =================
+      var Fh = P.place("calendar", { palette: "day", horizon: 1700, light: { x: 300, y: 500 }, seed: 19 });
+      (function () {
+        var g = Fh.L("mid"), F = fx(Fh);
+        wall(Fh, g, "M-400 -400H1500V2400H-400Z", H.grad(Fh, [[0, "#e8d6b0"], [0.6, "#d8c098"], [1, "#b89c72"]], 0, 0, 0, 1920), F, 0.3, 0.4);
+        H.Pa(g, "M-100 600L420 600L760 1920L-100 1920Z", "#fff6e0", { opacity: 0.16 });
+        var CX = 540, CY = 690, CS = 1.5;
+        var cal = I.calendar(Fh, Fh.L("near"), CX, CY, CS, [["٩", "سبتمبر ١٩٣١"], ["١٠", "سبتمبر ١٩٣١"], ["١١", "سبتمبر ١٩٣١"]]);
+        [0, 1].forEach(function (k) {
+          var p = cal.pages[k], at = cue("ألف#3") - 0.25 + k * 0.22;
+          Fh.svgMove(p.g, at, 0.45, { x: 0, y: 0, r: 0, op: 1 }, { x: (k % 2 ? 330 : -330), y: -520, r: (k % 2 ? 24 : -24), op: 0 }, "power2.in", [0, 140]);
+        });
+        drawOn(Fh, Fh.L("near"), circleD(CX, CY + CS * 360, 200, 180), cue("وواحد") - 0.05, 0.55, 10, ORG);
+        var ul = ink(Fh.L("near"), "M" + (CX - 230) + " " + (CY + CS * 562) + "L" + (CX + 230) + " " + (CY + CS * 562), 9, 0.95, ORG);
+        ul.setAttribute("stroke-dasharray", "500 540"); ul.setAttribute("stroke-dashoffset", "500");
+        tw(ul, { attr: { "stroke-dashoffset": 500 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.6, ease: "power2.out" }, cue("وتلاتين") - 0.1);
+      })();
+      Fh.push({ from: 1, to: 1.12, at: T.F, dur: T.F2 - T.F + 0.2, origin: [540, 1250] });
+      Fh.film({ grain: 0.05, vignette: 0.4 });
+      P.cut("tent", "calendar", T.F);
+
+      // ================= F2 · the capture: smoke, he is down on one knee, two shadows fall over him =================
+      var Xh = P.place("capture", { palette: smokeP, horizon: 1360, light: { x: 260, y: 1100 }, seed: 20, span: [-300, 1400] });
+      Xh.sky({ glowX: 260, glowW: 900, glowH: 700 });
+      Xh.sun({ x: 250, y: 1140, r: 60 });
+      Xh.hills({ layer: "far", y: 1350, height: 160, seed: 61, haze: 0.6 });
+      Xh.smoke({ x: 900, y: 1300, layer: "far", until: T.R + 0.3, alpha: 0.7, size: 90 });
+      Xh.smoke({ x: 200, y: 1360, layer: "mid", until: T.R + 0.3, alpha: 0.5, size: 70, seed: 7 });
+      Xh.ground({ layer: "ground", y: 1480, texture: "stone", seed: 62 });
+      Xh.rocks && Xh.rocks({ layer: "ground", y: 1600, count: 5, seed: 63 });
+      (function () {
+        // the rifle on the ground in front of him
+        M.rifle(Xh.L("actors"), 160, 1810, 460, -4);
+        var el = M.elder(Xh, "actors", 600, 1820, 640, "left", "sit_ground");
+        // the shot: a flash and a jolt on «انجرح»
+        var fl = H.R(Xh.L("weather"), -100, -100, 1300, 2200, "#fff0d0", { opacity: 0 });
+        tw(fl, { opacity: 0 }, { opacity: 0.45, duration: 0.06, ease: "none" }, cue("انجرح") - 0.05);
+        tw(fl, { opacity: 0.45 }, { opacity: 0, duration: 0.35, ease: "power1.out" }, cue("انجرح") + 0.01);
+        Xh.svgMove(el.f.el, cue("انجرح") - 0.03, 0.16, { x: 0 }, { x: 14 }, "power2.out", [600, 1820]);
+        Xh.svgMove(el.f.el, cue("انجرح") + 0.13, 0.4, { x: 14 }, { x: 0 }, "power2.inOut", [600, 1820]);
+        Xh.svgMove(el.extra, cue("انجرح") - 0.03, 0.16, { x: 0 }, { x: 14 }, "power2.out", [600, 1820]);
+        Xh.svgMove(el.extra, cue("انجرح") + 0.13, 0.4, { x: 14 }, { x: 0 }, "power2.inOut", [600, 1820]);
+        // two soldiers' long shadows slide in from the right over him on «وشدّوه»
+        var shadows = H.G(Xh.L("ground"));
+        var s1 = M.shadowMan(Xh, shadows, 1300, 1830, 760, 170), s2 = M.shadowMan(Xh, shadows, 1380, 1700, 700, 150);
+        var ts = cue("معركة") - 0.05;
+        Xh.svgMove(s1, ts, 0.7, { x: 600 }, { x: 0 }, "power2.out", [0, 0]);
+        Xh.svgMove(s2, ts + 0.12, 0.7, { x: 600 }, { x: 0 }, "power2.out", [0, 0]);
+      })();
+      Xh.wind({ dust: 14, streaks: 4, y0: 1300, y1: 1900, dir: "left", strength: 0.7 });
+      Xh.push({ from: 1, to: 1.1, at: T.F2, dur: T.R - T.F2 + 0.2, origin: [560, 1500] });
+      Xh.film({ grain: 0.09, vignette: 0.6 });
+      P.fade("calendar", "capture", T.F2 - 0.12, 0.3);
+
+      // ================= R · «وشدّوه»: the real photo of his arrest (September 1931) =================
+      var Rh = P.place("arrest", { palette: tableP, horizon: 1800, light: { x: 300, y: 300 }, seed: 24 });
+      (function () {
+        var g = Rh.L("mid"), F = fx(Rh);
+        H.R(g, -400, -400, 1900, 2800, H.grad(Rh, [[0, "#3e2a1c"], [0.5, "#4a3222"], [1, "#24160e"]], 0, 0, 0, 1920));
+        H.R(g, -400, -400, 1900, 2800, "#fff", { filter: F.grit, opacity: 0.3 });
+        Rh.glow({ x: 400, y: 900, r: 1000, color: "warmGlow", alpha: 0.25, layer: "mid" });
+      })();
+      // 600 × 394, the faded caption at the bottom cut off; it is shown big and the camera moves to him in chains
+      var ar = photoPrint(Rh, "near", window.OMR_PHOTOS.arrest, 540, 1080, 1000, 640, { x: 0, y: 0, w: 600, h: 352 }, 600, 394, 2);
+      Rh.svgMove(ar.g, T.R - 0.05, 0.35, { y: 60, s: 1.06, op: 0 }, { y: 0, s: 1, op: 1 }, "power2.out", [540, 1080]);
+      Rh.push({ from: 1.02, to: 1.32, at: T.R, dur: T.G - T.R + 0.2, ease: "sine.inOut", origin: [440, 960] });
+      Rh.film({ grain: 0.07, vignette: 0.55 });
+      P.cut("capture", "arrest", T.R);
+
+      // ================= G · the court: the high window, the question, the answer (verified card) =================
+      var Ch2 = P.place("court", { palette: courtP, horizon: 1700, light: { x: 200, y: 500 }, seed: 21 });
+      (function () {
+        var g = Ch2.L("mid"), F = fx(Ch2), FY = 1600;
+        wall(Ch2, g, "M-400 -400H1500V" + FY + "H-400Z", H.grad(Ch2, [[0, "#3a3640"], [0.5, "#6a6060"], [1, "#4a4248"]], 0, 0, 0, FY), F, 0.38, 0.45);
+        // the high barred window, top left, the light falling from it
+        H.R(g, 100, 640, 260, 300, "#fff4dc");
+        for (var b = 0; b < 5; b++) H.R(g, 118 + b * 52, 640, 10, 300, "#2a2620");
+        H.R(g, 100, 780, 260, 10, "#2a2620");
+        ink(g, "M100 640H360V940H100Z", 4, 0.7, DARK);
+        H.R(Ch2.L("ground"), -400, FY, 1900, 400, H.grad(Ch2, [[0, "#4a4036"], [1, "#221c18"]], 0, FY, 0, 1920));
+        // the shaft of light on the floor where he sits
+        H.Pa(Ch2.L("ground"), "M120 1700L560 1700L640 1880L20 1880Z", "#fff0cc", { opacity: 0.18 });
+      })();
+      Ch2.rays({ x: 230, y: 800, angle: 70, spread: 12, count: 4, length: 1500, width: 150, alpha: 0.22, color: "light", layer: "mid" });
+      (function () {
+        // the bench and the elder on it, facing right
+        var gb = Ch2.L("ground");
+        H.R(gb, 160, 1640, 340, 30, "#4a3424", { rx: 4 }); H.R(gb, 180, 1670, 20, 150, "#2e2018"); H.R(gb, 460, 1670, 20, 150, "#2e2018");
+        M.elder(Ch2, "actors", 340, 1820, 620, "right", "sit");
+        // the officer behind a desk, facing left; he points on «تحارب»
+        var f = Ch2.figure({ who: "man", outfit: "shirt", head: "hair", skin: "light", x: 830, y: 1860, h: 700, facing: "left", pose: "stand", layer: "actors", rim: true,
+          colors: { top: MC.khaki, bottom: MC.khakiD, skin: "#e2c0a0", shoes: "#2a1a10", head: "#3a2a1c" } });
+        var hd = M.headOf(f, "stand");
+        M.cap(Ch2.L("actors"), hd.cx, hd.cy, hd.rx, hd.ry, f.facing);
+        f.pose("point", { at: cue("تحارب") - 0.3, dur: 0.35 });
+        var dk = H.G(Ch2.L("front"));
+        H.R(dk, 620, 1560, 460, 34, "#4a3020", { rx: 4 }); H.R(dk, 640, 1594, 420, 300, "#3a2416");
+        H.R(dk, 660, 1610, 380, 6, "#5a3a26", { opacity: 0.8 });
+        H.Pa(dk, "M700 1560L880 1560L870 1540L710 1540Z", "#e8dcc0");
+      })();
+      Ch2.push({ from: 1, to: 1.12, at: T.G, dur: T.H - T.G + 0.2, origin: [420, 1450] });
+      Ch2.film({ grain: 0.06, vignette: 0.6 });
+      P.fade("arrest", "court", T.G - 0.12, 0.3);
+
+      // ================= H · sunset: the horse alone by a tree, the light goes =================
+      var Sh = P.place("sunset", { palette: sunsetP, horizon: 1360, light: { x: 560, y: 1240 }, seed: 22 });
+      Sh.sky({ glowX: 560, glowW: 1100, glowH: 900 });
+      Sh.sun({ x: 560, y: 1280, r: 90 });
+      Sh.clouds({ y: 900, count: 4, seed: 71, minW: 300, maxW: 560, driftSpeed: -6, alpha: 0.85 });
+      Sh.hills({ layer: "far", y: 1360, height: 120, seed: 72, haze: 0.5 });
+      Sh.hills({ layer: "mid", y: 1640, height: 220, seed: 73, haze: 0 });
+      Sh.tree({ layer: "actors", x: 300, y: 1600, size: 1.6, kind: "acacia", seed: 74, tone: 0 });
+      (function () {
+        var hr = Q.horse(Sh, Sh.L("actors"), 700, 1620, 0.95, -1, { rim: 0.7, col: { horse: "#4a2a26", horseSh: "#2e1a18", horseL: "#8a4a36", mane: "#1a0e0c", hoof: "#120a08" } });
+        Sh.wave(hr.tail, "rotation", 0, 8, 1.8, 0, T.H - 0.3, T.H2 + 0.3, { svgOrigin: "-134 -264" });
+        var dim = H.R(Sh.L("weather"), -100, -100, 1300, 2200, "#0a0610", { opacity: 0 });
+        tw(dim, { opacity: 0 }, { opacity: 0.45, duration: 0.9, ease: "power1.inOut" }, cue("بالإعدام") - 0.1);
+      })();
+      Sh.birds({ count: 5, x: 380, y: 1100, dx: 900, dy: -260, at: T.H + 0.2, dur: 2.6, size: 1 });
+      Sh.push({ from: 1, to: 1.08, at: T.H, dur: T.H2 - T.H + 0.2, origin: [560, 1450] });
+      Sh.film({ grain: 0.07, vignette: 0.6 });
+      P.fade("court", "sunset", T.H - 0.15, 0.35);
+
+      // ================= H2 · 16 September 1931, five days after the capture: the calendar's pages go 11 → 16 =================
+      var Dh = P.place("death", { palette: "day", horizon: 1700, light: { x: 300, y: 500 }, seed: 23 });
+      (function () {
+        var g = Dh.L("mid"), F = fx(Dh);
+        wall(Dh, g, "M-400 -400H1500V2400H-400Z", H.grad(Dh, [[0, "#b8a07c"], [0.6, "#9a8262"], [1, "#6e5a42"]], 0, 0, 0, 1920), F, 0.3, 0.4);
+        H.Pa(g, "M-100 600L420 600L760 1920L-100 1920Z", "#fff0d8", { opacity: 0.1 });
+        var CX = 540, CY = 690, CS = 1.5, days = ["١١", "١٢", "١٣", "١٤", "١٥", "١٦"];
+        var cal = I.calendar(Dh, Dh.L("near"), CX, CY, CS, days.map(function (d) { return [d, "سبتمبر ١٩٣١"]; }));
+        [0, 1, 2, 3, 4].forEach(function (k) {
+          var p = cal.pages[k], at = T.H2 + 0.1 + k * 0.11;
+          Dh.svgMove(p.g, at, 0.36, { x: 0, y: 0, r: 0, op: 1 }, { x: (k % 2 ? 330 : -330), y: -520, r: (k % 2 ? 24 : -24), op: 0 }, "power2.in", [0, 140]);
+        });
+      })();
+      tag(Dh, "سلوق", 300, 1640, T.H2 + 0.15, { size: 72, rot: 2 });
+      tag(Dh, "٧٣ سنة", 790, 1640, cue("وعمره") - 0.05, { size: 76, rot: -3 });
+      Dh.push({ from: 1, to: 1.1, at: T.H2, dur: T.I - T.H2 + 0.2, origin: [540, 1200] });
+      Dh.film({ grain: 0.06, vignette: 0.5 });
+      P.cut("sunset", "death", T.H2);
+
+      // ================= I · streets named after him =================
+      var Wh = P.place("streets", { palette: streetP, horizon: 1700, light: { x: 900, y: 400 }, seed: 23, span: [-200, 2700] });
+      Wh.sky({ glowX: 900, glowW: 900, glowH: 700 });
+      (function () {
+        var g = Wh.L("ground"), F = fx(Wh);
+        var walls = [[-300, 900, "#f4ede0", "#d8ccb6"], [900, 1600, "#e8d6b4", "#c8b08a"], [1600, 3000, "#eef0ea", "#c8d0cc"]];
+        walls.forEach(function (w, i) {
+          wall(Wh, g, "M" + w[0] + " " + (660 + (i % 2) * 40) + "H" + w[1] + "V1720H" + w[0] + "Z", H.grad(Wh, [[0, w[2]], [1, w[3]]], 0, 640, 0, 1720), F, 0.3, 0.4);
+        });
+        // a blue door, a lamp post: each wall its own
+        H.Pa(g, H.archD(130, 1720, 220, 440), "#2d6ea6"); ink(g, H.archD(130, 1720, 220, 440), 4, 0.7, DARK);
+        H.Pa(g, H.archD(1250, 1720, 200, 380), "#7a4a2a"); ink(g, H.archD(1250, 1720, 200, 380), 4, 0.7, DARK);
+        H.R(g, 2500, 900, 14, 820, "#2a2a2a"); H.Pa(g, "M2480 900Q2507 860 2534 900Z", "#2a2a2a"); H.Ci(g, 2507, 920, 20, "#f6e6b0");
+        H.R(g, -300, 1720, 3300, 400, H.grad(Wh, [[0, "#cbb994"], [1, "#a8946c"]], 0, 1720, 0, 1920));
+        // the signs: the first one as the place opens, the second on «شوارع», the third on «عربية» (the camera slides to each)
+        [[540, 1060, "الكويت", T.I + 0.1], [1250, 1100, "القاهرة", cue("شوارع") + 0.05], [1950, 1060, "الدوحة", cue("عربية") - 0.15]].forEach(function (s) {
+          var sg = M.sign(Wh, g, s[0], s[1], 600, "شارع عمر المختار", s[2]);
+          pop(Wh, sg, s[3], s[0], s[1], 0.4);
+        });
+      })();
+      Wh.track({ speed: 500, dir: "left", at: T.I, dur: T.J - T.I + 0.2 });
+      Wh.film({ grain: 0.05, vignette: 0.35 });
+      P.whip("death", "streets", T.I, { dir: "left" });
+
+      // ================= J · children watch his film at night =================
+      var Jh = P.place("tv", { palette: tvP, horizon: 1700, light: { x: 860, y: 1200 }, seed: 24 });
+      (function () {
+        var g = Jh.L("mid"), F = fx(Jh), FY = 1580;
+        wall(Jh, g, "M-400 -400H1500V" + FY + "H-400Z", H.grad(Jh, [[0, "#1a1c2c"], [0.6, "#2a2a3e"], [1, "#22222e"]], 0, 0, 0, FY), F, 0.3, 0.35);
+        H.R(Jh.L("ground"), -400, FY, 1900, 400, H.grad(Jh, [[0, "#3a2a2a"], [1, "#1a1214"]], 0, FY, 0, 1920));
+        // a rug
+        H.Pa(Jh.L("ground"), "M-40 1640H900L980 1900H-120Z", "#6a2a26"); H.Pa(Jh.L("ground"), "M10 1660H880L940 1880H-50Z", "none", { stroke: "#c8903a", "stroke-width": 8, opacity: 0.7 });
+      })();
+      (function () {
+        var g = Jh.L("mid");
+        // a window with the night outside and the moon, curtains either side
+        H.R(g, 110, 820, 300, 380, "#0e1430"); H.Ci(g, 320, 920, 46, "#f2ecd2"); H.Ci(g, 304, 908, 46, "#0e1430", { opacity: 0.0 });
+        for (var k = 0; k < 14; k++) H.Ci(g, 140 + (k * 53) % 260, 860 + (k * 97) % 300, 2.5, "#e8e4ff", { opacity: 0.8 });
+        H.R(g, 110, 1006, 300, 10, "#3a3040"); H.R(g, 255, 820, 10, 380, "#3a3040");
+        ink(g, "M110 820H410V1200H110Z", 6, 0.8, "#0a0a14");
+        H.Pa(g, "M80 790Q150 1000 120 1240H60V790Z", "#7a2a3a"); H.Pa(g, "M440 790Q370 1000 400 1240H460V790Z", "#7a2a3a");
+        H.R(g, 50, 780, 420, 18, "#4a3424", { rx: 6 });
+      })();
+      var tv = M.tv(Jh, Jh.L("ground"), 840, 1690, 420);
+      (function () {
+        // on the screen: a rider on a dune, in black and white, flickering
+        var sc = tv.screen;
+        H.R(sc, tv.sx, tv.sy, tv.sw, tv.sh, "#c8c8c0");
+        H.Pa(sc, "M" + tv.sx + " " + (tv.sy + tv.sh * 0.7) + "Q" + (tv.cx) + " " + (tv.sy + tv.sh * 0.42) + " " + (tv.sx + tv.sw) + " " + (tv.sy + tv.sh * 0.66) + "V" + (tv.sy + tv.sh) + "H" + tv.sx + "Z", "#6a6a64");
+        var rd = M.rider(Jh, sc, tv.cx - 30, tv.sy + tv.sh * 0.6, 0.16, 1, { col: "#1a1a18" });
+        Jh.svgMove(rd.g, T.J, T.K - T.J + 0.3, { x: -50 }, { x: 60 }, "none", [0, 0]);
+        Jh.wave(rd.bob, "y", 0, 3, 0.34, 0, T.J, T.K + 0.3);
+        var on = H.R(sc, tv.sx, tv.sy, tv.sw, tv.sh, "#e8f0ff", { opacity: 0 });
+        tw(on, { opacity: 0.9 }, { opacity: 0, duration: 0.35, ease: "power2.out" }, cue("فيلمه") - 0.2);
+        for (var k = 0; k < 8; k++) H.R(sc, tv.sx, tv.sy + k * tv.sh / 8, tv.sw, 3, "#000", { opacity: 0.18 });
+        Jh.wave(sc, "opacity", 0.93, 0.07, 0.13, 0, T.J, T.K + 0.3);
+      })();
+      Jh.glow({ x: 840, y: 1330, r: 1000, color: "light", alpha: 0.42, layer: "light" });
+      Jh.mattress({ x: -80, y: 1830, w: 720, layer: "ground" });
+      (function () {
+        Jh.figure({ who: "boy", outfit: "shirt", head: "hair", skin: "tan", x: 260, y: 1830, h: 540, facing: "right", pose: "sit_cross", layer: "actors", rim: true, colors: { top: "#c8503a", bottom: "#3a4a6a" } });
+        Jh.figure({ who: "girl", outfit: "dress", head: "hair_long", skin: "tan", x: 480, y: 1840, h: 510, facing: "right", pose: "sit_cross", layer: "actors", rim: true, colors: { top: "#e0b84a", bottom: "#e0b84a" } });
+        var fud = Jh.catSit({ x: 90, y: 1830, s: 1.05, layer: "actors" });
+        Jh.wave(fud.tail, "rotation", 0, 12, 1.2, 0, T.J, T.K + 0.3, { svgOrigin: "40 -10" });
+      })();
+      Jh.push({ from: 1, to: 1.1, at: T.J, dur: T.K - T.J + 0.2, origin: [620, 1500] });
+      Jh.film({ grain: 0.07, vignette: 0.6 });
+      P.fade("streets", "tv", T.J - 0.15, 0.3);
+
+      // ================= K · the notebook: tell us in the comments =================
+      var Ns = P.place("end", { palette: "day", horizon: 1700, light: { x: 540, y: 400 }, seed: 30 });
+      (function () {
+        var g = Ns.L("mid");
+        H.R(g, -400, -400, 1900, 2800, H.grad(Ns, [[0, "#2a1b12"], [0.5, "#4a3020"], [1, "#2a1b12"]], 0, 0, 0, 1920));
+        for (var i = 0; i < 30; i++) H.R(g, -400, -380 + i * 90, 1900, 3, "#5e3e28", { opacity: 0.4 });
+        var page = E("g", { transform: "translate(0 64) rotate(-2 540 1200)" }, Ns.L("near"));
+        H.R(page, 112, 668, 870, 1110, "#000", { opacity: 0.35, filter: Ns.blur(18) });
+        H.R(page, 100, 640, 880, 1110, "#efe2c4", { rx: 14 });
+        for (var y = 760; y < 1720; y += 64) H.R(page, 130, y, 820, 2.5, "#b9c6cf", { opacity: 0.8 });
+        H.R(page, 860, 650, 3, 1090, "#d49a8a");
+        txt(page, "دفتر فضول", 540, 1690, 64, INK);
+        // a little pair of round glasses doodled in the page's corner
+        var ac = H.G(page, { transform: "rotate(-6 260 1560)" });
+        ink(ac, circleD(210, 1570, 46, 44), 6, 0.85); ink(ac, circleD(330, 1570, 46, 44), 6, 0.85);
+        ink(ac, "M256 1566Q270 1550 284 1566", 5, 0.85); ink(ac, "M164 1560L130 1540", 5, 0.8); ink(ac, "M376 1560L410 1540", 5, 0.8);
+      })();
+      var bub = E("g", null, Ns.L("near"));
+      var bd = "M300 900H780Q840 900 840 960V1180Q840 1240 780 1240H480L380 1330L400 1240H300Q240 1240 240 1180V960Q240 900 300 900Z";
+      var bubFill = H.Pa(bub, bd, "#fff8ea", { opacity: 0 });
+      var bubLine = H.Pa(bub, bd, "none", { stroke: INK, "stroke-width": 12, "stroke-linejoin": "round", "stroke-linecap": "round" });
+      var BL = 2300;
+      bubLine.setAttribute("stroke-dasharray", BL + " " + (BL + 40)); bubLine.setAttribute("stroke-dashoffset", BL + 20);
+      bubLine.style.opacity = 0;
+      tw(bubLine, { opacity: 1, attr: { "stroke-dashoffset": BL + 20 } }, { opacity: 1, attr: { "stroke-dashoffset": 0 }, duration: 1.0, ease: "power2.inOut" }, T.K + 0.1);
+      tw(bubFill, { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power1.out" }, T.K + 0.8);
+      [440, 540, 640].forEach(function (x, i) {
+        var d = H.Ci(bub, x, 1070, 30, ORG, { opacity: 0 });
+        Ns.svgMove(d, T.K + 0.9 + i * 0.12, 0.35, { s: 0.2, op: 0, y: 0 }, { s: 1, op: 1, y: 0 }, "back.out(2)", [x, 1070]);
+        for (var k = 0; k < 9; k++) {
+          var t0 = T.K + 1.5 + i * 0.16 + k * 0.62;
+          if (t0 > D - 0.45) break;
+          Ns.svgMove(d, t0, 0.18, { s: 1, op: 1, y: 0 }, { s: 1, op: 1, y: -22 }, "power2.out", [x, 1070]);
+          Ns.svgMove(d, t0 + 0.18, 0.22, { s: 1, op: 1, y: -22 }, { s: 1, op: 1, y: 0 }, "power2.in", [x, 1070]);
+        }
+      });
+      Ns.wave(bub, "scale", 1, 0.03, 1.3, 0, T.K + 1.2, D, { svgOrigin: "540 1070" });
+      var fudM = Ns.catSit({ x: 820, y: 1660, s: 1.25, layer: "front" });
+      tl.fromTo(fudM.outer, { y: 300 }, { y: 0, duration: 0.7, ease: "back.out(1.4)", immediateRender: false }, T.K + 0.3);
+      tw(fudM.eyes, { scaleY: 1, svgOrigin: "0 -162" }, { scaleY: 0.1, svgOrigin: "0 -162", duration: 0.08, ease: "power1.in", yoyo: true, repeat: 1 }, T.K + 1.3);
+      tw(fudM.eyes, { scaleY: 1, svgOrigin: "0 -162" }, { scaleY: 0.1, svgOrigin: "0 -162", duration: 0.08, ease: "power1.in", yoyo: true, repeat: 1 }, D - 1.0);
+      tw(fudM.earR, { rotation: 0, svgOrigin: "30 -180" }, { rotation: 14, svgOrigin: "30 -180", duration: 0.12, yoyo: true, repeat: 1 }, cue("التعليقات") + 0.3);
+      Ns.wave(fudM.tail, "rotation", 0, 14, 1.2, 0, T.K, D, { svgOrigin: "40 -10" });
+      Ns.push({ from: 1, to: 1.1, at: T.K, dur: D - T.K, ease: "sine.out", origin: [540, 720] });
+      Ns.film({ grain: 0.05, vignette: 0.35 });
+      P.fade("tv", "end", T.K - 0.2, 0.4);
+
+      window.__khaamCamera = function () { return P.cameraReport({ duration: D }).text; };
+      window.__timelines = window.__timelines || {};
+      window.__timelines["story"] = tl;
+    })();
+  </script>
+</template>

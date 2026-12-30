@@ -1,0 +1,1554 @@
+<template>
+  <!--
+    طرابلس في نشيد المارينز: the drawn story, 16:9, timed from the narration (cue()).
+    Ch1 the hymn and the question · Ch2 1801, Tripoli's fleet, the tribute, the flagpole · Ch3 the Philadelphia on the reef
+    · Ch4 Decatur burns her · Ch4b the Intrepid · Ch5 Eaton's march to Derna · Ch6 the peace, the hymn, the sword
+    · Ch7 «طرابلس» was the whole country · the notebook and Fudool.
+    People are faceless; no speck over a head. Ships, castle, map and sword: src/barbary.js.
+  -->
+  <style>
+    #st-root { position: absolute; inset: 0; overflow: hidden; background: #0a0d18; }
+    #places { position: absolute; inset: 0; }
+  </style>
+  <div id="st-root" data-composition-id="story" data-width="1920" data-height="1080">
+    <div id="places" data-layout-allow-overflow data-layout-allow-overlap></div>
+  </div>
+  <script>
+    (function () {
+      var K = Khaam, E = K.el, H = K.LIBH, B = K.BAR, BC = B.COL, cue = window.cue, f1 = K.f1;
+      var D = window.KHAAM_DURATION || 267.4, tl = gsap.timeline({ paused: true });
+      var W = 1920, HH = 1080;
+      var P = K.places(tl, document.getElementById("places"), { duration: D, width: W, height: HH, wind: 0.25 });
+      function tw(target, from, to, at) { to.immediateRender = false; tl.fromTo(target, from, to, at); }
+      var INK = "#5a3a1e", ORG = "#e07b2a", RED = "#b8372e";
+      var LAST = null;
+      /** a place shown from tIn to tOut: its waves run only while it is on screen */
+      function mk(name, tIn, tOut, opts) {
+        opts = opts || {}; opts.duration = Math.min(D, tOut + 1.2);
+        var S = P.place(name, opts), w0 = Math.max(0, tIn - 0.8), w1 = Math.min(D, tOut + 0.8), wave = S.wave;
+        S.wave = function (target, prop, mid, amp, period, phase, t0, t1, extra) {
+          t0 = Math.max(t0 || 0, w0); t1 = Math.min(t1 === undefined ? S.duration : t1, w1);
+          if (t1 - t0 < 0.05) return;
+          return wave.call(S, target, prop, mid, amp, period, phase, t0, t1, extra);
+        };
+        S._in = tIn; S._out = tOut;
+        return S;
+      }
+      /** bring a place in: the first is on at 0, the others cut (or fade) from the last one */
+      function go(name, t, kind, dur) {
+        if (!LAST) P.show(name, 0, null);
+        else if (kind === "fade") P.fade(LAST, name, t, dur === undefined ? 0.4 : dur);
+        else P.cut(LAST, name, t);
+        LAST = name;
+      }
+      function txt(g, s, x, y, size, fill, extra) { return B.txt(g, s, x, y, size, fill, extra); }
+      function pop(el, at, ox, oy, dur) {
+        tw(el, { opacity: 0, scale: 0.5, svgOrigin: ox + " " + oy }, { opacity: 1, scale: 1, svgOrigin: ox + " " + oy, duration: dur || 0.4, ease: "back.out(1.8)" }, at);
+      }
+      function fadeIn(el, at, dur) { el.style.opacity = 0; tw(el, { opacity: 0 }, { opacity: 1, duration: dur || 0.35, ease: "power1.out" }, at); }
+      function fadeOut(el, at, dur) { tw(el, { opacity: 1 }, { opacity: 0, duration: dur || 0.3, ease: "power1.in" }, at); }
+      /** a paper label (fixed to the frame): text on a cream strip, popped in at `at`, gone at `out` */
+      function tag(S, s, x, y, at, out, o) {
+        o = o || {};
+        var size = o.size || 46, g = H.G(S.L(o.layer || "weather")), w = o.w || (s.length * size * 0.55 + 70), h = size * 1.55;
+        H.R(g, x - w / 2 + 6, y - h / 2 + 8, w, h, "#000", { opacity: 0.25, rx: 8, filter: S.blur(6) });
+        H.R(g, x - w / 2, y - h / 2, w, h, o.fill || "#f3e6c8", { rx: 8, transform: "rotate(" + (o.rot || -1.5) + " " + x + " " + y + ")" });
+        txt(g, s, x, y + size * 0.36, size, o.color || INK, { transform: "rotate(" + (o.rot || -1.5) + " " + x + " " + y + ")" });
+        if (o.sub) txt(g, o.sub, x, y + h * 0.5 + o.subSize * 1.1, o.subSize || 30, o.subColor || "#f3e6c8", { opacity: 0.95, style: "paint-order:stroke", stroke: "#2a1b12", "stroke-width": 6 });
+        g.style.opacity = 0;
+        pop(g, at, x, y);
+        if (out !== undefined && out !== null) fadeOut(g, out, 0.3);
+        return g;
+      }
+      /** a stamp that lands (fixed to the frame) */
+      function stamp(S, s, x, y, at, o) {
+        o = o || {};
+        var size = o.size || 110, col = o.color || RED, g = H.G(S.L(o.layer || "weather")), w = o.w || (s.length * size * 0.56 + 90), h = size * 1.5;
+        var inner = H.G(g, { transform: "rotate(" + (o.rot === undefined ? -8 : o.rot) + " " + x + " " + y + ")" });
+        H.R(inner, x - w / 2, y - h / 2, w, h, "none", { stroke: col, "stroke-width": 9, rx: 14 });
+        H.R(inner, x - w / 2 + 14, y - h / 2 + 14, w - 28, h - 28, "none", { stroke: col, "stroke-width": 3, rx: 8 });
+        txt(inner, s, x, y + size * 0.36, size, col);
+        g.style.opacity = 0;
+        tw(g, { opacity: 0, scale: 1.8, svgOrigin: x + " " + y }, { opacity: 0.92, scale: 1, svgOrigin: x + " " + y, duration: 0.28, ease: "power3.in" }, at);
+        if (o.out !== undefined) fadeOut(g, o.out, 0.3);
+        return g;
+      }
+      /** the push origin that brings a world point pt to the screen point scr at scale `to`, for a layer of this depth */
+      function aim(to, depth, pt, scr) {
+        var s = 1 + (to - 1) * (0.15 + 0.85 * depth);
+        return [Math.round((scr[0] - s * pt[0]) / (1 - s)), Math.round((scr[1] - s * pt[1]) / (1 - s))];
+      }
+      function ink(g, d, w, op, col) {
+        return H.Pa(g, d, "none", { stroke: col || INK, "stroke-width": w || 5, "stroke-linecap": "round", "stroke-linejoin": "round", opacity: op === undefined ? 0.9 : op });
+      }
+      /** a line that draws itself on the page */
+      function drawOn(S, g, d, at, dur, w, col) { return S.ink({ d: d, parent: g, at: at, dur: dur || 0.6, width: w || 6, color: col || INK }); }
+      function circleD(cx, cy, rx, ry) { return "M" + (cx + rx) + " " + cy + "C" + (cx + rx) + " " + (cy - ry * 1.1) + " " + (cx - rx * 1.05) + " " + (cy - ry * 1.05) + " " + (cx - rx) + " " + (cy - ry * 0.05) + "C" + (cx - rx * 0.95) + " " + (cy + ry * 1.1) + " " + (cx + rx * 1.1) + " " + (cy + ry) + " " + (cx + rx * 0.9) + " " + (cy - ry * 0.4); }
+
+      // ----- palettes -----
+      var dayP = K.palette("day", { sky0: "#3f7fbf", sky1: "#6fa6d6", sky2: "#a8cde6", sky3: "#eae6d2", water: "#2e7fae", waterDeep: "#174c78",
+        ripple: "#9fd0ea", path: "#fff8e6", haze: "#dfe7e4", far: "#b9c3c0", rimLevel: 0.45 });
+      var hotP = K.palette("day", { sky0: "#6f9cc6", sky1: "#a9c6dc", sky2: "#e4dcc4", sky3: "#f6e3b8", glow: "#fff4d0", haze: "#f0dcb6",
+        duneLit: "#f0c98a", duneShade: "#c48d56", ground: "#dcb57a", groundTop: "#ecd0a0", rim: "#fff3d6", rimLevel: 0.55, far: "#d9b98c",
+        water: "#3c8db2", waterDeep: "#1f5b84", ripple: "#a9d6ea" });
+      var duskP = K.palette("dusk", { ambientK: 0.14, rimLevel: 0.65 });
+      var nightP = K.palette("night", { ambientK: 0.32, water: "#121d42", waterDeep: "#060b20", ripple: "#33457e", path: "#e9e2cc", rim: "#a9b8ee", rimLevel: 0.5 });
+      var paperP = K.palette("day");
+
+      // ----- people (faceless) -----
+      var MAR = { top: "#1d2748", bottom: "#eceae2", head: "#f1eee6", shoes: "#141414" };
+      function marine(S, o) {
+        var f = { who: "man", outfit: "shirt", head: "kufi", skin: o.skin || "light", colors: { top: MAR.top, bottom: o.bottom || MAR.bottom, head: o.cap || MAR.head, shoes: MAR.shoes } }, k;
+        for (k in o) if (k !== "skin" && k !== "bottom" && k !== "cap") f[k] = o[k];
+        return S.figure(f);
+      }
+      var SAILS = [["#3c3a46", "#b9ad92", "light"], ["#5a4a3a", "#8e8670", "wheat"], ["#2e3a52", "#c7bba0", "light"], ["#4a3a2a", "#a39a80", "olive"], ["#3a4a5a", "#b0a68c", "wheat"]];
+      function american(S, i, o) {
+        var c = SAILS[i % SAILS.length], f = { who: "man", outfit: "shirt", head: "hair", skin: c[2], colors: { top: c[0], bottom: c[1], head: "#3a2a1e", shoes: "#1e1712" } }, k;
+        for (k in o) f[k] = o[k];
+        return S.figure(f);
+      }
+      var LIBS = [["thobe", "#b8372e", "tan"], ["thobe_grey", "#f1ece0", "olive"], ["thobe_brown", "#b8372e", "brown"], ["thobe", "#f1ece0", "wheat"], ["thobe_navy", "#b8372e", "tan"]];
+      function libyan(S, i, o) {
+        var c = LIBS[i % LIBS.length], f = { who: "man", outfit: c[0], head: "kufi", skin: c[2], colors: { head: c[1] } }, k;
+        for (k in o) f[k] = o[k];
+        return S.figure(f);
+      }
+      function pasha(S, o) {
+        var f = { who: "man", outfit: "bisht", head: "kufi", skin: "olive", colors: { head: "#b8372e", cloak: "#3b2230", trim: "#d8b056" } }, k;
+        for (k in o) f[k] = o[k];
+        return S.figure(f);
+      }
+
+      // ----- shared places -----
+      /** the channel's notebook open on dark wood → {page, mid, ...} (pages y 60–860: the captions sit on the wood below) */
+      function book(S, rot) { return B.notebook(S, { x0: 200, y0: 60, x1: 1720, y1: 860, rot: rot || 0 }); }
+      var MAPPROJ = B.proj({ lon0: 8, lat0: 38.6, k: 66, x: 230, y: 70 });
+      function bookMap(S, o) {
+        o = o || {};
+        var nb = book(S, o.rot), g = H.G(nb.page);
+        var m = B.map(S, g, { proj: MAPPROJ, bottom: 850, clip: [212, 72, 1708, 848], still: o.at === undefined, at: o.at, dur: o.dur });
+        return { nb: nb, g: g, m: m };
+      }
+      /** a sea under a sky (day, dusk or night) with the horizon at y */
+      function seaScene(S, o) {
+        o = o || {};
+        S.sky({ glowX: o.glowX || 1300, glowW: 1600, glowH: 520 });
+        if (o.stars) S.stars({ count: 120, top: 0, bottom: S.horizon - 60, seed: o.seed || 3 });
+        if (o.moon) S.moon({ x: o.moon[0], y: o.moon[1], r: o.moon[2] || 36, phase: o.phase || "crescent" });
+        if (o.sun) S.sun({ x: o.sun[0], y: o.sun[1], r: o.sun[2] || 52 });
+        if (o.clouds !== false) S.clouds({ y: o.cloudY || S.horizon - 300, count: o.cloudN || 4, seed: (o.seed || 3) + 2, minW: 300, maxW: 620, spread: 160, driftSpeed: -10, alpha: o.cloudA || 0.9 });
+        return S.sea({ layer: "mid", y: S.horizon, lightX: o.lightX || o.glowX || 1300, rows: 30, seed: (o.seed || 3) + 5 });
+      }
+      /** Tripoli seen from the sea: the castle, the town, a minaret, palms; x = the castle, y = the waterline */
+      function tripoli(S, o) {
+        var g = S.L(o.layer || "far"), s = o.s || 0.5;
+        if (o.town !== false) B.town(S, g, o.x - 980 * s * 1.6, o.x + 1300 * s * 1.6, o.y - 60 * s, s * 1.2, { seed: o.seed || 5, night: o.night, minaret: o.x + 760 * s, dome: o.x + 1050 * s });
+        if (o.palms !== false) { S.palm({ layer: o.layer || "far", x: o.x + 1250 * s, y: o.y - 50 * s, h: 380 * s, lean: -5, seed: 3 }); S.palm({ layer: o.layer || "far", x: o.x + 1420 * s, y: o.y - 40 * s, h: 300 * s, lean: 6, seed: 5 }); }
+        var c = B.castle(S, g, o.x, o.y, s, { night: o.night });
+        H.R(g, o.x - 2400 * s, o.y - 8 * s, 6000 * s, 30 * s, o.night ? "#2a2a3e" : "#bfa47a");   // the quay
+        return c;
+      }
+
+      // ============================================================ CH1 · the hymn and the question
+      // ---- hook (0–4.3): Marines in dress blues marching under the flag; the question readable on frame 0
+      var tHymn = cue("واول") - 0.12;
+      var A = mk("hook", 0, tHymn, { palette: dayP, horizon: 700, light: { x: 1500, y: 260 }, seed: 3, span: [-900, 2900] });
+      A.sky({ glowX: 1500, glowW: 1500, glowH: 600 });
+      A.sun({ x: 1500, y: 240, r: 54 });
+      A.clouds({ y: 300, count: 4, seed: 4, minW: 320, maxW: 640, spread: 120, driftSpeed: -12, alpha: 0.85 });
+      A.hills({ layer: "far", y: 700, height: 70, seed: 5, haze: 0.6 });
+      A.ground({ y: 700, seed: 6 });
+      (function () {
+        var g = A.L("mid");   // a parade ground: a low wall and two flagpoles
+        H.R(g, -900, 650, 3800, 54, "#cdb999"); H.R(g, -900, 650, 3800, 6, "#e7d8bc");
+        for (var x = -880; x < 2900; x += 120) H.R(g, x, 650, 4, 54, "#b7a07c");
+        [[420, 0.9], [1340, 0.75]].forEach(function (p) {
+          H.R(g, p[0], 230, 8, 430, "#d9d4c8");
+          B.flag(A, g, "us", p[0] + 8, 236, 190 * p[1], 120 * p[1], 1);
+        });
+        var gr = A.L("ground");
+        H.R(gr, -900, 860, 3800, 260, "#c6ad86", { opacity: 0.55 });
+        for (var x2 = -880; x2 < 2900; x2 += 160) H.R(gr, x2, 862, 80, 5, "#efe2c8", { opacity: 0.6 });
+      })();
+      var marA = [], spA = 0;
+      [[260, 0], [470, 1], [680, 2], [890, 3], [1100, 4], [1310, 5], [1520, 6]].forEach(function (p, i) {
+        var f = marine(A, { x: p[0], y: 860, h: 330, facing: "left", pose: "stand", skin: ["light", "wheat", "tan", "brown", "light", "olive", "deep"][i] });
+        spA = f.speedFor("walk", { cycle: 1.0 });
+        f.walk({ at: 0, dur: tHymn + 0.3, cycle: 1.0, phase: (i % 2) * 0.08 });
+        marA.push(f);
+      });
+      A.track({ at: 0, dur: tHymn + 0.3, speed: spA, dir: "right" });
+      (function () {   // the question, readable on frame 0
+        var g = H.G(A.L("weather"));
+        H.R(g, 520, 46, 880, 132, "#000", { opacity: 0.28, rx: 14, filter: A.blur(10) });
+        H.R(g, 510, 34, 900, 132, "#f3e6c8", { rx: 14 });
+        H.R(g, 526, 50, 868, 100, "none", { stroke: INK, "stroke-width": 3, rx: 10, opacity: 0.5 });
+        txt(g, "ليش «طرابلس» في نشيد المارينز؟", 960, 122, 66, INK);
+        fadeOut(g, tHymn - 0.35, 0.3);
+      })();
+      A.push({ from: 1, to: 1.06, at: 0, dur: tHymn, origin: [960, 640] });
+      A.film({ grain: 0.05, vignette: 0.35 });
+      go("hook", 0);
+
+      // ---- hymn (4.3–11.4): the hymn's first lines on the notebook; «Tripoli» ringed in orange
+      var tQ = cue("طيب") - 0.12;
+      var Hm = mk("hymn", tHymn, tQ, { palette: paperP, horizon: 900, light: { x: 960, y: 200 }, seed: 7 });
+      var nbH = book(Hm, -0.8);
+      (function () {
+        var g = nbH.page, L = 580, R = 1340;
+        var title = B.txtL(g, "The Marines' Hymn", L, 210, 64, INK, { "font-style": "italic" });
+        var l1 = B.txtL(g, "From the Halls of Montezuma", L, 380, 58, INK);
+        var l2 = B.txtL(g, "To the shores of ", L, 500, 58, INK), tri = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
+        tri.setAttribute("dx", "22"); tri.textContent = "Tripoli"; l2.appendChild(tri);   // the gap keeps the orange ring off «of»
+        var notes = H.G(g);
+        ["M300 650q30 -40 60 0", "M780 700q30 -40 60 0"].forEach(function (d) { ink(notes, d, 4, 0.5); });
+        [[330, 690], [380, 670], [760, 720], [820, 700]].forEach(function (p) { H.El(notes, p[0], p[1], 14, 10, INK, { opacity: 0.55, transform: "rotate(-20 " + p[0] + " " + p[1] + ")" }); ink(notes, "M" + (p[0] + 13) + " " + p[1] + "V" + (p[1] - 70), 3.5, 0.55); });
+        fadeIn(title, tHymn + 0.2, 0.5); fadeIn(l1, tHymn + 0.7, 0.5); fadeIn(l2, tHymn + 1.0, 0.5); fadeIn(notes, tHymn + 1.4, 0.5);
+        drawOn(Hm, g, circleD(L + 170, 482, 84, 46), cue("طرابلس") - 0.1, 0.7, 7, ORG);   // «Tripoli» runs 683–816 here (Text 58 px)
+        var a1 = txt(g, "من قاعات مونتيزوما…", R, 380, 66, INK), a2 = txt(g, "لين شطوط", R + 90, 520, 66, INK), a3 = txt(g, "طرابلس", R - 190, 520, 74, ORG);
+        fadeIn(a1, cue("من#2") - 0.05, 0.4); fadeIn(a2, cue("لين") - 0.05, 0.3); fadeIn(a3, cue("طرابلس#2") - 0.05, 0.3);
+        var ar = drawOn(Hm, g, "M" + (L + 330) + " 470C" + (L + 420) + " 440 " + (R - 360) + " 470 " + (R - 300) + " 505", cue("طرابلس#2") + 0.1, 0.5, 5, ORG);
+        txt(g, "نشيد المارينز", R, 210, 60, INK, { opacity: 0.85 });
+      })();
+      var tZoom = cue("لين") - 0.15;   // the meaning move: the camera dives into «Tripoli» and its Arabic
+      Hm.push({ from: 1, to: 1.05, at: tHymn, dur: tZoom - tHymn, origin: [900, 470] });
+      Hm.push({ from: 1.05, to: 1.6, at: tZoom, dur: 0.9, ease: "power2.inOut", origin: aim(1.6, 0.44, [931, 470], [960, 540]) });   // page ~200–1660 in view: every line of both pages whole (English 292–868, Arabic to 1570)
+      Hm.film({ grain: 0.04, vignette: 0.3 });
+      go("hymn", tHymn, "fade", 0.35);
+
+      // ---- question (11.4–16.3): the notebook map; Tripoli, a question mark, «+200 years»
+      var t1801 = cue("نرجعوا") - 0.12;
+      var Qm = mk("question", tQ, t1801, { palette: paperP, horizon: 900, light: { x: 960, y: 200 }, seed: 9 });
+      var mQ = bookMap(Qm);
+      (function () {
+        var g = mQ.g, tp = mQ.m.pt("tripoli");
+        txt(g, "البحر الأبيض المتوسط", 900, 300, 50, "#2f5f7e", { opacity: 0.8 });
+        txt(g, "ليبيا", 900, 720, 64, INK, { opacity: 0.8 });
+        var ring = H.Ci(g, tp[0], tp[1], 26, "none", { stroke: ORG, "stroke-width": 6 });
+        var dot = H.Ci(g, tp[0], tp[1], 11, ORG);
+        var nm = txt(g, "طرابلس", tp[0], tp[1] - 40, 52, ORG);
+        fadeIn(nm, tQ + 0.6); pop(dot, cue("طرابلس#3"), tp[0], tp[1]); pop(ring, cue("طرابلس#3") + 0.1, tp[0], tp[1]);
+        Qm.wave(ring, "scale", 1, 0.12, 1.1, 0, cue("طرابلس#3") + 0.6, t1801, { svgOrigin: tp[0] + " " + tp[1] });
+        var q = txt(g, "؟", tp[0] + 120, tp[1] + 150, 180, ORG); q.style.opacity = 0;
+        pop(q, cue("صار") - 0.1, tp[0] + 120, tp[1] + 100);
+        var yrs = txt(g, "+٢٠٠ سنة", tp[0] + 330, tp[1] + 130, 60, INK); yrs.style.opacity = 0;
+        pop(yrs, cue("ميتين") - 0.05, tp[0] + 330, tp[1] + 110);
+      })();
+      Qm.push({ from: 1, to: 1.14, at: tQ, dur: t1801 - tQ, origin: aim(1.14, 0.5, [560, 470], [760, 470]) });
+      Qm.film({ grain: 0.04, vignette: 0.3 });
+      go("question", tQ);
+
+      // ============================================================ CH2 · 1801
+      // ---- 1801 (16.3–18.9): the year, written big on the page
+      var tMed = cue("البحر") - 0.12;
+      var Yr = mk("y1801", t1801, tMed, { palette: paperP, horizon: 900, light: { x: 960, y: 200 }, seed: 11 });
+      var nbY = book(Yr, 0.6);
+      (function () {
+        var g = nbY.page;
+        var y = txt(g, "١٨٠١", 1340, 560, 260, INK); y.style.opacity = 0;
+        pop(y, cue("الف") - 0.1, 1340, 470, 0.5);
+        var sk = H.G(g, { transform: "translate(560 560) scale(0.62)" });
+        B.ship(Yr, { kind: "xebec", parent: sk, x: 0, y: 0, s: 1, bob: false, pennant: RED });
+        ink(g, "M300 590q40 -18 80 0t80 0t80 0t80 0t80 0t80 0t80 0", 4, 0.6, "#2f5f7e");
+        fadeIn(sk, t1801 + 0.3, 0.5);
+      })();
+      Yr.push({ from: 1.02, to: 1.08, at: t1801, dur: tMed - t1801, origin: [1100, 500] });
+      Yr.film({ grain: 0.04, vignette: 0.3 });
+      go("y1801", t1801, "fade", 0.3);
+
+      // ---- the sea (18.9–22.5): the Mediterranean, a road of trade: merchant ships under sail
+      var tHarb = cue("وطرابلس") - 0.12;
+      var Md = mk("med", tMed, tHarb, { palette: dayP, horizon: 560, light: { x: 1500, y: 200 }, seed: 13, span: [-600, 2600] });
+      seaScene(Md, { sun: [1500, 200], glowX: 1500, seed: 13, cloudY: 300 });
+      var shipsMd = [];
+      [["merchant", 520, 640, 0.42, "uk", 0.0], ["merchant", 1250, 610, 0.3, "white", 0.4], ["frigate", 1700, 590, 0.18, null, 0.7], ["merchant", 120, 760, 0.62, "red", 0.2]].forEach(function (c, i) {
+        var sh = B.ship(Md, { kind: c[0], x: c[1], y: c[2], s: c[3], facing: "right", flag: c[4] === "white" ? null : c[4], layer: i === 3 ? "front" : "actors", phase: c[5], t0: tMed, t1: tHarb });
+        Md.svgMove(sh.pos, tMed - 0.2, tHarb - tMed + 0.6, { x: 0 }, { x: 160 + 120 * c[3] }, "none");
+        shipsMd.push(sh);
+      });
+      Md.birds({ x: 1100, y: 330, count: 5, at: tMed, dur: tHarb - tMed + 0.5, seed: 4 });
+      Md.pan({ dx: -120, at: tMed, dur: tHarb - tMed + 0.3 });
+      Md.film({ grain: 0.05, vignette: 0.35 });
+      go("med", tMed, "fade", 0.4);
+
+      // ---- Tripoli's harbour (22.5–27.0): the castle, the town and its fleet
+      var tPasha = cue("يحكمها") - 0.12;
+      var Hb = mk("harbour", tHarb, tPasha, { palette: dayP, horizon: 600, light: { x: 1500, y: 200 }, seed: 15, span: [-600, 2600] });
+      seaScene(Hb, { sun: [1600, 180], glowX: 1600, seed: 15, cloudY: 240 });
+      tripoli(Hb, { x: 700, y: 610, s: 0.5 });
+      [[1180, 720, 0.34, 0.1], [1500, 690, 0.26, 0.5], [380, 760, 0.4, 0.3]].forEach(function (c) {
+        B.ship(Hb, { kind: "xebec", x: c[0], y: c[1], s: c[2], facing: "left", pennant: RED, phase: c[3], t0: tHarb, t1: tPasha });
+      });
+      var flHb = B.ship(Hb, { kind: "xebec", x: 1900, y: 860, s: 0.6, facing: "left", pennant: RED, layer: "front", t0: tHarb, t1: tPasha, crew: [[40, 26], [-60, 26], [-110, 24]] });
+      Hb.svgMove(flHb.pos, cue("عندها") - 0.4, tPasha - cue("عندها") + 0.6, { x: 0 }, { x: -760 }, "sine.inOut");
+      tag(Hb, "طرابلس", 700, 140, tHarb + 0.4, tPasha - 0.4, { size: 54 });
+      Hb.push({ from: 1, to: 1.1, at: tHarb, dur: tPasha - tHarb, origin: [700, 560] });
+      Hb.film({ grain: 0.05, vignette: 0.35 });
+      go("harbour", tHarb);
+
+      // ---- the pasha's hall (27.0–33.6): Yusuf Pasha on his divan; a foreign envoy brings the year's money
+      function hall(S, o) {
+        o = o || {};
+        var g = S.L("far"), night = o.night;
+        H.R(g, -300, -200, 2520, 1500, H.grad(S, [[0, night ? "#4a3a3a" : "#ecdcbc"], [1, night ? "#2e2424" : "#cfb58c"]], 0, 0, 0, 700));
+        for (var i = 0; i < 6; i++) {
+          var cx = 40 + i * 370;
+          H.Pa(g, H.archD(cx, 640, 230, 470), night ? "#1c2340" : "#7fb2d4");
+          H.Pa(g, H.archD(cx, 640, 230, 470), "none", { stroke: night ? "#2e2424" : "#b89a6e", "stroke-width": 14 });
+          for (var b = 0; b < 4; b++) H.R(g, cx - 115 + b * 76, 330, 4, 310, night ? "#2e2424" : "#cfb58c", { opacity: 0.7 });
+          H.R(g, cx + 160, 160, 50, 480, night ? "#3b2e2e" : "#dcc7a2");
+        }
+        H.tiles(S, g, -300, 2220, 640, 70);
+        var fl = S.L("ground");
+        H.R(fl, -300, 710, 2520, 500, H.grad(S, [[0, night ? "#3a2a22" : "#b98d5e"], [1, night ? "#1e1612" : "#7d5a3a"]], 0, 710, 0, 1100));
+        H.Pa(fl, "M300 760L1620 760L1860 1100L60 1100Z", "#a8382e", { opacity: 0.9 });
+        H.Pa(fl, "M360 790L1560 790L1760 1070L160 1070Z", "none", { stroke: "#e2b55a", "stroke-width": 8, opacity: 0.8 });
+        // the divan
+        var dv = S.L("mid");
+        H.R(dv, 1300, 600, 560, 130, "#7a2f3a", { rx: 10 }); H.R(dv, 1300, 560, 560, 60, "#a8423f", { rx: 18 });
+        for (var k = 0; k < 4; k++) H.R(dv, 1320 + k * 136, 520, 120, 70, "#d8a25a", { rx: 20 });
+      }
+      var tEnvoy = cue("والسفن") - 0.1, tMoney = cue("تدفع") - 0.1, tCapt = cue("واللي") - 0.12;
+      var Ps = mk("pasha", tPasha, tCapt, { palette: paperP, horizon: 700, light: { x: 300, y: 300 }, seed: 17, span: [-300, 2220] });
+      hall(Ps);
+      var yus = pasha(Ps, { x: 1560, y: 760, h: 330, facing: "left", pose: "sit", seat: false });
+      tag(Ps, "يوسف باشا القرمانلي", 1560, 150, cue("يوسف") - 0.05, tEnvoy + 1.2, { size: 46 });
+      var env = american(Ps, 0, { x: 200, y: 880, h: 340, facing: "right", pose: "carry", prop: "box" });
+      env.appear({ at: tEnvoy, dur: 0.3 });
+      var spE = env.speedFor("walk", { cycle: 0.9 }), envX = 200 + spE * 2.6, chX = envX + 190;
+      env.walk({ at: tEnvoy, dur: 2.6, cycle: 0.9, arms: "carry", then: "carry" });
+      env.move({ x: envX, at: tEnvoy, dur: 2.6 });
+      env.pose("stand", { at: tMoney, dur: 0.4 });
+      var chP = H.G(Ps.L("actors"));
+      B.chest(Ps, chP, chX, 900, 180, true);
+      fadeIn(chP, tMoney + 0.15, 0.3);
+      var coinsP = [];
+      for (var ci = 0; ci < 6; ci++) {
+        var cn = B.coin(Ps.L("actors"), chX + (ci - 2.5) * 30, 800, 14);
+        cn.style.opacity = 0;
+        tw(cn, { opacity: 0, y: -140 }, { opacity: 1, y: 0, duration: 0.45, ease: "bounce.out" }, tMoney + 0.3 + ci * 0.08);
+        coinsP.push(cn);
+      }
+      tag(Ps, "كل سنة", chX, 560, cue("كل") - 0.05, tCapt - 0.3, { size: 50, fill: "#f7d77a" });
+      Ps.push({ from: 1, to: 1.08, at: tPasha, dur: tCapt - tPasha, origin: [1300, 700] });
+      Ps.film({ grain: 0.05, vignette: 0.4 });
+      go("pasha", tPasha, "fade", 0.4);
+
+      // ---- capture (33.6–36.3): a corsair xebec runs down a merchant ship; her flag comes down
+      var tPris = cue("وبحارته") - 0.12;
+      var Cp = mk("capture", tCapt, tPris, { palette: dayP, horizon: 520, light: { x: 300, y: 200 }, seed: 19, span: [-600, 2600] });
+      seaScene(Cp, { sun: [300, 190], glowX: 300, seed: 19, cloudY: 250 });
+      var mer = B.ship(Cp, { kind: "merchant", x: 1180, y: 760, s: 0.78, facing: "right", flag: "white", t0: tCapt, t1: tPris });
+      var xeb = B.ship(Cp, { kind: "xebec", x: 180, y: 820, s: 0.82, facing: "right", pennant: RED, layer: "front", t0: tCapt, t1: tPris, crew: [[60, 30], [-10, 30], [-80, 30], [-140, 28]] });
+      Cp.svgMove(mer.pos, tCapt - 0.2, tPris - tCapt + 0.4, { x: 0 }, { x: 120 }, "power1.out");
+      Cp.svgMove(xeb.pos, tCapt - 0.2, cue("تنمسك") - tCapt + 0.2, { x: 0 }, { x: 640 }, "power2.inOut");
+      if (mer.flag) Cp.svgMove(mer.flag.g, cue("تنمسك"), 0.6, { y: 0 }, { y: 60, op: 0 }, "power1.in");
+      Cp.pan({ dx: -90, at: tCapt, dur: tPris - tCapt });
+      Cp.film({ grain: 0.05, vignette: 0.35 });
+      go("capture", tCapt);
+
+      // ---- prisoners (36.3–38.7): the merchant's sailors led to the castle gate; a ransom
+      function gateScene(S, o) {
+        var g = S.L("far"), night = o.night;
+        S.sky({ glowX: 1500, glowW: 1400, glowH: 500 });
+        var col = night ? "#6a5048" : BC.castle, sh = night ? "#4a3832" : BC.castleSh;
+        H.R(g, -300, 120, 2520, 700, col);
+        for (var m = -300; m < 2220; m += 66) H.R(g, m, 90, 38, 34, col);
+        H.R(g, 1240, 120, 980, 700, sh, { opacity: 0.4 });
+        H.Pa(g, H.archD(1200, 820, 300, 420), night ? "#120c0a" : "#2a1a12");
+        H.Pa(g, H.archD(1200, 820, 300, 420), "none", { stroke: night ? "#8a6a5a" : BC.castleL, "stroke-width": 18 });
+        [[300, 420], [560, 380], [1700, 420], [1960, 380]].forEach(function (p) { H.R(g, p[0], p[1], 22, 36, night ? "#ffd27a" : BC.castleW, { rx: 4, opacity: night ? 0.9 : 1 }); });
+        S.ground({ y: 820, seed: 21 });
+      }
+      var tUSA = cue("امريكا") - 0.12;
+      var Pr = mk("prisoners", tPris, tUSA, { palette: hotP, horizon: 820, light: { x: 300, y: 200 }, seed: 23, span: [-300, 2220] });
+      gateScene(Pr, {});
+      var guardsPr = [libyan(Pr, 0, { x: 1420, y: 900, h: 330, facing: "left", pose: "stand" }), libyan(Pr, 1, { x: 1600, y: 920, h: 330, facing: "left", pose: "stand" })];
+      for (var pi = 0; pi < 4; pi++) {
+        var sp = american(Pr, pi + 1, { x: 80 - pi * 200, y: 930, h: 320, facing: "right", pose: "stand" });
+        var spd = sp.speedFor("walk", { cycle: 1.2 });
+        sp.walk({ at: tPris, dur: tUSA - tPris + 0.3, cycle: 1.2, phase: pi * 0.27, arms: { armN: { a: 20, e: 60, w: 0 }, armF: { a: 20, e: 60, w: 0 } } });
+        sp.move({ x: 80 - pi * 200 + spd * (tUSA - tPris + 0.3), at: tPris, dur: tUSA - tPris + 0.3 });
+      }
+      tag(Pr, "فدية", 960, 180, cue("فديه") - 0.1, null, { size: 60, fill: "#f7d77a" });
+      Pr.push({ from: 1, to: 1.05, at: tPris, dur: tUSA - tPris, origin: [900, 800] });
+      Pr.film({ grain: 0.05, vignette: 0.35 });
+      go("prisoners", tPris);
+
+      // ---- America (38.7–42.2): a young country, paying like the others: coins along a dotted line to Tripoli
+      var tDem = cue("بس") - 0.12;
+      var Am = mk("america", tUSA, tDem, { palette: paperP, horizon: 900, light: { x: 960, y: 200 }, seed: 25 });
+      var nbA = book(Am, -0.5);
+      (function () {
+        var g = nbA.page;
+        var fl = H.G(g); H.R(fl, 470, 260, 6, 300, INK); B.flag(Am, fl, "us", 476, 264, 260, 170, 1);
+        txt(g, "أمريكا", 610, 640, 66, INK);
+        var dj = txt(g, "دولة جديدة", 610, 730, 46, ORG); fadeIn(dj, cue("جديده") - 0.15);
+        var cs = H.G(g, { transform: "translate(1400 520) scale(0.42)" });
+        B.castle(Am, cs, 0, 0, 1, {});
+        txt(g, "طرابلس", 1400, 640, 66, INK);
+        var path = "M760 420C960 260 1160 260 1300 380";
+        Am.ink({ d: path, parent: g, at: cue("وكانت") - 0.1, dur: 0.8, width: 5, color: INK, dotted: 16 });
+        var guide = E("path", { d: path, fill: "none" }, g), len = guide.getTotalLength();
+        for (var i = 0; i < 4; i++) {
+          var c = B.coin(g, 0, 0, 20), at0 = cue("تدفع#2") + i * 0.32;
+          var pts = [0, 0.33, 0.66, 1].map(function (k) { var q = guide.getPointAtLength(len * k); return [q.x, q.y]; });
+          c.style.opacity = 0;
+          Am.svgMove(c, at0, 0.01, { x: pts[0][0], y: pts[0][1], op: 0 }, { x: pts[0][0], y: pts[0][1], op: 1 }, "none");
+          for (var s2 = 0; s2 < 3; s2++) Am.svgMove(c, at0 + 0.02 + s2 * 0.3, 0.3, { x: pts[s2][0], y: pts[s2][1], op: 1 }, { x: pts[s2 + 1][0], y: pts[s2 + 1][1], op: 1 }, "none");
+          Am.svgMove(c, at0 + 0.95, 0.2, { x: pts[3][0], y: pts[3][1], op: 1 }, { x: pts[3][0], y: pts[3][1], op: 0 }, "none");
+        }
+        g.removeChild(guide);
+      })();
+      Am.push({ from: 1, to: 1.06, at: tUSA, dur: tDem - tUSA, origin: [960, 460] });
+      Am.film({ grain: 0.04, vignette: 0.3 });
+      go("america", tUSA, "fade", 0.4);
+
+      // ---- the pasha asks for more (42.2–44.1)
+      var tJef = cue("والرييس") - 0.12;
+      var Dm = mk("demand", tDem, tJef, { palette: paperP, horizon: 700, light: { x: 300, y: 300 }, seed: 27, span: [-300, 2220] });
+      hall(Dm);
+      var yus2 = pasha(Dm, { x: 1300, y: 900, h: 400, facing: "left", pose: "stand" });
+      yus2.pose("point", { at: cue("طلب") - 0.1, dur: 0.4 });
+      (function () {
+        var g = H.G(Dm.L("actors"));
+        for (var i = 0; i < 9; i++) {
+          var c = B.coin(g, 640 + (i % 3) * 8, 860 - i * 22, 26);
+          c.style.opacity = 0;
+          tw(c, { opacity: 0, y: -60 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.in" }, cue("اكثر#2") - 0.3 + i * 0.07);
+        }
+      })();
+      tag(Dm, "أكثر!", 640, 520, cue("اكثر#2"), null, { size: 70, fill: "#f7d77a" });
+      Dm.push({ from: 1.04, to: 1.12, at: tDem, dur: tJef - tDem, origin: [1000, 700] });
+      Dm.film({ grain: 0.05, vignette: 0.4 });
+      go("demand", tDem);
+
+      // ---- Jefferson refuses (44.1–46.7): a desk, a letter, a stamp
+      var tFlag = cue("فبعت") - 0.12;
+      var Jf = mk("jefferson", tJef, tFlag, { palette: K.palette("dusk", { ambientK: 0.08 }), horizon: 720, light: { x: 760, y: 420 }, seed: 29, span: [-300, 2220] });
+      (function () {
+        var g = Jf.L("far");
+        H.R(g, -300, -200, 2520, 1500, H.grad(Jf, [[0, "#5a4636"], [1, "#3a2c22"]], 0, 0, 0, 800));
+        for (var x = -300; x < 2220; x += 160) H.R(g, x, -200, 6, 1500, "#4a3a2c", { opacity: 0.6 });
+        H.R(g, 1260, 120, 420, 470, "#2a2030"); H.R(g, 1270, 130, 400, 450, "#3c4a72"); H.R(g, 1466, 130, 8, 450, "#2a2030"); H.R(g, 1270, 350, 400, 8, "#2a2030");
+        H.R(g, 1240, 110, 460, 24, "#6a5040");
+        var fl = Jf.L("ground"); H.R(fl, -300, 720, 2520, 500, "#2c2018");
+        var dk = Jf.L("mid");
+        H.R(dk, 520, 640, 720, 34, "#6b4a30", { rx: 4 }); H.R(dk, 560, 674, 30, 240, "#4f3420"); H.R(dk, 1170, 674, 30, 240, "#4f3420");
+        H.R(dk, 700, 606, 230, 36, "#f1e8d2", { transform: "rotate(-4 815 624)" });
+        for (var l = 0; l < 4; l++) H.R(dk, 720, 612 + l * 7, 180 - l * 30, 2, INK, { opacity: 0.5, transform: "rotate(-4 815 624)" });
+        H.R(dk, 1040, 560, 18, 82, "#efe4cc"); H.El(dk, 1049, 548, 9, 16, "#ffcf6a");
+      })();
+      Jf.glow({ x: 1049, y: 548, r: 260, alpha: 0.5, layer: "light" });
+      var jef = american(Jf, 2, { x: 1400, y: 960, h: 470, facing: "left", pose: "stand", skin: "light", colors: { top: "#3a2a22", bottom: "#d8ccb0", head: "#b8b0a2", shoes: "#1e1712" } });
+      jef.pose("explain", { at: cue("رفض") - 0.3, dur: 0.4 });
+      tag(Jf, "توماس جيفرسون · الرئيس", 760, 140, tJef + 0.3, cue("رفض") - 0.15, { size: 44 });
+      stamp(Jf, "رفض", 900, 420, cue("رفض") - 0.05, { size: 120 });
+      Jf.push({ from: 1, to: 1.08, at: tJef, dur: tFlag - tJef, origin: [800, 600] });
+      Jf.film({ grain: 0.06, vignette: 0.45 });
+      go("jefferson", tJef, "fade", 0.3);
+
+      // ---- the flagpole (46.7–51.9): the Pasha's men cut down the pole in front of the American consulate
+      var tWar = cue("وهكي") - 0.12;
+      var Fp = mk("flagpole", tFlag, tWar, { palette: hotP, horizon: 760, light: { x: 300, y: 200 }, seed: 31, span: [-400, 2320] });
+      Fp.sky({ glowX: 300, glowW: 1400, glowH: 500 });
+      Fp.sun({ x: 300, y: 190, r: 46 });
+      (function () {
+        var g = Fp.L("far");
+        B.house(g, -200, 770, 520, 380); B.house(g, 1500, 770, 560, 420); B.domeHouse(g, 1760, 360, 180);
+        B.house(g, 420, 770, 900, 470, "#efe6d4", "#d0c2a6");   // the consulate
+        H.Pa(g, H.archD(870, 770, 180, 260), "#2d6ea6"); H.R(g, 860, 520, 20, 250, "#1d4b77", { opacity: 0.6 });
+        txt(g, "القنصلية الأمريكية", 870, 380, 44, INK, { opacity: 0.8 });
+        Fp.ground({ y: 760, seed: 33 });
+      })();
+      var pole = H.G(Fp.L("actors"));
+      H.R(pole, 1240, 90, 14, 830, "#e2dccf"); H.Ci(pole, 1247, 88, 12, BC.gold);
+      B.flag(Fp, pole, "us", 1254, 100, 230, 150, 1);
+      var men = [];
+      // the man with the axe comes first and stands before he chops: his walk (and its «stand») ends before the chop
+      // begins, so no two pose moves overlap on his paths (seek-safe: check_workers found them mixed at 48.9–49.4 s)
+      var chopAt = cue("وقطعوا") + 0.3, walkEnd0 = 0;
+      [[2060, 0], [2240, 2], [2400, 4]].forEach(function (p, i) {
+        var f = libyan(Fp, i, { x: p[0], y: 930, h: 340, facing: "left", pose: "stand", prop: i === 0 ? "hoe" : undefined });
+        var spd = f.speedFor("walk", { cycle: 1.0 });
+        var stopX = [1360, 1560, 1730][i], dur = (p[0] - stopX) / spd;
+        var t0 = i === 0 ? chopAt - 0.5 - dur : cue("رجاله") - 0.6;   // he is already walking in when the place cuts in
+        f.walk({ at: t0, dur: dur, cycle: 1.0, phase: i * 0.3, then: "stand" });
+        f.move({ x: stopX, at: t0, dur: dur });
+        if (i === 0) walkEnd0 = t0 + dur + 0.45;
+        men.push(f);
+      });
+      if (walkEnd0 > chopAt - 0.02) throw new Error("flagpole: the axe man still walks when he starts to chop");
+      men[0].alternate("dig_up", "dig_down", { at: chopAt, dur: cue("القنصليه") - cue("وقطعوا") + 0.2, every: 0.5, morph: 0.22 });
+      Fp.svgMove(pole, cue("القنصليه") + 0.2, 1.1, { r: 0 }, { r: -84 }, "power2.in", [1247, 920]);
+      Fp.shake({ at: cue("القنصليه") + 1.3, dur: 0.35, amp: 7 });
+      Fp.pan({ dx: -140, at: tFlag, dur: tWar - tFlag });
+      Fp.film({ grain: 0.05, vignette: 0.35 });
+      go("flagpole", tFlag);
+
+      // ---- war (51.9–55.4): the fallen flag in the dust; no paper at all; then «war»
+      var tBlock = cue("امريكا#2") - 0.12;
+      var Wr = mk("war", tWar, tBlock, { palette: hotP, horizon: 300, light: { x: 300, y: 100 }, seed: 35, span: [-300, 2220] });
+      (function () {
+        var g = Wr.L("far");
+        H.R(g, -300, -200, 2520, 1500, H.grad(Wr, [[0, "#e9cf9e"], [1, "#c9a26c"]], 0, 0, 0, 1080));
+        var r = Wr.rng(3);
+        for (var i = 0; i < 60; i++) H.El(g, r() * 2000, r() * 1080, 4 + r() * 10, 2 + r() * 4, "#a8834f", { opacity: 0.4 });
+        var pl = Wr.L("mid");
+        H.Pa(pl, "M-100 980L1500 420L1520 452L-80 1010Z", "#e2dccf");
+        var fg = H.G(pl, { transform: "rotate(-21 1100 560)" });
+        B.flag(Wr, fg, "us", 1100, 560, 560, 360, 1);
+        H.Pa(pl, "M960 760Q1200 700 1500 860L1560 940Q1260 860 980 900Z", "#000", { opacity: 0.12 });
+      })();
+      var paperW = H.G(Wr.L("near"));
+      H.R(paperW, 330, 180, 300, 400, "#f4ecd8", { rx: 6, transform: "rotate(-6 480 380)" });
+      ink(paperW, "M380 260L580 500M580 260L380 500", 10, 0.85, RED);
+      fadeIn(paperW, cue("بدون") - 0.1, 0.3);
+      stamp(Wr, "الحرب", 1160, 300, cue("الحرب") - 0.05, { size: 130, rot: -6 });
+      Wr.push({ from: 1, to: 1.08, at: tWar, dur: tBlock - tWar, origin: [960, 560] });
+      Wr.film({ grain: 0.05, vignette: 0.4 });
+      go("war", tWar);
+
+      // ============================================================ CH3 · the Philadelphia on the reef
+      // ---- blockade (55.4–59.1): American warships in a line off Tripoli
+      var tPhil = cue("وفيهم") - 0.12;
+      var Bk = mk("blockade", tBlock, tPhil, { palette: dayP, horizon: 560, light: { x: 1500, y: 200 }, seed: 41, span: [-600, 2600] });
+      seaScene(Bk, { sun: [1500, 190], glowX: 1500, seed: 41, cloudY: 260 });
+      tripoli(Bk, { x: 1500, y: 568, s: 0.26 });
+      [[250, 720, 0.5, 0], [800, 690, 0.4, 0.3], [1260, 660, 0.3, 0.6]].forEach(function (c) {
+        var sh = B.ship(Bk, { kind: "frigate", x: c[0], y: c[1], s: c[2], facing: "right", flag: "us", phase: c[3], t0: tBlock, t1: tPhil });
+        Bk.svgMove(sh.pos, tBlock - 0.2, tPhil - tBlock + 0.5, { x: 0 }, { x: 70 + c[2] * 120 }, "none");
+      });
+      tag(Bk, "حصار طرابلس", 960, 150, cue("وحاصرت") - 0.05, tPhil - 0.3, { size: 52 });
+      Bk.pan({ dx: -100, at: tBlock, dur: tPhil - tBlock });
+      Bk.film({ grain: 0.05, vignette: 0.35 });
+      go("blockade", tBlock, "fade", 0.4);
+
+      // ---- the Philadelphia (59.1–61.7): close, her name on a ribbon
+      var tChase = cue("في#2") - 0.12;
+      var Ph = mk("philly", tPhil, tChase, { palette: dayP, horizon: 470, light: { x: 300, y: 200 }, seed: 43, span: [-600, 2600] });
+      seaScene(Ph, { sun: [300, 170], glowX: 300, seed: 43, cloudY: 200 });
+      var phS = B.ship(Ph, { kind: "frigate", x: 900, y: 860, s: 1.25, facing: "right", flag: "us", layer: "actors", t0: tPhil, t1: tChase, crew: [[-120, 34], [-40, 34], [60, 34], [180, 34]] });
+      Ph.svgMove(phS.pos, tPhil - 0.2, tChase - tPhil + 0.5, { x: 0 }, { x: 90 }, "none");
+      tag(Ph, "فيلادلفيا", 960, 120, cue("فيلادلفيا") - 0.05, null, { size: 64 });
+      Ph.push({ from: 1, to: 1.07, at: tPhil, dur: tChase - tPhil, origin: [960, 700] });
+      Ph.film({ grain: 0.05, vignette: 0.35 });
+      go("philly", tPhil);
+
+      // ---- the chase (61.7–68.5): 31 October 1803, she runs a Tripoli boat down near the harbour
+      var tReef = cue("والبحر") - 0.12;
+      var Ch = mk("chase", tChase, tReef, { palette: dayP, horizon: 560, light: { x: 1500, y: 200 }, seed: 45, span: [-600, 3000] });
+      seaScene(Ch, { sun: [1550, 180], glowX: 1550, seed: 45, cloudY: 260 });
+      tripoli(Ch, { x: 1820, y: 568, s: 0.3 });
+      var chX = B.ship(Ch, { kind: "xebec", x: 700, y: 760, s: 0.5, facing: "right", pennant: RED, t0: tChase, t1: tReef });
+      var chF = B.ship(Ch, { kind: "frigate", x: 120, y: 800, s: 0.66, facing: "right", flag: "us", t0: tChase, t1: tReef });
+      Ch.svgMove(chX.pos, tChase - 0.2, tReef - tChase + 0.4, { x: 0 }, { x: 760 }, "sine.inOut");
+      Ch.svgMove(chF.pos, tChase - 0.2, tReef - tChase + 0.4, { x: 0 }, { x: 700 }, "sine.inOut");
+      tag(Ch, "٣١ أكتوبر ١٨٠٣", 960, 150, tChase + 0.1, cue("فيلادلفيا#2") - 0.2, { size: 58 });
+      tag(Ch, "قريب من المرسى", 1640, 420, cue("قريب") - 0.05, tReef - 0.3, { size: 44 });
+      Ch.pan({ dx: -320, at: tChase, dur: tReef - tChase });
+      Ch.film({ grain: 0.05, vignette: 0.35 });
+      go("chase", tChase);
+
+      // ---- the reef (68.5–72.0): a cut through the water: shallow, rocks under the surface you cannot see
+      var tStuck = cue("وفجاه") - 0.12;
+      var Rf = mk("reef", tReef, tStuck, { palette: dayP, horizon: 420, light: { x: 1500, y: 150 }, seed: 47, span: [-300, 2220] });
+      Rf.sky({ glowX: 1500, glowW: 1500, glowH: 400 });
+      Rf.sun({ x: 1500, y: 140, r: 44 });
+      (function () {
+        var g = Rf.L("mid");
+        H.R(g, -300, 420, 2520, 700, H.grad(Rf, [[0, "#3c8db2"], [1, "#123a5c"]], 0, 420, 0, 1080));
+        for (var i = 0; i < 9; i++) H.R(g, -300, 470 + i * 60, 2520, 2, "#9fd0ea", { opacity: 0.12 });
+        H.Pa(g, "M-300 1000C200 980 600 960 900 900C1100 860 1200 640 1320 560C1400 520 1460 540 1520 600C1620 700 1800 820 2220 880V1120H-300Z", "#c9a96e");
+        var rocks = H.G(g);
+        H.Pa(rocks, "M1100 860C1140 740 1220 640 1300 580C1360 540 1430 548 1480 600C1520 650 1560 720 1600 800Z", "#5a5248");
+        H.Pa(rocks, "M1250 640C1290 600 1340 590 1380 600L1400 640Z", "#7a7064");
+        var hi = Rf.ink({ d: "M1090 870C1130 740 1220 630 1300 570C1370 530 1440 540 1490 600C1530 650 1570 730 1610 810", parent: rocks, at: cue("صخر") - 0.1, dur: 0.7, width: 7, color: ORG });
+        H.R(g, -300, 418, 2520, 4, "#e8f4fa", { opacity: 0.8 });
+      })();
+      var rfS = B.ship(Rf, { kind: "frigate", x: 300, y: 430, s: 0.55, facing: "right", flag: "us", layer: "near", t0: tReef, t1: tStuck });
+      Rf.svgMove(rfS.pos, tReef - 0.2, tStuck - tReef + 0.4, { x: 0 }, { x: 460 }, "none");
+      tag(Rf, "ضحل", 600, 760, cue("ضحل") - 0.05, null, { size: 50 });
+      tag(Rf, "صخر ما يبانش", 1390, 455, cue("صخر") + 0.2, null, { size: 46, fill: "#f7d77a" });   // over the rock, off the subtitle band
+      Rf.push({ from: 1, to: 1.06, at: tReef, dur: tStuck - tReef, origin: [1100, 600] });
+      Rf.film({ grain: 0.04, vignette: 0.3 });
+      go("reef", tReef, "fade", 0.35);
+
+      // ---- stuck (72.0–74.3): she runs on, stops dead and heels over
+      var tLight = cue("رموا") - 0.12, tHit = cue("علقت");
+      var Sk = mk("stuck", tStuck, tLight, { palette: dayP, horizon: 520, light: { x: 300, y: 200 }, seed: 49, span: [-600, 2600] });
+      seaScene(Sk, { sun: [300, 180], glowX: 300, seed: 49, cloudY: 230 });
+      var skS = B.ship(Sk, { kind: "frigate", x: 700, y: 840, s: 1.0, facing: "right", flag: "us", t0: tStuck, t1: tHit });
+      Sk.svgMove(skS.pos, tStuck - 0.2, tHit - tStuck + 0.2, { x: 0 }, { x: 260 }, "power1.out");
+      Sk.svgMove(skS.tilt, tHit, 0.5, { r: 0 }, { r: 7 }, "power3.out", [0, 0]);
+      (function () {   // white water at the bow
+        var fw = H.G(Sk.L("front"));
+        H.El(fw, 1300, 860, 160, 26, "#f4fbff", { opacity: 0.85 });
+        H.El(fw, 1380, 850, 90, 16, "#ffffff", { opacity: 0.9 });
+        fw.style.opacity = 0;
+        tw(fw, { opacity: 0, scale: 0.4, svgOrigin: "1320 860" }, { opacity: 1, scale: 1, svgOrigin: "1320 860", duration: 0.3, ease: "power2.out" }, tHit);
+        fadeOut(fw, tHit + 0.5, 0.4);
+      })();
+      Sk.shake({ at: tHit, dur: 0.45, amp: 12 });
+      Sk.push({ from: 1, to: 1.06, at: tStuck, dur: tLight - tStuck, origin: [1000, 700] });
+      Sk.film({ grain: 0.05, vignette: 0.35 });
+      go("stuck", tStuck);
+
+      // ---- lighten her (74.3–78.3): the guns go over the side; the foremast is cut away; nothing works
+      var tSurr = cue("وجت") - 0.12;
+      var Lt = mk("lighten", tLight, tSurr, { palette: dayP, horizon: 470, light: { x: 300, y: 200 }, seed: 51, span: [-600, 2600] });
+      seaScene(Lt, { sun: [300, 170], glowX: 300, seed: 51, cloudY: 200 });
+      var ltS = B.ship(Lt, { kind: "frigate", x: 960, y: 900, s: 1.35, facing: "right", flag: "us", bob: false, crew: [[-160, 34], [-60, 34], [70, 34], [200, 34]] });
+      Lt.svgMove(ltS.tilt, tLight - 0.3, 0.05, { r: 7 }, { r: 7 }, "none", [0, 0]);
+      Lt.wave(ltS.bob, "y", 0, 1.5, 3, 0, tLight, tSurr);
+      (function () {
+        var g = H.G(Lt.L("actors"));
+        [[620, 0], [800, 0.35], [990, 0.7], [1180, 1.05], [1360, 1.4]].forEach(function (c) {
+          var cg = H.G(g), at0 = cue("رموا") + c[1] * 0.7;
+          B.cannon(cg, c[0], 780, 0.7, 1);
+          cg.style.opacity = 0;
+          Lt.svgMove(cg, at0, 0.01, { x: 0, y: 0, op: 0 }, { x: 0, y: 0, op: 1 }, "none");
+          Lt.svgMove(cg, at0 + 0.02, 0.6, { x: 0, y: 0, r: 0, op: 1 }, { x: 30, y: 170, r: 30, op: 0 }, "power2.in", [c[0], 760]);
+          var sp = H.G(g); H.El(sp, c[0] + 30, 940, 90, 18, "#f4fbff"); H.Pa(sp, "M" + (c[0] - 20) + " 940L" + (c[0] + 30) + " 840L" + (c[0] + 80) + " 940Z", "#ffffff", { opacity: 0.9 });
+          sp.style.opacity = 0;
+          tw(sp, { opacity: 0, scale: 0.3, svgOrigin: (c[0] + 30) + " 940" }, { opacity: 1, scale: 1, svgOrigin: (c[0] + 30) + " 940", duration: 0.25, ease: "power2.out" }, at0 + 0.55);
+          fadeOut(sp, at0 + 0.85, 0.4);
+        });
+      })();
+      // the foremast is cut and falls over the bow
+      var fmX = 180, fmY = ltS.deck(180);
+      Lt.svgMove(ltS.masts[0], cue("وقصوا") + 0.3, 1.1, { r: 0 }, { r: 78 }, "power2.in", [fmX, fmY]);
+      Lt.svgMove(ltS.masts[0], cue("وقصوا") + 1.4, 0.4, { r: 78, op: 1 }, { r: 82, op: 0 }, "none", [fmX, fmY]);
+      stamp(Lt, "ما نفعش", 1520, 260, cue("نفعش") - 0.05, { size: 84, rot: 6 });
+      Lt.push({ from: 1, to: 1.08, at: tLight, dur: tSurr - tLight, origin: [960, 760] });
+      Lt.film({ grain: 0.05, vignette: 0.35 });
+      go("lighten", tLight);
+
+      // ---- surrounded (78.3–81.8): Tripoli's gunboats close in; a white flag
+      var t307 = cue("تلتميه") - 0.12;
+      var Su = mk("surround", tSurr, t307, { palette: dayP, horizon: 520, light: { x: 300, y: 200 }, seed: 53, span: [-600, 2600] });
+      seaScene(Su, { sun: [300, 170], glowX: 300, seed: 53, cloudY: 230 });
+      tripoli(Su, { x: 1700, y: 528, s: 0.22 });
+      var suS = B.ship(Su, { kind: "frigate", x: 960, y: 760, s: 0.85, facing: "right", flag: "us", masts: [0, 1, 1], bob: false });
+      Su.svgMove(suS.tilt, tSurr - 0.3, 0.05, { r: 7 }, { r: 7 }, "none", [0, 0]);
+      [[260, 700, 0.55, "actors", 1, 300], [1700, 700, 0.55, "actors", -1, -320], [-60, 960, 0.9, "front", 1, 460], [2000, 980, 0.9, "front", -1, -480]].forEach(function (c, i) {
+        var gb = B.ship(Su, { kind: "gunboat", x: c[0], y: c[1], s: c[2], facing: c[4] > 0 ? "right" : "left", pennant: RED, layer: c[3], phase: i * 0.25, t0: tSurr, t1: t307, crew: [[-40, 26], [0, 26], [40, 26]] });
+        Su.svgMove(gb.pos, tSurr - 0.1 + i * 0.15, 2.2, { x: 0 }, { x: c[5] }, "power2.out");
+      });
+      if (suS.flag) Su.svgMove(suS.flag.g, cue("سلم") - 0.2, 0.5, { y: 0, op: 1 }, { y: 60, op: 0 }, "power1.in");
+      var wf = H.G(suS.front), mm = -8, mt = -520;
+      B.flag(Su, wf, "white", mm, mt + 10, 90, 60, -1);
+      wf.style.opacity = 0;
+      Su.svgMove(wf, cue("سلم") - 0.1, 0.6, { y: 120, op: 0 }, { y: 0, op: 1 }, "power2.out");
+      tag(Su, "قوارب طرابلس", 960, 140, cue("قوارب") - 0.05, cue("سلم") - 0.3, { size: 50 });
+      Su.push({ from: 1, to: 1.08, at: tSurr, dur: t307 - tSurr, origin: [960, 640] });
+      Su.film({ grain: 0.05, vignette: 0.35 });
+      go("surround", tSurr);
+
+      // ---- 307 prisoners (81.8–85.1): the crew led through the castle gate
+      var tTow = cue("وبعد") - 0.12;
+      var P3 = mk("prisoners2", t307, tTow, { palette: hotP, horizon: 820, light: { x: 300, y: 200 }, seed: 55, span: [-600, 2220] });
+      gateScene(P3, {});
+      libyan(P3, 2, { x: 1440, y: 900, h: 330, facing: "left", pose: "stand" }); libyan(P3, 3, { x: 1620, y: 920, h: 330, facing: "left", pose: "stand" });
+      for (var p3 = 0; p3 < 6; p3++) {
+        var s3 = p3 % 2 ? american(P3, p3, { x: 300 - p3 * 170, y: 935, h: 310, facing: "right", pose: "stand" }) : marine(P3, { x: 300 - p3 * 170, y: 935, h: 310, facing: "right", pose: "stand", skin: ["light", "wheat", "tan"][p3 % 3] });
+        var sp3 = s3.speedFor("walk", { cycle: 1.2 });
+        s3.walk({ at: t307, dur: tTow - t307 + 0.3, cycle: 1.2, phase: p3 * 0.21, arms: { armN: { a: 20, e: 60, w: 0 }, armF: { a: 20, e: 60, w: 0 } } });
+        s3.move({ x: 300 - p3 * 170 + sp3 * (tTow - t307 + 0.3), at: t307, dur: tTow - t307 + 0.3 });
+      }
+      tag(P3, "٣٠٧ أسير", 960, 190, t307 + 0.1, null, { size: 70, fill: "#f7d77a" });
+      P3.push({ from: 1, to: 1.05, at: t307, dur: tTow - t307, origin: [900, 800] });
+      P3.film({ grain: 0.05, vignette: 0.35 });
+      go("prisoners2", t307);
+
+      // ---- towed in (85.1–89.4): two days later she is floated off and pulled into the harbour
+      var tMoor = cue("يعني") - 0.12;
+      var Tw = mk("tow", tTow, tMoor, { palette: dayP, horizon: 560, light: { x: 1500, y: 200 }, seed: 57, span: [-600, 2600] });
+      seaScene(Tw, { sun: [1500, 170], glowX: 1500, seed: 57, cloudY: 250 });
+      tripoli(Tw, { x: 1500, y: 568, s: 0.4 });
+      var towG = H.G(Tw.L("actors"));
+      var twS = B.ship(Tw, { kind: "frigate", parent: towG, x: 420, y: 800, s: 0.75, facing: "right", masts: [0, 1, 1], sails: "none", t0: tTow, t1: tMoor });
+      [[900, 790, 0.6], [1060, 830, 0.55]].forEach(function (c, i) {
+        B.ship(Tw, { kind: "gunboat", parent: towG, x: c[0], y: c[1], s: c[2], facing: "right", pennant: RED, phase: i * 0.4, t0: tTow, t1: tMoor, crew: [[-40, 26], [0, 26], [40, 26]] });
+        B.line(towG, "M" + (c[0] - 50) + " " + (c[1] - 20) + "Q" + (c[0] - 200) + " " + (c[1] + 10) + " 650 " + (c[1] - 70), "#3a2a1c", 3);
+      });
+      Tw.svgMove(towG, tTow - 0.2, tMoor - tTow + 0.5, { x: 0 }, { x: 260 }, "sine.inOut");
+      tag(Tw, "بعد يومين", 760, 150, tTow + 0.1, tMoor - 0.4, { size: 54 });
+      Tw.pan({ dx: -160, at: tTow, dur: tMoor - tTow });
+      Tw.film({ grain: 0.05, vignette: 0.35 });
+      go("tow", tTow, "fade", 0.4);
+
+      // ---- moored under the castle (89.4–94.2): an American warship in the Pasha's hands
+      var tDecide = cue("الامريكان#2") - 0.12;
+      var Mo = mk("moored", tMoor, tDecide, { palette: dayP, horizon: 640, light: { x: 1500, y: 200 }, seed: 59, span: [-600, 2600] });
+      seaScene(Mo, { sun: [1600, 160], glowX: 1600, seed: 59, cloudY: 260 });
+      tripoli(Mo, { x: 760, y: 650, s: 0.62, layer: "far" });
+      var moS = B.ship(Mo, { kind: "frigate", x: 1220, y: 900, s: 0.95, facing: "left", flag: "red", masts: [0, 1, 1], sails: "none", pennant: RED, pennantMast: 1, t0: tMoor, t1: tDecide });
+      pasha(Mo, { layer: "far", x: 700, y: 452, h: 90, facing: "right", pose: "stand", rim: false });
+      tag(Mo, "في إيد يوسف باشا", 760, 150, cue("ايد") - 0.1, null, { size: 52 });
+      Mo.push({ from: 1, to: 1.12, at: tMoor, dur: tDecide - tMoor, origin: [1000, 700] });
+      Mo.film({ grain: 0.05, vignette: 0.35 });
+      go("moored", tMoor);
+
+      // ============================================================ CH4 · Decatur burns her
+      /** Tripoli's harbour at night: stars, moon, the castle with lit windows, the town */
+      function nightHarbour(S, o) {
+        o = o || {};
+        seaScene(S, { stars: true, moon: o.moon || [1600, 170, 34], glowX: o.glowX || 1600, seed: o.seed || 61, clouds: false });
+        var c = tripoli(S, { x: o.x || 760, y: S.horizon + 8, s: o.s || 0.5, night: true });
+        c.windows.forEach(function (w, i) { S.wave(w, "opacity", 0.75, 0.2, 2.3 + (i % 3) * 0.6, i * 0.17); });
+        return c;
+      }
+      // ---- the decision (94.2–100.0): on the notebook: «bring her back?» ✗ … «burn her»
+      var tDec = cue("والمهمه") - 0.12;
+      var Dc = mk("decide", tDecide, tDec, { palette: paperP, horizon: 900, light: { x: 960, y: 200 }, seed: 63 });
+      var nbD = book(Dc, -0.6);
+      var fireD = H.G(Dc.L("front"));
+      (function () {
+        var g = nbD.page;
+        var sk = H.G(g, { transform: "translate(560 640) scale(0.62)" });
+        B.ship(Dc, { kind: "frigate", parent: sk, x: 0, y: 0, s: 1, facing: "left", masts: [0, 1, 1], sails: "none", bob: false, flag: "red" });
+        ink(g, "M300 660q40 -18 80 0t80 0t80 0t80 0t80 0t80 0t80 0", 4, 0.6, "#2f5f7e");
+        txt(g, "فيلادلفيا", 560, 760, 46, INK, { opacity: 0.85 });
+        var a = txt(g, "نرجّعوها؟", 1340, 330, 72, INK); fadeIn(a, tDecide + 0.3);
+        var x1 = drawOn(Dc, g, "M1200 290L1480 370M1480 290L1200 370", cue("يقدروش") - 0.05, 0.4, 9, RED);
+        var b = txt(g, "نحرقوها", 1340, 560, 96, ORG); b.style.opacity = 0; pop(b, cue("يحرقوها") - 0.05, 1340, 520);
+        var c2 = txt(g, "قبل ما تنستعمل ضدهم", 1340, 680, 44, INK); fadeIn(c2, cue("قبل#2") - 0.05);
+        [[470, 560, 0.75], [580, 540, 0.9], [680, 570, 0.7]].forEach(function (f, i) { B.flame(Dc, fireD, f[0], f[1], f[2], 3 + i); });
+        fadeIn(fireD, cue("يحرقوها") + 0.1, 0.5);
+      })();
+      Dc.push({ from: 1, to: 1.06, at: tDecide, dur: tDec - tDecide, origin: [960, 470] });
+      Dc.film({ grain: 0.04, vignette: 0.3 });
+      go("decide", tDecide, "fade", 0.4);
+
+      // ---- Decatur (100.0–104.6): a young officer on a dark deck; Tripoli's lights far away
+      var tKetch = cue("خذا") - 0.12;
+      var Dt = mk("decatur", tDec, tKetch, { palette: nightP, horizon: 620, light: { x: 1500, y: 180 }, seed: 65, span: [-400, 2400] });
+      seaScene(Dt, { stars: true, moon: [1500, 170, 36], glowX: 1500, seed: 65, clouds: false });
+      tripoli(Dt, { x: 1500, y: 626, s: 0.16, night: true, palms: false });
+      (function () {
+        var g = Dt.L("ground");
+        H.R(g, -400, 840, 2800, 300, "#2a2028"); for (var i = 0; i < 6; i++) H.R(g, -400, 860 + i * 36, 2800, 3, "#1a141a");
+        H.R(g, -400, 700, 2800, 16, "#3a2c30"); for (var x = -380; x < 2400; x += 110) H.R(g, x, 716, 12, 130, "#3a2c30");
+        H.R(g, -400, 820, 2800, 22, "#3a2c30");
+        H.R(g, 240, -100, 26, 940, "#2c2026"); B.line(g, "M253 0L-200 700M253 0L700 700", "#1a1418", 2.5);
+      })();
+      var dec = marine(Dt, { x: 760, y: 900, h: 400, facing: "right", pose: "stand", skin: "light", cap: "#1d2748", light: { x: 1500, y: 180 } });
+      dec.walk({ at: tDec - 0.1, dur: 1.4, cycle: 1.0, then: "stand" }); dec.move({ x: 960, at: tDec - 0.1, dur: 1.4 });
+      tag(Dt, "ستيفن ديكاتور", 960, 150, cue("ستيفن") - 0.1, null, { size: 58 });
+      tag(Dt, "٢٥ سنة", 1240, 380, cue("خمسه") - 0.05, null, { size: 50, fill: "#f7d77a" });
+      Dt.push({ from: 1, to: 1.08, at: tDec, dur: tKetch - tDec, origin: [960, 640] });
+      Dt.film({ grain: 0.06, vignette: 0.45 });
+      go("decatur", tDec, "fade", 0.4);
+
+      // ---- the ketch (104.6–109.6): a small Tripoli boat the Americans had taken, renamed Intrepid
+      var tNight = cue("وفي") - 0.12;
+      var Ik = mk("intrepid", tKetch, tNight, { palette: paperP, horizon: 900, light: { x: 960, y: 200 }, seed: 67 });
+      var nbI = book(Ik, 0.5);
+      (function () {
+        var g = nbI.page;
+        var sk = H.G(g, { transform: "translate(580 620) scale(1.2)" });
+        var kt = B.ship(Ik, { kind: "ketch", parent: sk, x: 0, y: 0, s: 1, facing: "right", bob: false });
+        ink(g, "M260 640q40 -18 80 0t80 0t80 0t80 0t80 0t80 0t80 0t80 0", 4, 0.6, "#2f5f7e");
+        var sm = txt(g, "صغير", 580, 770, 54, INK, { opacity: 0 }); fadeIn(sm, cue("صغير") - 0.1);
+        var us = H.G(g); H.R(us, 490, 360, 4, 110, INK); B.flag(Ik, us, "us", 494, 362, 90, 60, 1);
+        fadeIn(us, cue("مسكوه") - 0.05);
+        var l1 = txt(g, "مركب طرابلسي", 1340, 300, 70, INK); fadeIn(l1, cue("اصله") - 0.1);   // runs 1190–1490
+        drawOn(Ik, g, "M1530 274L1150 279", cue("وسموه") - 0.05, 0.35, 8, RED);
+        var l2 = txt(g, "إنتربيد", 1340, 520, 96, ORG); l2.style.opacity = 0; pop(l2, cue("انتربيد") - 0.1, 1340, 490);
+      })();
+      Ik.push({ from: 1, to: 1.07, at: tKetch, dur: tNight - tKetch, origin: [960, 470] });
+      Ik.film({ grain: 0.04, vignette: 0.3 });
+      go("intrepid", tKetch, "fade", 0.4);
+
+      // ---- into the harbour by night (109.6–114.4): 16 February 1804
+      var tDisg = cue("المركب") - 0.12;
+      var En = mk("entry", tNight, tDisg, { palette: nightP, horizon: 600, light: { x: 1600, y: 170 }, seed: 69, span: [-600, 2600] });
+      nightHarbour(En, { x: 1100, s: 0.55, seed: 69 });
+      B.ship(En, { kind: "frigate", x: 1380, y: 760, s: 0.6, facing: "left", masts: [0, 1, 1], sails: "none", flag: "red", t0: tNight, t1: tDisg });
+      var enK = B.ship(En, { kind: "ketch", x: -100, y: 900, s: 0.7, facing: "right", t0: tNight, t1: tDisg, crew: [[20, 22], [-50, 22]] });
+      En.svgMove(enK.pos, tNight - 0.2, tDisg - tNight + 0.4, { x: 0 }, { x: 760 }, "none");
+      tag(En, "١٦ فبراير ١٨٠٤", 700, 150, tNight + 0.2, tDisg - 0.4, { size: 56 });
+      En.pan({ dx: -160, at: tNight, dur: tDisg - tNight });
+      En.film({ grain: 0.06, vignette: 0.45 });
+      go("entry", tNight, "fade", 0.4);
+
+      // ---- the disguise (114.4–120.7): on the page, the ketch drawn cut open: a merchant from Malta, a British flag, soldiers hidden below
+      var tTalk = cue("قالوا") - 0.12;
+      var Dg = mk("disguise", tDisg, tTalk, { palette: paperP, horizon: 900, light: { x: 960, y: 200 }, seed: 71 });
+      var nbD = book(Dg, -0.5);
+      (function () {
+        var g = nbD.page;
+        var sk = H.G(g, { transform: "translate(1300 600) scale(1.55)" });
+        var kt = B.ship(Dg, { kind: "ketch", parent: sk, x: 0, y: 0, s: 1, facing: "right", bob: false, crew: [[50, 24], [-40, 24]] });
+        ink(g, "M1010 640q40 -18 80 0t80 0t80 0t80 0t80 0t80 0t80 0", 4, 0.6, "#2f5f7e");
+        // the British flag goes up the stern staff
+        var ukG = H.G(kt.front);
+        B.line(ukG, "M-120 -26L-136 -80", BC.mast, 3);
+        B.flag(Dg, ukG, "uk", -136, -80, 34, 22, -1);
+        ukG.style.opacity = 0;
+        tw(ukG, { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power1.out" }, cue("رافع") - 0.05);
+        // the hold, cut open: men crouched in the dark
+        var hold = H.G(kt.body);
+        H.R(hold, -96, -22, 186, 26, "#120c0a", { rx: 4 });
+        for (var hm = 0; hm < 8; hm++) B.sailor(hold, -84 + hm * 23, 3, 22, "#4a3e52");
+        hold.style.opacity = 0;
+        tw(hold, { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power1.out" }, cue("مخبيين") - 0.1);
+        // what the narrator says, line by line on the left page
+        var l1 = txt(g, "متنكّر", 580, 220, 78, RED); fadeIn(l1, cue("متنكر") - 0.1);
+        var l2 = txt(g, "مركب تجاري من مالطا", 580, 360, 56, INK); fadeIn(l2, cue("تجاري") - 0.1);
+        var l3 = txt(g, "رافع علم بريطاني", 580, 490, 56, INK); fadeIn(l3, cue("رافع") - 0.05);
+        var l4 = txt(g, "والجنود مخبّيين تحت", 580, 680, 60, ORG); fadeIn(l4, cue("مخبيين") - 0.1);
+        drawOn(Dg, g, "M800 470Q960 420 1070 470", cue("بريطاني") - 0.05, 0.4, 5, INK);
+        drawOn(Dg, g, "M840 650Q1020 640 1150 595", cw("تحت", 119.8) - 0.1, 0.4, 5, ORG);
+      })();
+      Dg.push({ from: 1, to: 1.12, at: tDisg, dur: tTalk - tDisg, origin: [1300, 600] });
+      Dg.film({ grain: 0.04, vignette: 0.3 });
+      go("disguise", tDisg);
+
+      // ---- the talk (120.7–126.0): alongside the big frigate; a man calls up to the guards
+      var tBoard = cue("واول#2") - 0.12;
+      function frigateSide(S, o) {   // the dark frigate's flank filling the right of the frame, the ketch at her side
+        seaScene(S, { stars: true, moon: [380, 160, 34], glowX: 380, seed: o.seed, clouds: false });
+        var fs = B.ship(S, { kind: "frigate", x: 1500, y: 1020, s: 2.0, facing: "left", masts: [0, 1, 1], sails: "none", flag: "red", layer: "near", t0: S._in, t1: S._out, bobAmp: 1, roll: 0.15 });
+        var kt = B.ship(S, { kind: "ketch", x: 420, y: 1010, s: 1.6, facing: "right", layer: "actors", t0: S._in, t1: S._out, bobAmp: 4 });
+        return { fs: fs, kt: kt };
+      }
+      var Tk = mk("talk", tTalk, tBoard, { palette: nightP, horizon: 560, light: { x: 380, y: 160 }, seed: 73, span: [-600, 2600] });
+      var sideT = frigateSide(Tk, { seed: 73 });
+      var caller = american(Tk, 2, { x: 470, y: 900, h: 170, facing: "right", pose: "explain", light: { x: 380, y: 160 } });
+      caller.alternate("explain", "explain2", { at: tTalk, dur: tBoard - tTalk, every: 0.6 });
+      libyan(Tk, 0, { layer: "near", x: 1000, y: 735, h: 150, facing: "left", pose: "stand", light: { x: 380, y: 160 } });
+      var rope = B.line(Tk.L("actors"), "M560 900Q760 880 960 760", "#c9b48a", 4);
+      rope.style.opacity = 0; tw(rope, { opacity: 0 }, { opacity: 1, duration: 0.4 }, cue("نربطوا") - 0.1);
+      tag(Tk, "«ضيّعنا مراسينا في العاصفة»", 760, 150, cue("ضيعنا") - 0.1, null, { size: 46 });
+      Tk.push({ from: 1, to: 1.07, at: tTalk, dur: tBoard - tTalk, origin: [700, 820] });
+      Tk.film({ grain: 0.06, vignette: 0.45 });
+      go("talk", tTalk);
+
+      // ---- boarding (126.0–131.9): close on the frigate's flank: ropes go up, they climb her side and set her on fire
+      var tClock = cue("كل#2") - 0.12;
+      var Bd = mk("board", tBoard, tClock, { palette: nightP, horizon: 1040, light: { x: 380, y: 160 }, seed: 75, span: [-600, 2600] });
+      Bd.sky({ glowX: 380, glowW: 1600, glowH: 520 });
+      Bd.stars({ count: 70, top: 0, bottom: 330, seed: 75 });
+      Bd.moon({ x: 300, y: 150, r: 34, phase: "crescent" });
+      var bdF = B.ship(Bd, { kind: "frigate", x: 1150, y: 1130, s: 8, facing: "left", masts: [0, 1, 1], sails: "none", flag: "none", layer: "near", t0: tBoard, t1: tClock, bobAmp: 1, roll: 0.1 });
+      (function () {
+        var deckY = 1130 - 95 * 8;   // the rail, about y 370
+        var moon = H.R(Bd.L("near"), -400, 0, 2720, 1200, H.grad(Bd, [[0, "#9fb4ff", 0.16], [1, "#9fb4ff", 0]], 0, 0, 1920, 0));
+        moon.style.mixBlendMode = "screen";
+        var gR = H.G(Bd.L("actors")), xs = [430, 700, 980, 1250];
+        xs.forEach(function (x, i) {
+          drawOn(Bd, gR, "M" + (x - 30) + " 1120C" + (x - 10) + " 900 " + (x + 8) + " 680 " + x + " " + (deckY + 92), cue("لصقوا") - 0.1 + i * 0.12, 0.45, 5, "#c9b48a");
+        });
+        var gC = H.G(Bd.L("actors"));
+        for (var i = 0; i < 7; i++) {
+          var c = H.G(gC), x0 = xs[i % 4], h = 150;
+          // a climber seen from behind: dark, no features; arms up the rope
+          H.Pa(c, "M6 -92L28 -88L17 -202L2 -199Z", "#0b0910");   // one arm up the rope, over the head's right side (no gap at the head)
+          B.line(c, "M-20 -84L-36 -44L-8 -26", "#0b0910", 12);       // the other hand on the rope at the waist
+          H.Pa(c, "M-27 0L-23 -94Q0 -108 23 -94L27 0Z", "#0b0910");
+          H.Ci(c, 0, -124, 22, "#0b0910");
+          B.line(c, "M-16 -4L-26 54", "#0b0910", 12); B.line(c, "M16 -4L30 34", "#0b0910", 12);
+          var at0 = cue("طلعوا") - 0.5 + i * 0.24, up = 1.5;
+          c.style.opacity = 0;
+          Bd.svgMove(c, at0, 0.01, { x: x0, y: 1240, op: 0 }, { x: x0, y: 1240, op: 1 }, "none");
+          Bd.svgMove(c, at0 + 0.02, up, { x: x0, y: 1240, op: 1 }, { x: x0 + 6, y: deckY + 230, op: 1 }, "power1.inOut");
+          Bd.svgMove(c, at0 + up + 0.05, 0.4, { x: x0 + 6, y: deckY + 230, op: 1 }, { x: x0 + 12, y: deckY + 60, op: 0 }, "power1.in");
+        }
+        var fireB = H.G(Bd.L("near"));
+        [[180, 1.3], [430, 0.9], [640, 1.8], [880, 1.1], [1110, 1.6], [1360, 1.0], [1580, 1.9], [1820, 1.2]].forEach(function (f, i) { B.flame(Bd, fireB, f[0], deckY + 96, f[1], 11 + i); });
+        fireB.style.opacity = 0;
+        tw(fireB, { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power1.out" }, cue("وولعوا") + 0.1);
+        var gl = H.R(Bd.L("light"), 0, 0, 1920, 1080, H.grad(Bd, [[0, "#ff9a3a", 0.75], [0.55, "#ff7a2a", 0.35], [1, "#ff7a2a", 0.08]], 0, 0, 0, 1080));
+        gl.style.mixBlendMode = "screen"; gl.style.opacity = 0;
+        tw(gl, { opacity: 0 }, { opacity: 1, duration: 0.9, ease: "power1.out" }, cue("وولعوا") + 0.2);
+      })();
+      tag(Bd, "رجال ديكاتور", 1240, 150, cue("رجال") - 0.05, cue("وولعوا") - 0.2, { size: 50 });
+      Bd.push({ from: 1, to: 1.08, at: tBoard, dur: tClock - tBoard, origin: [960, 560] });
+      Bd.film({ grain: 0.06, vignette: 0.45 });
+      go("board", tBoard);
+
+      // ---- twenty minutes (131.9–134.6): a pocket watch on the page
+      var tBurn = cue("والسفينه") - 0.12;
+      var Ck = mk("clock", tClock, tBurn, { palette: paperP, horizon: 900, light: { x: 960, y: 200 }, seed: 77 });
+      var nbC = book(Ck, -0.4);
+      (function () {
+        var g = nbC.page, cx = 640, cy = 470;
+        H.Ci(g, cx, cy, 220, "#f3e9d2"); ink(g, circleD(cx, cy, 220, 220), 9, 0.95);
+        H.Ci(g, cx, cy - 250, 26, "none", { stroke: INK, "stroke-width": 8 });
+        for (var i = 0; i < 12; i++) { var a = i * Math.PI / 6; ink(g, "M" + (cx + Math.sin(a) * 180).toFixed(1) + " " + (cy - Math.cos(a) * 180).toFixed(1) + "L" + (cx + Math.sin(a) * 205).toFixed(1) + " " + (cy - Math.cos(a) * 205).toFixed(1), 7); }
+        var wedge = H.Pa(g, "M" + cx + " " + cy + "L" + cx + " " + (cy - 170) + "A170 170 0 0 1 " + (cx + 170 * Math.sin(2 * Math.PI / 3)).toFixed(1) + " " + (cy - 170 * Math.cos(2 * Math.PI / 3)).toFixed(1) + "Z", ORG, { opacity: 0 });
+        tw(wedge, { opacity: 0 }, { opacity: 0.35, duration: 0.5 }, cue("عشرين") - 0.1);
+        var hand = H.G(g); ink(hand, "M" + cx + " " + cy + "L" + cx + " " + (cy - 165), 10, 1); H.Ci(hand, cx, cy, 14, INK);
+        Ck.svgMove(hand, tClock, tBurn - tClock, { r: 0 }, { r: 120 }, "sine.inOut", [cx, cy]);
+        var t = txt(g, "٢٠ دقيقة", 1340, 520, 120, ORG); t.style.opacity = 0; pop(t, cue("عشرين") - 0.05, 1340, 470);
+      })();
+      Ck.push({ from: 1, to: 1.06, at: tClock, dur: tBurn - tClock, origin: [960, 470] });
+      Ck.film({ grain: 0.04, vignette: 0.3 });
+      go("clock", tClock, "fade", 0.3);
+
+      // ---- burning (134.6–139.2): the frigate ablaze in the middle of the harbour; the ketch slips away in the dark
+      var tCapn = cue("وديكاتور") - 0.12;
+      var Bn = mk("burning", tBurn, tCapn, { palette: nightP, horizon: 600, light: { x: 1100, y: 600 }, seed: 79, span: [-600, 2600] });
+      nightHarbour(Bn, { x: 760, s: 0.5, seed: 79 });
+      var bnS = B.ship(Bn, { kind: "frigate", x: 1150, y: 790, s: 0.75, facing: "left", masts: [0, 1, 1], sails: "none", t0: tBurn, t1: tCapn });
+      (function () {
+        var fg = H.G(Bn.L("actors"));
+        [[930, 740, 1.0], [1060, 700, 1.4], [1200, 700, 1.6], [1330, 720, 1.2], [1440, 750, 0.8], [1180, 470, 1.1], [1260, 380, 0.8]].forEach(function (f, i) { B.flame(Bn, fg, f[0], f[1], f[2], 21 + i); });
+        B.smokeCol(Bn, Bn.L("mid"), 1180, 380, 1.4, tBurn - 0.5, tCapn, "#2a2236");
+        var gl = H.Ci(Bn.L("light"), 1180, 640, 900, H.rgrad(Bn, [[0, "#ff9a3a", 0.55], [0.5, "#ff7a2a", 0.18], [1, "#ff7a2a", 0]]));
+        gl.style.mixBlendMode = "screen";
+        Bn.wave(gl, "opacity", 0.85, 0.15, 0.37, 0);
+        var refl = H.El(Bn.L("ground"), 1180, 880, 300, 120, H.rgrad(Bn, [[0, "#ff9a3a", 0.5], [1, "#ff9a3a", 0]]));
+        Bn.wave(refl, "opacity", 0.8, 0.2, 0.51, 0.3);
+      })();
+      var bnK = B.ship(Bn, { kind: "ketch", x: 700, y: 930, s: 0.55, facing: "left", layer: "front", t0: tBurn, t1: tCapn });
+      Bn.svgMove(bnK.pos, cue("والمركب") - 0.4, tCapn - cue("والمركب") + 0.6, { x: 0 }, { x: -900 }, "power1.in");
+      tag(Bn, "مرسى طرابلس", 760, 150, tBurn + 0.2, cue("والمركب") - 0.2, { size: 52 });
+      Bn.push({ from: 1, to: 1.06, at: tBurn, dur: tCapn - tBurn, origin: [1100, 700] });
+      Bn.film({ grain: 0.06, vignette: 0.45 });
+      go("burning", tBurn, "fade", 0.35);
+
+      // ---- captain (139.2–144.7): the youngest captain in the navy's history
+      var tPowder = cue("وبعد#2") - 0.12;
+      var Cn = mk("captain", tCapn, tPowder, { palette: paperP, horizon: 900, light: { x: 960, y: 200 }, seed: 81 });
+      var nbN = book(Cn, 0.4);
+      (function () {
+        var g = nbN.page;
+        var ep = H.G(g, { transform: "translate(600 420)" });   // a gold epaulette
+        H.Pa(ep, "M-180 -40Q-200 -110 -60 -120L160 -110Q220 -60 160 0L-150 10Q-190 -10 -180 -40Z", BC.usBlue);
+        H.Pa(ep, "M-170 -40Q-180 -96 -60 -104L150 -96Q196 -56 150 -10L-140 -2Q-174 -18 -170 -40Z", "none", { stroke: BC.gold, "stroke-width": 10 });
+        for (var i = 0; i < 16; i++) B.line(ep, "M" + (-140 + i * 19) + " 4Q" + (-140 + i * 19 + 4) + " 70 " + (-140 + i * 19) + " 130", i % 2 ? BC.gold : BC.goldD, 9);
+        H.Ci(ep, 20, -56, 26, BC.gold);
+        var t1 = txt(g, "قبطان", 1340, 360, 110, INK); t1.style.opacity = 0; pop(t1, cue("لقبطان") - 0.05, 1340, 320);
+        var t2 = txt(g, "٢٥ سنة", 1340, 500, 70, INK, { opacity: 0 }); fadeIn(t2, cue("لقبطان") + 0.5);
+      })();
+      stamp(Cn, "أصغر قبطان", 1320, 700, cue("اصغر") - 0.05, { size: 84, rot: -7, color: ORG });
+      Cn.push({ from: 1, to: 1.07, at: tCapn, dur: tPowder - tCapn, origin: [960, 470] });
+      Cn.film({ grain: 0.04, vignette: 0.3 });
+      go("captain", tCapn, "fade", 0.4);
+
+      // ============================================================ CH4b · the Intrepid's last night
+      // ---- powder (144.7–148.2): seven months later, the same ketch, her deck full of powder barrels
+      var tBack = cue("رجع") - 0.12;
+      var Pw = mk("powder", tPowder, tBack, { palette: nightP, horizon: 540, light: { x: 1500, y: 160 }, seed: 83, span: [-600, 2600] });
+      seaScene(Pw, { stars: true, moon: [1500, 160, 30], phase: "half", glowX: 1500, seed: 83, clouds: false });
+      var pwK = B.ship(Pw, { kind: "ketch", x: 900, y: 880, s: 2.1, facing: "right", t0: tPowder, t1: tBack, crew: [[100, 22], [-110, 22]] });
+      [-78, -52, -26, 0, 26, 52, -65, -39, -13, 13, 39].forEach(function (bx, i) { B.barrel(pwK.front, bx, pwK.deck(bx) + 2 - (i > 5 ? 22 : 0), 24); });
+      Pw.svgMove(pwK.pos, tPowder - 0.2, tBack - tPowder + 0.4, { x: 0 }, { x: 120 }, "none");
+      tag(Pw, "بعد ٧ شهور", 760, 150, tPowder + 0.2, null, { size: 56 });
+      tag(Pw, "إنتربيد", 1400, 330, cue("انتربيد#2") - 0.1, null, { size: 52, fill: "#f7d77a" });
+      Pw.push({ from: 1, to: 1.08, at: tPowder, dur: tBack - tPowder, origin: [960, 800] });
+      Pw.film({ grain: 0.06, vignette: 0.45 });
+      go("powder", tPowder, "fade", 0.4);
+
+      // ---- into the harbour again (148.2–152.5): loaded with powder, toward Tripoli's ships
+      var tBoom = cue("بس#2") - 0.12;
+      var Ib = mk("inbound", tBack, tBoom, { palette: nightP, horizon: 600, light: { x: 1600, y: 170 }, seed: 85, span: [-600, 2600] });
+      nightHarbour(Ib, { x: 1200, s: 0.5, seed: 85 });
+      [[1150, 740, 0.32], [1420, 720, 0.28], [1650, 760, 0.34], [980, 780, 0.3]].forEach(function (c, i) {
+        B.ship(Ib, { kind: "xebec", x: c[0], y: c[1], s: c[2], facing: "left", pennant: RED, phase: i * 0.3, t0: tBack, t1: tBoom });
+      });
+      var ibK = B.ship(Ib, { kind: "ketch", x: -80, y: 880, s: 0.6, facing: "right", t0: tBack, t1: tBoom, barrels: [-50, -20, 10, 40] });
+      Ib.svgMove(ibK.pos, tBack - 0.2, tBoom - tBack + 0.6, { x: 0 }, { x: 640 }, "none");
+      tag(Ib, "بارود", 360, 680, cue("بارود") - 0.1, tBoom - 0.2, { size: 50, fill: "#f7d77a" });
+      tag(Ib, "سفن طرابلس", 1350, 560, cue("سفن") - 0.1, tBoom - 0.2, { size: 46 });
+      Ib.pan({ dx: -140, at: tBack, dur: tBoom - tBack });
+      Ib.film({ grain: 0.06, vignette: 0.45 });
+      go("inbound", tBack);
+
+      // ---- the explosion (152.5–156.6): she blows up before she reaches the ships
+      var tWhy = cue("وليش") - 0.12, tBlast = cue("انفجر") + 0.05;
+      var Bm = mk("boom", tBoom, tWhy, { palette: nightP, horizon: 600, light: { x: 1600, y: 170 }, seed: 87, span: [-600, 2600] });
+      nightHarbour(Bm, { x: 1300, s: 0.5, seed: 87 });
+      [[1250, 740, 0.32], [1520, 720, 0.28], [1750, 760, 0.34]].forEach(function (c, i) {
+        B.ship(Bm, { kind: "xebec", x: c[0], y: c[1], s: c[2], facing: "left", pennant: RED, phase: i * 0.3, t0: tBoom, t1: tWhy });
+      });
+      var bmK = B.ship(Bm, { kind: "ketch", x: 600, y: 860, s: 0.6, facing: "right", t0: tBoom, t1: tBlast, barrels: [-50, -20, 10, 40] });
+      Bm.svgMove(bmK.pos, tBoom - 0.2, tBlast - tBoom + 0.2, { x: 0, op: 1 }, { x: 70, op: 1 }, "none");
+      Bm.svgMove(bmK.pos, tBlast + 0.08, 0.05, { x: 70, op: 1 }, { x: 70, op: 0 }, "none");
+      B.blast(Bm, Bm.L("front"), 690, 800, 1.6, tBlast);
+      B.smokeCol(Bm, Bm.L("actors"), 690, 800, 1.6, tBlast + 0.2, tWhy, "#3a3040");
+      Bm.dip({ at: tBlast + 0.05, dur: 0.08, hold: 0.06, color: "#fff2c8" });
+      Bm.shake({ at: tBlast, dur: 0.6, amp: 16 });
+      Bm.push({ from: 1, to: 1.06, at: tBoom, dur: tWhy - tBoom, origin: [800, 760] });
+      Bm.film({ grain: 0.06, vignette: 0.45 });
+      go("boom", tBoom);
+
+      // ---- why? (156.6–159.3): smoke on the dark water; nobody knows to this day
+      var tCem = cue("ويقولوا") - 0.12;
+      var My = mk("mystery", tWhy, tCem, { palette: nightP, horizon: 600, light: { x: 1600, y: 170 }, seed: 89, span: [-600, 2600] });
+      nightHarbour(My, { x: 1300, s: 0.5, seed: 89 });
+      B.smokeCol(My, My.L("actors"), 760, 800, 1.6, tWhy - 3, tCem, "#3a3040");
+      var qM = txt(My.L("weather"), "؟", 960, 520, 300, ORG); qM.style.opacity = 0; pop(qM, cue("وليش") + 0.1, 960, 420, 0.5);
+      My.push({ from: 1, to: 1.05, at: tWhy, dur: tCem - tWhy, origin: [900, 700] });
+      My.film({ grain: 0.06, vignette: 0.5 });
+      go("mystery", tWhy, "fade", 0.3);
+
+      // ---- the old cemetery (159.3–164.0): five of her sailors, buried in Tripoli
+      var tCaptv = cue("بس#3") - 0.12;
+      var Cm = mk("cemetery", tCem, tCaptv, { palette: duskP, horizon: 560, light: { x: 300, y: 380 }, seed: 91, span: [-400, 2400] });
+      seaScene(Cm, { sun: [300, 420, 50], glowX: 300, seed: 91, cloudY: 240, cloudA: 0.7 });
+      tripoli(Cm, { layer: "far", x: 1450, y: 566, s: 0.24, palms: false });
+      Cm.ground({ y: 700, seed: 93 });
+      (function () {
+        var g = Cm.L("ground");
+        H.R(g, -400, 640, 2800, 70, "#8a6a64"); for (var m = -400; m < 2400; m += 60) H.R(g, m, 626, 36, 20, "#8a6a64");
+        var g2 = Cm.L("actors");
+        for (var i = 0; i < 9; i++) {
+          var x = 220 + i * 180 + (i % 2) * 30, y = 830 + (i % 3) * 40, hl = i >= 2 && i <= 6;
+          H.Pa(g2, "M" + (x - 30) + " " + y + "V" + (y - 70) + "Q" + x + " " + (y - 110) + " " + (x + 30) + " " + (y - 70) + "V" + y + "Z", hl ? "#e9e1d2" : "#bdb1a2");
+          H.R(g2, x - 40, y - 4, 80, 12, "#7a6a5a");
+        }
+      })();
+      tag(Cm, "٥ من بحّارته", 960, 150, cue("خمسه#2") - 0.05, null, { size: 56 });
+      tag(Cm, "مقبرة قديمة في طرابلس", 960, 420, cue("مقبره") - 0.05, null, { size: 46 });
+      Cm.push({ from: 1, to: 1.08, at: tCem, dur: tCaptv - tCem, origin: [900, 760] });
+      Cm.film({ grain: 0.06, vignette: 0.45 });
+      go("cemetery", tCem, "fade", 0.45);
+
+      // ============================================================ CH5 · Eaton and the march to Derna
+      var NORMH = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, NMAP = { "أ": "ا", "إ": "ا", "آ": "ا", "ٱ": "ا", "ى": "ي", "ة": "ه", "ؤ": "و", "ئ": "ي", "ء": "" };
+      function nrm(w) { return String(w).normalize("NFC").replace(NORMH, "").replace(/[أإآٱىةؤئء]/g, function (c) { return NMAP[c]; }).toLowerCase().replace(/[^\p{L}\p{N}]/gu, ""); }
+      /** the time of the first spoken `word` at or after `after` */
+      function cw(word, after) {
+        var Wd = window.KHAAM_WORDS, n = nrm(word);
+        for (var i = 0; i < Wd.length; i++) if (Wd[i].start >= after - 0.05 && nrm(Wd[i].text) === n) return Wd[i].start;
+        throw new Error("cw: «" + word + "» after " + after);
+      }
+      /** the desert near the sea: a strip of sea at the horizon, dunes, sand */
+      function desert(S, o) {
+        o = o || {};
+        S.sky({ glowX: o.glowX || 1500, glowW: 1700, glowH: 620 });
+        if (o.sun) S.sun({ x: o.sun[0], y: o.sun[1], r: o.sun[2] || 60 });
+        if (o.sea !== false) S.sea({ layer: "far", y: S.horizon, lightX: o.glowX || 1500, rows: 12, seed: (o.seed || 5) + 1 });
+        S.dunes({ layer: "far", y: S.horizon + 30, height: 70, count: 5, seed: o.seed || 5, tone: 0.55 });
+        S.dunes({ layer: "mid", y: S.horizon + 130, height: 140, count: 3, seed: (o.seed || 5) + 3, tone: 0.25 });
+        S.ground({ y: o.groundY || 860, seed: (o.seed || 5) + 5, texture: "sand" });
+        if (o.haze !== false) S.haze({ layer: "mid", y: S.horizon + 40, h: 140, alpha: 0.45 });
+      }
+      // ---- the war goes on (164.0–167.3): the prisoners still behind the castle's barred windows
+      var tEat = cue("وهني") - 0.12;
+      var Cv = mk("captives", tCaptv, tEat, { palette: duskP, horizon: 820, light: { x: 300, y: 300 }, seed: 95, span: [-300, 2220] });
+      gateScene(Cv, {});
+      (function () {
+        var g = Cv.L("mid");
+        [[520, 470], [900, 470]].forEach(function (p, i) {
+          H.R(g, p[0] - 120, p[1] - 110, 240, 220, "#1a1210", { rx: 10 });
+          for (var k = 0; k < 3; k++) B.sailor(g, p[0] - 60 + k * 60, p[1] + 110, 90 + (k % 2) * 12, "#2a2026");
+          for (var b = 0; b < 6; b++) H.R(g, p[0] - 110 + b * 42, p[1] - 110, 9, 220, "#3a2c26");
+          H.R(g, p[0] - 120, p[1] - 10, 240, 9, "#3a2c26");
+          H.R(g, p[0] - 132, p[1] - 122, 264, 244, "none", { stroke: BC.castleL, "stroke-width": 14, rx: 10 });
+        });
+      })();
+      libyan(Cv, 2, { x: 1450, y: 900, h: 330, facing: "left", pose: "stand" });
+      tag(Cv, "الحرب ما خلصتش", 760, 190, cue("خلصتش") - 0.1, null, { size: 54 });
+      tag(Cv, "والأسرى لسّا في طرابلس", 760, 290, cw("والاسري", 165) - 0.05, null, { size: 46, fill: "#f7d77a" });
+      Cv.push({ from: 1, to: 1.07, at: tCaptv, dur: tEat - tCaptv, origin: [700, 500] });
+      Cv.film({ grain: 0.05, vignette: 0.4 });
+      go("captives", tCaptv, "fade", 0.4);
+
+      // ---- William Eaton (167.3–172.8): the American consul in Tunis, a man with a strange idea
+      var tBro = cw("يوسف", 172.5) - 0.12;
+      var Et = mk("eaton", tEat, tBro, { palette: hotP, horizon: 620, light: { x: 1500, y: 220 }, seed: 97, span: [-400, 2400] });
+      seaScene(Et, { sun: [1600, 200, 50], glowX: 1600, seed: 97, cloudY: 230, cloudN: 3 });
+      B.town(Et, Et.L("far"), -200, 2300, 618, 0.5, { seed: 11, minaret: 1500, dome: 1700 });
+      (function () {   // a white terrace with a low wall and a blue-shuttered door
+        var g = Et.L("ground");
+        H.R(g, -400, 760, 2800, 400, H.grad(Et, [[0, "#efe6d4"], [1, "#cfc2a6"]], 0, 760, 0, 1080));
+        H.R(g, -400, 700, 2800, 70, "#f6efe0"); H.R(g, -400, 690, 2800, 14, "#d9cdb3");
+        var m = Et.L("mid");
+        H.R(m, 1380, 260, 420, 460, "#f6efe0"); H.Pa(m, H.archD(1590, 700, 200, 360), "#2f6f9e"); H.R(m, 1588, 360, 4, 340, "#1f4f74");
+        H.Pa(m, H.archD(1590, 700, 200, 360), "none", { stroke: "#d9cdb3", "stroke-width": 10 });
+      })();
+      var eat = american(Et, 2, { x: 700, y: 960, h: 440, facing: "right", pose: "stand", colors: { top: "#2c2a3a", bottom: "#d8ccb0", head: "#4a3424", shoes: "#1e1712" } });
+      eat.walk({ at: tEat - 0.1, dur: 1.6, cycle: 1.0, then: "stand" }); eat.move({ x: 900, at: tEat - 0.1, dur: 1.6 });
+      eat.pose("think", { at: cue("فكره") - 0.2, dur: 0.5 });
+      tag(Et, "ويليام إيتون", 960, 150, cue("ويليام") - 0.05, null, { size: 60 });
+      tag(Et, "قنصل أمريكا في تونس", 960, 255, cue("قنصل") - 0.05, null, { size: 44, fill: "#f7d77a" });
+      var idea = txt(Et.L("weather"), "؟!", 1060, 560, 150, ORG); idea.style.opacity = 0; pop(idea, cue("غريبه") - 0.1, 1060, 500);
+      Et.push({ from: 1, to: 1.08, at: tEat, dur: tBro - tEat, origin: aim(1.08, 0.78, [900, 700], [900, 700]) });
+      Et.film({ grain: 0.05, vignette: 0.35 });
+      go("eaton", tEat, "fade", 0.4);
+
+      // ---- two brothers (172.8–178.7): Yusuf took the rule from Ahmad, his elder brother, who lives in Egypt
+      var tPlan = cue("قال") - 0.12;
+      var Br = mk("brothers", tBro, tPlan, { palette: paperP, horizon: 900, light: { x: 960, y: 200 }, seed: 99 });
+      var nbB = book(Br, 0.5);
+      (function () {
+        var g = nbB.page;
+        /** a faceless bust in an oval frame (ink), no features */
+        function bust(cx, cy, kufi) {
+          var b = H.G(g);
+          H.El(b, cx, cy, 150, 190, "#efe2c4"); ink(b, circleD(cx, cy, 150, 190), 6, 0.9);
+          H.Pa(b, "M" + (cx - 110) + " " + (cy + 175) + "Q" + (cx - 100) + " " + (cy + 50) + " " + cx + " " + (cy + 40) + "Q" + (cx + 100) + " " + (cy + 50) + " " + (cx + 110) + " " + (cy + 175) + "Z", INK, { opacity: 0.75 });
+          H.El(b, cx, cy - 40, 58, 70, INK, { opacity: 0.75 });
+          H.Pa(b, "M" + (cx - 56) + " " + (cy - 70) + "Q" + cx + " " + (cy - 140) + " " + (cx + 56) + " " + (cy - 70) + "Z", kufi, { opacity: 0.95 });
+          return b;
+        }
+        var yb = bust(1340, 430, RED), ab = bust(580, 430, "#f1ece0");
+        var yn = txt(g, "يوسف باشا", 1340, 720, 58, INK), an = txt(g, "أحمد", 580, 720, 64, INK), ak = txt(g, "الأخ الكبير", 580, 800, 40, INK, { opacity: 0 });
+        fadeIn(yb, tBro + 0.05); fadeIn(yn, tBro + 0.1);
+        fadeIn(ab, cue("اخ") - 0.1); fadeIn(ak, cue("كبير") - 0.05); fadeIn(an, cw("احمد", 175) - 0.05);
+        // the rule (a gold crown) goes from Ahmad to Yusuf
+        var cr = H.G(g);
+        H.Pa(cr, "M-46 20L-52 -26L-24 -4L0 -36L24 -4L52 -26L46 20Z", BC.gold, { stroke: BC.goldD, "stroke-width": 4 });
+        cr.style.opacity = 0;
+        Br.svgMove(cr, cw("احمد", 175) + 0.2, 0.3, { x: 580, y: 160, op: 0 }, { x: 580, y: 160, op: 1 }, "power1.out");
+        Br.svgMove(cr, cue("خذا#2") - 0.05, 0.9, { x: 580, y: 160, op: 1 }, { x: 1340, y: 160, op: 1 }, "power2.inOut");
+        drawOn(Br, g, "M700 250C860 150 1080 150 1220 250", cue("خذا#2") - 0.05, 0.6, 5, ORG);
+        var eg = txt(g, "→ مصر", 580, 860, 50, ORG); eg.style.opacity = 0; pop(eg, cue("مصر") - 0.1, 580, 840);
+        Br.svgMove(ab, cue("عايش") - 0.1, 0.8, { x: 0, op: 1 }, { x: -80, op: 0.55 }, "power1.inOut");
+      })();
+      Br.push({ from: 1, to: 1.06, at: tBro, dur: tPlan - tBro, origin: [960, 470] });
+      Br.film({ grain: 0.04, vignette: 0.3 });
+      go("brothers", tBro, "fade", 0.35);
+
+      // ---- the plan (178.7–182.6): put Ahmad back on the throne, and he frees the prisoners
+      var tAlex = cw("وفي", 182.4) - 0.12;
+      var Pl = mk("plan", tPlan, tAlex, { palette: paperP, horizon: 900, light: { x: 960, y: 200 }, seed: 101 });
+      var nbP = book(Pl, -0.5);
+      (function () {
+        var g = H.G(nbP.page, { transform: "rotate(-1.2 960 470)" });
+        H.R(g, 262, 112, 1420, 730, "#000", { opacity: 0.3, filter: Pl.blur(14) });
+        H.R(g, 240, 92, 1440, 730, "#b98c55", { rx: 6 });
+        for (var kl = 0; kl < 9; kl++) H.R(g, 240, 150 + kl * 78, 1440, 2, "#a3773f", { opacity: 0.45 });
+        [[300, 120], [1620, 120], [300, 790], [1620, 790]].forEach(function (c) { H.R(g, c[0] - 50, c[1] - 18, 100, 36, "#efe2c4", { opacity: 0.8, transform: "rotate(" + (c[0] < 900 ? -35 : 35) + " " + c[0] + " " + c[1] + ")" }); });
+        var t0 = txt(g, "خطة إيتون", 1340, 190, 64, INK); fadeIn(t0, tPlan + 0.05);
+        var a = txt(g, "نرجّعوا أحمد للحكم", 1340, 400, 62, INK); fadeIn(a, cue("نرجعوا#2") - 0.05);
+        var b = txt(g, "وهو يطلّق الأسرى", 1340, 600, 62, "#7a2418"); fadeIn(b, cue("يطلق") - 0.05);
+        drawOn(Pl, g, "M1100 430Q1340 460 1580 430", cue("للحكم") + 0.1, 0.4, 5, INK);
+        // a chain on the left page that breaks
+        var ch = H.G(g), L = H.G(ch), Rr = H.G(ch);
+        for (var i = 0; i < 4; i++) { H.El(L, 360 + i * 60, 500, 34, 20, "none", { stroke: INK, "stroke-width": 9 }); H.El(Rr, 640 + i * 60, 500, 34, 20, "none", { stroke: INK, "stroke-width": 9 }); }
+        fadeIn(ch, tPlan + 0.4);
+        Pl.svgMove(L, cw("الاسري", 181.5) - 0.05, 0.5, { x: 0, y: 0, r: 0 }, { x: -40, y: 40, r: -14 }, "power2.out", [560, 500]);
+        Pl.svgMove(Rr, cw("الاسري", 181.5) - 0.05, 0.5, { x: 0, y: 0, r: 0 }, { x: 40, y: 40, r: 14 }, "power2.out", [600, 500]);
+      })();
+      Pl.push({ from: 1, to: 1.06, at: tPlan, dur: tAlex - tPlan, origin: [1100, 470] });
+      Pl.film({ grain: 0.04, vignette: 0.3 });
+      go("plan", tPlan);
+
+      // ---- Alexandria (182.6–186.4): March 1805, a camp in the sand by the sea; they set off
+      var tArmy = cue("جيش") - 0.12;
+      var Ax = mk("alex", tAlex, tArmy, { palette: hotP, horizon: 560, light: { x: 1600, y: 220 }, seed: 103, span: [-600, 2600] });
+      desert(Ax, { sun: [1600, 210], glowX: 1600, seed: 103 });
+      (function () {   // tents
+        var g = Ax.L("mid");
+        [[300, 760, 1], [620, 740, 0.8], [1450, 760, 0.9], [1750, 740, 0.75]].forEach(function (t) {
+          var s = t[2];
+          H.Pa(g, "M" + (t[0] - 130 * s) + " " + t[1] + "L" + t[0] + " " + (t[1] - 150 * s) + "L" + (t[0] + 130 * s) + " " + t[1] + "Z", "#e8dcc2");
+          H.Pa(g, "M" + t[0] + " " + (t[1] - 150 * s) + "L" + (t[0] + 130 * s) + " " + t[1] + "L" + (t[0] + 30 * s) + " " + t[1] + "Z", "#c9b998");
+          H.R(g, t[0] - 3, t[1] - 170 * s, 6, 30 * s, "#5a3e28");
+        });
+      })();
+      var axC = B.camel(Ax, Ax.L("actors"), { x: 1100, y: 930, s: 1.3, facing: "right", load: "#8c5a3a", walk: { at: cw("طلعوا", 184.5) - 0.2, dur: tArmy - cw("طلعوا", 184.5) + 0.6, cycle: 1.2 } });
+      Ax.svgMove(axC.pos, cw("طلعوا", 184.5) - 0.2, tArmy - cw("طلعوا", 184.5) + 0.6, { x: 0 }, { x: 240 }, "none");
+      var axM = libyan(Ax, 1, { x: 880, y: 935, h: 360, facing: "right", pose: "stand" });
+      axM.walk({ at: cw("طلعوا", 184.5) - 0.2, dur: tArmy - cw("طلعوا", 184.5) + 0.6, cycle: 1.0 });
+      axM.move({ x: 880 + axM.speedFor("walk", { cycle: 1.0 }) * (tArmy - cw("طلعوا", 184.5) + 0.6), at: cw("طلعوا", 184.5) - 0.2, dur: tArmy - cw("طلعوا", 184.5) + 0.6 });
+      tag(Ax, "مارس ١٨٠٥", 760, 150, cue("مارس") - 0.05, null, { size: 58 });
+      tag(Ax, "الإسكندرية", 1300, 260, cue("الاسكندريه") - 0.1, null, { size: 48, fill: "#f7d77a" });
+      Ax.pan({ dx: -120, at: tAlex, dur: tArmy - tAlex });
+      Ax.film({ grain: 0.05, vignette: 0.35 });
+      go("alex", tAlex, "fade", 0.4);
+
+      // ---- the army (186.4–193.5): about 400 men: Arabs, Greeks, mercenaries; and only 8 Marines
+      var tRoute = cue("مشوا") - 0.12;
+      var goldP = K.palette("dusk", { ambientK: 0.1, rimLevel: 0.6, duneLit: "#e2a35e", duneShade: "#a9693a", ground: "#c98f58", groundTop: "#dba56a",
+        rim: "#ffd49a", haze: "#f2b27a", far: "#c58a5c", water: "#5a6f9a", waterDeep: "#3a4a78", ripple: "#f0a874" });
+      var Ar = mk("army", tArmy, tRoute, { palette: goldP, horizon: 560, light: { x: 1500, y: 380 }, seed: 105, span: [-600, 4600] });
+      desert(Ar, { sun: [1500, 380, 70], glowX: 1500, seed: 105 });
+      (function () {
+        var dur = tRoute - tArmy + 0.6, at = tArmy - 0.2, cyc = 1.05;
+        var line = ["c", "l0", "g0", "l3", "l1", "g1", "m", "m", "m", "l4", "l2", "g0", "c", "l0", "g1", "l3"], x = 1840, sp = null, items = [];
+        line.forEach(function (it, i) {
+          if (it === "c") { items.push({ c: true, x: x }); x -= 340; return; }
+          var f, o = { x: x, y: 935, h: 340, facing: "right", pose: "stand" };
+          if (it.charAt(0) === "l") f = libyan(Ar, +it.charAt(1), o);
+          else if (it.charAt(0) === "g") f = american(Ar, 3 + +it.charAt(1), o);
+          else f = marine(Ar, o);
+          if (sp === null) sp = f.speedFor("walk", { cycle: cyc });
+          f.walk({ at: at, dur: dur, cycle: cyc, phase: (i * 0.23) % 1 });
+          x -= 128;
+        });
+        items.forEach(function (c, i) {
+          var cm = B.camel(Ar, Ar.L("actors"), { x: c.x, y: 930, s: 1.15, facing: "right", load: i % 2 ? "#8c5a3a" : "#5a6a3a", walk: { at: at, dur: dur, cycle: 1.2 } });
+        });
+        Ar.track({ speed: sp, dir: 1, at: at, dur: dur });
+      })();
+      tag(Ar, "جيش غريب", 960, 150, tArmy + 0.1, cue("عرب") - 0.3, { size: 60 });
+      tag(Ar, "حوالي ٤٠٠ راجل", 960, 250, cue("اربعميه") - 0.05, cue("عرب") - 0.3, { size: 48, fill: "#f7d77a" });
+      tag(Ar, "عرب · إغريق · مرتزقة", 960, 150, cue("عرب"), cw("بس", 191.5) - 0.2, { size: 54 });
+      tag(Ar, "و٨ بس من المارينز", 960, 150, cue("تمانيه") - 0.1, null, { size: 60, fill: "#f7d77a" });
+      Ar.film({ grain: 0.05, vignette: 0.35 });
+      go("army", tArmy);
+
+      // ---- the route (193.5–198.3): 800 km through the desert along the sea, 50 days
+      var tHard = cue("عطش") - 0.12;
+      var Rt = mk("route", tRoute, tHard, { palette: paperP, horizon: 900, light: { x: 960, y: 200 }, seed: 107 });
+      var mR = bookMap(Rt);
+      var routePts = [[29.92, 31.05], [28.95, 30.68], [27.24, 31.2], [25.9, 31.45], [25.09, 31.6], [23.97, 31.9], [23.1, 32.45], [22.64, 32.62]];
+      function routeD(pts) { return K.smooth(pts.map(function (p) { return MAPPROJ(p[0], p[1]); }), false, 0.35); }
+      (function () {
+        var g = mR.g, al = mR.m.pt("alex"), dn = mR.m.pt("derna"), tp = mR.m.pt("tripoli");
+        txt(g, "البحر الأبيض المتوسط", 900, 300, 50, "#2f5f7e", { opacity: 0.8 });
+        B.city(g, al, "الإسكندرية", "down", 40); B.city(g, tp, "طرابلس", "up", 40, INK);
+        var dc = B.city(g, dn, "درنة", "up", 46, ORG); fadeIn(dc.g, cue("مشوا") + 1.2);
+        var r = Rt.ink({ d: routeD(routePts), parent: g, at: cue("مشوا") - 0.05, dur: 3.2, width: 8, color: ORG });
+        var km = txt(g, "٨٠٠ كم", 1240, 640, 72, INK); km.style.opacity = 0; pop(km, cue("تمانميه") - 0.05, 1240, 610);
+        var dy = txt(g, "٥٠ يوم", 1240, 750, 72, ORG); dy.style.opacity = 0; pop(dy, cue("خمسين") - 0.05, 1240, 720);
+        var sd = txt(g, "صحرا", 1240, 540, 44, INK, { opacity: 0 }); fadeIn(sd, cue("الصحرا") - 0.05);
+      })();
+      Rt.push({ from: 1, to: 1.12, at: tRoute, dur: tHard - tRoute, origin: aim(1.12, 0.5, [1250, 520], [1100, 520]) });
+      Rt.film({ grain: 0.04, vignette: 0.3 });
+      go("route", tRoute, "fade", 0.35);
+
+      // ---- hardship (198.3–202.7): thirst, hunger, quarrels; the mercenaries refuse to go on
+      var tDerna = cw("لين", 202.5) - 0.12;
+      var Hd = mk("hardship", tHard, tDerna, { palette: hotP, horizon: 600, light: { x: 960, y: 140 }, seed: 109, span: [-400, 2400] });
+      desert(Hd, { sun: [960, 150, 90], glowX: 960, seed: 109, sea: false });
+      (function () {
+        var sunG = Hd.L("light"), hz = H.R(sunG, -300, 0, 2520, 1080, H.grad(Hd, [[0, "#fff2c8", 0.0], [0.6, "#fff2c8", 0.22], [1, "#fff2c8", 0.05]], 0, 0, 0, 1080));
+        hz.style.mixBlendMode = "screen"; Hd.wave(hz, "opacity", 0.8, 0.2, 2.3, 0);
+        var g = Hd.L("ground");
+        H.El(g, 1450, 930, 70, 22, "#7a5a3a"); H.Pa(g, "M1400 930Q1410 880 1450 875Q1500 880 1505 930Z", "#8c6a44");   // an empty water skin
+      })();
+      libyan(Hd, 0, { x: 520, y: 930, h: 330, facing: "right", pose: "sit_ground" });
+      marine(Hd, { x: 760, y: 935, h: 330, facing: "right", pose: "slump" });
+      var mer1 = american(Hd, 4, { x: 1180, y: 930, h: 340, facing: "left", pose: "stand" }), mer2 = american(Hd, 1, { x: 1330, y: 935, h: 340, facing: "left", pose: "stand" });
+      mer1.pose("explain", { at: cue("وخناقات") - 0.1, dur: 0.4 });
+      [mer1, mer2].forEach(function (m, i) { m.face("right", { at: cue("يرفضوا") + i * 0.15 }); });
+      tag(Hd, "عطش", 520, 170, cue("عطش"), null, { size: 58 });
+      tag(Hd, "جوع", 900, 200, cue("وجوع"), null, { size: 58 });
+      tag(Hd, "خناقات", 1300, 170, cue("وخناقات"), null, { size: 58 });
+      stamp(Hd, "يرفضوا يكمّلوا", 1250, 420, cue("يرفضوا") - 0.05, { size: 70, rot: 6 });
+      Hd.push({ from: 1, to: 1.08, at: tHard, dur: tDerna - tHard, origin: [900, 800] });
+      Hd.film({ grain: 0.06, vignette: 0.42 });
+      go("hardship", tHard);
+
+      // ---- Derna (202.7–207.6): 27 April 1805, the town on the coast; the American ships fire from the sea
+      var tCharge = cue("والجيش") - 0.12, tFire = cue("ضربت");
+      function dernaTown(S, o) {
+        var g = S.L(o.layer || "far"), s = o.s || 1;
+        B.town(S, g, o.x - 700 * s, o.x + 700 * s, o.y, s, { seed: 17, minaret: o.x + 250 * s, dome: o.x - 300 * s });
+        var fort = H.G(g);   // the governor's fort
+        H.R(fort, o.x - 120 * s, o.y - 210 * s, 240 * s, 210 * s, BC.castle); for (var m = 0; m < 6; m++) H.R(fort, o.x - 120 * s + m * 44 * s, o.y - 236 * s, 26 * s, 28 * s, BC.castle);
+        H.R(fort, o.x + 60 * s, o.y - 210 * s, 60 * s, 210 * s, BC.castleSh, { opacity: 0.5 });
+        S.palm({ layer: o.layer || "far", x: o.x - 520 * s, y: o.y, h: 300 * s, lean: -6, seed: 7 }); S.palm({ layer: o.layer || "far", x: o.x + 560 * s, y: o.y, h: 260 * s, lean: 5, seed: 9 });
+        return { pole: [o.x, o.y - 236 * s], s: s };
+      }
+      var Dn = mk("derna", tDerna, tCharge, { palette: hotP, horizon: 640, light: { x: 300, y: 220 }, seed: 111, span: [-600, 2600] });
+      seaScene(Dn, { sun: [300, 200], glowX: 300, seed: 111, cloudY: 240, cloudN: 3 });
+      dernaTown(Dn, { x: 1250, y: 652, s: 0.75 });
+      Dn.ground({ y: 760, seed: 113, texture: "sand" });
+      Dn.dunes({ layer: "ground", y: 820, height: 80, count: 3, seed: 114, tone: 0.1 });
+      [[260, 700, 0.3, 0], [560, 690, 0.24, 0.3]].forEach(function (c, i) {
+        var sh = B.ship(Dn, { kind: "frigate", x: c[0], y: c[1], s: c[2], facing: "right", flag: "us", phase: c[3], t0: tDerna, t1: tCharge });
+        for (var k = 0; k < 3; k++) {
+          var fl = H.Ci(Dn.L("mid"), c[0] + 40 + k * 40, c[1] - 30, 16, "#ffe9a8"), at0 = tFire + i * 0.25 + k * 0.12;
+          fl.style.opacity = 0;
+          tw(fl, { opacity: 0 }, { opacity: 1, duration: 0.06 }, at0); fadeOut(fl, at0 + 0.1, 0.2);
+          B.smokeCol(Dn, Dn.L("mid"), c[0] + 40 + k * 40, c[1] - 30, 0.4, at0, at0 + 0.6, "#efe6d8");
+        }
+      });
+      tag(Dn, "درنة", 1250, 170, cue("درنه") - 0.05, null, { size: 66 });
+      tag(Dn, "٢٧ أبريل ١٨٠٥", 1250, 280, cue("سبعه") - 0.05, null, { size: 46, fill: "#f7d77a" });
+      Dn.push({ from: 1, to: 1.1, at: tDerna, dur: tCharge - tDerna, origin: [1100, 640] });
+      Dn.shake({ at: tFire + 0.1, dur: 0.4, amp: 5 });
+      Dn.film({ grain: 0.05, vignette: 0.35 });
+      go("derna", tDerna, "fade", 0.4);
+
+      // ---- the charge (207.6–211.2): the army attacks from the land; Eaton is hit in the hand
+      var tFlag = cw("وفي", 211) - 0.12;
+      var Cg = mk("charge", tCharge, tFlag, { palette: hotP, horizon: 600, light: { x: 300, y: 220 }, seed: 115, span: [-600, 4600] });
+      desert(Cg, { sun: [300, 200], glowX: 300, seed: 115 });
+      dernaTown(Cg, { x: 2200, y: 612, s: 0.6, layer: "far" });
+      (function () {
+        var at = cue("هجم") - 0.15, dur = tFlag - at + 0.5, runSp = 0;
+        for (var i = 0; i < 8; i++) {
+          var x = 900 - i * 150, o = { x: x, y: 935 + (i % 2) * 20, h: 330, facing: "right", pose: "stand" };
+          var f = i % 3 === 1 ? libyan(Cg, i, o) : i % 3 === 2 ? american(Cg, i, o) : marine(Cg, o);
+          var sp = f.speedFor("run", { cycle: 0.62 });
+          f.run({ at: at, dur: dur, cycle: 0.62, phase: (i * 0.29) % 1 });
+          f.move({ x: x + 0.25 * sp * dur, at: at, dur: dur });
+          runSp = sp;
+        }
+        Cg.track({ speed: 0.75 * runSp, at: at, dur: dur });
+      })();
+      tag(Cg, "هجم من البر", 960, 150, cue("هجم"), cue("وايتون") - 0.2, { size: 58 });
+      tag(Cg, "إيتون تصاوب في إيده", 960, 150, cue("وايتون"), null, { size: 54, fill: "#f7d77a" });
+      Cg.film({ grain: 0.05, vignette: 0.35 });
+      go("charge", tCharge);
+
+      // ---- the flag goes up (211.2–215.1): the same day Derna falls; the American flag over its fort
+      var tFirst = cue("ويقولوا#2") - 0.12, tUp = cue("وانرفع");
+      var Fu = mk("flagup", tFlag, tFirst, { palette: hotP, horizon: 900, light: { x: 300, y: 220 }, seed: 117, span: [-400, 2400] });
+      Fu.sky({ glowX: 300, glowW: 1500, glowH: 600 });
+      Fu.sun({ x: 300, y: 220, r: 54 });
+      Fu.clouds({ y: 260, count: 3, seed: 118, minW: 320, maxW: 600, spread: 120, driftSpeed: -10, alpha: 0.85 });
+      (function () {
+        var g = Fu.L("mid");
+        H.R(g, -400, 520, 2800, 600, BC.castle); for (var m = -400; m < 2400; m += 70) H.R(g, m, 484, 40, 40, BC.castle);
+        H.R(g, 1100, 520, 1400, 600, BC.castleSh, { opacity: 0.35 });
+        [[400, 700], [800, 700], [1500, 700]].forEach(function (p) { H.R(g, p[0], p[1], 30, 54, "#2a1a12", { rx: 4 }); });
+        var pole = H.G(Fu.L("near"));
+        H.R(pole, 956, 60, 10, 470, "#5a3e28"); H.Ci(pole, 961, 56, 12, BC.gold);
+        var red = H.G(pole); B.flag(Fu, red, "red", 966, 70, 200, 130, 1);
+        Fu.svgMove(red, cue("سقطت") - 0.1, 0.7, { y: 0, op: 1 }, { y: 300, op: 0 }, "power1.in");
+        var us = H.G(pole); B.flag(Fu, us, "us", 966, 70, 230, 150, 1);
+        us.style.opacity = 0;
+        Fu.svgMove(us, tUp - 0.05, 1.4, { y: 380, op: 0 }, { y: 0, op: 1 }, "power2.out");
+      })();
+      tag(Fu, "درنة سقطت", 1500, 300, cue("سقطت") - 0.05, null, { size: 60 });
+      Fu.push({ from: 1, to: 1.08, at: tFlag, dur: tFirst - tFlag, origin: [960, 300] });
+      Fu.film({ grain: 0.05, vignette: 0.35 });
+      go("flagup", tFlag, "fade", 0.35);
+
+      // ---- the first (215.1–220.6): they say it was America's first land battle abroad since independence
+      var tDream = cue("بس#5") - 0.12;
+      var Fi = mk("first", tFirst, tDream, { palette: paperP, horizon: 900, light: { x: 960, y: 200 }, seed: 119 });
+      var nbF = book(Fi, 0.4);
+      (function () {
+        var g = nbF.page;
+        H.Pa(g, "M300 300C340 240 440 230 520 260C600 290 640 360 600 430C560 500 620 560 560 620C500 680 420 640 380 580C340 520 280 470 300 400Z", "#e6cf9f", { opacity: 0.8, stroke: INK, "stroke-width": 4 });
+        txt(g, "أمريكا", 450, 450, 44, INK);
+        H.Pa(g, "M820 420C860 380 940 380 960 420C990 470 960 520 900 530C850 530 810 480 820 420Z", "#e6cf9f", { opacity: 0.8, stroke: INK, "stroke-width": 4 });
+        txt(g, "ليبيا", 890, 580, 40, INK);
+        ink(g, "M560 330q60 -30 120 0t120 0t120 0", 3, 0.5, "#2f5f7e");
+        drawOn(Fi, g, "M520 360C620 220 780 240 880 420", cue("برا") - 0.1, 0.7, 6, ORG);
+        var sy = txt(g, "يقولوا…", 1340, 190, 46, INK, { opacity: 0 }); fadeIn(sy, tFirst + 0.05);
+        var a = txt(g, "أول معركة", 1340, 330, 96, INK); a.style.opacity = 0; pop(a, cw("اول", 215.5) - 0.05, 1340, 290);
+        var b = txt(g, "برّية", 1340, 470, 80, ORG); b.style.opacity = 0; pop(b, cue("بريه") - 0.05, 1340, 440);
+        var c = txt(g, "برّا بلادهم", 1340, 590, 60, INK, { opacity: 0 }); fadeIn(c, cue("برا") - 0.05);
+        var d = txt(g, "من بعد استقلالهم", 1340, 690, 48, INK, { opacity: 0 }); fadeIn(d, cue("استقلالهم") - 0.1);
+      })();
+      Fi.push({ from: 1, to: 1.06, at: tFirst, dur: tDream - tFirst, origin: [960, 470] });
+      Fi.film({ grain: 0.04, vignette: 0.3 });
+      go("first", tFirst, "fade", 0.35);
+
+      // ============================================================ CH6 · the dream that did not finish
+      // ---- the dream (220.6–223.3): on the map, Eaton's line from Derna on to Tripoli, then crossed out
+      var tTalks = cw("في", 223.2) - 0.12;
+      var Dr = mk("dream", tDream, tTalks, { palette: paperP, horizon: 900, light: { x: 960, y: 200 }, seed: 121 });
+      var mD = bookMap(Dr);
+      (function () {
+        var g = mD.g, al = mD.m.pt("alex"), dn = mD.m.pt("derna"), tp = mD.m.pt("tripoli");
+        B.city(g, al, "الإسكندرية", "down", 38); B.city(g, dn, "درنة", "up", 44, ORG); B.city(g, tp, "طرابلس", "up", 46, INK);
+        H.Pa(g, routeD(routePts), "none", { stroke: ORG, "stroke-width": 8, "stroke-linecap": "round" });
+        var dreamPts = [[22.64, 32.62], [21.6, 32.6], [20.3, 32.3], [19.6, 30.9], [18.2, 30.5], [16.6, 31.0], [15.3, 31.9], [14.4, 32.45], [13.3, 32.72]];
+        var dl = H.Pa(g, routeD(dreamPts), "none", { stroke: INK, "stroke-width": 6, "stroke-dasharray": "4 18", "stroke-linecap": "round", opacity: 0 });
+        tw(dl, { opacity: 0 }, { opacity: 0.85, duration: 0.6 }, tDream + 0.2);
+        var dt = txt(g, "حلم إيتون", 820, 720, 60, INK); dt.style.opacity = 0; pop(dt, cue("حلم") - 0.05, 820, 690);
+        drawOn(Dr, g, "M700 380L940 560", cue("كملتش") + 0.25, 0.22, 10, RED);   // one stroke, then the other: the cross reads whole by 222.4 s
+        drawOn(Dr, g, "M940 380L700 560", cue("كملتش") + 0.5, 0.22, 10, RED);
+      })();
+      tag(Dr, "القصة ما كمّلتش", 960, 140, cue("كملتش") - 0.1, null, { size: 52 });
+      Dr.push({ from: 1, to: 1.1, at: tDream, dur: tTalks - tDream, origin: aim(1.1, 0.5, [820, 470], [900, 470]) });
+      Dr.film({ grain: 0.04, vignette: 0.3 });
+      go("dream", tDream, "fade", 0.35);
+
+      // ---- the talks (223.3–227.3): meanwhile, in Tripoli, the Americans were negotiating with Yusuf Pasha
+      var tTreaty = cw("وفي", 227.2) - 0.12;
+      var Tl = mk("talks", tTalks, tTreaty, { palette: paperP, horizon: 700, light: { x: 300, y: 300 }, seed: 123, span: [-300, 2220] });
+      hall(Tl);
+      pasha(Tl, { x: 1560, y: 760, h: 330, facing: "left", pose: "sit", seat: false });
+      var neg = american(Tl, 2, { x: 760, y: 880, h: 360, facing: "right", pose: "explain", colors: { top: "#1d2748", bottom: "#d8ccb0", head: "#4a3424", shoes: "#1e1712" } });
+      neg.alternate("explain", "explain2", { at: tTalks, dur: tTreaty - tTalks, every: 0.7 });
+      american(Tl, 0, { x: 520, y: 900, h: 340, facing: "right", pose: "stand" });
+      (function () { var g = Tl.L("actors"); H.R(g, 1040, 760, 260, 18, "#5a3a22"); H.R(g, 1060, 778, 14, 120, "#4a3020"); H.R(g, 1266, 778, 14, 120, "#4a3020"); H.R(g, 1080, 742, 120, 18, "#f3e6c8", { transform: "rotate(-4 1140 750)" }); })();
+      tag(Tl, "في نفس الوقت", 960, 140, tTalks + 0.05, null, { size: 54 });
+      tag(Tl, "يتفاوضوا", 960, 250, cue("يتفاوضوا") - 0.05, null, { size: 46, fill: "#f7d77a" });
+      Tl.push({ from: 1, to: 1.08, at: tTalks, dur: tTreaty - tTalks, origin: [1100, 700] });
+      Tl.film({ grain: 0.05, vignette: 0.4 });
+      go("talks", tTalks, "fade", 0.4);
+
+      // ---- the treaty (227.3–232.1): June 1805: the war stops, America pays 60,000 dollars
+      var tFree = cw("والاسري", 231.9) - 0.12;
+      var Tr = mk("treaty", tTreaty, tFree, { palette: paperP, horizon: 900, light: { x: 960, y: 200 }, seed: 125 });
+      var nbT = book(Tr, -0.4);
+      (function () {
+        var g = nbT.page;
+        var doc = H.G(g, { transform: "rotate(-3 580 460)" });   // the treaty paper with its seal
+        H.R(doc, 380, 150, 400, 600, "#f6edd6", { stroke: "#c9b48a", "stroke-width": 3 });
+        for (var i = 0; i < 9; i++) ink(doc, "M420 " + (260 + i * 46) + "L" + (740 - (i % 3) * 40) + " " + (260 + i * 46), 4, 0.45);
+        txt(doc, "معاهدة", 580, 220, 50, INK);
+        var seal = H.G(doc); H.Ci(seal, 680, 690, 46, RED); H.Ci(seal, 680, 690, 32, "none", { stroke: "#e8a48a", "stroke-width": 4 });
+        seal.style.opacity = 0;
+        tw(seal, { opacity: 0, scale: 1.8, svgOrigin: "680 690" }, { opacity: 1, scale: 1, svgOrigin: "680 690", duration: 0.25, ease: "power3.in" }, cue("اتفقوا") - 0.05);
+        var a = txt(g, "يونيو ١٨٠٥", 1340, 220, 60, INK); fadeIn(a, cue("يونيو") - 0.05);
+        var b = txt(g, "الحرب توقف", 1340, 360, 70, INK); fadeIn(b, cue("الحرب#3") - 0.05);
+        var c = txt(g, "٦٠٬٠٠٠ دولار", 1340, 560, 104, ORG); c.style.opacity = 0; pop(c, cue("ستين") - 0.05, 1340, 520);
+        for (var k = 0; k < 7; k++) { var cn = B.coin(g, 1240 + (k % 4) * 64, 700 - Math.floor(k / 4) * 30, 24); cn.style.opacity = 0; tw(cn, { opacity: 0, y: -90 }, { opacity: 1, y: 0, duration: 0.4, ease: "bounce.out" }, cue("دولار") + k * 0.07); }
+      })();
+      Tr.push({ from: 1, to: 1.06, at: tTreaty, dur: tFree - tTreaty, origin: [960, 470] });
+      Tr.film({ grain: 0.04, vignette: 0.3 });
+      go("treaty", tTreaty, "fade", 0.35);
+
+      // ---- the release (232.1–235.2): the prisoners walk out of the castle gate after 19 months
+      var tAhmad = cw("واحمد", 235) - 0.12;
+      var Rl = mk("release", tFree, tAhmad, { palette: hotP, horizon: 820, light: { x: 1600, y: 200 }, seed: 127, span: [-300, 2220] });
+      gateScene(Rl, {});
+      libyan(Rl, 1, { x: 1480, y: 900, h: 330, facing: "left", pose: "stand" });
+      for (var rl = 0; rl < 6; rl++) {
+        var rs = rl % 2 ? american(Rl, rl, { x: 1150 - rl * 150, y: 935, h: 310, facing: "left", pose: "stand" }) : marine(Rl, { x: 1150 - rl * 150, y: 935, h: 310, facing: "left", pose: "stand", skin: ["light", "wheat", "tan"][rl % 3] });
+        var rsp = rs.speedFor("walk", { cycle: 1.0 });
+        rs.walk({ at: tFree - 0.2, dur: tAhmad - tFree + 0.6, cycle: 1.0, phase: rl * 0.21 });
+        rs.move({ x: 1150 - rl * 150 - rsp * (tAhmad - tFree + 0.6), at: tFree - 0.2, dur: tAhmad - tFree + 0.6 });
+      }
+      tag(Rl, "يروّحوا", 760, 190, cue("يروحوا") - 0.05, null, { size: 60, fill: "#f7d77a" });
+      tag(Rl, "بعد ١٩ شهر في طرابلس", 760, 300, cue("تسعتاشر") - 0.05, null, { size: 46 });
+      Rl.push({ from: 1, to: 1.05, at: tFree, dur: tAhmad - tFree, origin: [900, 800] });
+      Rl.film({ grain: 0.05, vignette: 0.35 });
+      go("release", tFree, "fade", 0.4);
+
+      // ---- Ahmad goes back to Egypt (235.2–237.8): a man leading his camel east at dusk
+      var tEatL = cue("وايتون#2") - 0.12;
+      var Ah = mk("ahmad", tAhmad, tEatL, { palette: duskP, horizon: 620, light: { x: 1650, y: 520 }, seed: 129, span: [-400, 2400] });
+      desert(Ah, { sun: [1650, 540, 64], glowX: 1650, seed: 129, haze: false });
+      var ahC = B.camel(Ah, Ah.L("actors"), { x: 900, y: 930, s: 1.25, facing: "right", load: "#7a2f3a", walk: { at: tAhmad - 0.2, dur: tEatL - tAhmad + 0.6, cycle: 1.3 } });
+      Ah.svgMove(ahC.pos, tAhmad - 0.2, tEatL - tAhmad + 0.6, { x: 0 }, { x: 150 }, "none");
+      var ahm = libyan(Ah, 3, { x: 1260, y: 935, h: 360, facing: "right", pose: "stand", colors: { head: "#f1ece0" } });
+      ahm.walk({ at: tAhmad - 0.2, dur: tEatL - tAhmad + 0.6, cycle: 1.15 });
+      ahm.move({ x: 1260 + 150, at: tAhmad - 0.2, dur: tEatL - tAhmad + 0.6 });
+      tag(Ah, "أحمد ما خذاش الحكم", 760, 160, tAhmad + 0.1, null, { size: 52 });
+      tag(Ah, "ورجع لمصر", 760, 265, cue("ورجع") - 0.05, null, { size: 46, fill: "#f7d77a" });
+      Ah.push({ from: 1, to: 1.05, at: tAhmad, dur: tEatL - tAhmad, origin: [1300, 700] });
+      Ah.film({ grain: 0.05, vignette: 0.4 });
+      go("ahmad", tAhmad, "fade", 0.4);
+
+      // ---- Eaton goes home (237.8–240.7): a ship sailing away at sunset; he is unhappy with the deal
+      var tMar2 = cue("اما") - 0.12;
+      var El2 = mk("eatonleaves", tEatL, tMar2, { palette: duskP, horizon: 600, light: { x: 300, y: 470 }, seed: 131, span: [-600, 2600] });
+      seaScene(El2, { sun: [300, 480, 60], glowX: 300, seed: 131, cloudY: 260, cloudA: 0.7 });
+      var elS = B.ship(El2, { kind: "frigate", x: 1100, y: 760, s: 0.55, facing: "left", flag: "us", t0: tEatL, t1: tMar2 });
+      El2.svgMove(elS.pos, tEatL - 0.2, tMar2 - tEatL + 0.6, { x: 0 }, { x: -380 }, "none");
+      tag(El2, "إيتون رجع لبلاده", 1300, 160, tEatL + 0.1, null, { size: 52 });
+      tag(El2, "زعلان من الاتفاق", 1300, 265, cue("زعلان") - 0.05, null, { size: 46, fill: "#f7d77a" });
+      El2.pan({ dx: 120, at: tEatL, dur: tMar2 - tEatL });
+      El2.film({ grain: 0.05, vignette: 0.4 });
+      go("eatonleaves", tEatL);
+
+      // ---- the Marines keep the story (240.7–244.6): it became a line in their hymn
+      var tSword = cw("ولين", 244.5) - 0.12;
+      var Mh = mk("marines2", tMar2, tSword, { palette: paperP, horizon: 900, light: { x: 960, y: 200 }, seed: 133 });
+      var nbM = book(Mh, 0.6);
+      (function () {
+        var g = nbM.page, L = 580;
+        B.txtL(g, "The Marines' Hymn", L, 210, 60, INK, { "font-style": "italic" });
+        var l1 = B.txtL(g, "From the Halls of Montezuma", L, 380, 54, INK, { opacity: 0.6 });
+        var l2 = B.txtL(g, "To the shores of Tripoli", L, 500, 58, INK);
+        drawOn(Mh, g, "M330 530Q580 548 830 528", cw("سطر", 243) - 0.1, 0.5, 8, ORG);
+        var a = txt(g, "الحكاية", 1340, 330, 84, INK); fadeIn(a, cue("الحكايه") - 0.05);
+        var ar = drawOn(Mh, g, "M1340 380L1340 470", cue("وولت") - 0.05, 0.3, 6, INK);
+        var b = txt(g, "سطر في النشيد", 1340, 560, 76, ORG); b.style.opacity = 0; pop(b, cw("سطر", 243) - 0.05, 1340, 530);
+        // a marching row, small, along the bottom of the left page
+        for (var i = 0; i < 6; i++) B.sailor(g, 340 + i * 70, 760, 70, "#1d2748");
+      })();
+      Mh.push({ from: 1, to: 1.07, at: tMar2, dur: tSword - tMar2, origin: [700, 470] });
+      Mh.film({ grain: 0.04, vignette: 0.3 });
+      go("marines2", tMar2, "fade", 0.35);
+
+      // ---- the Mameluke sword (244.6–251.8): to this day their officers carry it
+      var tReg = cue("وطرابلس#2") - 0.12;
+      var Sw = mk("sword", tSword, tReg, { palette: nightP, horizon: 900, light: { x: 960, y: 200 }, seed: 135 });
+      (function () {
+        var g = Sw.L("far");
+        H.R(g, -300, -200, 2520, 1500, H.rgrad(Sw, [[0, "#3b2a3a"], [0.6, "#1e1622"], [1, "#0e0a10"]]));
+        for (var i = 0; i < 30; i++) H.R(g, -300, -200 + i * 50, 2520, 2, "#000", { opacity: 0.15 });
+        var sg = H.G(Sw.L("near"));
+        B.sword(Sw, sg, 760, 560, 1000, -8);
+        var gl = H.El(Sw.L("light"), 1100, 520, 700, 180, H.rgrad(Sw, [[0, "#ffffff", 0.18], [1, "#ffffff", 0]]));
+        gl.style.mixBlendMode = "screen";
+        Sw.svgMove(gl, tSword, tReg - tSword, { x: -500, op: 0 }, { x: 400, op: 1 }, "sine.inOut");
+        Sw.svgMove(sg, tSword - 0.3, tReg - tSword + 0.3, { x: -60, y: 20, op: 1 }, { x: 40, y: 0, op: 1 }, "sine.inOut", [960, 540]);
+      })();
+      tag(Sw, "ضباط المارينز لين اليوم", 960, 150, tSword + 0.1, cue("سيف") - 0.2, { size: 52 });
+      tag(Sw, "سيف معقوف", 960, 150, cue("سيف"), cue("سيف#2") - 0.2, { size: 56 });
+      tag(Sw, "سيف المماليك", 960, 150, cue("سيف#2") - 0.05, null, { size: 66, fill: "#f7d77a" });
+      tag(Sw, "والحكاية المشهورة تربطه بهالرحلة", 960, 800, cue("والحكايه") - 0.05, null, { size: 44 });
+      Sw.push({ from: 1, to: 1.12, at: tSword, dur: tReg - tSword, origin: [1300, 540] });
+      Sw.film({ grain: 0.06, vignette: 0.5 });
+      go("sword", tSword, "fade", 0.4);
+
+      // ============================================================ CH7 · Tripoli was the whole country
+      // ---- the regency (251.8–257.5): «Tripoli» in the hymn is not only the city: it was the name of the whole land, Derna too
+      var tShore = cue("يعني#2") - 0.12;
+      var Rg = mk("regency", tReg, tShore, { palette: paperP, horizon: 900, light: { x: 960, y: 200 }, seed: 137 });
+      var mG = bookMap(Rg);
+      (function () {
+        var g = mG.g, tp = mG.m.pt("tripoli"), dn = mG.m.pt("derna");
+        var reg = B.COAST.filter(function (p) { return p[0] >= 11.4 && p[0] <= 25.15; }).map(function (p) { return MAPPROJ(p[0], p[1]); });
+        var rd = K.smooth(reg, false, 0.35) + "L" + reg[reg.length - 1][0].toFixed(1) + " 850L" + reg[0][0].toFixed(1) + " 850Z";
+        var area = H.Pa(g, rd, ORG, { opacity: 0 });
+        tw(area, { opacity: 0 }, { opacity: 0.42, duration: 0.9, ease: "power1.out" }, cue("البلاد") - 0.1);
+        var ring = H.Ci(g, tp[0], tp[1], 30, "none", { stroke: ORG, "stroke-width": 7 }); ring.style.opacity = 0;
+        pop(ring, cue("المدينه") - 0.05, tp[0], tp[1]);
+        tw(ring, { opacity: 1 }, { opacity: 0.25, duration: 0.4 }, cue("البلاد") + 0.2);
+        B.city(g, tp, "طرابلس", "up", 46, INK);
+        var dc = B.city(g, dn, "درنة", "up", 46, INK); dc.g.style.opacity = 0; pop(dc.g, cue("ودرنه") - 0.05, dn[0], dn[1]);
+        var name = txt(g, "طرابلس الغرب", 900, 720, 76, INK); name.style.opacity = 0; pop(name, cue("كلها") - 0.1, 900, 690);
+        var nb = txt(g, "(اسم البلاد كلها)", 900, 800, 44, INK, { opacity: 0 }); fadeIn(nb, cue("كلها") + 0.2);
+        txt(g, "البحر الأبيض المتوسط", 900, 300, 50, "#2f5f7e", { opacity: 0.8 });
+      })();
+      tag(Rg, "مش المدينة بس", 960, 140, cue("المدينه") - 0.05, cue("البلاد") - 0.3, { size: 52 });
+      Rg.push({ from: 1.08, to: 1.0, at: tReg, dur: tShore - tReg, origin: [700, 470] });
+      Rg.film({ grain: 0.04, vignette: 0.3 });
+      go("regency", tReg, "fade", 0.4);
+
+      // ---- our shores (257.5–261.7): every time they sing it, they name these shores: ours
+      var tEnd = cue("وانتوا") - 0.12;
+      var Sh = mk("shores", tShore, tEnd, { palette: duskP, horizon: 560, light: { x: 1500, y: 430 }, seed: 139, span: [-600, 2600] });
+      seaScene(Sh, { sun: [1500, 440, 60], glowX: 1500, seed: 139, cloudY: 240, cloudA: 0.75 });
+      Sh.ground({ y: 800, seed: 141, texture: "sand" });
+      (function () {   // the wet edge of the beach and a slow wave
+        var g = Sh.L("ground"), wv = H.G(Sh.L("ground"));
+        H.Pa(g, "M-600 800C0 780 600 820 1200 790C1800 760 2200 800 2600 790V840H-600Z", "#b89a7a", { opacity: 0.7 });
+        H.Pa(wv, "M-600 790C0 770 600 810 1200 780C1800 750 2200 790 2600 780V800C2200 812 1800 774 1200 804C600 832 0 792 -600 812Z", "#f6efe2", { opacity: 0.8 });
+        Sh.wave(wv, "y", 6, 8, 3.4, 0, tShore, tEnd);
+      })();
+      Sh.palm({ layer: "near", x: 1720, y: 820, h: 560, lean: -6, seed: 11 });
+      Sh.palm({ layer: "near", x: 1880, y: 840, h: 430, lean: 5, seed: 13 });
+      Sh.birds({ x: 900, y: 300, count: 4, at: tShore, dur: tEnd - tShore + 0.5, seed: 9 });
+      var sw = txt(Sh.L("weather"), "شطوطنا", 760, 560, 170, "#fff3d6", { style: "paint-order:stroke", stroke: "#3a2030", "stroke-width": 10 });
+      sw.style.opacity = 0; pop(sw, cue("شطوطنا") - 0.05, 760, 500, 0.5);
+      tag(Sh, "To the shores of Tripoli", 760, 230, cue("يغنوا") - 0.05, cue("شطوطنا") - 0.2, { size: 48, w: 680 });
+      Sh.push({ from: 1, to: 1.1, at: tShore, dur: tEnd - tShore, origin: [900, 700] });
+      Sh.film({ grain: 0.05, vignette: 0.4 });
+      go("shores", tShore, "fade", 0.5);
+
+      // ---- the end (261.7–267.4): the notebook closes on Fudool; «write in the comments»
+      var Ed = mk("end", tEnd, D, { palette: paperP, horizon: 900, light: { x: 960, y: 200 }, seed: 143 });
+      var nbE = book(Ed, -0.6);
+      (function () {
+        var g = nbE.page;
+        var a = txt(g, "كنتوا تعرفوا", 1340, 300, 80, INK); fadeIn(a, tEnd + 0.1);
+        var b = txt(g, "هالقصة؟", 1340, 430, 96, ORG); b.style.opacity = 0; pop(b, cue("هالقصه") - 0.05, 1340, 400);
+        var bub = H.G(g);   // a comment bubble
+        H.R(bub, 1100, 540, 480, 150, "#fff8e8", { rx: 30, stroke: INK, "stroke-width": 5 });
+        H.Pa(bub, "M1180 688L1160 740L1240 688Z", "#fff8e8", { stroke: INK, "stroke-width": 5, "stroke-linejoin": "round" });
+        H.R(bub, 1170, 683, 80, 10, "#fff8e8");
+        txt(bub, "اكتبوا في التعليقات", 1340, 632, 50, INK);
+        bub.style.opacity = 0; pop(bub, cue("اكتبوا") - 0.1, 1340, 615);
+        txt(g, "دفتر فضول", 560, 200, 70, INK, { opacity: 0.9 });
+      })();
+      var fud = Ed.catSit({ x: 560, y: 820, s: 1.35, layer: "front" });
+      tw(fud.outer, { y: 400 }, { y: 0, duration: 0.7, ease: "back.out(1.4)" }, tEnd + 0.3);
+      tw(fud.eyes, { scaleY: 1, svgOrigin: "0 -162" }, { scaleY: 0.1, svgOrigin: "0 -162", duration: 0.08, ease: "power1.in", yoyo: true, repeat: 1 }, cue("اكتبوا"));
+      tw(fud.eyes, { scaleY: 1, svgOrigin: "0 -162" }, { scaleY: 0.1, svgOrigin: "0 -162", duration: 0.08, ease: "power1.in", yoyo: true, repeat: 1 }, D - 1.4);
+      tw(fud.earR, { rotation: 0, svgOrigin: "30 -180" }, { rotation: 14, svgOrigin: "30 -180", duration: 0.12, yoyo: true, repeat: 1 }, cue("التعليقات") + 0.3);
+      Ed.wave(fud.tail, "rotation", 0, 8, 1.6, 0, tEnd, D, { svgOrigin: "40 -10" });
+      Ed.push({ from: 1, to: 1.06, at: tEnd, dur: D - tEnd, origin: [900, 470] });
+      Ed.film({ grain: 0.04, vignette: 0.3 });
+      go("end", tEnd, "fade", 0.45);
+
+      // @@MORE@@
+
+      window.__khaamCamera = function () { return P.cameraReport({ duration: D }).text; };
+      window.__timelines = window.__timelines || {};
+      window.__timelines["story"] = tl;
+    })();
+  </script>
+</template>

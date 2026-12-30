@@ -1,0 +1,36 @@
+{
+  "provider": "ElevenLabs",
+  "endpoint": "text-to-speech with-timestamps",
+  "model_id": "eleven_v4",
+  "purpose": "production",
+  "voice_id": "AKLtAW8QXFHS88KfCdv6",
+  "voice": {
+    "voice_id": "AKLtAW8QXFHS88KfCdv6",
+    "name": "الكاتب - دفتر فضول",
+    "category": "generated",
+    "own_voice": true
+  },
+  "voice_settings_sent": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+  },
+  "seed": 11,
+  "language_code": "ar",
+  "apply_text_normalization": "server default",
+  "previous_request_ids": null,
+  "text": "تعرفوا أبو رجل مسلوخة؟ في مصر، الأمهات يخوّفوا بيه الصغار، زي عزوزة القايلة عندنا.\nيقولوا راجل غريب، يطلع بالليل، رجله مسلوخة، ويدوّر على الصغار اللي ما يسمعوش الكلام.\nلكن حد ما شافه، ولا حد يعرف قصته بالضبط.\nصاحبي المصري حكالي: وهو صغير، أمه قالتله: لو ما رقدتش، بيجيك أبو رجل مسلوخة!\nونص الليل، سمع في الحارة صوت حاجة تنجرّ على الأرض…\nقلبه طاح. طلّ من الشباك بشويش،\nلقى ظل طويل على الحيط، يجرّ في رجل وحدة!\nوبعدين طلع عم سعيد الغفير، رجله ملفوفة بشاش، وفي يده فنار.\nومن نهارها، كل ما يسمع أبو رجل مسلوخة، يتفكّر عم سعيد ويضحك.\nوانتوا، شن الحاجة اللي كانوا يخوّفوكم بيها؟ اكتبوها في التعليقات.",
+  "text_sha256": "9cb8fe87d1f3ebc9a70074954fa0ddb75648430c26091b240b5b08a24f55a1fc",
+  "characters": 594,
+  "plan_warnings": [],
+  "request_id": "ERBP2RiKWr4hXLF90iU0",
+  "reported_character_cost": "238",
+  "output_format": "mp3_44100_128",
+  "audio_file": "take1.mp3",
+  "audio_bytes": 828020,
+  "audio_sha256": "b35b99dd186fa849016155632a131d459a27e10533ebfc7d48ba93aa1c46830a",
+  "words_file": "take1.words.json",
+  "alignment_available": true,
+  "created_utc": "2026-12-20T16:28:21.002397+00:00",
+  "review_status": "unreviewed take: listen in full (no spoken tags, pronunciation, seams, clipping) before approval",
+  "rights": "Check current ElevenLabs plan terms for commercial use; an AI voice is posted with the platform's AI label; clones need the speaker's consent."
+}

@@ -1,0 +1,36 @@
+{
+  "provider": "ElevenLabs",
+  "endpoint": "text-to-speech with-timestamps",
+  "model_id": "eleven_v4",
+  "purpose": "production",
+  "voice_id": "AKLtAW8QXFHS88KfCdv6",
+  "voice": {
+    "voice_id": "AKLtAW8QXFHS88KfCdv6",
+    "name": "الكاتب - دفتر فضول",
+    "category": "generated",
+    "own_voice": true
+  },
+  "voice_settings_sent": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+  },
+  "seed": 11,
+  "language_code": "ar",
+  "apply_text_normalization": "server default",
+  "previous_request_ids": null,
+  "text": "أقوى إمبراطورية في زمانها، روما… حكمها في يوم واحد ليبي!\nاسمه سبتيموس سيفيروس، تولّد سنة مية وخمسة وأربعين في لبدة، جنب الخمس.\nتربّى يتكلم البونيقية، وطول عمره يتكلم اللاتيني بلهجة أفريقية.\nسنة مية وثلاثة وتسعين، الحرس في روما باعوا العرش في مزاد، لأعلى سعر!\nوسيفيروس كان قايد جيش على نهر الدانوب، عساكره نادوه إمبراطور، ومشى بيهم على روما.\nوحكم ثمنطاش سنة، وغلب كل اللي نافسوه.\nوما نساش بلاده: لبدة كبّرها وزيّنها، بساحة كبيرة، وميناء، وقوس على اسمه… ولّت من أجمل مدن الإمبراطورية.\nومات بعيد، في بريطانيا، سنة ميتين وحداش.\nواليوم، لبدة لساتها واقفة، وقوسه لساته فيها.\nوانتوا، زرتوا لبدة قبل؟ اكتبوا في التعليقات.",
+  "text_sha256": "9438896d27a25671c85b7b5c617417f3a227f31851b24aab32ca9070e321bc0d",
+  "characters": 613,
+  "plan_warnings": [],
+  "request_id": "Cr1iZq5gtZxnLclxr2Tf",
+  "reported_character_cost": "245",
+  "output_format": "mp3_44100_128",
+  "audio_file": "take1.mp3",
+  "audio_bytes": 826766,
+  "audio_sha256": "e85c1e9e5b14aca580e8de0f52a13de50e5c044fede26f7e0fffe5dbb3592cff",
+  "words_file": "take1.words.json",
+  "alignment_available": true,
+  "created_utc": "2026-12-26T05:25:34.146466+00:00",
+  "review_status": "unreviewed take: listen in full (no spoken tags, pronunciation, seams, clipping) before approval",
+  "rights": "Check current ElevenLabs plan terms for commercial use; an AI voice is posted with the platform's AI label; clones need the speaker's consent."
+}
