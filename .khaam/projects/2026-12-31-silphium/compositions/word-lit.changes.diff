@@ -3,12 +3,11 @@
 @@ -50 +50 @@
 -        size: 80,            // Arabic size in px (60-90; two lines must fit 980 px). A sentence can set its own size.
 +        size: 84,            // Arabic size in px (60-90; two lines must fit 980 px). A sentence can set its own size.
-@@ -62 +62 @@
--        plate: 0,            // a soft dark ground under the words over a moving or bright scene (P12): 0 = none,
-+        plate: 0.5,            // a soft dark ground under the words over a moving or bright scene (P12): 0 = none,
-@@ -65 +65 @@
+@@ -65,2 +65,2 @@
 -        keyGlow: "0 0 26px rgba(242,196,109,0.55), 0 4px 24px rgba(0,0,0,0.55)",
-+        keyGlow: "0 0 26px rgba(255,178,92,0.5), 0 4px 24px rgba(0,0,0,0.6)",
+-        shadow: "0 4px 24px rgba(0,0,0,0.55)",  // the dark shadow under every word (and the second line). On light paper or a
++        keyGlow: "3.2px 0.0px 0 #4a1f08, 2.8px 1.6px 0 #4a1f08, 1.6px 2.8px 0 #4a1f08, 0.0px 3.2px 0 #4a1f08, -1.6px 2.8px 0 #4a1f08, -2.8px 1.6px 0 #4a1f08, -3.2px 0.0px 0 #4a1f08, -2.8px -1.6px 0 #4a1f08, -1.6px -2.8px 0 #4a1f08, -0.0px -3.2px 0 #4a1f08, 1.6px -2.8px 0 #4a1f08, 2.8px -1.6px 0 #4a1f08, 0 7px 12px rgba(74,31,8,0.5)",
++        shadow: "3.2px 0.0px 0 #4a1f08, 2.8px 1.6px 0 #4a1f08, 1.6px 2.8px 0 #4a1f08, 0.0px 3.2px 0 #4a1f08, -1.6px 2.8px 0 #4a1f08, -2.8px 1.6px 0 #4a1f08, -3.2px 0.0px 0 #4a1f08, -2.8px -1.6px 0 #4a1f08, -1.6px -2.8px 0 #4a1f08, -0.0px -3.2px 0 #4a1f08, 1.6px -2.8px 0 #4a1f08, 2.8px -1.6px 0 #4a1f08, 0 7px 12px rgba(74,31,8,0.5)",  // the dark shadow under every word (and the second line). On light paper or a
 @@ -74,15 +74,16 @@
 -        // text: the words as spoken, " / " = line break. keys: 1-3 words to light in the accent colour.
 -        //   ١٤٤٠{ألف_وأربعمية_وأربعين} = digits on screen for a number spoken as words (keys: ["١٤٤٠"]).

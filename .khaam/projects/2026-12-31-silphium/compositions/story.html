@@ -8,7 +8,7 @@
     last: one stalk · throne: carried as a gift. People are faceless; no real person's likeness.
   -->
   <style>
-    #st-root { position: absolute; inset: 0; overflow: hidden; background: #1a1410; }
+    #st-root { position: absolute; inset: 0; overflow: hidden; background: #f3e6c8; }
     #places { position: absolute; inset: 0; }
   </style>
   <div id="st-root" data-composition-id="story" data-width="1080" data-height="1920">
@@ -34,7 +34,7 @@
         var t = E("text", a, g); t.textContent = s; return t;
       }
       // the ink of each label in the display font at 100 px: left, right, top, bottom, advance (measured with PIL + raqm)
-      var INKBOX = { "السلفيوم": [-1, 264, -105, 35, 263.7], "برقة": [-1, 122, -75, 11, 122.2], "قورينا · شحات": [0, 436, -107, 19, 434.7], "نيرون": [-1, 171, -65, 13, 171.3], "طرابلس": [-1, 214, -93, 0, 213.8] };
+      var INKBOX = { "السلفيوم": [-1, 264, -105, 35, 263.7], "برقة": [-1, 122, -75, 11, 122.2], "قورينا · شحات": [0, 436, -107, 19, 434.7], "نيرون": [-1, 171, -65, 13, 171.3], "عملة قورينا": [0, 322, -100, 19, 322.2], "بنغازي": [0, 211, -69, 17, 211.1], "شحات": [0, 187, -107, 0, 187.2], "درنة": [-1, 132, -73, 0, 132.3], "طبرق": [0, 166, -76, 14, 165.4], "طرابلس": [-1, 214, -93, 0, 213.8] };
       function pop(S, el, at, ox, oy, dur) { S.svgMove(el, at, dur || 0.35, { s: 0.3, op: 0 }, { s: 1, op: 1 }, "back.out(2)", [ox, oy]); }
       function fadeIn(el, at, dur, to) { el.style.opacity = 0; tw(el, { opacity: 0 }, { opacity: to === undefined ? 1 : to, duration: dur || 0.4, ease: "power1.out" }, at); }
       function circleD(cx, cy, rx, ry) { return "M" + (cx + rx) + " " + cy + "C" + (cx + rx) + " " + (cy - ry * 1.1) + " " + (cx - rx * 1.05) + " " + (cy - ry * 1.05) + " " + (cx - rx) + " " + (cy - ry * 0.05) + "C" + (cx - rx * 0.95) + " " + (cy + ry * 1.1) + " " + (cx + rx * 1.1) + " " + (cy + ry) + " " + (cx + rx * 0.9) + " " + (cy - ry * 0.4); }
@@ -49,17 +49,11 @@
         pop(S, g, at, x, y);
         return g;
       }
-      /** the channel's wooden table with a real grain */
-      function table(S, g) {
-        var d = X.rect(-500, -500, 2100, 2950);
-        H.Pa(g, d, H.grad(S, [[0, "#2f1d12"], [0.5, "#5a3a25"], [1, "#2c1b11"]], 0, 0, 0, 1920));
-        for (var i = 0; i < 9; i++) { var x = -420 + i * 232; H.R(g, x, -500, 5, 2950, "#1a0e07", { opacity: 0.75 }); H.R(g, x + 5, -500, 3, 2950, "#8a6040", { opacity: 0.35 }); }
-        X.tex(S, g, d, "wood", { s: 1.15, sy: 2.4, k: 0.95 });
-      }
+
       function notebook(S, top, h, rot) {
-        table(S, S.L("mid"));
+        L.cloth(S, S.L("mid"), { base: "#2f9a72", dark: "#17694c", a: "#ff9a4a", b: "#e0502f", c: "#fff0cc", bands: [196] });
         var page = E("g", { transform: "rotate(" + rot + " 540 " + (top + h / 2) + ")" }, S.L("near"));
-        H.R(page, 116, top + 30, 872, h, "#000", { opacity: 0.45, filter: S.blur(20) });
+        H.R(page, 116, top + 30, 872, h, "#0c3a28", { opacity: 0.45, filter: S.blur(20) });
         H.R(page, 92, top + 8, 896, h + 4, "#7a4a28", { rx: 18 });
         for (var s = 0; s < 3; s++) H.R(page, 98 + s * 1.5, top + 4 - s * 2, 884 - s * 2, h, s % 2 ? "#d8c8a4" : "#e8dab8", { rx: 14 });
         H.R(page, 100, top - 4, 880, h, "#f0e4c8", { rx: 14 }); X.tex(S, page, X.rect(100, top - 4, 880, h), "paper", { s: 1, k: 0.9 });
@@ -71,19 +65,26 @@
       function real(S, key, x, y, w, rot, at, o) {
         o = o || {};
         var p = PH[key], h = w * p.h / p.w, x0 = x - w / 2, y0 = y - h / 2, r = S.rng(o.seed || 71), g = H.G(S.L(o.layer || "actors")), n = H.G(g, { transform: "rotate(" + rot + " " + x + " " + y + ")" });
+        var foot = o.cap ? w * (o.thin ? 0.1 : 0.17) : 0, u = w / (o.thin ? 680 : 400); if (o.thin) o.capSize = 42;
         function torn(a, b) {
           var pts = [], step = 17, i;
           function out() { return a + (b - a) * r(); }
           for (i = 0; i < w; i += step * (0.6 + r() * 0.8)) pts.push([x0 + i, y0 - out()]);
-          for (i = 0; i < h; i += step * (0.6 + r() * 0.8)) pts.push([x0 + w + out(), y0 + i]);
-          for (i = w; i > 0; i -= step * (0.6 + r() * 0.8)) pts.push([x0 + i, y0 + h + out()]);
-          for (i = h; i > 0; i -= step * (0.6 + r() * 0.8)) pts.push([x0 - out(), y0 + i]);
+          for (i = 0; i < h + foot; i += step * (0.6 + r() * 0.8)) pts.push([x0 + w + out(), y0 + i]);
+          for (i = w; i > 0; i -= step * (0.6 + r() * 0.8)) pts.push([x0 + i, y0 + h + foot + out()]);
+          for (i = h + foot; i > 0; i -= step * (0.6 + r() * 0.8)) pts.push([x0 - out(), y0 + i]);
           return X.poly(pts);
         }
         var d1 = torn(13, 27), d2 = torn(6, 13);
-        H.Pa(n, d1, "#1a0c06", { opacity: 0.55, filter: S.blur(14), transform: "translate(6 12)" });
+        H.Pa(n, d1, "#3a1c08", { opacity: 0.5, filter: S.blur(14), transform: "translate(6 12)" });
         H.Pa(n, d1, "#d9c6a0"); H.Pa(n, d2, "#fbf4e4"); X.tex(S, n, d1, "paper", { s: 0.6, k: 0.6 });
         E("image", { href: p.src, x: f1(x0), y: f1(y0), width: f1(w), height: f1(h), preserveAspectRatio: "none" }, n);
+        H.R(n, x0, y0, w, h, "none", { stroke: "#8a5a2a", "stroke-width": 1.6 * u, opacity: 0.55 });
+        if (o.cap) {   // its name, and that it is a real photo
+          var ty = y0 + h + foot * 0.7, cw = 126 * u, cx = x0 + cw / 2 + 2 * u, cy = y0 + h + foot * 0.54;
+          txt(n, o.cap, x0 + cw + 12 * u + (w - cw - 12 * u) / 2, ty, (o.capSize || 40) * u, INK);
+          H.R(n, cx - cw / 2, cy - 19 * u, cw, 38 * u, RED, { rx: 7 * u }); txt(n, "صورة حقيقية", cx, cy + 9 * u, 29 * u, "#fff6e2");
+        }
         if (o.big) {
           var b = o.big, k = b.w / w, there = { x: b.x - x, y: b.y - y, s: k, op: 1 };
           S.svgMove(g, at, 0.3, { x: b.x - x, y: b.y - y + 50, s: k * 0.86, op: 0 }, there, "power3.out", [x, y]);
@@ -93,15 +94,14 @@
       }
 
       // palettes
-      var vaultP = K.palette("night", { sky0: "#0e0805", sky1: "#1c100a", sky2: "#2c1a10", sky3: "#3a2416", ambient: "#4a2a1c", ambientK: 0.2, light: "#ffcf86", rim: "#ffc070", rimLevel: 1, glow: "#ffb050", haze: "#4a2c1a" });
-      var mornP = K.palette("dawn", { sky0: "#4a86bc", sky1: "#92bcd6", sky2: "#f2d6a6", sky3: "#ffe8bc", glow: "#fff2cc", sun: "#fff8e0", sunGlow: "#ffd08a",
-        cloud: "#fbeed4", cloudShade: "#d8c0a8", cloudLit: "#fff6e4", haze: "#e6d8b4", far: "#7f9878", ground: "#a8844a", groundTop: "#c8a862",
-        foliage: "#46682c", foliageLit: "#8aa844", trunk: "#6e4c30", rim: "#ffe0a8", rimLevel: 0.8, ambientK: 0.05 });
-      var duskP = K.palette("dusk", { sky0: "#232c5c", sky1: "#6a4a72", sky2: "#d87c56", sky3: "#ffc474", glow: "#ffd890", sun: "#fff0c0", sunGlow: "#ff9a50",
-        cloud: "#8a5668", cloudShade: "#5c3c58", cloudLit: "#ffb078", haze: "#d88a62", far: "#8a5050", ground: "#8a5438", groundTop: "#b07048",
-        foliage: "#3a3a20", foliageLit: "#6e6432", trunk: "#4a2f22", rim: "#ffc880", rimLevel: 1, ambient: "#7a4650", ambientK: 0.14 });
-      var dryP = K.palette("day", { sky0: "#c8964a", sky1: "#e4b862", sky2: "#f6d68a", sky3: "#fff0bc", glow: "#fffbe0", sun: "#fffdf0", sunGlow: "#ffd060", haze: "#f2d492", far: "#c89a62" });
-
+      var vaultP = K.palette("day", { sky0: "#c4553a", sky1: "#e08a56", sky2: "#ffd89a", sky3: "#fff0c8", light: "#fff2cc", rim: "#fff0c0", rimLevel: 0.7, glow: "#ffe2a0", haze: "#f6dcae", ambientK: 0 });
+      var mornP = K.palette("dawn", { sky0: "#2f8fd8", sky1: "#7cc8ec", sky2: "#d8eef0", sky3: "#fff2cc", glow: "#fff6d8", sun: "#fffbe6", sunGlow: "#ffe08a",
+        cloud: "#ffffff", cloudShade: "#cfe2ec", cloudLit: "#ffffff", haze: "#dcebcc", far: "#7fb48a", ground: "#8fae4a", groundTop: "#b4c860",
+        foliage: "#5c9440", foliageLit: "#a0cc5a", trunk: "#8a6444", rim: "#fff0b8", rimLevel: 0.8, ambientK: 0 });
+      var goldP = K.palette("dawn", { sky0: "#3a8ccc", sky1: "#8ec4dc", sky2: "#ffd896", sky3: "#ffe9b4", glow: "#fff0c0", sun: "#fffbe6", sunGlow: "#ffc25a",
+        cloud: "#fff4dc", cloudShade: "#f0c49a", cloudLit: "#fffaf0", haze: "#ffe0a4", far: "#c49a6a", ground: "#d09a50", groundTop: "#e6bc6c",
+        foliage: "#8a9440", foliageLit: "#c8c05a", trunk: "#8a6444", rim: "#ffe6a0", rimLevel: 0.9, ambientK: 0 });
+      var dryP = K.palette("day", { sky0: "#3f94c8", sky1: "#9cccd4", sky2: "#ffe09a", sky3: "#fff2c4", glow: "#fffbe0", sun: "#fffdf0", sunGlow: "#ffd060", haze: "#ffe6ae", far: "#e0ac68" });
       // ---------- shared pieces ----------
       /** a wall of big dressed stones */
       function wall(S, g, tone, y1) {
@@ -112,28 +112,36 @@
           for (j = 0; x < 1500; j++) {
             var w = 200 + r() * 110, k = r();
             H.R(g, x + 4, y + 4, w - 8, 108, k < 0.33 ? tone[1] : k < 0.72 ? tone[2] : tone[3], { rx: 7 });
-            H.R(g, x + 10, y + 8, w - 20, 5, "#ffd9a0", { opacity: 0.09, rx: 2 });
+            H.R(g, x + 8, y + 6, w - 16, 5, "#fffbe8", { opacity: 0.7, rx: 2 }); H.R(g, x + 8, y + 104, w - 16, 5, "#8a5a2a", { opacity: 0.28, rx: 2 }); if (r() < 0.3) X.crack(S, g, x + w * 0.5, y + 14, 60, i * 31 + j);
             x += w;
           }
         }
-        X.tex(S, g, X.rect(-500, -500, 2100, y1 + 500), "rock", { s: 1.1, k: 0.6 });
-        H.R(g, -500, -500, 2100, y1 + 500, H.grad(S, [[0, "#0a0503", 0.82], [0.55, "#0a0503", 0.25], [1, "#0a0503", 0.1]], 0, 200, 0, y1));
+        X.tex(S, g, X.rect(-500, -500, 2100, y1 + 500), "rock", { s: 0.8, k: 0.5 });
       }
       /** a stone floor in slabs, receding */
-      function floor(S, g, y0, a, b) {
+      function floor(S, g, y0, a, b, o) {
         H.R(g, -600, y0, 2300, 1400, H.grad(S, [[0, a], [1, b]], 0, y0, 0, 1920));
-        X.tex(S, g, X.rect(-600, y0, 2300, 1400), "plaster", { s: 1.2, sy: 0.6, k: 0.7 });
-        [0, 46, 110, 198, 318, 480].forEach(function (d) { ink(g, "M-600 " + (y0 + d) + "H1700", 4, 0.45, "#1a0c06"); });
-        for (var i = -7; i <= 7; i++) ink(g, "M" + (540 + i * 150) + " " + y0 + "L" + (540 + i * 420) + " " + (y0 + 640), 4, 0.35, "#1a0c06");
-        ink(g, "M-600 " + y0 + "H1700", 9, 0.6, "#140a04");
+        X.tex(S, g, X.rect(-600, y0, 2300, 1400), "plaster", { s: 1.0, sy: 0.5, k: 0.6 });
+        if (o && o.tiles) {   // every other slab in colour
+          var ys = [0, 46, 110, 198, 318, 480], fx = function (i, d) { return 540 + i * (150 + 270 * d / 640); };
+          for (var j = 0; j < 5; j++) for (var t = -8; t < 8; t++) if ((t + j) % 2 === 0) H.Pa(g, X.poly([[fx(t, ys[j]), y0 + ys[j]], [fx(t + 1, ys[j]), y0 + ys[j]], [fx(t + 1, ys[j + 1]), y0 + ys[j + 1]], [fx(t, ys[j + 1]), y0 + ys[j + 1]]]), o.tiles, { opacity: 0.42 });
+        }
+        var fr = S.rng(77); for (var c = 0; c < 26; c++) { var cy = y0 + 20 + fr() * 440, cxx = -20 + fr() * 1120, cl = 14 + (cy - y0) * 0.1; ink(g, "M" + f1(cxx) + " " + f1(cy) + "q" + f1(cl * 0.4) + " " + f1(-cl * 0.2) + " " + f1(cl) + " " + f1((fr() - 0.5) * cl * 0.5), 2, 0.3, "#7a4a24"); }
+        [0, 46, 110, 198, 318, 480].forEach(function (d) { ink(g, "M-600 " + (y0 + d) + "H1700", 3.4, 0.5, "#8a5a30"); ink(g, "M-600 " + (y0 + d + 4) + "H1700", 2, 0.7, "#fff6dc"); });
+        for (var i = -7; i <= 7; i++) ink(g, "M" + (540 + i * 150) + " " + y0 + "L" + (540 + i * 420) + " " + (y0 + 640), 3.4, 0.42, "#8a5a30");
+        ink(g, "M-600 " + y0 + "H1700", 7, 0.5, "#7a4a24");
       }
-      /** a marble column */
-      function column(S, g, x, base, w, h, dim) {
-        var lit = dim ? "#b9a586" : "#f6efde", mid = dim ? "#8a765c" : C.marble, sh = dim ? "#4c3c2c" : C.marbleD;
-        H.R(g, x - w * 0.78, base - 34, w * 1.56, 34, sh); H.R(g, x - w * 0.66, base - 62, w * 1.32, 30, mid);
-        H.Pa(g, "M" + (x - w / 2) + " " + (base - 60) + "L" + (x - w * 0.42) + " " + (base - h) + "H" + (x + w * 0.42) + "L" + (x + w / 2) + " " + (base - 60) + "Z", H.grad(S, [[0, sh], [0.34, lit], [0.62, mid], [1, sh]], x - w / 2, 0, x + w / 2, 0));
-        [-0.26, -0.08, 0.1, 0.28].forEach(function (k) { ink(g, "M" + f1(x + w * k) + " " + (base - 80) + "L" + f1(x + w * k * 0.85) + " " + (base - h + 24), 3, 0.35, "#3a2a1c"); });
-        H.R(g, x - w * 0.6, base - h - 30, w * 1.2, 34, lit, { rx: 8 }); H.R(g, x - w * 0.74, base - h - 58, w * 1.48, 30, mid);
+      /** a marble column: flutes with a lit and a shaded side, a base in rings, a capital with scrolls, a painted collar */
+      function column(S, g, x, base, w, h) {
+        var top = base - h, i;
+        H.R(g, x - w * 0.8, base - 34, w * 1.6, 34, H.grad(S, [[0, "#fff8e8"], [1, "#cdb68c"]], x - w * 0.8, 0, x + w * 0.8, 0)); H.R(g, x - w * 0.8, base - 34, w * 1.6, 5, "#ffffff", { opacity: 0.8 });
+        [[0.7, 50, 22], [0.62, 66, 16]].forEach(function (q) { H.R(g, x - w * q[0], base - q[1], w * q[0] * 2, q[2], H.grad(S, [[0, "#fffaf0"], [0.5, C.marble], [1, "#bfa67a"]], x - w * q[0], 0, x + w * q[0], 0), { rx: q[2] / 2 }); });
+        H.Pa(g, "M" + (x - w / 2) + " " + (base - 64) + "L" + (x - w * 0.42) + " " + top + "H" + (x + w * 0.42) + "L" + (x + w / 2) + " " + (base - 64) + "Z", H.grad(S, [[0, "#e6d4b0"], [0.3, "#fffcf2"], [0.62, C.marble], [1, "#b89c6c"]], x - w / 2, 0, x + w / 2, 0));
+        for (i = -4; i <= 4; i++) { var k = i / 9.4; ink(g, "M" + f1(x + w * k) + " " + (base - 76) + "L" + f1(x + w * k * 0.85) + " " + (top + 40), 3.4, 0.4, "#9a7a4a"); ink(g, "M" + f1(x + w * k + 4) + " " + (base - 76) + "L" + f1(x + w * k * 0.85 + 3.5) + " " + (top + 40), 2.4, 0.9, "#ffffff"); }
+        H.R(g, x - w * 0.44, top + 10, w * 0.88, 20, "#2f7fae"); H.R(g, x - w * 0.44, top + 6, w * 0.88, 5, C.gold); H.R(g, x - w * 0.44, top + 29, w * 0.88, 5, C.gold); for (i = 0; i < 6; i++) H.Ci(g, x - w * 0.36 + i * w * 0.144, top + 20, 4.5, "#ffe08a");
+        H.R(g, x - w * 0.66, top - 26, w * 1.32, 32, C.marble, { rx: 12 }); [-1, 1].forEach(function (d) { H.Ci(g, x + d * w * 0.56, top - 4, w * 0.17, "#fff8e8", { stroke: "#b89c6c", "stroke-width": 3 }); ink(g, "M" + f1(x + d * w * 0.56) + " " + f1(top - 4) + "m-3 0a5 5 0 1 1 7 6a11 11 0 1 1 5 -14", 3, 0.8, "#9a7a4a"); });
+        for (i = 0; i < 5; i++) H.El(g, x - w * 0.24 + i * w * 0.12, top - 8, w * 0.05, 9, "#fff8e8", { stroke: "#b89c6c", "stroke-width": 1.6 });
+        H.R(g, x - w * 0.78, top - 56, w * 1.56, 32, H.grad(S, [[0, "#fffaf0"], [1, "#d8c298"]], x - w * 0.78, 0, x + w * 0.78, 0)); H.R(g, x - w * 0.78, top - 34, w * 1.56, 5, "#c4452f");
       }
       /** a metal bar in a little perspective */
       function ingot(g, x, y, w, silver) {
@@ -141,23 +149,36 @@
         H.Pa(g, X.poly([[x - w / 2, y], [x - w / 2 + t, y - h], [x + w / 2 - t, y - h], [x + w / 2, y]]), a);
         H.Pa(g, X.poly([[x - w / 2 + t, y - h], [x - w / 2 + t * 1.8, y - h - t], [x + w / 2 - t * 1.8, y - h - t], [x + w / 2 - t, y - h]]), l);
         H.Pa(g, X.poly([[x + w / 2 - t, y - h], [x + w / 2 - t * 1.8, y - h - t], [x + w / 2 - t * 0.2, y - t * 0.8], [x + w / 2, y]]), d);
-        H.R(g, x - w * 0.26, y - h * 0.66, w * 0.52, h * 0.3, "none", { stroke: d, "stroke-width": Math.max(2, w * 0.018), rx: 3 });
+        H.R(g, x - w * 0.27, y - h * 0.7, w * 0.54, h * 0.4, d, { rx: 4, opacity: 0.28 }); H.R(g, x - w * 0.27, y - h * 0.7, w * 0.54, h * 0.4, "none", { stroke: d, "stroke-width": Math.max(1.6, w * 0.014), rx: 4 });
+        var sy = y - h * 0.5, su = h * 0.13; ink(g, "M" + x + " " + f1(sy + su) + "V" + f1(sy - su) + "M" + f1(x - su) + " " + f1(sy - su * 0.5) + "Q" + x + " " + f1(sy + su * 0.7) + " " + f1(x + su) + " " + f1(sy - su * 0.5), w * 0.012, 0.9, d); [-1, 1].forEach(function (q) { H.Ci(g, x + q * w * 0.18, sy, w * 0.018, d); });
+        ink(g, "M" + f1(x - w / 2 + t + 2) + " " + f1(y - h + 2) + "H" + f1(x + w / 2 - t - 2), Math.max(1.6, w * 0.014), 0.95, silver ? "#ffffff" : "#fff6cc"); ink(g, "M" + f1(x - w / 2 + 5) + " " + f1(y - 3) + "H" + f1(x + w / 2 - 5), Math.max(1.6, w * 0.014), 0.5, d);
+        H.Pa(g, X.poly([[x - w * 0.36, y - h - t * 0.25], [x - w * 0.32, y - h - t * 0.8], [x - w * 0.1, y - h - t * 0.8], [x - w * 0.16, y - h - t * 0.25]]), "#ffffff", { opacity: 0.75 });
       }
       /** a soft ground shadow */
-      function shade(S, g, x, y, rx, ry, a) { H.El(g, x, y, rx, ry, "#140a04", { opacity: a === undefined ? 0.45 : a, filter: S.blur(9) }); }
-      /** hills of the green mountain behind an outdoor scene */
+      function shade(S, g, x, y, rx, ry, a) { H.El(g, x, y, rx, ry, "#4a2a10", { opacity: a === undefined ? 0.35 : a * 0.7, filter: S.blur(9) }); }
+      /** the Green Mountain behind an outdoor scene: ridges with trees, a wild meadow with red earth, stones and flowers */
       function land(S, o) {
         o = o || {};
-        var y = o.y || 1270;
-        S.sky({ glowX: o.gx === undefined ? 180 : o.gx, glowW: 1100, glowH: 720 }); S.sun({ x: o.gx === undefined ? 170 : o.gx, y: y - 210, r: 44 });
-        S.clouds({ y: y - 420, count: 3, seed: 8, minW: 260, maxW: 440, driftSpeed: -10, alpha: 0.65 });
-        S.hills({ layer: "far", y: y - 20, height: 190, seed: 41, role: { role: "far", mix: "sky2", k: 0.3 } });
-        S.hills({ layer: "mid", y: y + 70, height: 130, seed: 45, role: { role: "foliage", mix: "haze", k: 0.42 } });
-        var r = S.rng(o.seed || 5), g = H.G(S.L("mid"));
-        for (var i = 0; i < 70; i++) H.El(g, -200 + r() * 1480, y + 30 + r() * 90, 10 + r() * 20, 8 + r() * 12, r() < 0.5 ? "#5a7a3c" : "#6e8c46", { opacity: 0.8 });
-        X.plain(S, S.L("ground"), y + 110, o.top || "#c2a45e", o.bottom || "#7e5a30", { seed: o.seed || 6, k: 0.75, stone: "#8a6a3c", stoneL: "#cdb074", stones: o.stones === undefined ? 70 : o.stones });
+        var y = o.y || 1270, r = S.rng(o.seed || 5), i, dry = o.dry || 0, gx = o.gx === undefined ? 170 : o.gx;
+        S.sky({ glowX: gx, glowW: 1100, glowH: 720 }); S.sun({ x: gx, y: y - 330, r: 48 });
+        S.clouds({ y: y - 470, count: 4, seed: 8 + (o.seed || 5), minW: 240, maxW: 430, driftSpeed: -10, alpha: 0.95 });
+        var h1 = S.hills({ layer: "far", y: y - 60, height: 200, seed: 41, role: { role: "far", mix: "sky2", k: 0.45 } }), h2 = S.hills({ layer: "far", y: y - 10, height: 140, seed: 43, role: { role: "far", mix: "haze", k: 0.12 } });
+        var fg = S.L("far"), mg = H.G(S.L("mid"));
+        h2.top.forEach(function (p, j) { for (var k = 0; k < 5; k++) H.El(fg, p[0] + k * 22 + r() * 12, p[1] + 10 + r() * 34, 8 + r() * 7, 6 + r() * 4, r() < 0.5 ? "#4f8a58" : "#6aa468", { opacity: dry ? 0.4 : 0.75 }); });
+        S.hills({ layer: "mid", y: y + 74, height: 120, seed: 45, haze: 0.2, role: { role: "foliage", mix: "groundTop", k: 0.45 } });
+        mg = H.G(S.L("mid"));
+        for (i = 0; i < 4; i++) { var ty = y + 46 + i * 20; ink(mg, "M-300 " + ty + "Q" + (120 + i * 60) + " " + (ty - 30) + " 560 " + ty + "T1500 " + (ty - 8), 5, 0.5, "#e2cf9a"); ink(mg, "M-300 " + (ty + 5) + "Q" + (120 + i * 60) + " " + (ty - 25) + " 560 " + (ty + 5) + "T1500 " + (ty - 3), 3, 0.4, "#7a6a3a"); }
+        if (!dry) { for (i = 0; i < 11; i++) L.olive(S, mg, -60 + i * 118 + r() * 50, y + 74 + r() * 44, 78 + r() * 46, i + (o.seed || 5)); for (i = 0; i < 26; i++) L.bush(S, mg, -80 + r() * 1240, y + 84 + r() * 44, 26 + r() * 22, r); }
+        else for (i = 0; i < 18; i++) L.bush(S, mg, -80 + r() * 1240, y + 84 + r() * 44, 22 + r() * 16, r);
+        X.plain(S, S.L("ground"), y + 110, o.top || (dry ? "#dcc46a" : "#b9d060"), o.bottom || (dry ? "#b08a3e" : "#6f9a38"), { seed: o.seed || 6, k: 0.5, stone: "#b0905c", stoneL: "#ecd8a4", stones: o.stones === undefined ? 46 : o.stones });
+        var gg = S.L("ground");
+        for (i = 0; i < 15; i++) { var pk = r(), py = y + 140 + pk * (1840 - y), pw = 40 + 130 * pk; var pd = X.poly((function () { var a = [], cx = -60 + r() * 1200, n = 14, q; for (q = 0; q < n; q++) { var an = q / n * 6.283, rr = 0.7 + r() * 0.5; a.push([cx + Math.cos(an) * pw * rr, py + Math.sin(an) * pw * 0.2 * rr]); } return a; })()); H.Pa(gg, pd, "#c98452", { opacity: 0.55 }); X.tex(S, gg, pd, "earth", { s: 0.5, sy: 0.25, k: 0.8 }); }
+        var gt = ""; for (i = 0; i < 520; i++) { var k2 = Math.pow(r(), 1.3), yy = y + 122 + k2 * (1800 - y), xx = -60 + r() * 1200, l = 6 + 18 * k2; gt += "M" + f1(xx) + " " + f1(yy) + "q" + f1((r() - 0.5) * l) + " " + f1(-l * 0.6) + " " + f1((r() - 0.5) * l * 1.2) + " " + f1(-l); }
+        ink(gg, gt, 2.4, 0.55, dry ? "#8a7a2c" : "#4f8030"); ink(H.G(gg, { transform: "translate(7 3)" }), gt, 1.8, 0.6, dry ? "#f0dc8c" : "#d6ec86");
+        S.flowers = function (n, y0, y1, seed, layer) { var fr = S.rng(seed), g = S.L(layer || "ground"), list = []; for (var j = 0; j < n; j++) { var kk = fr(); list.push([-30 + fr() * 1140, y0 + kk * (y1 - y0), 15 + 27 * (y0 + kk * (y1 - y0) - y) / (1900 - y), Math.floor(fr() * 4)]); } list.sort(function (a, b) { return a[1] - b[1]; }); list.forEach(function (f) { L.bloom(g, f[0], f[1], f[2], f[3]); }); };
+        if (!dry) S.flowers(o.flowers === undefined ? 54 : o.flowers, y + 150, 1890, (o.seed || 5) + 90);
       }
-      function tuft(g, x, y, s, col) { for (var i = -2; i <= 2; i++) ink(g, "M" + (x + i * s * 0.12) + " " + y + "q" + (i * s * 0.16) + " " + (-s * 0.5) + " " + (i * s * 0.34) + " " + (-s * (0.9 - Math.abs(i) * 0.14)), Math.max(2, s * 0.09), 0.9, col || "#6e8a3a"); }
+      function tuft(g, x, y, s, col) { for (var i = -2; i <= 2; i++) ink(g, "M" + (x + i * s * 0.12) + " " + y + "q" + (i * s * 0.16) + " " + (-s * 0.5) + " " + (i * s * 0.34) + " " + (-s * (0.9 - Math.abs(i) * 0.14)), Math.max(2, s * 0.09), 0.95, col || (i % 2 ? "#5e9434" : "#8cc044")); }
       function tufts(S, g, n, y0, y1, seed, col) { var r = S.rng(seed); for (var i = 0; i < n; i++) { var k = r(), y = y0 + k * (y1 - y0); tuft(g, -40 + r() * 1160, y, 22 + 40 * k, col); } }
 
       /** a clay storage jar with the plant standing in it; (cx, base) = its foot, h tall; → the group */
@@ -171,10 +192,13 @@
         L.plant(S, g, cx, mouth + h * 0.16, ph, { seed: seed, fronds: false, shadow: false });
         [-1, 1].forEach(function (k) { ink(g, "M" + (cx + k * w * 0.27) + " " + (mouth + h * 0.06) + "Q" + (cx + k * w * 0.55) + " " + (mouth + h * 0.06) + " " + (cx + k * w * 0.44) + " " + (mouth + h * 0.36), h * 0.075, 1, "#7c3a22"); });
         var body = "M" + (cx - w * 0.3) + " " + mouth + "C" + (cx - w * 0.3) + " " + (mouth + h * 0.12) + " " + (cx - w * 0.52) + " " + (mouth + h * 0.18) + " " + (cx - w * 0.5) + " " + (mouth + h * 0.45) + "C" + (cx - w * 0.48) + " " + (mouth + h * 0.68) + " " + (cx - w * 0.3) + " " + (base - h * 0.08) + " " + (cx - w * 0.24) + " " + base + "H" + (cx + w * 0.24) + "C" + (cx + w * 0.3) + " " + (base - h * 0.08) + " " + (cx + w * 0.48) + " " + (mouth + h * 0.68) + " " + (cx + w * 0.5) + " " + (mouth + h * 0.45) + "C" + (cx + w * 0.52) + " " + (mouth + h * 0.18) + " " + (cx + w * 0.3) + " " + (mouth + h * 0.12) + " " + (cx + w * 0.3) + " " + mouth + "Z";
-        H.Pa(g, body, H.grad(S, [[0, "#6e3018"], [0.34, "#d88a5c"], [0.62, "#b7603a"], [1, "#5c2812"]], cx - w / 2, 0, cx + w / 2, 0));
+        H.Pa(g, body, H.grad(S, [[0, "#a04a26"], [0.34, "#f0a070"], [0.62, "#cc6c40"], [1, "#8a3c1c"]], cx - w / 2, 0, cx + w / 2, 0));
         X.tex(S, g, body, "plaster", { s: 0.5, k: 0.7 });
-        ink(g, "M" + (cx - w * 0.49) + " " + (mouth + h * 0.38) + "Q" + cx + " " + (mouth + h * 0.47) + " " + (cx + w * 0.49) + " " + (mouth + h * 0.38), h * 0.03, 0.9, "#4e1e0e");
+        ink(g, "M" + (cx - w * 0.49) + " " + (mouth + h * 0.36) + "Q" + cx + " " + (mouth + h * 0.47) + " " + (cx + w * 0.49) + " " + (mouth + h * 0.38), h * 0.03, 0.9, "#4e1e0e");
         ink(g, "M" + (cx - w * 0.47) + " " + (mouth + h * 0.55) + "Q" + cx + " " + (mouth + h * 0.66) + " " + (cx + w * 0.47) + " " + (mouth + h * 0.55), h * 0.03, 0.9, "#4e1e0e");
+        var jb = X.clip(S, g, body), zz = "", q; for (q = 0; q <= 20; q++) zz += (q ? "L" : "M") + f1(cx - w * 0.5 + w * q / 20) + " " + f1(mouth + h * ((q % 2 ? 0.52 : 0.43) + 0.085 * Math.sin(Math.PI * q / 20))); ink(jb, zz, h * 0.022, 1, "#ffe4b4");
+        for (q = 0; q < 9; q++) { var qx = cx - w * 0.4 + w * 0.1 * q; H.Ci(jb, qx, mouth + h * (0.74 + 0.06 * Math.sin(Math.PI * q / 8)), h * 0.02, "#ffe4b4"); }
+        ink(jb, "M" + f1(cx - w * 0.36) + " " + f1(mouth + h * 0.3) + "Q" + f1(cx - w * 0.44) + " " + f1(mouth + h * 0.5) + " " + f1(cx - w * 0.3) + " " + f1(mouth + h * 0.76), h * 0.035, 0.5, "#fff2dc");
         H.R(g, cx - w * 0.34, mouth - h * 0.07, w * 0.68, h * 0.11, "#c4704a", { rx: h * 0.05 });
         H.R(g, cx - w * 0.3, mouth - h * 0.05, w * 0.6, h * 0.025, "#e8a878", { opacity: 0.8, rx: 3 });
         return g;
@@ -184,17 +208,18 @@
       var As = P.place("vault", { palette: vaultP, horizon: 1430, light: { x: 540, y: 900 }, seed: 3 });
       (function () {
         var far = As.L("far"), mid = As.L("mid"), gnd = As.L("ground"), act = As.L("actors");
-        wall(As, far, ["#2a1a10", "#6e5038", "#5c422e", "#7c5a3e"], 1430);
-        // the arched niche behind the bundle, warm inside
-        var niche = "M262 1430V930Q262 690 540 690Q818 690 818 930V1430Z";
-        H.Pa(mid, "M232 1430V928Q232 658 540 658Q848 658 848 928V1430Z", "#8a6a48"); X.tex(As, mid, "M232 1430V928Q232 658 540 658Q848 658 848 928V1430Z", "plaster", { s: 0.6, k: 0.8 });
-        H.Pa(mid, niche, H.grad(As, [[0, "#140a05"], [0.6, "#3a2414"], [1, "#5c3a20"]], 0, 690, 0, 1430));
-        X.blend(H.El(mid, 540, 1180, 360, 400, H.rgrad(As, [[0, "#ffc468", 0.55], [1, "#ff9a30", 0]])), "screen");
-        column(As, mid, 128, 1446, 112, 760, true); column(As, mid, 952, 1446, 112, 760, true);
-        floor(As, gnd, 1430, "#6a4a32", "#2c1a10");
-        // the torches
-        var t1 = L.torch(As, act, 148, 950, 1), t2 = L.torch(As, act, 932, 950, 1);
-        [t1, t2].forEach(function (t, i) { As.wave(t.flame, "scaleY", 1, 0.13, 0.27 + i * 0.04, i * 0.4, 0, T.B + 0.3, { svgOrigin: t.x + " " + t.y }); });
+        wall(As, far, ["#b08a5c", "#e2c08c", "#d4ae78", "#eccf9e"], 1430);
+        L.fresco(As, far, -500, 716, "#a83426", "#c9523a");
+        // the arched niche behind the bundle, painted turquoise, a string of leaves over it
+        var niche = "M262 1430V968Q262 768 540 768Q818 768 818 968V1430Z", frame = "M226 1430V966Q226 732 540 732Q854 732 854 966V1430Z";
+        H.Pa(mid, frame, "#fff0d0"); X.tex(As, mid, frame, "plaster", { s: 0.6, k: 0.6 }); ink(mid, frame, 5, 0.6, "#a8783a"); ink(mid, "M243 1430V967Q243 750 540 750Q837 750 837 967V1430", 9, 1, C.red);
+        H.Pa(mid, niche, H.grad(As, [[0, "#156a74"], [0.5, "#2f9ca4"], [1, "#7fd0c8"]], 0, 768, 0, 1430)); X.tex(As, mid, niche, "plaster", { s: 0.6, k: 0.5 });
+        for (var st = 0; st < 34; st++) { var sr = As.rng(400 + st), sx = 300 + sr() * 480, sy = 800 + sr() * 420; ink(mid, "M" + f1(sx - 7) + " " + f1(sy) + "h14M" + f1(sx) + " " + f1(sy - 7) + "v14", 2.6, 0.55, "#ffe9a8"); }
+        X.blend(H.El(mid, 540, 1120, 330, 380, H.rgrad(As, [[0, "#fff2b8", 0.75], [1, "#ffd070", 0]])), "screen");
+        // shelves of jars on both sides
+        [[118, 1168], [962, 1168], [962, 960]].forEach(function (q, i) { H.R(mid, q[0] - 128, q[1], 256, 20, "#a8683a"); H.R(mid, q[0] - 128, q[1], 256, 5, "#e2a870"); H.R(mid, q[0] - 128, q[1] + 20, 256, 12, "#5a2a10", { opacity: 0.22 }); [-1, 0, 1].forEach(function (k) { L.amphora(As, mid, q[0] + k * 78, q[1], 128 - Math.abs(k) * 14, (i + k + 4) % 3); }); });
+        column(As, mid, 214, 1446, 84, 690); column(As, mid, 866, 1446, 84, 690);
+        floor(As, gnd, 1430, "#f0d8a8", "#c8925a", { tiles: "#c9523a" });
         // the riches behind and beside
         L.chest(As, act, 232, 1492, 300);
         shade(As, act, 880, 1470, 130, 20);
@@ -204,28 +229,34 @@
         L.heap(As, act, 150, 1700, 470, false, 7); L.heap(As, act, 938, 1668, 430, true, 9);
         // the stone block and its purple cloth
         shade(As, act, 540, 1668, 300, 36, 0.6);
-        H.R(act, 318, 1350, 444, 312, H.grad(As, [[0, "#7a6248"], [0.4, "#b89c74"], [1, "#5c4832"]], 318, 0, 762, 0)); X.tex(As, act, X.rect(318, 1350, 444, 312), "rock", { s: 0.6, k: 0.8 });
-        H.R(act, 296, 1322, 488, 42, "#c8ac82", { rx: 8 });
-        H.Pa(act, "M350 1330H730L716 1508Q628 1544 540 1508Q452 1544 364 1508Z", H.grad(As, [[0, "#7a3470"], [1, "#3e1a3c"]], 0, 1330, 0, 1530));
+        H.R(act, 318, 1350, 444, 312, H.grad(As, [[0, "#cda874"], [0.4, "#f2dcae"], [1, "#b48c58"]], 318, 0, 762, 0)); X.tex(As, act, X.rect(318, 1350, 444, 312), "rock", { s: 0.6, k: 0.5 });
+        [366, 714].forEach(function (x) { H.Ci(act, x, 1596, 26, "#fff0d0", { stroke: "#a8783a", "stroke-width": 4 }); for (var a = 0; a < 8; a++) H.El(act, x, 1585, 4.4, 9, a % 2 ? C.red : "#2f8c9e", { transform: "rotate(" + a * 45 + " " + x + " 1596)" }); H.Ci(act, x, 1596, 5, C.gold); });
+        H.R(act, 296, 1322, 488, 42, "#fff0d0", { rx: 8 }); H.R(act, 296, 1352, 488, 7, "#c9a468");
+        H.Pa(act, "M350 1330H730L716 1508Q628 1544 540 1508Q452 1544 364 1508Z", H.grad(As, [[0, "#a552b8"], [1, "#6a2a80"]], 0, 1330, 0, 1530));
+        for (i = 0; i < 9; i++) for (var j2 = 0; j2 < 3; j2++) { var qx = 384 + i * 39 + (j2 % 2) * 19, qy = 1384 + j2 * 44; if (qx < 706) H.Pa(act, "M" + qx + " " + (qy - 9) + "l7 9l-7 9l-7 -9Z", C.gold, { opacity: 0.8 }); }
         ink(act, "M364 1508Q452 1544 540 1508Q628 1544 716 1508", 10, 1, C.gold);
         L.cushion(As, act, 540, 1262, 560);
-        jarPlant(As, act, 540, 1294, 252, 430, 17);
+        jarPlant(As, act, 540, 1294, 252, 410, 17);
+        real(As, "saturn", 238, 1000, 372, -3, cue("روما") - 0.12, { seed: 21, layer: "front", cap: "معبد زحل · روما", big: { x: 540, y: 1080, w: 860, until: cue("الذهب") + 0.02 } });
         var fud = As.catSit({ x: 916, y: 1760, s: 1.02, layer: "actors" });
         As.wave(fud.tail, "rotation", 0, 12, 1.3, 0, 0, T.B + 0.3, { svgOrigin: "40 -10" });
         tw(fud.eyes, { scaleY: 1, svgOrigin: "0 -162" }, { scaleY: 0.1, svgOrigin: "0 -162", duration: 0.08, ease: "power1.in", yoyo: true, repeat: 1 }, 1.5);
         tw(fud.earR, { rotation: 0, svgOrigin: "30 -180" }, { rotation: 14, svgOrigin: "30 -180", duration: 0.12, yoyo: true, repeat: 1 }, cue("ليبية"));
       })();
-      As.push({ from: 1, to: 1.12, at: 0, dur: T.B + 0.1, ease: "sine.inOut", origin: [540, 1180] });
-      As.film({ grain: 0.05, vignette: 0.46 });
+      As.push({ from: 1, to: 1.05, at: 0, dur: T.B + 0.1, ease: "sine.inOut", origin: [540, 1180] });
+      As.film({ grain: 0.03, vignette: 0.12 });
       P.show("vault", 0, null);
 
       // ================= B · the bundle on the ingots: why here? =================
       var Bg = P.place("gold", { palette: vaultP, horizon: 1500, light: { x: 540, y: 500 }, seed: 8 });
       (function () {
         var far = Bg.L("far"), mid = Bg.L("mid"), act = Bg.L("actors");
-        wall(Bg, far, ["#20140c", "#52392a", "#443022", "#5e432f"], 1520);
-        X.blend(H.Pa(mid, "M470 -100H610L920 1500H160Z", H.grad(Bg, [[0, "#ffe2a0", 0.34], [1, "#ffc060", 0.08]], 0, 200, 0, 1500), { filter: Bg.blur(14) }), "screen");
-        floor(Bg, Bg.L("ground"), 1520, "#5c402c", "#24140c");
+        wall(Bg, far, ["#e0b878", "#f6dca6", "#edcb8e", "#ffe8bc"], 1520);
+        L.fresco(Bg, far, -500, 1130, "#1c7f88", "#2f9ea6");
+        for (var gi = 0; gi < 9; gi++) { var gx = 60 + gi * 120, gy = 940 + Math.sin(gi * Math.PI / 4) * 0; ink(far, "M" + (gx - 60) + " 760Q" + gx + " 850 " + (gx + 60) + " 760", 6, 1, "#2f6a34"); for (var gl = -4; gl <= 4; gl++) { var lx = gx + gl * 13, ly = 804 - gl * gl * 2.6; H.El(far, lx, ly, 12, 5.5, gl % 2 ? "#7fc04a" : "#4f9438", { transform: "rotate(" + (gl * -12 + (gl % 2 ? 40 : -40)) + " " + lx + " " + ly + ")" }); } H.Ci(far, gx, 806, 8, "#ffb63c"); H.Ci(far, gx - 60, 760, 13, "#ffe08a", { stroke: C.goldD, "stroke-width": 3 }); H.Ci(far, gx - 60, 760, 5, C.red); }
+        X.blend(H.Pa(mid, "M440 -100H640L960 1500H120Z", H.grad(Bg, [[0, "#fff6d0", 0.55], [1, "#ffe08a", 0.12]], 0, 200, 0, 1500), { filter: Bg.blur(18) }), "screen");
+        [[92, 1520, 250, 0], [988, 1520, 250, 2], [200, 1500, 190, 1], [886, 1500, 190, 0]].forEach(function (q) { L.amphora(Bg, mid, q[0], q[1], q[2], q[3]); });
+        floor(Bg, Bg.L("ground"), 1520, "#f0d8a8", "#c8925a", { tiles: "#2f9ea6" });
         shade(Bg, act, 540, 1644, 500, 44, 0.65);
         var i, row;
         for (i = 0; i < 2; i++) ingot(act, 118 + i * 150, 1640, 168, true);
@@ -236,13 +267,14 @@
         var bun = H.G(act);
         jarPlant(Bg, bun, 540, 1304, 226, 380, 23);
         Bg.svgMove(bun, T.B, 0.5, { y: -46, s: 1.06 }, { y: 0, s: 1 }, "power3.out", [540, 1300]);
+        [[424, 1462, 20], [706, 1540, 16], [610, 1380, 18], [300, 1548, 15], [860, 1632, 17]].forEach(function (q, i) { var gl = H.Pa(H.G(act), "M" + q[0] + " " + (q[1] - q[2]) + "Q" + q[0] + " " + q[1] + " " + (q[0] + q[2]) + " " + q[1] + "Q" + q[0] + " " + q[1] + " " + q[0] + " " + (q[1] + q[2]) + "Q" + q[0] + " " + q[1] + " " + (q[0] - q[2]) + " " + q[1] + "Q" + q[0] + " " + q[1] + " " + q[0] + " " + (q[1] - q[2]) + "Z", "#ffffff"); Bg.wave(gl, "opacity", 0.75, 0.25, 0.7, i * 0.3, T.B, T.C + 0.3); });
         var qm = H.G(Bg.L("weather"));
-        txt(qm, "؟", 176, 1086, 300, ORG, { stroke: "#3a1c08", "stroke-width": 16, "paint-order": "stroke" });
+        txt(qm, "؟", 176, 1086, 300, "#ff9a3c", { stroke: "#5a2408", "stroke-width": 18, "paint-order": "stroke" });
         pop(Bg, qm, cue("علاش") + 0.12, 176, 970, 0.45);
         Bg.wave(qm, "rotation", 0, 6, 1.1, 0, cue("علاش") + 0.6, T.C + 0.3, { svgOrigin: "176 980" });
       })();
       Bg.push({ from: 1.02, to: 1.16, at: T.B - 0.05, dur: T.C - T.B + 0.2, ease: "sine.out", origin: [540, 1220] });
-      Bg.film({ grain: 0.05, vignette: 0.48 });
+      Bg.film({ grain: 0.03, vignette: 0.12 });
       P.cut("vault", "gold", T.B);
 
       // ================= C · the plant itself, on a hillside =================
@@ -255,61 +287,74 @@
         var p = L.plant(Cf, act, 556, 1660, 940, { seed: 5 });
         Cf.svgMove(p.g, T.C - 0.05, 0.9, { s: 0.45 }, { s: 1 }, "power3.out", [556, 1660]);
         Cf.wave(p.sway, "rotation", 0, 1.1, 2.4, 0, T.C, T.C2 + 0.3, { svgOrigin: "556 1660" });
+        L.butterfly(H.G(act), 300, 1180, 1.5, "#ff9a3c", -18); L.butterfly(H.G(act), 836, 1050, 1.2, "#5ab4e8", 22); L.butterfly(H.G(act), 214, 1420, 1.0, "#ffd23c", 12);
+        [[470, 760], [660, 742], [724, 860], [390, 900]].forEach(function (b, i) { var q = H.G(Cf.L("front"), { transform: "translate(" + b[0] + " " + b[1] + ") rotate(" + (i * 40 - 50) + ") scale(1.25)" }); H.El(q, -3, -9, 6, 10, "#eaf6ff", { opacity: 0.85, transform: "rotate(-24 -3 -9)" }); H.El(q, 5, -9, 6, 10, "#eaf6ff", { opacity: 0.85, transform: "rotate(24 5 -9)" }); H.El(q, 0, 0, 12, 7.5, "#ffc42e"); ink(q, "M-4 -6V6M2 -7V7", 3, 1, "#4a2408"); H.Ci(q, 11, 0, 5, "#4a2408"); });
+        L.bush(Cf, act, 90, 1790, 120, Cf.rng(4)); L.bush(Cf, act, 1010, 1830, 140, Cf.rng(6));
         tag(Cf, "السلفيوم", 236, 836, cue("السلفيوم") - 0.06, { size: 92, rot: -5 });
       })();
       Cf.push({ from: 1.1, to: 1, at: T.C - 0.1, dur: T.C2 - T.C + 0.3, ease: "sine.out", origin: [556, 1500] });
-      Cf.film({ grain: 0.05, vignette: 0.34 });
+      Cf.film({ grain: 0.03, vignette: 0.12 });
       P.fade("gold", "field", T.C, 0.18);
 
       // ================= C2 · the notebook map: only in برقة =================
       var Cm = P.place("map", { palette: "day", horizon: 1700, light: { x: 540, y: 400 }, seed: 10 });
       var page = notebook(Cm, 690, 1190, -1.0);
       (function () {
-        var M = window.SLF_MAP, mg = X.clip(Cm, page, X.rect(104, 692, 872, 1178));
-        var k = 56 * Math.cos(27 * Math.PI / 180);
-        function at(lon, lat) { return [540 + (lon - 17.3) * k, 1330 - (lat - 26.5) * 56]; }
-        H.R(mg, 100, 680, 880, 1200, "#b9d2d8", { opacity: 0.8 });
-        for (var y = 706; y < 1180; y += 22) ink(mg, "M100 " + y + "q36 -9 72 0t72 0t72 0t72 0t72 0t72 0t72 0t72 0t72 0t72 0t72 0t72 0", 2.5, 0.35, "#4a86a0");
-        [M.niger, M.chad, M.sudan, M.tunisia, M.egypt].forEach(function (d) { H.Pa(mg, d, "#e6dcc4"); ink(mg, d, 3, 0.45); }); H.Pa(mg, M.algeria, "#e2d6bc");
-        H.Pa(mg, M.libya, "#ecca90"); X.tex(Cm, mg, M.libya, "sand", { s: 0.5, k: 0.5 }); X.tex(Cm, mg, M.libya, "paper", { s: 0.9, k: 1 });
-        ink(mg, M.libya, 16, 0.16, "#8a5a2a"); ink(mg, M.algeria, 3, 0.45);
-        ink(mg, M.libya, 6, 0.9);
-        // the green country of the east
-        var bp = [[19.75, 30.85], [19.9, 31.5], [20.0, 32.0], [20.5, 32.6], [21.4, 32.95], [22.5, 32.9], [23.3, 32.45], [23.5, 31.5], [22.4, 31.0], [21.0, 30.55]].map(function (p) { return at(p[0], p[1]); });
-        var clip = X.clip(Cm, mg, M.libya), reg = H.G(clip);
-        H.Pa(reg, X.poly(bp), "#8fa650", { opacity: 0.85 }); X.tex(Cm, reg, X.poly(bp), "paper", { s: 0.8, k: 0.9 });
-        ink(reg, X.poly(bp), 4, 0.8, "#54692c");
-        fadeIn(reg, T.C2 + 0.05, 0.35);
-        txt(mg, "ليبيا", 500, 1400, 110, INK, { opacity: 0.32 }); txt(mg, "البحر", 540, 868, 46, "#2f6a86", { opacity: 0.85 });
-        var tr = M.pt.tripoli; H.R(mg, tr[0] - 10, tr[1] - 10, 20, 20, INK); txt(mg, "طرابلس", tr[0] + 4, tr[1] + 66, 48, INK);
-        [[20.7, 31.75, 0], [21.5, 32.35, 1], [22.3, 31.85, 2], [21.4, 31.35, 3], [22.6, 32.4, 4], [20.6, 32.3, 5]].forEach(function (s, i) {
-          var q = at(s[0], s[1]), g = H.G(mg);
-          L.plant(Cm, g, q[0], q[1] + 20, 58, { seed: 60 + i, fronds: false, shadow: false });
-          pop(Cm, g, T.C2 + 0.25 + i * 0.09, q[0], q[1] + 20);
+        // everything here stands at its real longitude and latitude (tools/map.py): coast, heights, towns, districts
+        var M = window.SLF_MAP, mg = X.clip(Cm, page, X.rect(104, 692, 872, 1178)), pr = M.proj, land2 = X.clip(Cm, mg, M.libya);
+        function at(lon, lat) { return [pr[0] + (lon - pr[2]) * pr[4], pr[1] - (lat - pr[3]) * pr[5]]; }
+        E("image", { href: window.SLF_RELIEF, x: 100, y: 684, width: 880, height: 1200, preserveAspectRatio: "none" }, mg);
+        [M.niger, M.chad, M.sudan, M.tunisia, M.egypt, M.algeria].forEach(function (d) { H.Pa(mg, d, "#fff4dc", { opacity: 0.5 }); ink(mg, d, 2.4, 0.5); });
+        var EA = M.east.join(""), reg = H.G(mg); H.Pa(reg, EA, "none", { stroke: "#f07a1c", "stroke-width": 13, "stroke-linejoin": "round" });
+        // the seams between districts: the same relief under them, so no thread of the outline shows inside
+        var seam = X.clip(Cm, reg, "M715 860H874V1392H715Z"); E("image", { href: window.SLF_RELIEF, x: 100, y: 684, width: 880, height: 1200, preserveAspectRatio: "none" }, seam); H.Pa(seam, "M715 860H874V1392H715Z", "#ffb02e", { opacity: 0.42 }).style.mixBlendMode = "multiply";
+        var inn = X.clip(Cm, reg, EA); E("image", { href: window.SLF_RELIEF, x: 100, y: 684, width: 880, height: 1200, preserveAspectRatio: "none" }, inn);
+        var tint = H.Pa(inn, EA, "#ffb02e", { opacity: 0.42, stroke: "#ffb02e", "stroke-width": 1 }); tint.style.mixBlendMode = "multiply"; fadeIn(reg, T.C2 + 0.1, 0.4);
+        ink(mg, M.libya, 12, 0.22, "#7a4a1a"); ink(mg, M.libya, 4.6, 0.95);
+        for (var w = 0; w < 26; w++) { var wr = Cm.rng(700 + w), wx = 380 + wr() * 560, wy = 700 + wr() * 60; if (wx < 640 || wy < 722) ink(mg, "M" + f1(wx) + " " + f1(wy) + "q6 -5 12 0t12 0", 1.8, 0.6, "#eafcff"); }
+        function lab(s, x, y, z, col) { txt(mg, s, x, y, z, col || INK, { stroke: "#fff6e0", "stroke-width": z * 0.16, "paint-order": "stroke", "stroke-linejoin": "round" }); }
+        lab("ليبيا", 410, 1010, 100, "#8a5a2a"); txt(mg, "البحر المتوسط", 520, 770, 40, "#ffffff", { stroke: "#1c6c94", "stroke-width": 6, "paint-order": "stroke" });
+        // the camels of the south, so the desert is not empty
+        [[330, 1330], [640, 1390]].forEach(function (q) { for (var i = 0; i < 3; i++) ink(mg, "M" + (q[0] + i * 44) + " " + (q[1] + i * 7) + "q22 -20 44 0", 3, 0.5, "#8a5a2a"); });
+        // the exact box of the satellite photo
+        var bx = X.poly(M.sat); H.Pa(mg, bx, "#ffffff", { opacity: 0.14 }); ink(mg, bx, 2.6, 1, RED);
+        [[20.75, 32.12, 0], [21.3, 32.42, 1], [21.95, 32.3, 2], [22.4, 32.36, 3], [21.55, 32.0, 4], [22.15, 31.98, 5]].forEach(function (q, i) {
+          var a = at(q[0], q[1]), g = H.G(mg); L.plant(Cm, g, a[0], a[1], 40, { seed: 60 + i, fronds: false, shadow: false });
+          pop(Cm, g, T.C2 + 0.25 + i * 0.08, a[0], a[1]);
         });
-        var c = at(21.7, 31.8);
-        Cm.ink({ d: circleD(c[0], c[1] - 6, 124, 104), parent: mg, at: cue("بس") - 0.05, dur: 0.45, width: 9, color: RED });
+        [["tripoli", "طرابلس", 0, -18, 38], ["benghazi", "بنغازي", -62, 34, 34], ["cyrene", "شحات", 6, -34, 30], ["tobruk", "طبرق", 34, 34, 30]].forEach(function (q) { var a = M.pt[q[0]]; H.Ci(mg, a[0], a[1], 6.4, "#fff6e0", { stroke: INK, "stroke-width": 3 }); H.Ci(mg, a[0], a[1], 2.4, RED); lab(q[1], a[0] + q[2], a[1] + q[3], q[4]); });
+        // a compass rose
+        var cr = H.G(mg, { transform: "translate(926 1124) scale(0.8)" }); H.Ci(cr, 0, 0, 46, "#fff6e0", { opacity: 0.85, stroke: INK, "stroke-width": 3 }); for (var a8 = 0; a8 < 8; a8++) H.Pa(cr, a8 % 2 ? "M0 -26L5 0L-5 0Z" : "M0 -42L8 0L-8 0Z", a8 === 0 ? RED : a8 % 2 ? "#c89a4a" : INK, { transform: "rotate(" + a8 * 45 + ")" });
+        var c = at(21.75, 32.2);
+        Cm.ink({ d: circleD(c[0] - 4, c[1] - 6, 104, 62), parent: mg, at: cue("بس") - 0.05, dur: 0.4, width: 7, color: RED });
       })();
-      tag(Cm, "برقة", 778, 838, cue("برقة") - 0.08, { size: 92, rot: 3, color: RED });
-      Cm.push({ from: 1, to: 1.3, at: T.C2 - 0.05, dur: T.D - T.C2 + 0.1, ease: "sine.inOut", origin: [800, 900] });
-      Cm.film({ grain: 0.05, vignette: 0.34 });
+      tag(Cm, "برقة", 806, 1010, cue("برقة") - 0.08, { size: 104, rot: 3, color: RED });
+      real(Cm, "barqa", 540, 1470, 800, 1, T.C2 + 0.04, { seed: 33, layer: "weather", cap: "برقة من الفضاء", capSize: 25, thin: true, big: { x: 540, y: 1400, w: 960, until: cue("برقة") - 0.1 } });
+      Cm.push({ from: 1, to: 1.3, at: T.C2 - 0.05, dur: 1.45, ease: "sine.inOut", origin: [800, 800] });
+      Cm.film({ grain: 0.03, vignette: 0.12 });
       P.whip("field", "map", T.C2, { dir: "left" });
 
       // ================= D · Cyrene grows rich =================
       var Dc = P.place("cyrene", { palette: mornP, horizon: 1250, light: { x: 170, y: 1040 }, seed: 12 });
       (function () {
-        land(Dc, { y: 1240, top: "#d0b478", bottom: "#8a6a44", stones: 40 });
+        land(Dc, { y: 1240, stones: 40 });
         var near = Dc.L("near"), act = Dc.L("actors");
         function cypress(x, base, h) { H.R(near, x - 6, base - 40, 12, 40, "#5a3c24"); H.Pa(near, "M" + x + " " + (base - h) + "C" + (x + h * 0.16) + " " + (base - h * 0.6) + " " + (x + h * 0.14) + " " + (base - h * 0.1) + " " + x + " " + (base - 24) + "C" + (x - h * 0.14) + " " + (base - h * 0.1) + " " + (x - h * 0.16) + " " + (base - h * 0.6) + " " + x + " " + (base - h) + "Z", "#3c5a2c"); H.Pa(near, "M" + x + " " + (base - h) + "C" + (x - h * 0.12) + " " + (base - h * 0.6) + " " + (x - h * 0.1) + " " + (base - h * 0.2) + " " + (x - 4) + " " + (base - 40) + "Z", "#557838", { opacity: 0.85 }); }
         cypress(104, 1350, 330); cypress(172, 1370, 250); cypress(1010, 1360, 300);
         // the terrace of rock under the temple
-        H.Pa(near, "M160 1452L214 1340Q560 1312 970 1340L1030 1452Z", H.grad(Dc, [[0, "#c2a476"], [1, "#8a6c48"]], 0, 1320, 0, 1452)); X.tex(Dc, near, "M160 1452L214 1340Q560 1312 970 1340L1030 1452Z", "rock", { s: 0.6, k: 0.8 });
-        L.temple(Dc, near, 596, 1352, 640);
+        H.Pa(near, "M160 1452L214 1340Q560 1312 970 1340L1030 1452Z", H.grad(Dc, [[0, "#c2a476"], [1, "#8a6c48"]], 0, 1320, 0, 1452)); X.tex(Dc, near, "M160 1452L214 1340Q560 1312 970 1340L1030 1452Z", "rock", { s: 0.6, k: 0.6 });
+        for (var gb = 0; gb < 14; gb++) L.bush(Dc, near, 190 + gb * 62, 1452 + (gb % 3) * 5, 40, Dc.rng(500 + gb));
+        // houses of the town on the hill, white with red roofs
+        [[60, 1290, 120, 74], [-20, 1310, 90, 96], [985, 1296, 110, 82], [1076, 1312, 90, 104]].forEach(function (h, i) { H.R(near, h[0], h[1] - h[3], h[2], h[3] + 40, "#fff2d8"); X.tex(Dc, near, X.rect(h[0], h[1] - h[3], h[2], h[3] + 40), "plaster", { s: 0.4, k: 0.6 }); H.Pa(near, X.poly([[h[0] - 10, h[1] - h[3]], [h[0] + h[2] / 2, h[1] - h[3] - 36], [h[0] + h[2] + 10, h[1] - h[3]]]), "#d8613a"); H.R(near, h[0] + h[2] * 0.36, h[1] - h[3] * 0.5, h[2] * 0.26, h[3] * 0.5 + 40, "#2f7fae"); });
+        L.temple(Dc, near, 652, 1352, 600);
         // the paved place in front
-        floor(Dc, Dc.L("ground"), 1478, "#cdb288", "#8c7050");
+        floor(Dc, Dc.L("ground"), 1478, "#f6e2b8", "#d0a468", { tiles: "#e08a56" });
+        L.awning(Dc, act, 8, 330, 1486, 1600, ["#e0502f", "#fff3d6"]); L.awning(Dc, act, 760, 1072, 1482, 1590, ["#2f8c9e", "#fff3d6"]);
+        L.amphora(Dc, act, 50, 1606, 110, 0); L.amphora(Dc, act, 112, 1600, 96, 2); L.amphora(Dc, act, 1034, 1596, 104, 1); L.amphora(Dc, act, 976, 1590, 90, 0);
         // a chest that fills, and the stalks waiting to be sold
         L.bundle(Dc, act, 852, 1700, 330, { seed: 71 }); L.bundle(Dc, act, 884, 1630, 300, { seed: 72 }); L.bundle(Dc, act, 830, 1770, 300, { seed: 73 });
         L.chest(Dc, act, 282, 1716, 330);
+        [[872, 1396, "#d8a03a", "right", 150], [936, 1396, "#2f8c9e", "left", 146]].forEach(function (q) { Dc.figure({ who: "man", outfit: "thobe", head: "hair", skin: "tan", x: q[0], y: q[1], h: q[4], facing: q[3], pose: "stand", layer: "ground", colors: { robe: q[2] } }); });
         var hp = H.G(act); L.heap(Dc, hp, 282, 1782, 420, false, 31);
         Dc.svgMove(hp, cue("اغتنوا") - 0.12, 0.6, { s: 0.2, op: 0 }, { s: 1, op: 1 }, "power3.out", [282, 1782]);
         [0, 1, 2, 3, 4].forEach(function (i) {
@@ -325,28 +370,33 @@
         a.walk({ at: T.D - 0.2, dur: dur, cycle: 1.3, arms: "keep", then: "carry" }); a.move({ x: 1150 - sp * dur, at: T.D - 0.2, dur: dur, ease: "none" });
         Dc.figure({ who: "man", outfit: "thobe", head: "hair", skin: "brown", x: 512, y: 1648, h: 326, facing: "right", pose: "point", layer: "actors", rim: true, colors: { robe: "#3a5a6a" } });
       })();
-      tag(Dc, "قورينا · شحات", 540, 728, cue("قورينا") - 0.1, { size: 80, rot: -2 });
+      real(Dc, "propylaea", 224, 846, 350, -4, cue("قورينا") - 0.12, { seed: 35, layer: "weather", cap: "قورينا · شحات", capSize: 38, big: { x: 540, y: 1010, w: 800, until: cue("توا") - 0.05 } });
       Dc.push({ from: 1, to: 1.09, at: T.D - 0.1, dur: T.E - T.D + 0.2, ease: "sine.inOut", origin: [520, 1420] });
-      Dc.film({ grain: 0.05, vignette: 0.34 });
+      Dc.film({ grain: 0.03, vignette: 0.12 });
       P.fade("map", "cyrene", T.D, 0.22);
 
       // ================= E · eaten, a medicine, sold far away =================
-      var Eh = P.place("harbor", { palette: "day", horizon: 1130, light: { x: 860, y: 700 }, seed: 14 });
+      var Eh = P.place("harbor", { palette: mornP, horizon: 1130, light: { x: 860, y: 700 }, seed: 14 });
       (function () {
         Eh.sky({ glowX: 860, glowW: 1000, glowH: 620 }); Eh.sun({ x: 880, y: 760, r: 46 });
-        Eh.clouds({ y: 800, count: 3, seed: 18, minW: 260, maxW: 430, driftSpeed: 9, alpha: 0.8 });
+        Eh.clouds({ y: 780, count: 4, seed: 18, minW: 260, maxW: 430, driftSpeed: 9, alpha: 0.8 });
         var far = Eh.L("far"), mid = Eh.L("mid"), gnd = Eh.L("ground"), act = Eh.L("actors");
-        H.Pa(far, "M-300 1132Q-60 1060 130 1086Q250 1100 330 1132Z", "#7f9878");
-        H.R(mid, -500, 1130, 2100, 500, H.grad(Eh, [[0, "#5fa6b8"], [0.45, "#2f7c98"], [1, "#1c546e"]], 0, 1130, 0, 1500));
+        H.Pa(far, "M-300 1132Q-60 1040 130 1070Q250 1090 360 1132Z", "#8fc06a"); H.Pa(far, "M-300 1132Q-80 1078 120 1100Q220 1110 300 1132Z", "#6fa850");
+        [[20, 1080], [58, 1084], [100, 1090], [146, 1096]].forEach(function (h) { H.R(far, h[0], h[1], 30, 24, "#fff6e0"); H.Pa(far, X.poly([[h[0] - 4, h[1]], [h[0] + 15, h[1] - 13], [h[0] + 34, h[1]]]), "#d8613a"); H.R(far, h[0] + 10, h[1] + 9, 8, 15, "#2f7fae"); });
+        H.R(mid, -500, 1130, 2100, 500, H.grad(Eh, [[0, "#8fe0dc"], [0.35, "#3fb4c8"], [1, "#1c86ac"]], 0, 1130, 0, 1500));
         var r = Eh.rng(19), wv = H.G(mid);
-        for (var i = 0; i < 130; i++) { var y = 1140 + Math.pow(r(), 1.4) * 330, x = -250 + r() * 1580, w = 14 + (y - 1130) * 0.18; ink(wv, "M" + f1(x) + " " + f1(y) + "q" + f1(w / 2) + " " + f1(-w * 0.14) + " " + f1(w) + " 0", 2.5 + (y - 1130) * 0.006, 0.5, r() < 0.5 ? "#e8f6f4" : "#1c546e"); }
+        for (var i = 0; i < 130; i++) { var y = 1140 + Math.pow(r(), 1.4) * 330, x = -250 + r() * 1580, w = 14 + (y - 1130) * 0.18; ink(wv, "M" + f1(x) + " " + f1(y) + "q" + f1(w / 2) + " " + f1(-w * 0.14) + " " + f1(w) + " 0", 2.5 + (y - 1130) * 0.006, 0.5, r() < 0.6 ? "#f2fffc" : "#1a7ea4"); }
         Eh.wave(wv, "x", 0, 16, 2.6, 0, T.E - 0.3, T.F + 0.3);
-        var sh = L.ship(Eh, H.G(Eh.L("near")), 640, 1300, 0.92);
+        var sh0 = L.ship(Eh, H.G(Eh.L("mid")), 930, 1168, 0.26); Eh.wave(sh0.body, "x", 0, 10, 3.2, 0, T.E - 0.3, T.F + 0.3);
+        var sh = L.ship(Eh, H.G(Eh.L("near")), 680, 1310, 0.98);
         Eh.svgMove(sh.g, cue("وتتباع") - 0.25, 2.1, { x: -760 }, { x: 40 }, "power1.out");
         Eh.wave(sh.body, "y", 1300, 5, 1.4, 0, T.E - 0.3, T.F + 0.3);
         // the quay
-        floor(Eh, gnd, 1462, "#d0b890", "#8c7456");
-        H.R(gnd, -500, 1436, 2100, 34, "#a88c66"); H.R(gnd, -500, 1436, 2100, 8, "#e6d2ac");
+        floor(Eh, gnd, 1462, "#fae6bc", "#d8ac70", { tiles: "#8fd0cc" });
+        H.R(gnd, -500, 1436, 2100, 34, "#d8b880"); H.R(gnd, -500, 1436, 2100, 8, "#fff6dc"); for (i = 0; i < 12; i++) H.R(gnd, -30 + i * 102, 1444, 4, 26, "#a8783a", { opacity: 0.5 });
+        [[40, 1500], [470, 1494], [1036, 1500]].forEach(function (b) { H.R(gnd, b[0] - 17, b[1] - 62, 34, 62, "#c4452f", { rx: 9 }); H.R(gnd, b[0] - 23, b[1] - 68, 46, 18, "#f08a5c", { rx: 9 }); [0, 1, 2].forEach(function (k) { ink(gnd, "M" + (b[0] - 19) + " " + (b[1] - 34 + k * 8) + "q19 9 38 0", 6, 1, "#f0d8a0"); }); });
+        [[966, 1582, 150, 1], [1040, 1600, 130, 0], [900, 1566, 118, 2]].forEach(function (q) { L.amphora(Eh, act, q[0], q[1], q[2], q[3]); });
+        L.basket(Eh, act, 560, 1604, 150, function (g, x, y) { [-46, -16, 16, 46, 0].forEach(function (d, i) { H.Ci(g, x + d, y - 8 - (i % 2) * 10, 24, ["#ff9a3c", "#ffc42e", "#f07a2a", "#ffb63c", "#ff8a34"][i]); H.Ci(g, x + d - 7, y - 16 - (i % 2) * 10, 6, "#fff0c0", { opacity: 0.8 }); }); });
         var pot = H.G(act), po = L.pot(Eh, pot, 262, 1726, 1.22);
         pop(Eh, pot, cue("تتّاكل") - 0.14, 262, 1720, 0.45);
         Eh.wave(po.steam, "y", 0, 12, 1.2, 0, T.E, T.F + 0.3);
@@ -354,21 +404,22 @@
         pop(Eh, mo, cue("وتداوي") - 0.14, 760, 1740, 0.45);
         L.bundle(Eh, act, 544, 1822, 370, { seed: 81 });
         // two gulls
-        [[300, 900, 0], [420, 962, 0.3]].forEach(function (b, k) { var g = H.G(Eh.L("front")); ink(g, "M" + (b[0] - 36) + " " + b[1] + "q20 -22 36 0q16 -22 36 0", 6, 0.85, "#2a3a48"); Eh.svgMove(g, T.E, T.F - T.E, { x: 0, y: 0 }, { x: 190, y: -40 }, "none"); });
+        [[300, 900, 0], [420, 962, 0.3]].forEach(function (b, k) { var g = H.G(Eh.L("front")); H.Pa(g, "M" + (b[0] - 40) + " " + (b[1] - 6) + "q22 -22 40 4q18 -26 40 -4q-20 -6 -34 14q-6 7 -14 0q-12 -18 -32 -14Z", "#ffffff", { stroke: "#5a7a92", "stroke-width": 2.5 }); H.Pa(g, "M" + (b[0] + 4) + " " + (b[1] + 10) + "l14 3l-14 4Z", "#ff9a3c"); Eh.svgMove(g, T.E, T.F - T.E, { x: 0, y: 0 }, { x: 190, y: -40 }, "none"); });
       })();
+      real(Eh, "port", 214, 872, 350, -4, T.E + 0.06, { seed: 39, layer: "weather", cap: "مينا قورينا · سوسة", capSize: 31, big: { x: 540, y: 984, w: 760, until: cue("وتداوي") + 0.15 } });
       Eh.push({ from: 1, to: 1.07, at: T.E - 0.1, dur: T.F - T.E + 0.2, ease: "sine.inOut", origin: [540, 1400] });
-      Eh.film({ grain: 0.05, vignette: 0.32 });
+      Eh.film({ grain: 0.03, vignette: 0.12 });
       P.whip("cyrene", "harbor", T.E, { dir: "left" });
 
       // ================= F · its picture on their money =================
       var Fc = P.place("coin", { palette: "day", horizon: 1700, light: { x: 540, y: 500 }, seed: 16 });
       (function () {
-        table(Fc, Fc.L("mid"));
-        var act = Fc.L("actors"), r = Fc.rng(91), CX = 540, CY = 1180, R = 350;
+        L.cloth(Fc, Fc.L("mid"), { base: "#3a7ec4", dark: "#1f4f8f", a: "#ffb63c", b: "#e0502f", c: "#fff0cc", bands: [212, 1826] });
+        var act = Fc.L("actors"), r = Fc.rng(91), CX = 560, CY = 1230, R = 340;
         X.blend(H.El(Fc.L("near"), CX, CY, 600, 640, H.rgrad(Fc, [[0, "#ffdca0", 0.42], [1, "#ffc060", 0]])), "screen");
         function blob(rr, j) { var pts = [], n = 34; for (var i = 0; i < n; i++) { var a = i / n * Math.PI * 2, q = rr + (r() - 0.5) * j; pts.push([CX + Math.cos(a) * q, CY + Math.sin(a) * q]); } return K.smooth(pts, true); }
         var edge = blob(R, 16);
-        H.El(act, CX + 16, CY + 40, R, R, "#0e0703", { opacity: 0.55, filter: Fc.blur(18) });
+        H.El(act, CX + 16, CY + 40, R, R, "#0c2448", { opacity: 0.6, filter: Fc.blur(18) });
         H.Pa(act, edge, "#6e747c", { transform: "translate(8 16)" });
         H.Pa(act, edge, H.grad(Fc, [[0, "#eef0f2"], [0.45, "#bfc4ca"], [1, "#858c95"]], CX - R, CY - R, CX + R, CY + R));
         X.tex(Fc, act, edge, "plaster", { s: 0.5, k: 0.7 });
@@ -394,50 +445,55 @@
         var fl = X.blend(H.El(Fc.L("front"), CX, CY, 520, 520, H.rgrad(Fc, [[0, "#fff6d8", 0.95], [0.6, "#ffd88a", 0.35], [1, "#ffc060", 0]])), "screen");
         fl.style.opacity = 0; tw(fl, { opacity: 0 }, { opacity: 1, duration: 0.06 }, hit); tw(fl, { opacity: 1 }, { opacity: 0, duration: 0.5, ease: "power2.out" }, hit + 0.07);
         // more of the same coins round it
-        [[150, 1596, 104], [930, 1610, 96], [354, 1700, 82], [746, 1704, 90], [968, 830, 66], [104, 858, 60]].forEach(function (c, i) {
+        [[140, 1600, 104], [950, 1620, 98], [350, 1706, 82], [748, 1700, 90], [982, 880, 70], [104, 1330, 62]].forEach(function (c, i) {
           var g = H.G(act);
-          H.El(g, c[0] + 6, c[1] + 14, c[2], c[2], "#0e0703", { opacity: 0.5, filter: Fc.blur(8) });
+          H.El(g, c[0] + 6, c[1] + 14, c[2], c[2], "#0c2448", { opacity: 0.55, filter: Fc.blur(8) });
           L.coin(g, c[0], c[1], c[2], i % 3 !== 2, true);
           withCols(i % 3 !== 2 ? SHD : { stem: "#8a5e14", stemL: "#8a5e14", stemD: "#8a5e14", leaf: "#8a5e14", leafD: "#8a5e14", leafL: "#8a5e14", flower: "#8a5e14", flowerL: "#8a5e14", flowerD: "#8a5e14" }, function () { L.plant(Fc, g, c[0], c[1] + c[2] * 0.62, c[2] * 1.3, { seed: 60 + i, shadow: false, fronds: false }); });
           pop(Fc, g, cue("فلوسهم") + 0.02 + i * 0.06, c[0], c[1]);
         });
-        if (HAS) real(Fc, "coin", 236, 790, 270, -5, T.F + 0.02, { seed: 77, layer: "front", big: { x: 540, y: 1150, w: 720, until: cue("على") - 0.04 } });
+        if (HAS) real(Fc, "coin", 214, 838, 300, -5, T.F + 0.02, { seed: 77, layer: "front", cap: "عملة قورينا", big: { x: 540, y: 1150, w: 600, until: cue("على") - 0.04 } });
       })();
       Fc.push({ from: 1.06, to: 1, at: T.F - 0.05, dur: T.G - T.F + 0.1, ease: "sine.out", origin: [540, 1180] });
-      Fc.film({ grain: 0.05, vignette: 0.42 });
+      Fc.film({ grain: 0.03, vignette: 0.12 });
       P.cut("harbor", "coin", T.F);
 
       // ================= G · it comes up on its own =================
       var Gw = P.place("wild", { palette: mornP, horizon: 1230, light: { x: 900, y: 980 }, seed: 21 });
       (function () {
-        land(Gw, { y: 1220, gx: 900, seed: 22, top: "#c6aa66", bottom: "#7a5a32" });
+        land(Gw, { y: 1220, gx: 900, seed: 22, flowers: 74 });
         var near = Gw.L("near"), act = Gw.L("actors");
         tufts(Gw, act, 60, 1370, 1920, 63);
-        L.plant(Gw, act, 812, 1486, 400, { seed: 13, lean: 1 }); L.plant(Gw, act, 270, 1640, 640, { seed: 15, lean: -1 });
+        L.plant(Gw, act, 812, 1486, 400, { seed: 13, lean: 1 }); L.plant(Gw, act, 270, 1640, 540, { seed: 15, lean: -1 });
         [[560, 1420, 270, 0], [960, 1700, 520, 0.32], [640, 1790, 470, 0.62], [76, 1440, 250, 0.92]].forEach(function (p, i) {
           var q = L.plant(Gw, act, p[0], p[1], p[2], { seed: 80 + i, lean: i % 2 ? 1 : -1 });
           Gw.svgMove(q.g, cue("تطلع#2") - 0.35 + p[3], 0.6, { s: 0.02, op: 0 }, { s: 1, op: 1 }, "back.out(1.5)", [p[0], p[1]]);
         });
         Gw.birds({ count: 4, x: 1120, y: 820, dx: -620, dy: -40, at: T.G, dur: 3.6, size: 1 });
       })();
-      Gw.push({ from: 1, to: 1.12, at: T.G - 0.05, dur: T.G2 - T.G + 0.1, ease: "sine.inOut", origin: [540, 1400] });
-      Gw.film({ grain: 0.05, vignette: 0.34 });
+      [[430, 1150, 1.3, "#ff9a3c", -14], [742, 1240, 1.1, "#5ab4e8", 20], [120, 1240, 1, "#ff7a9a", 8]].forEach(function (b, i) { var g = H.G(Gw.L("front")); L.butterfly(g, b[0], b[1], b[2], b[3], b[4]); Gw.svgMove(g, T.G, T.G2 - T.G, { x: 0, y: 0 }, { x: 50 - i * 40, y: -46 }, "sine.inOut"); });
+      real(Gw, "gebel", 222, 846, 360, -4, T.G + 0.08, { seed: 45, layer: "weather", cap: "الجبل الأخضر", big: { x: 540, y: 1010, w: 780, until: cue("مشكلة") + 0.2 } });
+      Gw.push({ from: 1, to: 1.06, at: T.G - 0.05, dur: T.G2 - T.G + 0.1, ease: "sine.inOut", origin: [540, 1400] });
+      Gw.film({ grain: 0.03, vignette: 0.12 });
       P.fade("coin", "wild", T.G, 0.2);
 
       // ================= G2 · nobody could plant it =================
       var Gp = P.place("plough", { palette: mornP, horizon: 1200, light: { x: 170, y: 950 }, seed: 25 });
       (function () {
-        land(Gp, { y: 1190, seed: 26, stones: 0 });
+        land(Gp, { y: 1190, seed: 26, stones: 0, flowers: 0 });
         var near = Gp.L("near"), gnd = Gp.L("ground"), act = Gp.L("actors");
         // the wild ones stay green up the hill
         [[120, 1310, 190], [262, 1296, 150], [930, 1318, 200], [800, 1290, 140]].forEach(function (p, i) { L.plant(Gp, gnd, p[0], p[1], p[2], { seed: 90 + i, shadow: false }); });
         // the tilled field
         var f = "M-500 1420Q540 1390 1600 1420V2300H-500Z";
-        H.Pa(gnd, f, H.grad(Gp, [[0, "#9a6a40"], [1, "#5a3620"]], 0, 1400, 0, 1920)); X.tex(Gp, gnd, f, "earth", { s: 0.7, sy: 0.4, k: 0.85 });
+        H.Pa(gnd, f, H.grad(Gp, [[0, "#c88850"], [1, "#8a5230"]], 0, 1400, 0, 1920)); X.tex(Gp, gnd, f, "earth", { s: 0.7, sy: 0.4, k: 0.85 });
         for (var i = -5; i <= 5; i++) {
-          ink(gnd, "M" + (540 + i * 62) + " 1418Q" + (540 + i * 130) + " 1640 " + (540 + i * 260) + " 1940", 26, 0.75, "#3e2414");
-          ink(gnd, "M" + (568 + i * 62) + " 1418Q" + (568 + i * 134) + " 1640 " + (574 + i * 264) + " 1940", 8, 0.55, "#c08a58");
+          ink(gnd, "M" + (540 + i * 62) + " 1418Q" + (540 + i * 130) + " 1640 " + (540 + i * 260) + " 1940", 26, 0.6, "#6a3a1c");
+          ink(gnd, "M" + (568 + i * 62) + " 1418Q" + (568 + i * 134) + " 1640 " + (574 + i * 264) + " 1940", 9, 0.8, "#eab880");
         }
+        var cl = Gp.rng(610), cg = H.G(gnd); for (i = 0; i < 150; i++) { var kk = Math.pow(cl(), 1.2), cy = 1424 + kk * 480, cw = 5 + 15 * kk, cx = -40 + cl() * 1160; H.El(cg, cx, cy, cw, cw * 0.55, "#7a4626"); H.El(cg, cx - cw * 0.2, cy - cw * 0.16, cw * 0.62, cw * 0.28, "#d89a62"); }
+        // a rope fence, the basket of cuttings, a hoe and a water jar
+        ink(gnd, "M-20 1404Q270 1424 560 1398T1110 1402", 5, 1, "#e6cf9a"); for (i = 0; i < 8; i++) { var fx = 10 + i * 152; H.R(gnd, fx - 7, 1356, 14, 78, "#a8683a", { rx: 4 }); H.R(gnd, fx - 7, 1356, 5, 78, "#e2a870", { rx: 2 }); }
         // seedlings that dry and fall over
         function seedling(x, y, s, dead) {
           var g = H.G(act);
@@ -459,25 +515,29 @@
           }
           return g;
         }
+        L.butterfly(H.G(act), 520, 1290, 1.1, "#ffd23c", 16);
         [[300, 1530, 86], [185, 1660, 116], [440, 1596, 98], [380, 1770, 138], [648, 1566, 90], [738, 1676, 116], [586, 1776, 134], [860, 1600, 96], [944, 1750, 132], [80, 1790, 138]].forEach(function (p, i) {
           var a = seedling(p[0], p[1], p[2], false), b = seedling(p[0], p[1], p[2], true), at = cue("يزرعها") - 0.1 + i * 0.045;
           tw(a, { opacity: 1 }, { opacity: 0, duration: 0.3 }, at); fadeIn(b, at, 0.3);
         });
+        L.basket(Gp, act, 966, 1580, 160, function (g, x, y) { for (var i = -3; i <= 3; i++) { ink(g, "M" + (x + i * 15) + " " + (y + 8) + "q" + i * 3 + " -30 " + i * 8 + " -58", 6, 1, i % 2 ? "#86aa40" : "#6e9a34"); H.El(g, x + i * 23, y - 52, 15, 7, i % 2 ? "#c2da72" : "#9cc24c", { transform: "rotate(" + i * 24 + " " + (x + i * 23) + " " + (y - 52) + ")" }); } });
+        var hoe = H.G(act, { transform: "translate(-846 -96)" }); ink(hoe, "M1030 1700L930 1420", 13, 1, "#8a5a2e"); ink(hoe, "M1027 1698L928 1422", 4, 1, "#e2a870"); H.Pa(hoe, "M936 1436L870 1452Q850 1420 872 1396L930 1404Z", "#8a949e", { stroke: "#4a5058", "stroke-width": 3 }); ink(hoe, "M874 1448Q856 1420 875 1400", 4, 0.9, "#eef2f6");
+        L.amphora(Gp, act, 1000, 1716, 140, 2);
         // the planter, kneeling in the furrow
-        var m = Gp.figure({ who: "man", outfit: "thobe", head: "hair", skin: "tan", x: 800, y: 1500, h: 400, facing: "left", pose: "half_kneel", layer: "actors", rim: true, colors: { robe: "#c9b48a" } });
+        var m = Gp.figure({ who: "man", outfit: "thobe", head: "hair", skin: "tan", x: 790, y: 1500, h: 400, facing: "left", pose: "half_kneel", layer: "actors", rim: true, colors: { robe: "#2f8c9e" } });
         m.alternate("half_kneel", "dig_down", { at: T.G2, dur: T.H - T.G2, every: 0.55 });
         m.hold(function (g, fg) { var u = fg.H * 0.2; ink(g, "M0 " + u * 0.3 + "q-4 " + (-u * 0.4) + " 0 " + (-u * 0.7), u * 0.09, 1, "#6e8a34"); H.El(g, -u * 0.18, -u * 0.34, u * 0.2, u * 0.1, "#9cc24c", { transform: "rotate(30 " + (-u * 0.18) + " " + (-u * 0.34) + ")" }); H.El(g, u * 0.17, -u * 0.46, u * 0.2, u * 0.1, "#c2da72", { transform: "rotate(-34 " + (u * 0.17) + " " + (-u * 0.46) + ")" }); }, { at: 0 });
       })();
       Gp.push({ from: 1.1, to: 1, at: T.G2 - 0.05, dur: T.H - T.G2 + 0.1, ease: "sine.out", origin: [540, 1500] });
-      Gp.film({ grain: 0.05, vignette: 0.36 });
+      Gp.film({ grain: 0.03, vignette: 0.12 });
       P.cut("wild", "plough", T.G2);
 
       // ================= H · little by little the hillside empties =================
-      var Hv = P.place("vanish", { palette: duskP, horizon: 1150, light: { x: 880, y: 960 }, seed: 29 });
+      var Hv = P.place("vanish", { palette: goldP, horizon: 1150, light: { x: 880, y: 960 }, seed: 29 });
       (function () {
-        land(Hv, { y: 1140, gx: 880, seed: 30, top: "#b88854", bottom: "#6a4428" });
+        land(Hv, { y: 1140, gx: 880, seed: 30, top: "#e8c870", bottom: "#c08a42", flowers: 26 });
         var act = Hv.L("actors"), gnd = Hv.L("ground");
-        tufts(Hv, gnd, 40, 1300, 1920, 65, "#7a7034");
+        tufts(Hv, gnd, 54, 1300, 1920, 65, "#b0a040");
         var pl = [[180, 1310, 190], [420, 1290, 170], [660, 1316, 200], [906, 1296, 180], [60, 1420, 270], [320, 1440, 290], [560, 1412, 260], [790, 1446, 300], [1010, 1420, 270], [190, 1592, 400], [500, 1620, 430], [820, 1610, 410], [70, 1800, 520], [640, 1830, 540], [960, 1780, 490], [360, 1822, 520]];
         var order = [[12, 3, 8, 0], [14, 6, 1, 9], [4, 11, 2, 15], [13, 8, 5, 7]], when = [cue("شوية") - 0.04, cue("شوية#2") - 0.04, cue("بدت") - 0.04, cue("تختفي") - 0.04], made = [];
         pl.forEach(function (p, i) { made.push(L.plant(Hv, act, p[0], p[1], p[2], { seed: 100 + i, lean: i % 2 ? 1 : -1 })); });
@@ -486,7 +546,7 @@
           set.forEach(function (i, n) {
             if (gone[i]) return; gone[i] = 1;
             var px = pl[i][0], py = pl[i][1], ph = pl[i][2], left = H.G(gnd);
-            H.El(left, px, py + 4, ph * 0.13, ph * 0.035, "#3a2010", { opacity: 0.85 });
+            H.El(left, px, py + 4, ph * 0.15, ph * 0.042, "#c89a5a"); H.El(left, px, py + 5, ph * 0.12, ph * 0.03, "#7a4a24");
             ink(left, "M" + px + " " + py + "l" + (-ph * 0.015) + " " + (-ph * 0.09), ph * 0.05, 1, "#8a6a3a"); ink(left, "M" + (px - ph * 0.02) + " " + (py - ph * 0.09) + "l" + (ph * 0.05) + " " + (ph * 0.012), ph * 0.02, 1, "#c8a466");
             fadeIn(left, when[k] + n * 0.05 + 0.2, 0.25);
             Hv.svgMove(made[i].g, when[k] + n * 0.05, 0.4, { s: 1, op: 1 }, { s: 0.25, op: 0 }, "power2.in", [pl[i][0], pl[i][1]]);
@@ -494,7 +554,7 @@
         });
       })();
       Hv.push({ from: 1.18, to: 1, at: T.H - 0.05, dur: T.I1 - T.H + 0.1, ease: "sine.inOut", origin: [540, 1400] });
-      Hv.film({ grain: 0.05, vignette: 0.4 });
+      Hv.film({ grain: 0.03, vignette: 0.12 });
       P.fade("plough", "vanish", T.H, 0.22);
 
       // ================= I1 · maybe too much pulling =================
@@ -503,12 +563,14 @@
         land(I1, { y: 1220, seed: 34 });
         var act = I1.L("actors");
         tufts(I1, act, 30, 1400, 1900, 67);
+        L.butterfly(H.G(act), 700, 1180, 1.2, "#5ab4e8", 14);
+        L.basket(I1, act, 1000, 1836, 220, function (g, x, y) { for (var i = -4; i <= 4; i++) { ink(g, "M" + (x + i * 18) + " " + (y + 8) + "q" + i * 3 + " -40 " + i * 9 + " -84", 9, 1, i % 2 ? "#86aa40" : "#5e8a34"); L.umbel(I1, g, x + i * 27, y - 74, 24, 300 + i); } });
         // what was already taken: a heap of bundles
         [[860, 1560, 360, 111], [900, 1480, 330, 112], [820, 1640, 380, 113], [890, 1710, 350, 114], [870, 1410, 290, 115]].forEach(function (b) { L.bundle(I1, act, b[0], b[1], b[2], { seed: b[3] }); });
         L.plant(I1, act, 108, 1560, 340, { seed: 41, lean: -1 });
         shade(I1, act, 588, 1716, 120, 26, 0.75); H.El(act, 588, 1712, 86, 20, "#3a2010");
         [[520, 1704, 22], [662, 1712, 26], [636, 1684, 16], [540, 1730, 14]].forEach(function (q) { H.El(act, q[0], q[1], q[2], q[2] * 0.55, "#6a4224"); });
-        var m = I1.figure({ who: "man", outfit: "thobe", head: "hair", skin: "brown", x: 350, y: 1730, h: 540, facing: "right", pose: "stoop_pour", layer: "actors", rim: true, colors: { robe: "#8a7560" } });
+        var m = I1.figure({ who: "man", outfit: "thobe", head: "hair", skin: "brown", x: 350, y: 1730, h: 540, facing: "right", pose: "stoop_pour", layer: "actors", rim: true, colors: { robe: "#d8703a" } });
         m.hold(function (g, fg) {
           var u = fg.H * 0.74, base = u * 0.3;
           [[-40, 56, -62, 108], [-10, 66, -4, 140], [24, 54, 58, 118], [46, 34, 96, 88]].forEach(function (q) { ink(g, "M6 " + base + "Q" + (q[0] + 6) + " " + (base + q[1]) + " " + (q[2] + 6) + " " + (base + q[3]), 9, 1, "#d8bc8a"); });
@@ -520,7 +582,7 @@
         [[548, 0], [604, 0.14], [580, 0.28], [640, 0.2]].forEach(function (q) { var c = H.G(act); H.El(c, q[0], 1560, 11, 9, "#6a4224"); I1.svgMove(c, cue("القلع") + q[1], 0.45, { y: 0, op: 1 }, { y: 150, op: 0 }, "power2.in"); c.style.opacity = 0; tl.set(c, { opacity: 1 }, cue("القلع") + q[1]); });
       })();
       I1.push({ from: 1, to: 1.1, at: T.I1 - 0.05, dur: T.I2 - T.I1 + 0.1, ease: "sine.inOut", origin: [540, 1500] });
-      I1.film({ grain: 0.05, vignette: 0.36 });
+      I1.film({ grain: 0.03, vignette: 0.12 });
       P.cut("vanish", "pull", T.I1);
 
       // ================= I2 · or grazing =================
@@ -529,7 +591,9 @@
         land(I2, { y: 1220, gx: 900, seed: 38 });
         var act = I2.L("actors");
         tufts(I2, act, 34, 1400, 1900, 69);
-        L.sheep(I2, act, 190, 1400, 0.9, 1); L.sheep(I2, act, 900, 1380, 0.8, -1);
+        I2.figure({ who: "man", outfit: "thobe", head: "hair", skin: "brown", x: 640, y: 1400, h: 230, facing: "right", pose: "stand", layer: "actors", rim: true, colors: { robe: "#c4452f" } }).hold(function (g, fg) { ink(g, "M0 " + fg.H * 0.44 + "L" + fg.H * 0.07 + " " + (-fg.H * 0.34) + "q0 " + (-fg.H * 0.1) + " " + fg.H * 0.08 + " " + (-fg.H * 0.08), fg.H * 0.026, 1, "#7a4a24"); }, { at: 0 });
+        L.sheep(I2, act, 330, 1372, 0.62, 1); L.sheep(I2, act, 756, 1366, 0.42, 1); L.sheep(I2, act, 820, 1380, 0.4, 1);
+        L.sheep(I2, act, 150, 1420, 0.9, 1); L.sheep(I2, act, 900, 1380, 0.8, -1);
         var p = L.plant(I2, act, 540, 1640, 560, { seed: 47 });
         I2.svgMove(p.g, T.I2 + 0.15, 0.8, { s: 1 }, { s: 0.82 }, "steps(4)", [540, 1640]);
         [[236, 1706, 1.7, 1, 0], [868, 1720, 1.66, -1, 0.35]].forEach(function (q) {
@@ -545,7 +609,7 @@
         });
       })();
       I2.push({ from: 1.02, to: 1.1, at: T.I2 - 0.05, dur: T.I3 - T.I2 + 0.1, ease: "none", origin: [540, 1560] });
-      I2.film({ grain: 0.05, vignette: 0.36 });
+      I2.film({ grain: 0.03, vignette: 0.12 });
       P.cut("pull", "sheep", T.I2);
 
       // ================= I3 · or the land dried =================
@@ -555,62 +619,72 @@
         I3.hills({ layer: "far", y: 1140, height: 80, seed: 49, role: { role: "far", mix: "sky2", k: 0.25 } });
         var gnd = I3.L("ground"), act = I3.L("actors");
         var f = "M-600 1156Q540 1136 1700 1156V2400H-600Z";
-        H.Pa(gnd, f, H.grad(I3, [[0, "#e2b470"], [1, "#9a6236"]], 0, 1140, 0, 1920)); X.tex(I3, gnd, f, "earth", { s: 1.1, sy: 0.55, k: 0.7 });
+        H.Pa(gnd, f, H.grad(I3, [[0, "#ffdc94"], [1, "#d8964e"]], 0, 1140, 0, 1920)); X.tex(I3, gnd, f, "earth", { s: 1.1, sy: 0.55, k: 0.7 });
         // cracked clay: irregular plates, wider toward us
         var r = I3.rng(51), rows = [1190, 1240, 1310, 1400, 1520, 1680, 1880, 2100], pts = rows.map(function (y, j) { var w = 70 + j * 36, a = []; for (var x = -500 + r() * w; x < 1600; x += w * (0.7 + r() * 0.6)) a.push([x, y + (r() - 0.5) * (10 + j * 14)]); return a; });
         pts.forEach(function (row, j) {
           var wd = 2 + j * 1.3;
-          ink(gnd, "M" + row.map(function (p) { return f1(p[0]) + " " + f1(p[1]); }).join("L"), wd, 0.8, "#5a3018");
-          if (j + 1 < pts.length) row.forEach(function (p, i) { if (i % 2) return; var best = null; pts[j + 1].forEach(function (q) { if (!best || Math.abs(q[0] - p[0]) < Math.abs(best[0] - p[0])) best = q; }); if (best) ink(gnd, "M" + f1(p[0]) + " " + f1(p[1]) + "Q" + f1((p[0] + best[0]) / 2 + (r() - 0.5) * 50) + " " + f1((p[1] + best[1]) / 2) + " " + f1(best[0]) + " " + f1(best[1]), wd, 0.8, "#5a3018"); });
+          ink(gnd, "M" + row.map(function (p) { return f1(p[0]) + " " + f1(p[1]); }).join("L"), wd, 0.75, "#9a5a28");
+          if (j + 1 < pts.length) row.forEach(function (p, i) { if (i % 2) return; var best = null; pts[j + 1].forEach(function (q) { if (!best || Math.abs(q[0] - p[0]) < Math.abs(best[0] - p[0])) best = q; }); if (best) ink(gnd, "M" + f1(p[0]) + " " + f1(p[1]) + "Q" + f1((p[0] + best[0]) / 2 + (r() - 0.5) * 50) + " " + f1((p[1] + best[1]) / 2) + " " + f1(best[0]) + " " + f1(best[1]), wd, 0.75, "#9a5a28"); });
         });
-        var DRY = { stem: "#6e4c26", stemL: "#a8824a", stemD: "#48300f", leaf: "#7a5a2c", leafD: "#503a18", leafL: "#9c7a40", flower: "#8a6430", flowerL: "#c09a58", flowerD: "#5c4018" };
+        // a lit edge beside each crack, pebbles, dry tufts, a bleached branch
+        pts.forEach(function (row, j) { ink(gnd, "M" + row.map(function (p) { return f1(p[0]) + " " + f1(p[1] + 3 + j); }).join("L"), 1.6 + j * 0.6, 0.8, "#fff2c4"); });
+        for (var pb = 0; pb < 90; pb++) { var kk = r(), py = 1180 + kk * 720, pw = 4 + 12 * kk, px = -40 + r() * 1160; H.El(gnd, px, py, pw, pw * 0.6, "#b87840"); H.El(gnd, px - pw * 0.2, py - pw * 0.16, pw * 0.6, pw * 0.3, "#ffe4ac"); }
+        tufts(I3, gnd, 26, 1230, 1880, 71, "#c89a3c");
+        ink(gnd, "M760 1760q80 -40 150 -20t130 -50M870 1734q20 -50 60 -66M940 1722q30 10 60 40", 15, 1, "#a8743e"); ink(gnd, "M762 1756q80 -40 150 -20t128 -50M871 1730q20 -48 58 -64", 5, 1, "#ffe8bc");
+        [[180, 1300, 96], [900, 1330, 110]].forEach(function (q, i) { ink(gnd, "M" + q[0] + " " + q[1] + "v" + (-q[2] * 1.3) + "m0 " + q[2] * 0.8 + "l-30 -34m30 10l28 -36m-28 6l-20 -30", 7, 1, "#a8743e"); });
+        var DRY = { stem: "#9a6c30", stemL: "#d8a860", stemD: "#6a4518", leaf: "#a87c38", leafD: "#74501e", leafL: "#d0a458", flower: "#b8843a", flowerL: "#ecc47c", flowerD: "#7c5420" };
         var keep = {}, k; for (k in DRY) { keep[k] = C[k]; C[k] = DRY[k]; }
         var p = L.plant(I3, act, 500, 1640, 520, { seed: 53, lean: 3 });
         for (k in keep) C[k] = keep[k];
         I3.svgMove(p.sway, T.I3 - 0.05, 1.9, { rot: 3 }, { rot: 17 }, "power1.in", [500, 1640]);
       })();
       I3.push({ from: 1, to: 1.16, at: T.I3 - 0.05, dur: T.J - T.I3 + 0.2, ease: "sine.in", origin: [520, 1480] });
-      I3.film({ grain: 0.06, vignette: 0.36 });
+      I3.film({ grain: 0.03, vignette: 0.12 });
       P.cut("sheep", "dry", T.I3);
 
       // ================= J · one stalk left =================
-      var Jl = P.place("last", { palette: duskP, horizon: 1180, light: { x: 220, y: 1060 }, seed: 44 });
+      var Jl = P.place("last", { palette: goldP, horizon: 1180, light: { x: 220, y: 1060 }, seed: 44 });
       (function () {
         Jl.sky({ glowX: 220, glowW: 1100, glowH: 700 }); Jl.sun({ x: 210, y: 1110, r: 62 });
         Jl.clouds({ y: 780, count: 3, seed: 55, minW: 300, maxW: 520, driftSpeed: -8, alpha: 0.75 });
-        Jl.hills({ layer: "far", y: 1170, height: 100, seed: 56, role: { role: "far", mix: "sky2", k: 0.25 } });
+        Jl.hills({ layer: "far", y: 1160, height: 150, seed: 56, role: { role: "far", mix: "sky2", k: 0.45 } }); Jl.hills({ layer: "far", y: 1180, height: 90, seed: 58, role: { role: "far", mix: "haze", k: 0.15 } });
         var gnd = Jl.L("ground"), act = Jl.L("actors");
-        X.plain(Jl, gnd, 1190, "#b4744a", "#54301e", { seed: 57, k: 0.8, stone: "#5a3020", stoneL: "#c88458", stones: 110 });
+        X.plain(Jl, gnd, 1190, "#f0cc80", "#c88a46", { seed: 57, k: 0.6, stone: "#b0743c", stoneL: "#ffe6b0", stones: 110 });
+        for (var tr = 0; tr < 5; tr++) L.olive(Jl, gnd, [70, 330, 820, 950, 1050][tr], [1226, 1216, 1222, 1240, 1218][tr], [96, 70, 74, 110, 66][tr], 70 + tr);
+        tufts(Jl, gnd, 46, 1240, 1900, 73, "#c8a43c"); for (tr = 0; tr < 9; tr++) { var q = [[130, 1420], [300, 1330], [860, 1350], [980, 1470], [820, 1620], [930, 1780], [180, 1790], [470, 1330], [420, 1840]][tr]; H.El(gnd, q[0], q[1] + 3, 26, 8, "#a86c34"); H.El(gnd, q[0], q[1] + 4, 20, 5.5, "#7a4a24"); ink(gnd, "M" + q[0] + " " + q[1] + "l-3 -18", 9, 1, "#b08a4c"); ink(gnd, "M" + (q[0] - 7) + " " + (q[1] - 18) + "l9 2", 4, 1, "#ecd49a"); }
         var glow = X.blend(H.El(gnd, 600, 1490, 260, 190, H.rgrad(Jl, [[0, "#ffe2a0", 0.95], [1, "#ffb050", 0]])), "screen");
         fadeIn(glow, cue("إلا") - 0.1, 0.5);
         var p = L.plant(Jl, act, 600, 1520, 300, { seed: 59, fronds: false });
         Jl.wave(p.sway, "rotation", 0, 1.6, 2.2, 0, T.J - 0.4, T.K + 0.3, { svgOrigin: "600 1520" });
-        var m = Jl.figure({ who: "man", outfit: "thobe", head: "hair", skin: "tan", x: -40, y: 1640, h: 330, facing: "right", pose: "stand", layer: "actors", rim: true, colors: { robe: "#c9b48a" } });
+        var m = Jl.figure({ who: "man", outfit: "thobe", head: "hair", skin: "tan", x: -40, y: 1640, h: 330, facing: "right", pose: "stand", layer: "actors", rim: true, colors: { robe: "#2f8c9e" } });
         var sp = m.speedFor("walk", { cycle: 1.6 }), dur = 2.8;
         m.walk({ at: T.J - 0.3, dur: dur, cycle: 1.6, then: "stand" }); m.move({ x: -40 + sp * dur, at: T.J - 0.3, dur: dur, ease: "none" });
         m.pose("reach", { at: cue("إلا") - 0.15, dur: 0.6 });
       })();
-      Jl.push({ from: 1, to: 1.55, at: T.J - 0.1, dur: T.K - T.J + 0.3, ease: "sine.inOut", origin: [620, 1440] });
-      Jl.film({ grain: 0.05, vignette: 0.45 });
+      real(Jl, "land", 236, 900, 360, -4, cue("لقوا") - 0.75, { seed: 49, layer: "weather", cap: "برقة · سوسة", big: { x: 540, y: 1010, w: 780, until: cue("كلها") - 0.1 } });
+      Jl.push({ from: 1, to: 1.4, at: T.J - 0.1, dur: T.K - T.J + 0.3, ease: "sine.inOut", origin: [620, 1440] });
+      Jl.film({ grain: 0.03, vignette: 0.12 });
       P.fade("dry", "last", T.J, 0.35);
 
       // ================= K · carried as a gift to the emperor =================
       var Kt = P.place("throne", { palette: vaultP, horizon: 1470, light: { x: 640, y: 700 }, seed: 48 });
       (function () {
         var far = Kt.L("far"), mid = Kt.L("mid"), gnd = Kt.L("ground"), act = Kt.L("actors");
-        H.R(far, -500, -500, 2100, 1990, H.grad(Kt, [[0, "#2a100e"], [0.45, "#7a2a22"], [1, "#a8442e"]], 0, 100, 0, 1480));
-        for (var x = -300; x < 1400; x += 120) { H.R(far, x, -500, 52, 1990, "#2a0c0a", { opacity: 0.3 }); H.R(far, x + 52, -500, 14, 1990, "#e07a50", { opacity: 0.16 }); }
-        X.tex(Kt, far, X.rect(-500, -500, 2100, 1990), "weave", { s: 0.8, k: 0.5 });
-        H.R(far, -500, -500, 2100, 1100, H.grad(Kt, [[0, "#100604", 0.95], [1, "#100604", 0]], 0, 120, 0, 600));
-        X.blend(H.El(mid, 640, 1000, 500, 640, H.rgrad(Kt, [[0, "#ffd088", 0.5], [1, "#ff9a40", 0]])), "screen");
-        column(Kt, mid, 70, 1500, 130, 860, false); column(Kt, mid, 1032, 1500, 130, 860, false);
-        floor(Kt, gnd, 1480, "#d8c8a8", "#7a6248");
-        H.Pa(gnd, "M520 1590H770L930 2300H250Z", H.grad(Kt, [[0, "#8a2420"], [1, "#4e1210"]], 0, 1590, 0, 1920)); ink(gnd, "M520 1590L250 2300M770 1590L930 2300", 9, 0.9, C.gold);
+        H.R(far, -500, -500, 2100, 1990, H.grad(Kt, [[0, "#b8342c"], [0.6, "#d8503a"], [1, "#e87048"]], 0, 100, 0, 1480));
+        for (var x = -300; x < 1400; x += 120) { H.R(far, x, -500, 46, 1990, "#8a1f1c", { opacity: 0.28 }); H.R(far, x + 50, -500, 16, 1990, "#ffb48a", { opacity: 0.35 }); }
+        for (var ry = 0; ry < 9; ry++) for (var rx = 0; rx < 10; rx++) { var ux = 30 + rx * 120 + (ry % 2) * 60, uy = 690 + ry * 92; H.Pa(far, "M" + ux + " " + (uy - 20) + "l13 20l-13 20l-13 -20Z", C.gold, { opacity: 0.7 }); H.Ci(far, ux, uy, 4.5, "#fff0c0", { opacity: 0.9 }); }
+        X.tex(Kt, far, X.rect(-500, -500, 2100, 1990), "weave", { s: 0.3, k: 0.35 });
+        // the curtain's gold hem, and an open window on each side with the blue day outside
+        H.R(far, -500, 1424, 2100, 34, C.gold); for (x = -20; x < 1120; x += 22) ink(far, "M" + x + " 1458v26", 6, 1, "#f0c860");
+        X.blend(H.El(mid, 640, 1000, 560, 700, H.rgrad(Kt, [[0, "#fff0b8", 0.6], [1, "#ffc060", 0]])), "screen");
+        column(Kt, mid, 70, 1500, 118, 760); column(Kt, mid, 1018, 1500, 118, 760);
+        floor(Kt, gnd, 1480, "#fff2d8", "#d8b484", { tiles: "#c9523a" });
+        H.Pa(gnd, "M520 1590H770L930 2300H250Z", H.grad(Kt, [[0, "#7a3290"], [1, "#5a1f70"]], 0, 1590, 0, 1920)); X.tex(Kt, gnd, "M520 1590H770L930 2300H250Z", "weave", { s: 0.2, k: 0.4 }); for (var cp = 0; cp < 5; cp++) { var py = 1626 + cp * 62, pw = 16 + cp * 5; [-1, 0, 1].forEach(function (d) { var px = 645 - cp * 12 + d * (74 + cp * 14); H.Pa(gnd, "M" + px + " " + (py - pw * 0.6) + "l" + pw + " " + pw * 0.6 + "l" + (-pw) + " " + pw * 0.6 + "l" + (-pw) + " " + (-pw * 0.6) + "Z", d ? C.gold : "#ff9a5a"); }); } ink(gnd, "M520 1590L250 2300M770 1590L930 2300", 9, 0.9, C.gold);
         L.throne(Kt, act, 646, 1610);
-        var t1 = L.torch(Kt, act, 196, 1010, 0.8);
-        Kt.wave(t1.flame, "scaleY", 1, 0.13, 0.3, 0, T.K - 0.3, D, { svgOrigin: t1.x + " " + t1.y });
+        L.amphora(Kt, act, 984, 1560, 200, 2); L.plant && [0, 1, 2].forEach(function (i) { ink(act, "M984 1372q" + (i - 1) * 30 + " -60 " + (i - 1) * 62 + " -120", 7, 1, "#5e8a34"); for (var j = 0; j < 7; j++) { var tx = 984 + (i - 1) * (14 + j * 7.4), ty = 1352 - j * 15; H.El(act, tx + (j % 2 ? 13 : -13), ty, 14, 6, j % 2 ? "#7fc04a" : "#4f9438", { transform: "rotate(" + (j % 2 ? -34 : 34) + " " + (tx + (j % 2 ? 13 : -13)) + " " + ty + ")" }); } });
         // the bearer: walks up and offers the one stalk on a cushion
-        var m = Kt.figure({ who: "man", outfit: "thobe", head: "hair", skin: "tan", x: -90, y: 1730, h: 520, facing: "right", pose: "carry", layer: "actors", rim: true, colors: { robe: "#efe6d4" } });
+        var m = Kt.figure({ who: "man", outfit: "thobe", head: "hair", skin: "tan", x: -90, y: 1730, h: 520, facing: "right", pose: "carry", layer: "actors", rim: true, colors: { robe: "#2f8c9e" } });
         m.hold(function (g, fg) {
           var u = fg.H;
           L.cushion(Kt, g, u * 0.07, -u * 0.012, u * 0.36);
@@ -624,9 +698,9 @@
         tw(fud.eyes, { scaleY: 1, svgOrigin: "0 -162" }, { scaleY: 0.1, svgOrigin: "0 -162", duration: 0.08, ease: "power1.in", yoyo: true, repeat: 1 }, D - 0.9);
         tw(fud.earR, { rotation: 0, svgOrigin: "30 -180" }, { rotation: 14, svgOrigin: "30 -180", duration: 0.12, yoyo: true, repeat: 1 }, cue("نيرون"));
       })();
-      tag(Kt, "نيرون", 646, 790, cue("نيرون") - 0.08, { size: 104, rot: -3, color: RED });
+      real(Kt, "nero", 236, 926, 350, -4, cue("نيرون") - 0.1, { seed: 51, layer: "weather", cap: "نيرون على عملته", capSize: 31, big: { x: 540, y: 1090, w: 760, until: cue("نيرون") + 0.95 } });
       Kt.push({ from: 1, to: 1.09, at: T.K - 0.1, dur: D - T.K + 0.1, ease: "sine.out", origin: [600, 1300] });
-      Kt.film({ grain: 0.05, vignette: 0.45 });
+      Kt.film({ grain: 0.03, vignette: 0.12 });
       P.fade("last", "throne", T.K, 0.3);
 
       window.__khaamCamera = function () { return P.cameraReport({ duration: D }).text; };
