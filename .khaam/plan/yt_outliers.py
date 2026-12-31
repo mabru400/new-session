@@ -39,7 +39,8 @@ def api(path, **params):
         except (ValueError, KeyError, IndexError):
             msg, why = e.reason, ""
         if why == "forbidden" and "Permission denied" in msg:
-            raise Stop("المفتاح ما وصلش: تأكد إنه محفوظ في Network secrets للموقع youtube.googleapis.com")
+            raise Stop("المفتاح ما وصلش أو جوجل ما يقبلوش: لازم محفوظ في Network secrets للموقع youtube.googleapis.com، "
+                       "ومفتاح عادي (AIza) مش مربوط بحساب خدمة، و YouTube Data API v3 مفعّل في مشروعه")
         if why == "playlistNotFound":
             return {"items": []}
         raise Stop(f"يوتيوب رفض الطلب ({e.code} {why}): {msg}")
