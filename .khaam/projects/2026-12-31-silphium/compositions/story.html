@@ -1,0 +1,637 @@
+<template>
+  <!--
+    السلفيوم: the drawn story, timed from the words (cue()); reading pace until there is a voice.
+    vault: Rome's treasury, gold, silver and a tied bundle of a strange plant · gold: the bundle on the ingots, «؟» ·
+    field: the whole plant grows on a hillside · map: Libya, برقة · cyrene: the temple, traders, coins ·
+    harbor: a pot, a mortar, a ship · coin: the die strikes the plant on silver · wild: it grows on its own ·
+    plough: the planted rows wilt · vanish: the hillside empties · pull / sheep / dry: the three guesses ·
+    last: one stalk · throne: carried as a gift. People are faceless; no real person's likeness.
+  -->
+  <style>
+    #st-root { position: absolute; inset: 0; overflow: hidden; background: #1a1410; }
+    #places { position: absolute; inset: 0; }
+  </style>
+  <div id="st-root" data-composition-id="story" data-width="1080" data-height="1920">
+    <div id="places" data-layout-allow-overflow data-layout-allow-overlap></div>
+  </div>
+  <script>
+    (function () {
+      var K = Khaam, E = K.el, H = K.LIBH, X = K.DERJ, L = K.SLF, C = L.C, f1 = K.f1, cue = window.cue;
+      var PH = window.SLF_PHOTOS || {};
+      var D = window.KHAAM_DURATION || 45, tl = gsap.timeline({ paused: true });
+      var T = {
+        B: cue("علاش") - 0.1, C: cue("اسمها") - 0.12, C2: cue("تطلع") - 0.1, D: cue("ومن") - 0.1, E: cue("وهي") - 0.12,
+        F: cue("لين") - 0.12, G: cue("لكن") - 0.1, G2: cue("ومفيش") - 0.12, H: cue("وبعدها") - 0.12, I1: cue("يمكن") - 0.1,
+        I2: cue("ولا") - 0.06, I3: cue("ولا#2") - 0.06, J: cue("لين#2") - 0.1, K: cue("ويقول") - 0.1
+      };
+      var P = K.places(tl, document.getElementById("places"), { duration: D, wind: 0.2 });
+      function tw(target, from, to, at) { to.immediateRender = false; tl.fromTo(target, from, to, at); }
+      var INK = "#5a3a1e", ORG = "#e07b2a", RED = "#b8322a";
+      function ink(g, d, w, op, col) { return H.Pa(g, d, "none", { stroke: col || INK, "stroke-width": w || 6, "stroke-linecap": "round", "stroke-linejoin": "round", opacity: op === undefined ? 0.9 : op }); }
+      function txt(g, s, x, y, size, fill, extra) {
+        var a = { x: x, y: y, "text-anchor": "middle", "font-family": "Display", "font-size": size, fill: fill, direction: "rtl" }, k;
+        for (k in extra || {}) a[k] = extra[k];
+        var t = E("text", a, g); t.textContent = s; return t;
+      }
+      // the ink of each label in the display font at 100 px: left, right, top, bottom, advance (measured with PIL + raqm)
+      var INKBOX = { "السلفيوم": [-1, 264, -105, 35, 263.7], "برقة": [-1, 122, -75, 11, 122.2], "قورينا · شحات": [0, 436, -107, 19, 434.7], "نيرون": [-1, 171, -65, 13, 171.3], "طرابلس": [-1, 214, -93, 0, 213.8] };
+      function pop(S, el, at, ox, oy, dur) { S.svgMove(el, at, dur || 0.35, { s: 0.3, op: 0 }, { s: 1, op: 1 }, "back.out(2)", [ox, oy]); }
+      function fadeIn(el, at, dur, to) { el.style.opacity = 0; tw(el, { opacity: 0 }, { opacity: to === undefined ? 1 : to, duration: dur || 0.4, ease: "power1.out" }, at); }
+      function circleD(cx, cy, rx, ry) { return "M" + (cx + rx) + " " + cy + "C" + (cx + rx) + " " + (cy - ry * 1.1) + " " + (cx - rx * 1.05) + " " + (cy - ry * 1.05) + " " + (cx - rx) + " " + (cy - ry * 0.05) + "C" + (cx - rx * 0.95) + " " + (cy + ry * 1.1) + " " + (cx + rx * 1.1) + " " + (cy + ry) + " " + (cx + rx * 0.9) + " " + (cy - ry * 0.4); }
+      /** a paper label fixed to the frame */
+      function tag(S, s, x, y, at, o) {
+        o = o || {};
+        var size = o.size || 52, k = size / 100, b = INKBOX[s], g = H.G(S.L("weather")), w = (b[1] - b[0]) * k + 76, h = (b[3] - b[2]) * k + 46;
+        var rot = o.rot === undefined ? -1.5 : o.rot, inner = H.G(g, { transform: "rotate(" + rot + " " + x + " " + y + ")" });
+        H.R(inner, x - w / 2 + 6, y - h / 2 + 8, w, h, "#000", { opacity: 0.32, rx: 10, filter: S.blur(7) });
+        H.R(inner, x - w / 2, y - h / 2, w, h, "#f3e6c8", { rx: 10 }); X.tex(S, inner, X.rect(x - w / 2, y - h / 2, w, h), "paper", { s: 0.6, k: 0.8 });
+        txt(inner, s, x - ((b[0] + b[1]) / 2 - b[4] / 2) * k, y - (b[2] + b[3]) / 2 * k, size, o.color || INK);
+        pop(S, g, at, x, y);
+        return g;
+      }
+      /** the channel's wooden table with a real grain */
+      function table(S, g) {
+        var d = X.rect(-500, -500, 2100, 2950);
+        H.Pa(g, d, H.grad(S, [[0, "#2f1d12"], [0.5, "#5a3a25"], [1, "#2c1b11"]], 0, 0, 0, 1920));
+        for (var i = 0; i < 9; i++) { var x = -420 + i * 232; H.R(g, x, -500, 5, 2950, "#1a0e07", { opacity: 0.75 }); H.R(g, x + 5, -500, 3, 2950, "#8a6040", { opacity: 0.35 }); }
+        X.tex(S, g, d, "wood", { s: 1.15, sy: 2.4, k: 0.95 });
+      }
+      function notebook(S, top, h, rot) {
+        table(S, S.L("mid"));
+        var page = E("g", { transform: "rotate(" + rot + " 540 " + (top + h / 2) + ")" }, S.L("near"));
+        H.R(page, 116, top + 30, 872, h, "#000", { opacity: 0.45, filter: S.blur(20) });
+        H.R(page, 92, top + 8, 896, h + 4, "#7a4a28", { rx: 18 });
+        for (var s = 0; s < 3; s++) H.R(page, 98 + s * 1.5, top + 4 - s * 2, 884 - s * 2, h, s % 2 ? "#d8c8a4" : "#e8dab8", { rx: 14 });
+        H.R(page, 100, top - 4, 880, h, "#f0e4c8", { rx: 14 }); X.tex(S, page, X.rect(100, top - 4, 880, h), "paper", { s: 1, k: 0.9 });
+        for (var y = top + 120; y < top + h - 20; y += 64) H.R(page, 130, y, 820, 2.5, "#aebfca", { opacity: 0.6 });
+        H.R(page, 872, top + 10, 3, h - 24, "#d49a8a", { opacity: 0.8 });
+        return page;
+      }
+      /** a real photo inside the drawn scene, whole, with a torn paper edge (first medium-size, then into its place) */
+      function real(S, key, x, y, w, rot, at, o) {
+        o = o || {};
+        var p = PH[key], h = w * p.h / p.w, x0 = x - w / 2, y0 = y - h / 2, r = S.rng(o.seed || 71), g = H.G(S.L(o.layer || "actors")), n = H.G(g, { transform: "rotate(" + rot + " " + x + " " + y + ")" });
+        function torn(a, b) {
+          var pts = [], step = 17, i;
+          function out() { return a + (b - a) * r(); }
+          for (i = 0; i < w; i += step * (0.6 + r() * 0.8)) pts.push([x0 + i, y0 - out()]);
+          for (i = 0; i < h; i += step * (0.6 + r() * 0.8)) pts.push([x0 + w + out(), y0 + i]);
+          for (i = w; i > 0; i -= step * (0.6 + r() * 0.8)) pts.push([x0 + i, y0 + h + out()]);
+          for (i = h; i > 0; i -= step * (0.6 + r() * 0.8)) pts.push([x0 - out(), y0 + i]);
+          return X.poly(pts);
+        }
+        var d1 = torn(13, 27), d2 = torn(6, 13);
+        H.Pa(n, d1, "#1a0c06", { opacity: 0.55, filter: S.blur(14), transform: "translate(6 12)" });
+        H.Pa(n, d1, "#d9c6a0"); H.Pa(n, d2, "#fbf4e4"); X.tex(S, n, d1, "paper", { s: 0.6, k: 0.6 });
+        E("image", { href: p.src, x: f1(x0), y: f1(y0), width: f1(w), height: f1(h), preserveAspectRatio: "none" }, n);
+        if (o.big) {
+          var b = o.big, k = b.w / w, there = { x: b.x - x, y: b.y - y, s: k, op: 1 };
+          S.svgMove(g, at, 0.3, { x: b.x - x, y: b.y - y + 50, s: k * 0.86, op: 0 }, there, "power3.out", [x, y]);
+          S.svgMove(g, b.until, 0.42, there, { x: 0, y: 0, s: 1, op: 1 }, "power2.inOut", [x, y]);
+        } else S.svgMove(g, at, o.dur || 0.4, { s: 0.55, op: 0 }, { s: 1, op: 1 }, "power3.out", [x, y]);
+        return g;
+      }
+
+      // palettes
+      var vaultP = K.palette("night", { sky0: "#0e0805", sky1: "#1c100a", sky2: "#2c1a10", sky3: "#3a2416", ambient: "#4a2a1c", ambientK: 0.2, light: "#ffcf86", rim: "#ffc070", rimLevel: 1, glow: "#ffb050", haze: "#4a2c1a" });
+      var mornP = K.palette("dawn", { sky0: "#4a86bc", sky1: "#92bcd6", sky2: "#f2d6a6", sky3: "#ffe8bc", glow: "#fff2cc", sun: "#fff8e0", sunGlow: "#ffd08a",
+        cloud: "#fbeed4", cloudShade: "#d8c0a8", cloudLit: "#fff6e4", haze: "#e6d8b4", far: "#7f9878", ground: "#a8844a", groundTop: "#c8a862",
+        foliage: "#46682c", foliageLit: "#8aa844", trunk: "#6e4c30", rim: "#ffe0a8", rimLevel: 0.8, ambientK: 0.05 });
+      var duskP = K.palette("dusk", { sky0: "#232c5c", sky1: "#6a4a72", sky2: "#d87c56", sky3: "#ffc474", glow: "#ffd890", sun: "#fff0c0", sunGlow: "#ff9a50",
+        cloud: "#8a5668", cloudShade: "#5c3c58", cloudLit: "#ffb078", haze: "#d88a62", far: "#8a5050", ground: "#8a5438", groundTop: "#b07048",
+        foliage: "#3a3a20", foliageLit: "#6e6432", trunk: "#4a2f22", rim: "#ffc880", rimLevel: 1, ambient: "#7a4650", ambientK: 0.14 });
+      var dryP = K.palette("day", { sky0: "#c8964a", sky1: "#e4b862", sky2: "#f6d68a", sky3: "#fff0bc", glow: "#fffbe0", sun: "#fffdf0", sunGlow: "#ffd060", haze: "#f2d492", far: "#c89a62" });
+
+      // ---------- shared pieces ----------
+      /** a wall of big dressed stones */
+      function wall(S, g, tone, y1) {
+        var r = S.rng(31), rows = Math.ceil((y1 + 500) / 116), i, j;
+        H.R(g, -500, -500, 2100, y1 + 500, tone[0]);
+        for (i = 0; i < rows; i++) {
+          var y = y1 - (i + 1) * 116, x = -420 - (i % 2) * 120;
+          for (j = 0; x < 1500; j++) {
+            var w = 200 + r() * 110, k = r();
+            H.R(g, x + 4, y + 4, w - 8, 108, k < 0.33 ? tone[1] : k < 0.72 ? tone[2] : tone[3], { rx: 7 });
+            H.R(g, x + 10, y + 8, w - 20, 5, "#ffd9a0", { opacity: 0.09, rx: 2 });
+            x += w;
+          }
+        }
+        X.tex(S, g, X.rect(-500, -500, 2100, y1 + 500), "rock", { s: 1.1, k: 0.6 });
+        H.R(g, -500, -500, 2100, y1 + 500, H.grad(S, [[0, "#0a0503", 0.82], [0.55, "#0a0503", 0.25], [1, "#0a0503", 0.1]], 0, 200, 0, y1));
+      }
+      /** a stone floor in slabs, receding */
+      function floor(S, g, y0, a, b) {
+        H.R(g, -600, y0, 2300, 1400, H.grad(S, [[0, a], [1, b]], 0, y0, 0, 1920));
+        X.tex(S, g, X.rect(-600, y0, 2300, 1400), "plaster", { s: 1.2, sy: 0.6, k: 0.7 });
+        [0, 46, 110, 198, 318, 480].forEach(function (d) { ink(g, "M-600 " + (y0 + d) + "H1700", 4, 0.45, "#1a0c06"); });
+        for (var i = -7; i <= 7; i++) ink(g, "M" + (540 + i * 150) + " " + y0 + "L" + (540 + i * 420) + " " + (y0 + 640), 4, 0.35, "#1a0c06");
+        ink(g, "M-600 " + y0 + "H1700", 9, 0.6, "#140a04");
+      }
+      /** a marble column */
+      function column(S, g, x, base, w, h, dim) {
+        var lit = dim ? "#b9a586" : "#f6efde", mid = dim ? "#8a765c" : C.marble, sh = dim ? "#4c3c2c" : C.marbleD;
+        H.R(g, x - w * 0.78, base - 34, w * 1.56, 34, sh); H.R(g, x - w * 0.66, base - 62, w * 1.32, 30, mid);
+        H.Pa(g, "M" + (x - w / 2) + " " + (base - 60) + "L" + (x - w * 0.42) + " " + (base - h) + "H" + (x + w * 0.42) + "L" + (x + w / 2) + " " + (base - 60) + "Z", H.grad(S, [[0, sh], [0.34, lit], [0.62, mid], [1, sh]], x - w / 2, 0, x + w / 2, 0));
+        [-0.26, -0.08, 0.1, 0.28].forEach(function (k) { ink(g, "M" + f1(x + w * k) + " " + (base - 80) + "L" + f1(x + w * k * 0.85) + " " + (base - h + 24), 3, 0.35, "#3a2a1c"); });
+        H.R(g, x - w * 0.6, base - h - 30, w * 1.2, 34, lit, { rx: 8 }); H.R(g, x - w * 0.74, base - h - 58, w * 1.48, 30, mid);
+      }
+      /** a metal bar in a little perspective */
+      function ingot(g, x, y, w, silver) {
+        var a = silver ? "#c4c9cf" : "#e2ab34", l = silver ? "#eef1f4" : "#ffdc80", d = silver ? "#7a818a" : "#8e6214", h = w * 0.34, t = w * 0.14;
+        H.Pa(g, X.poly([[x - w / 2, y], [x - w / 2 + t, y - h], [x + w / 2 - t, y - h], [x + w / 2, y]]), a);
+        H.Pa(g, X.poly([[x - w / 2 + t, y - h], [x - w / 2 + t * 1.8, y - h - t], [x + w / 2 - t * 1.8, y - h - t], [x + w / 2 - t, y - h]]), l);
+        H.Pa(g, X.poly([[x + w / 2 - t, y - h], [x + w / 2 - t * 1.8, y - h - t], [x + w / 2 - t * 0.2, y - t * 0.8], [x + w / 2, y]]), d);
+        H.R(g, x - w * 0.26, y - h * 0.66, w * 0.52, h * 0.3, "none", { stroke: d, "stroke-width": Math.max(2, w * 0.018), rx: 3 });
+      }
+      /** a soft ground shadow */
+      function shade(S, g, x, y, rx, ry, a) { H.El(g, x, y, rx, ry, "#140a04", { opacity: a === undefined ? 0.45 : a, filter: S.blur(9) }); }
+      /** hills of the green mountain behind an outdoor scene */
+      function land(S, o) {
+        o = o || {};
+        var y = o.y || 1270;
+        S.sky({ glowX: o.gx === undefined ? 180 : o.gx, glowW: 1100, glowH: 720 }); S.sun({ x: o.gx === undefined ? 170 : o.gx, y: y - 210, r: 44 });
+        S.clouds({ y: y - 420, count: 3, seed: 8, minW: 260, maxW: 440, driftSpeed: -10, alpha: 0.65 });
+        S.hills({ layer: "far", y: y - 20, height: 190, seed: 41, role: { role: "far", mix: "sky2", k: 0.3 } });
+        S.hills({ layer: "mid", y: y + 70, height: 130, seed: 45, role: { role: "foliage", mix: "haze", k: 0.42 } });
+        var r = S.rng(o.seed || 5), g = H.G(S.L("mid"));
+        for (var i = 0; i < 70; i++) H.El(g, -200 + r() * 1480, y + 30 + r() * 90, 10 + r() * 20, 8 + r() * 12, r() < 0.5 ? "#5a7a3c" : "#6e8c46", { opacity: 0.8 });
+        X.plain(S, S.L("ground"), y + 110, o.top || "#c2a45e", o.bottom || "#7e5a30", { seed: o.seed || 6, k: 0.75, stone: "#8a6a3c", stoneL: "#cdb074", stones: o.stones === undefined ? 70 : o.stones });
+      }
+      function tuft(g, x, y, s, col) { for (var i = -2; i <= 2; i++) ink(g, "M" + (x + i * s * 0.12) + " " + y + "q" + (i * s * 0.16) + " " + (-s * 0.5) + " " + (i * s * 0.34) + " " + (-s * (0.9 - Math.abs(i) * 0.14)), Math.max(2, s * 0.09), 0.9, col || "#6e8a3a"); }
+      function tufts(S, g, n, y0, y1, seed, col) { var r = S.rng(seed); for (var i = 0; i < n; i++) { var k = r(), y = y0 + k * (y1 - y0); tuft(g, -40 + r() * 1160, y, 22 + 40 * k, col); } }
+
+      /** a clay storage jar with the plant standing in it; (cx, base) = its foot, h tall; → the group */
+      function jarPlant(S, parent, cx, base, h, ph, seed) {
+        var g = H.G(parent), w = h * 1.22, mouth = base - h * 0.9;
+        shade(S, g, cx, base + 4, w * 0.5, h * 0.09, 0.6);
+        [[-1, 0.8, seed + 1], [1, 0.84, seed + 2]].forEach(function (q) {
+          var arm = H.G(g, { transform: "rotate(" + q[0] * 19 + " " + (cx + q[0] * w * 0.08) + " " + (mouth + h * 0.22) + ")" });
+          L.plant(S, arm, cx + q[0] * w * 0.08, mouth + h * 0.22, ph * q[1], { seed: q[2], fronds: false, shadow: false });
+        });
+        L.plant(S, g, cx, mouth + h * 0.16, ph, { seed: seed, fronds: false, shadow: false });
+        [-1, 1].forEach(function (k) { ink(g, "M" + (cx + k * w * 0.27) + " " + (mouth + h * 0.06) + "Q" + (cx + k * w * 0.55) + " " + (mouth + h * 0.06) + " " + (cx + k * w * 0.44) + " " + (mouth + h * 0.36), h * 0.075, 1, "#7c3a22"); });
+        var body = "M" + (cx - w * 0.3) + " " + mouth + "C" + (cx - w * 0.3) + " " + (mouth + h * 0.12) + " " + (cx - w * 0.52) + " " + (mouth + h * 0.18) + " " + (cx - w * 0.5) + " " + (mouth + h * 0.45) + "C" + (cx - w * 0.48) + " " + (mouth + h * 0.68) + " " + (cx - w * 0.3) + " " + (base - h * 0.08) + " " + (cx - w * 0.24) + " " + base + "H" + (cx + w * 0.24) + "C" + (cx + w * 0.3) + " " + (base - h * 0.08) + " " + (cx + w * 0.48) + " " + (mouth + h * 0.68) + " " + (cx + w * 0.5) + " " + (mouth + h * 0.45) + "C" + (cx + w * 0.52) + " " + (mouth + h * 0.18) + " " + (cx + w * 0.3) + " " + (mouth + h * 0.12) + " " + (cx + w * 0.3) + " " + mouth + "Z";
+        H.Pa(g, body, H.grad(S, [[0, "#6e3018"], [0.34, "#d88a5c"], [0.62, "#b7603a"], [1, "#5c2812"]], cx - w / 2, 0, cx + w / 2, 0));
+        X.tex(S, g, body, "plaster", { s: 0.5, k: 0.7 });
+        ink(g, "M" + (cx - w * 0.49) + " " + (mouth + h * 0.38) + "Q" + cx + " " + (mouth + h * 0.47) + " " + (cx + w * 0.49) + " " + (mouth + h * 0.38), h * 0.03, 0.9, "#4e1e0e");
+        ink(g, "M" + (cx - w * 0.47) + " " + (mouth + h * 0.55) + "Q" + cx + " " + (mouth + h * 0.66) + " " + (cx + w * 0.47) + " " + (mouth + h * 0.55), h * 0.03, 0.9, "#4e1e0e");
+        H.R(g, cx - w * 0.34, mouth - h * 0.07, w * 0.68, h * 0.11, "#c4704a", { rx: h * 0.05 });
+        H.R(g, cx - w * 0.3, mouth - h * 0.05, w * 0.6, h * 0.025, "#e8a878", { opacity: 0.8, rx: 3 });
+        return g;
+      }
+
+      // ================= A · Rome's treasury: the strange bundle among the gold =================
+      var As = P.place("vault", { palette: vaultP, horizon: 1430, light: { x: 540, y: 900 }, seed: 3 });
+      (function () {
+        var far = As.L("far"), mid = As.L("mid"), gnd = As.L("ground"), act = As.L("actors");
+        wall(As, far, ["#2a1a10", "#6e5038", "#5c422e", "#7c5a3e"], 1430);
+        // the arched niche behind the bundle, warm inside
+        var niche = "M262 1430V930Q262 690 540 690Q818 690 818 930V1430Z";
+        H.Pa(mid, "M232 1430V928Q232 658 540 658Q848 658 848 928V1430Z", "#8a6a48"); X.tex(As, mid, "M232 1430V928Q232 658 540 658Q848 658 848 928V1430Z", "plaster", { s: 0.6, k: 0.8 });
+        H.Pa(mid, niche, H.grad(As, [[0, "#140a05"], [0.6, "#3a2414"], [1, "#5c3a20"]], 0, 690, 0, 1430));
+        X.blend(H.El(mid, 540, 1180, 360, 400, H.rgrad(As, [[0, "#ffc468", 0.55], [1, "#ff9a30", 0]])), "screen");
+        column(As, mid, 128, 1446, 112, 760, true); column(As, mid, 952, 1446, 112, 760, true);
+        floor(As, gnd, 1430, "#6a4a32", "#2c1a10");
+        // the torches
+        var t1 = L.torch(As, act, 148, 950, 1), t2 = L.torch(As, act, 932, 950, 1);
+        [t1, t2].forEach(function (t, i) { As.wave(t.flame, "scaleY", 1, 0.13, 0.27 + i * 0.04, i * 0.4, 0, T.B + 0.3, { svgOrigin: t.x + " " + t.y }); });
+        // the riches behind and beside
+        L.chest(As, act, 232, 1492, 300);
+        shade(As, act, 880, 1470, 130, 20);
+        for (var i = 0; i < 3; i++) ingot(act, 790 + i * 104, 1480, 118, true);
+        for (i = 0; i < 2; i++) ingot(act, 842 + i * 104, 1424, 118, true);
+        ingot(act, 894, 1368, 118, false);
+        L.heap(As, act, 150, 1700, 470, false, 7); L.heap(As, act, 938, 1668, 430, true, 9);
+        // the stone block and its purple cloth
+        shade(As, act, 540, 1668, 300, 36, 0.6);
+        H.R(act, 318, 1350, 444, 312, H.grad(As, [[0, "#7a6248"], [0.4, "#b89c74"], [1, "#5c4832"]], 318, 0, 762, 0)); X.tex(As, act, X.rect(318, 1350, 444, 312), "rock", { s: 0.6, k: 0.8 });
+        H.R(act, 296, 1322, 488, 42, "#c8ac82", { rx: 8 });
+        H.Pa(act, "M350 1330H730L716 1508Q628 1544 540 1508Q452 1544 364 1508Z", H.grad(As, [[0, "#7a3470"], [1, "#3e1a3c"]], 0, 1330, 0, 1530));
+        ink(act, "M364 1508Q452 1544 540 1508Q628 1544 716 1508", 10, 1, C.gold);
+        L.cushion(As, act, 540, 1262, 560);
+        jarPlant(As, act, 540, 1294, 252, 430, 17);
+        var fud = As.catSit({ x: 916, y: 1760, s: 1.02, layer: "actors" });
+        As.wave(fud.tail, "rotation", 0, 12, 1.3, 0, 0, T.B + 0.3, { svgOrigin: "40 -10" });
+        tw(fud.eyes, { scaleY: 1, svgOrigin: "0 -162" }, { scaleY: 0.1, svgOrigin: "0 -162", duration: 0.08, ease: "power1.in", yoyo: true, repeat: 1 }, 1.5);
+        tw(fud.earR, { rotation: 0, svgOrigin: "30 -180" }, { rotation: 14, svgOrigin: "30 -180", duration: 0.12, yoyo: true, repeat: 1 }, cue("ليبية"));
+      })();
+      As.push({ from: 1, to: 1.12, at: 0, dur: T.B + 0.1, ease: "sine.inOut", origin: [540, 1180] });
+      As.film({ grain: 0.05, vignette: 0.46 });
+      P.show("vault", 0, null);
+
+      // ================= B · the bundle on the ingots: why here? =================
+      var Bg = P.place("gold", { palette: vaultP, horizon: 1500, light: { x: 540, y: 500 }, seed: 8 });
+      (function () {
+        var far = Bg.L("far"), mid = Bg.L("mid"), act = Bg.L("actors");
+        wall(Bg, far, ["#20140c", "#52392a", "#443022", "#5e432f"], 1520);
+        X.blend(H.Pa(mid, "M470 -100H610L920 1500H160Z", H.grad(Bg, [[0, "#ffe2a0", 0.34], [1, "#ffc060", 0.08]], 0, 200, 0, 1500), { filter: Bg.blur(14) }), "screen");
+        floor(Bg, Bg.L("ground"), 1520, "#5c402c", "#24140c");
+        shade(Bg, act, 540, 1644, 500, 44, 0.65);
+        var i, row;
+        for (i = 0; i < 2; i++) ingot(act, 118 + i * 150, 1640, 168, true);
+        for (i = 0; i < 2; i++) ingot(act, 812 + i * 150, 1640, 168, true);
+        ingot(act, 193, 1556, 168, true); ingot(act, 887, 1556, 168, true);
+        for (row = 0; row < 4; row++) for (i = 0; i < 4 - row; i++) ingot(act, 540 - (3 - row) * 92 + i * 184, 1650 - row * 90, 196, false);
+        L.heap(Bg, act, 84, 1760, 330, false, 21); L.heap(Bg, act, 1004, 1760, 330, false, 23);
+        var bun = H.G(act);
+        jarPlant(Bg, bun, 540, 1304, 226, 380, 23);
+        Bg.svgMove(bun, T.B, 0.5, { y: -46, s: 1.06 }, { y: 0, s: 1 }, "power3.out", [540, 1300]);
+        var qm = H.G(Bg.L("weather"));
+        txt(qm, "؟", 176, 1086, 300, ORG, { stroke: "#3a1c08", "stroke-width": 16, "paint-order": "stroke" });
+        pop(Bg, qm, cue("علاش") + 0.12, 176, 970, 0.45);
+        Bg.wave(qm, "rotation", 0, 6, 1.1, 0, cue("علاش") + 0.6, T.C + 0.3, { svgOrigin: "176 980" });
+      })();
+      Bg.push({ from: 1.02, to: 1.16, at: T.B - 0.05, dur: T.C - T.B + 0.2, ease: "sine.out", origin: [540, 1220] });
+      Bg.film({ grain: 0.05, vignette: 0.48 });
+      P.cut("vault", "gold", T.B);
+
+      // ================= C · the plant itself, on a hillside =================
+      var Cf = P.place("field", { palette: mornP, horizon: 1270, light: { x: 170, y: 1060 }, seed: 5 });
+      (function () {
+        land(Cf, { y: 1260 });
+        var act = Cf.L("actors");
+        tufts(Cf, act, 46, 1400, 1900, 61);
+        L.plant(Cf, act, 138, 1520, 300, { seed: 9, lean: -1 }); L.plant(Cf, act, 950, 1470, 250, { seed: 11, lean: 1 });
+        var p = L.plant(Cf, act, 556, 1660, 940, { seed: 5 });
+        Cf.svgMove(p.g, T.C - 0.05, 0.9, { s: 0.45 }, { s: 1 }, "power3.out", [556, 1660]);
+        Cf.wave(p.sway, "rotation", 0, 1.1, 2.4, 0, T.C, T.C2 + 0.3, { svgOrigin: "556 1660" });
+        tag(Cf, "السلفيوم", 236, 836, cue("السلفيوم") - 0.06, { size: 92, rot: -5 });
+      })();
+      Cf.push({ from: 1.1, to: 1, at: T.C - 0.1, dur: T.C2 - T.C + 0.3, ease: "sine.out", origin: [556, 1500] });
+      Cf.film({ grain: 0.05, vignette: 0.34 });
+      P.fade("gold", "field", T.C, 0.18);
+
+      // ================= C2 · the notebook map: only in برقة =================
+      var Cm = P.place("map", { palette: "day", horizon: 1700, light: { x: 540, y: 400 }, seed: 10 });
+      var page = notebook(Cm, 690, 1190, -1.0);
+      (function () {
+        var M = window.SLF_MAP, mg = X.clip(Cm, page, X.rect(104, 692, 872, 1178));
+        var k = 56 * Math.cos(27 * Math.PI / 180);
+        function at(lon, lat) { return [540 + (lon - 17.3) * k, 1330 - (lat - 26.5) * 56]; }
+        H.R(mg, 100, 680, 880, 1200, "#b9d2d8", { opacity: 0.8 });
+        for (var y = 706; y < 1180; y += 22) ink(mg, "M100 " + y + "q36 -9 72 0t72 0t72 0t72 0t72 0t72 0t72 0t72 0t72 0t72 0t72 0t72 0", 2.5, 0.35, "#4a86a0");
+        [M.niger, M.chad, M.sudan, M.tunisia, M.egypt].forEach(function (d) { H.Pa(mg, d, "#e6dcc4"); ink(mg, d, 3, 0.45); }); H.Pa(mg, M.algeria, "#e2d6bc");
+        H.Pa(mg, M.libya, "#ecca90"); X.tex(Cm, mg, M.libya, "sand", { s: 0.5, k: 0.5 }); X.tex(Cm, mg, M.libya, "paper", { s: 0.9, k: 1 });
+        ink(mg, M.libya, 16, 0.16, "#8a5a2a"); ink(mg, M.algeria, 3, 0.45);
+        ink(mg, M.libya, 6, 0.9);
+        // the green country of the east
+        var bp = [[19.75, 30.85], [19.9, 31.5], [20.0, 32.0], [20.5, 32.6], [21.4, 32.95], [22.5, 32.9], [23.3, 32.45], [23.5, 31.5], [22.4, 31.0], [21.0, 30.55]].map(function (p) { return at(p[0], p[1]); });
+        var clip = X.clip(Cm, mg, M.libya), reg = H.G(clip);
+        H.Pa(reg, X.poly(bp), "#8fa650", { opacity: 0.85 }); X.tex(Cm, reg, X.poly(bp), "paper", { s: 0.8, k: 0.9 });
+        ink(reg, X.poly(bp), 4, 0.8, "#54692c");
+        fadeIn(reg, T.C2 + 0.05, 0.35);
+        txt(mg, "ليبيا", 500, 1400, 110, INK, { opacity: 0.32 }); txt(mg, "البحر", 540, 868, 46, "#2f6a86", { opacity: 0.85 });
+        var tr = M.pt.tripoli; H.R(mg, tr[0] - 10, tr[1] - 10, 20, 20, INK); txt(mg, "طرابلس", tr[0] + 4, tr[1] + 66, 48, INK);
+        [[20.7, 31.75, 0], [21.5, 32.35, 1], [22.3, 31.85, 2], [21.4, 31.35, 3], [22.6, 32.4, 4], [20.6, 32.3, 5]].forEach(function (s, i) {
+          var q = at(s[0], s[1]), g = H.G(mg);
+          L.plant(Cm, g, q[0], q[1] + 20, 58, { seed: 60 + i, fronds: false, shadow: false });
+          pop(Cm, g, T.C2 + 0.25 + i * 0.09, q[0], q[1] + 20);
+        });
+        var c = at(21.7, 31.8);
+        Cm.ink({ d: circleD(c[0], c[1] - 6, 124, 104), parent: mg, at: cue("بس") - 0.05, dur: 0.45, width: 9, color: RED });
+      })();
+      tag(Cm, "برقة", 778, 838, cue("برقة") - 0.08, { size: 92, rot: 3, color: RED });
+      Cm.push({ from: 1, to: 1.3, at: T.C2 - 0.05, dur: T.D - T.C2 + 0.1, ease: "sine.inOut", origin: [800, 900] });
+      Cm.film({ grain: 0.05, vignette: 0.34 });
+      P.whip("field", "map", T.C2, { dir: "left" });
+
+      // ================= D · Cyrene grows rich =================
+      var Dc = P.place("cyrene", { palette: mornP, horizon: 1250, light: { x: 170, y: 1040 }, seed: 12 });
+      (function () {
+        land(Dc, { y: 1240, top: "#d0b478", bottom: "#8a6a44", stones: 40 });
+        var near = Dc.L("near"), act = Dc.L("actors");
+        function cypress(x, base, h) { H.R(near, x - 6, base - 40, 12, 40, "#5a3c24"); H.Pa(near, "M" + x + " " + (base - h) + "C" + (x + h * 0.16) + " " + (base - h * 0.6) + " " + (x + h * 0.14) + " " + (base - h * 0.1) + " " + x + " " + (base - 24) + "C" + (x - h * 0.14) + " " + (base - h * 0.1) + " " + (x - h * 0.16) + " " + (base - h * 0.6) + " " + x + " " + (base - h) + "Z", "#3c5a2c"); H.Pa(near, "M" + x + " " + (base - h) + "C" + (x - h * 0.12) + " " + (base - h * 0.6) + " " + (x - h * 0.1) + " " + (base - h * 0.2) + " " + (x - 4) + " " + (base - 40) + "Z", "#557838", { opacity: 0.85 }); }
+        cypress(104, 1350, 330); cypress(172, 1370, 250); cypress(1010, 1360, 300);
+        // the terrace of rock under the temple
+        H.Pa(near, "M160 1452L214 1340Q560 1312 970 1340L1030 1452Z", H.grad(Dc, [[0, "#c2a476"], [1, "#8a6c48"]], 0, 1320, 0, 1452)); X.tex(Dc, near, "M160 1452L214 1340Q560 1312 970 1340L1030 1452Z", "rock", { s: 0.6, k: 0.8 });
+        L.temple(Dc, near, 596, 1352, 640);
+        // the paved place in front
+        floor(Dc, Dc.L("ground"), 1478, "#cdb288", "#8c7050");
+        // a chest that fills, and the stalks waiting to be sold
+        L.bundle(Dc, act, 852, 1700, 330, { seed: 71 }); L.bundle(Dc, act, 884, 1630, 300, { seed: 72 }); L.bundle(Dc, act, 830, 1770, 300, { seed: 73 });
+        L.chest(Dc, act, 282, 1716, 330);
+        var hp = H.G(act); L.heap(Dc, hp, 282, 1782, 420, false, 31);
+        Dc.svgMove(hp, cue("اغتنوا") - 0.12, 0.6, { s: 0.2, op: 0 }, { s: 1, op: 1 }, "power3.out", [282, 1782]);
+        [0, 1, 2, 3, 4].forEach(function (i) {
+          var co = H.G(act); L.coin(co, 200 + i * 44, 1650, 26, false, true);
+          co.style.opacity = 0; tl.set(co, { opacity: 1 }, cue("اغتنوا") - 0.15 + i * 0.13);
+          Dc.svgMove(co, cue("اغتنوا") - 0.15 + i * 0.13, 0.42, { y: -440 }, { y: -116 }, "power2.in");
+          tw(co, { opacity: 1 }, { opacity: 0, duration: 0.1 }, cue("اغتنوا") + 0.24 + i * 0.13);
+        });
+        // two traders: one bringing stalks, one counting
+        var a = Dc.figure({ who: "man", outfit: "thobe", head: "hair", skin: "tan", x: 1150, y: 1650, h: 330, facing: "left", pose: "carry", layer: "actors", rim: true, colors: { robe: "#a8492c" } });
+        a.hold(function (g, fg) { L.bundle(Dc, g, fg.H * 0.04, -fg.H * 0.035, fg.H * 0.52, { seed: 74, shadow: false }); }, { at: 0 });
+        var sp = a.speedFor("walk", { cycle: 1.3 }), dur = (1150 - 742) / sp;
+        a.walk({ at: T.D - 0.2, dur: dur, cycle: 1.3, arms: "keep", then: "carry" }); a.move({ x: 1150 - sp * dur, at: T.D - 0.2, dur: dur, ease: "none" });
+        Dc.figure({ who: "man", outfit: "thobe", head: "hair", skin: "brown", x: 512, y: 1648, h: 326, facing: "right", pose: "point", layer: "actors", rim: true, colors: { robe: "#3a5a6a" } });
+      })();
+      tag(Dc, "قورينا · شحات", 540, 728, cue("قورينا") - 0.1, { size: 80, rot: -2 });
+      Dc.push({ from: 1, to: 1.09, at: T.D - 0.1, dur: T.E - T.D + 0.2, ease: "sine.inOut", origin: [520, 1420] });
+      Dc.film({ grain: 0.05, vignette: 0.34 });
+      P.fade("map", "cyrene", T.D, 0.22);
+
+      // ================= E · eaten, a medicine, sold far away =================
+      var Eh = P.place("harbor", { palette: "day", horizon: 1130, light: { x: 860, y: 700 }, seed: 14 });
+      (function () {
+        Eh.sky({ glowX: 860, glowW: 1000, glowH: 620 }); Eh.sun({ x: 880, y: 760, r: 46 });
+        Eh.clouds({ y: 800, count: 3, seed: 18, minW: 260, maxW: 430, driftSpeed: 9, alpha: 0.8 });
+        var far = Eh.L("far"), mid = Eh.L("mid"), gnd = Eh.L("ground"), act = Eh.L("actors");
+        H.Pa(far, "M-300 1132Q-60 1060 130 1086Q250 1100 330 1132Z", "#7f9878");
+        H.R(mid, -500, 1130, 2100, 500, H.grad(Eh, [[0, "#5fa6b8"], [0.45, "#2f7c98"], [1, "#1c546e"]], 0, 1130, 0, 1500));
+        var r = Eh.rng(19), wv = H.G(mid);
+        for (var i = 0; i < 130; i++) { var y = 1140 + Math.pow(r(), 1.4) * 330, x = -250 + r() * 1580, w = 14 + (y - 1130) * 0.18; ink(wv, "M" + f1(x) + " " + f1(y) + "q" + f1(w / 2) + " " + f1(-w * 0.14) + " " + f1(w) + " 0", 2.5 + (y - 1130) * 0.006, 0.5, r() < 0.5 ? "#e8f6f4" : "#1c546e"); }
+        Eh.wave(wv, "x", 0, 16, 2.6, 0, T.E - 0.3, T.F + 0.3);
+        var sh = L.ship(Eh, H.G(Eh.L("near")), 640, 1300, 0.92);
+        Eh.svgMove(sh.g, cue("وتتباع") - 0.25, 2.1, { x: -760 }, { x: 40 }, "power1.out");
+        Eh.wave(sh.body, "y", 1300, 5, 1.4, 0, T.E - 0.3, T.F + 0.3);
+        // the quay
+        floor(Eh, gnd, 1462, "#d0b890", "#8c7456");
+        H.R(gnd, -500, 1436, 2100, 34, "#a88c66"); H.R(gnd, -500, 1436, 2100, 8, "#e6d2ac");
+        var pot = H.G(act), po = L.pot(Eh, pot, 262, 1726, 1.22);
+        pop(Eh, pot, cue("تتّاكل") - 0.14, 262, 1720, 0.45);
+        Eh.wave(po.steam, "y", 0, 12, 1.2, 0, T.E, T.F + 0.3);
+        var mo = H.G(act); L.mortar(Eh, mo, 760, 1746, 1.16);
+        pop(Eh, mo, cue("وتداوي") - 0.14, 760, 1740, 0.45);
+        L.bundle(Eh, act, 544, 1822, 370, { seed: 81 });
+        // two gulls
+        [[300, 900, 0], [420, 962, 0.3]].forEach(function (b, k) { var g = H.G(Eh.L("front")); ink(g, "M" + (b[0] - 36) + " " + b[1] + "q20 -22 36 0q16 -22 36 0", 6, 0.85, "#2a3a48"); Eh.svgMove(g, T.E, T.F - T.E, { x: 0, y: 0 }, { x: 190, y: -40 }, "none"); });
+      })();
+      Eh.push({ from: 1, to: 1.07, at: T.E - 0.1, dur: T.F - T.E + 0.2, ease: "sine.inOut", origin: [540, 1400] });
+      Eh.film({ grain: 0.05, vignette: 0.32 });
+      P.whip("cyrene", "harbor", T.E, { dir: "left" });
+
+      // ================= F · its picture on their money =================
+      var Fc = P.place("coin", { palette: "day", horizon: 1700, light: { x: 540, y: 500 }, seed: 16 });
+      (function () {
+        table(Fc, Fc.L("mid"));
+        var act = Fc.L("actors"), r = Fc.rng(91), CX = 540, CY = 1180, R = 350;
+        X.blend(H.El(Fc.L("near"), CX, CY, 600, 640, H.rgrad(Fc, [[0, "#ffdca0", 0.42], [1, "#ffc060", 0]])), "screen");
+        function blob(rr, j) { var pts = [], n = 34; for (var i = 0; i < n; i++) { var a = i / n * Math.PI * 2, q = rr + (r() - 0.5) * j; pts.push([CX + Math.cos(a) * q, CY + Math.sin(a) * q]); } return K.smooth(pts, true); }
+        var edge = blob(R, 16);
+        H.El(act, CX + 16, CY + 40, R, R, "#0e0703", { opacity: 0.55, filter: Fc.blur(18) });
+        H.Pa(act, edge, "#6e747c", { transform: "translate(8 16)" });
+        H.Pa(act, edge, H.grad(Fc, [[0, "#eef0f2"], [0.45, "#bfc4ca"], [1, "#858c95"]], CX - R, CY - R, CX + R, CY + R));
+        X.tex(Fc, act, edge, "plaster", { s: 0.5, k: 0.7 });
+        for (var i = 0; i < 62; i++) { var a = i / 62 * Math.PI * 2; H.Ci(act, CX + Math.cos(a) * (R - 40), CY + Math.sin(a) * (R - 40), 8, "#e6e9ec", { stroke: "#70767f", "stroke-width": 2.5 }); }
+        // the plant in relief: a shade under it, then the lit metal
+        var relief = H.G(act);
+        var SIL = { stem: "#c9ced4", stemL: "#f2f4f6", stemD: "#7b828c", leaf: "#c2c7ce", leafD: "#848b95", leafL: "#eceef1", flower: "#d3d8dd", flowerL: "#fbfcfd", flowerD: "#8d949d" };
+        var SHD = { stem: "#666d77", stemL: "#666d77", stemD: "#666d77", leaf: "#666d77", leafD: "#666d77", leafL: "#666d77", flower: "#666d77", flowerL: "#666d77", flowerD: "#666d77" };
+        function withCols(cols, fn) { var keep = {}, k; for (k in cols) { keep[k] = C[k]; C[k] = cols[k]; } fn(); for (k in keep) C[k] = keep[k]; }
+        withCols(SHD, function () { L.plant(Fc, H.G(relief, { transform: "translate(6 8)" }), CX, CY + 244, 530, { seed: 5, shadow: false }); });
+        withCols(SIL, function () { L.plant(Fc, relief, CX, CY + 244, 530, { seed: 5, shadow: false }); });
+        var HAS = !!PH.coin;
+        var hit = HAS ? cue("فلوسهم") - 0.05 : cue("صورتها") + 0.06;
+        fadeIn(relief, hit, 0.06);
+        // the die comes down, strikes, lifts
+        var die = H.G(Fc.L("front"));
+        H.R(die, CX - 66, CY - 760, 132, 330, H.grad(Fc, [[0, "#5a3c22"], [0.4, "#a87a48"], [1, "#4a3018"]], CX - 66, 0, CX + 66, 0), { rx: 30 });
+        H.R(die, CX - 120, CY - 470, 240, 190, H.grad(Fc, [[0, "#4a4648"], [0.4, "#a8a4a4"], [1, "#3a3638"]], CX - 120, 0, CX + 120, 0), { rx: 18 });
+        H.R(die, CX - 150, CY - 300, 300, 46, "#8a8688", { rx: 10 });
+        Fc.svgMove(die, hit - 0.3, 0.3, { y: -620, op: 1 }, { y: 250, op: 1 }, "power3.in");
+        Fc.svgMove(die, hit + 0.08, 0.36, { y: 250, op: 1 }, { y: -1300, op: 1 }, "power2.out");
+        die.style.opacity = 0; tl.set(die, { opacity: 1 }, hit - 0.3); tl.set(die, { opacity: 0 }, hit + 0.46);
+        var fl = X.blend(H.El(Fc.L("front"), CX, CY, 520, 520, H.rgrad(Fc, [[0, "#fff6d8", 0.95], [0.6, "#ffd88a", 0.35], [1, "#ffc060", 0]])), "screen");
+        fl.style.opacity = 0; tw(fl, { opacity: 0 }, { opacity: 1, duration: 0.06 }, hit); tw(fl, { opacity: 1 }, { opacity: 0, duration: 0.5, ease: "power2.out" }, hit + 0.07);
+        // more of the same coins round it
+        [[150, 1596, 104], [930, 1610, 96], [354, 1700, 82], [746, 1704, 90], [968, 830, 66], [104, 858, 60]].forEach(function (c, i) {
+          var g = H.G(act);
+          H.El(g, c[0] + 6, c[1] + 14, c[2], c[2], "#0e0703", { opacity: 0.5, filter: Fc.blur(8) });
+          L.coin(g, c[0], c[1], c[2], i % 3 !== 2, true);
+          withCols(i % 3 !== 2 ? SHD : { stem: "#8a5e14", stemL: "#8a5e14", stemD: "#8a5e14", leaf: "#8a5e14", leafD: "#8a5e14", leafL: "#8a5e14", flower: "#8a5e14", flowerL: "#8a5e14", flowerD: "#8a5e14" }, function () { L.plant(Fc, g, c[0], c[1] + c[2] * 0.62, c[2] * 1.3, { seed: 60 + i, shadow: false, fronds: false }); });
+          pop(Fc, g, cue("فلوسهم") + 0.02 + i * 0.06, c[0], c[1]);
+        });
+        if (HAS) real(Fc, "coin", 236, 790, 270, -5, T.F + 0.02, { seed: 77, layer: "front", big: { x: 540, y: 1150, w: 720, until: cue("على") - 0.04 } });
+      })();
+      Fc.push({ from: 1.06, to: 1, at: T.F - 0.05, dur: T.G - T.F + 0.1, ease: "sine.out", origin: [540, 1180] });
+      Fc.film({ grain: 0.05, vignette: 0.42 });
+      P.cut("harbor", "coin", T.F);
+
+      // ================= G · it comes up on its own =================
+      var Gw = P.place("wild", { palette: mornP, horizon: 1230, light: { x: 900, y: 980 }, seed: 21 });
+      (function () {
+        land(Gw, { y: 1220, gx: 900, seed: 22, top: "#c6aa66", bottom: "#7a5a32" });
+        var near = Gw.L("near"), act = Gw.L("actors");
+        tufts(Gw, act, 60, 1370, 1920, 63);
+        L.plant(Gw, act, 812, 1486, 400, { seed: 13, lean: 1 }); L.plant(Gw, act, 270, 1640, 640, { seed: 15, lean: -1 });
+        [[560, 1420, 270, 0], [960, 1700, 520, 0.32], [640, 1790, 470, 0.62], [76, 1440, 250, 0.92]].forEach(function (p, i) {
+          var q = L.plant(Gw, act, p[0], p[1], p[2], { seed: 80 + i, lean: i % 2 ? 1 : -1 });
+          Gw.svgMove(q.g, cue("تطلع#2") - 0.35 + p[3], 0.6, { s: 0.02, op: 0 }, { s: 1, op: 1 }, "back.out(1.5)", [p[0], p[1]]);
+        });
+        Gw.birds({ count: 4, x: 1120, y: 820, dx: -620, dy: -40, at: T.G, dur: 3.6, size: 1 });
+      })();
+      Gw.push({ from: 1, to: 1.12, at: T.G - 0.05, dur: T.G2 - T.G + 0.1, ease: "sine.inOut", origin: [540, 1400] });
+      Gw.film({ grain: 0.05, vignette: 0.34 });
+      P.fade("coin", "wild", T.G, 0.2);
+
+      // ================= G2 · nobody could plant it =================
+      var Gp = P.place("plough", { palette: mornP, horizon: 1200, light: { x: 170, y: 950 }, seed: 25 });
+      (function () {
+        land(Gp, { y: 1190, seed: 26, stones: 0 });
+        var near = Gp.L("near"), gnd = Gp.L("ground"), act = Gp.L("actors");
+        // the wild ones stay green up the hill
+        [[120, 1310, 190], [262, 1296, 150], [930, 1318, 200], [800, 1290, 140]].forEach(function (p, i) { L.plant(Gp, gnd, p[0], p[1], p[2], { seed: 90 + i, shadow: false }); });
+        // the tilled field
+        var f = "M-500 1420Q540 1390 1600 1420V2300H-500Z";
+        H.Pa(gnd, f, H.grad(Gp, [[0, "#9a6a40"], [1, "#5a3620"]], 0, 1400, 0, 1920)); X.tex(Gp, gnd, f, "earth", { s: 0.7, sy: 0.4, k: 0.85 });
+        for (var i = -5; i <= 5; i++) {
+          ink(gnd, "M" + (540 + i * 62) + " 1418Q" + (540 + i * 130) + " 1640 " + (540 + i * 260) + " 1940", 26, 0.75, "#3e2414");
+          ink(gnd, "M" + (568 + i * 62) + " 1418Q" + (568 + i * 134) + " 1640 " + (574 + i * 264) + " 1940", 8, 0.55, "#c08a58");
+        }
+        // seedlings that dry and fall over
+        function seedling(x, y, s, dead) {
+          var g = H.G(act);
+          if (!dead) {
+            ink(g, "M" + x + " " + y + "q-4 " + (-s * 0.6) + " 0 " + (-s), s * 0.12, 1, "#86aa40");
+            H.El(g, x - s * 0.24, y - s * 0.72, s * 0.28, s * 0.14, "#9cc24c", { transform: "rotate(30 " + (x - s * 0.24) + " " + (y - s * 0.72) + ")" });
+            H.El(g, x + s * 0.24, y - s * 0.9, s * 0.28, s * 0.14, "#c2da72", { transform: "rotate(-34 " + (x + s * 0.24) + " " + (y - s * 0.9) + ")" });
+          } else {
+            // limp: a leaning stalk with its two leaves hanging down, brown
+            var k = Math.round(x / 7) % 2 ? 1 : -1, tx = x + k * s * 0.2, ty = y - s * 0.64;
+            var d = "M" + x + " " + y + "Q" + (x - k * s * 0.04) + " " + (y - s * 0.4) + " " + tx + " " + ty;
+            ink(g, d, s * 0.15, 0.9, "#27160a"); ink(g, d, s * 0.075, 1, "#b08a4c");
+            function leaf(x0, y0, x1, y1, w, col) {
+              var mx = x0 + (x1 - x0) * 0.62, my = y0 - s * 0.08;
+              H.Pa(g, "M" + x0 + " " + y0 + "Q" + mx + " " + (my - w) + " " + x1 + " " + y1 + "Q" + (mx - (x1 - x0) * 0.12) + " " + (my + w * 0.7) + " " + x0 + " " + y0 + "Z", col, { stroke: "#27160a", "stroke-width": 3, "stroke-linejoin": "round" });
+            }
+            leaf(tx, ty, tx + k * s * 0.56, y - s * 0.16, s * 0.13, "#c9a25c");
+            leaf(tx - k * s * 0.04, ty + s * 0.12, tx - k * s * 0.46, y - s * 0.08, s * 0.11, "#9c7638");
+          }
+          return g;
+        }
+        [[300, 1530, 86], [185, 1660, 116], [440, 1596, 98], [380, 1770, 138], [648, 1566, 90], [738, 1676, 116], [586, 1776, 134], [860, 1600, 96], [944, 1750, 132], [80, 1790, 138]].forEach(function (p, i) {
+          var a = seedling(p[0], p[1], p[2], false), b = seedling(p[0], p[1], p[2], true), at = cue("يزرعها") - 0.1 + i * 0.045;
+          tw(a, { opacity: 1 }, { opacity: 0, duration: 0.3 }, at); fadeIn(b, at, 0.3);
+        });
+        // the planter, kneeling in the furrow
+        var m = Gp.figure({ who: "man", outfit: "thobe", head: "hair", skin: "tan", x: 800, y: 1500, h: 400, facing: "left", pose: "half_kneel", layer: "actors", rim: true, colors: { robe: "#c9b48a" } });
+        m.alternate("half_kneel", "dig_down", { at: T.G2, dur: T.H - T.G2, every: 0.55 });
+        m.hold(function (g, fg) { var u = fg.H * 0.2; ink(g, "M0 " + u * 0.3 + "q-4 " + (-u * 0.4) + " 0 " + (-u * 0.7), u * 0.09, 1, "#6e8a34"); H.El(g, -u * 0.18, -u * 0.34, u * 0.2, u * 0.1, "#9cc24c", { transform: "rotate(30 " + (-u * 0.18) + " " + (-u * 0.34) + ")" }); H.El(g, u * 0.17, -u * 0.46, u * 0.2, u * 0.1, "#c2da72", { transform: "rotate(-34 " + (u * 0.17) + " " + (-u * 0.46) + ")" }); }, { at: 0 });
+      })();
+      Gp.push({ from: 1.1, to: 1, at: T.G2 - 0.05, dur: T.H - T.G2 + 0.1, ease: "sine.out", origin: [540, 1500] });
+      Gp.film({ grain: 0.05, vignette: 0.36 });
+      P.cut("wild", "plough", T.G2);
+
+      // ================= H · little by little the hillside empties =================
+      var Hv = P.place("vanish", { palette: duskP, horizon: 1150, light: { x: 880, y: 960 }, seed: 29 });
+      (function () {
+        land(Hv, { y: 1140, gx: 880, seed: 30, top: "#b88854", bottom: "#6a4428" });
+        var act = Hv.L("actors"), gnd = Hv.L("ground");
+        tufts(Hv, gnd, 40, 1300, 1920, 65, "#7a7034");
+        var pl = [[180, 1310, 190], [420, 1290, 170], [660, 1316, 200], [906, 1296, 180], [60, 1420, 270], [320, 1440, 290], [560, 1412, 260], [790, 1446, 300], [1010, 1420, 270], [190, 1592, 400], [500, 1620, 430], [820, 1610, 410], [70, 1800, 520], [640, 1830, 540], [960, 1780, 490], [360, 1822, 520]];
+        var order = [[12, 3, 8, 0], [14, 6, 1, 9], [4, 11, 2, 15], [13, 8, 5, 7]], when = [cue("شوية") - 0.04, cue("شوية#2") - 0.04, cue("بدت") - 0.04, cue("تختفي") - 0.04], made = [];
+        pl.forEach(function (p, i) { made.push(L.plant(Hv, act, p[0], p[1], p[2], { seed: 100 + i, lean: i % 2 ? 1 : -1 })); });
+        var gone = {};
+        order.forEach(function (set, k) {
+          set.forEach(function (i, n) {
+            if (gone[i]) return; gone[i] = 1;
+            var px = pl[i][0], py = pl[i][1], ph = pl[i][2], left = H.G(gnd);
+            H.El(left, px, py + 4, ph * 0.13, ph * 0.035, "#3a2010", { opacity: 0.85 });
+            ink(left, "M" + px + " " + py + "l" + (-ph * 0.015) + " " + (-ph * 0.09), ph * 0.05, 1, "#8a6a3a"); ink(left, "M" + (px - ph * 0.02) + " " + (py - ph * 0.09) + "l" + (ph * 0.05) + " " + (ph * 0.012), ph * 0.02, 1, "#c8a466");
+            fadeIn(left, when[k] + n * 0.05 + 0.2, 0.25);
+            Hv.svgMove(made[i].g, when[k] + n * 0.05, 0.4, { s: 1, op: 1 }, { s: 0.25, op: 0 }, "power2.in", [pl[i][0], pl[i][1]]);
+          });
+        });
+      })();
+      Hv.push({ from: 1.18, to: 1, at: T.H - 0.05, dur: T.I1 - T.H + 0.1, ease: "sine.inOut", origin: [540, 1400] });
+      Hv.film({ grain: 0.05, vignette: 0.4 });
+      P.fade("plough", "vanish", T.H, 0.22);
+
+      // ================= I1 · maybe too much pulling =================
+      var I1 = P.place("pull", { palette: mornP, horizon: 1230, light: { x: 170, y: 980 }, seed: 33 });
+      (function () {
+        land(I1, { y: 1220, seed: 34 });
+        var act = I1.L("actors");
+        tufts(I1, act, 30, 1400, 1900, 67);
+        // what was already taken: a heap of bundles
+        [[860, 1560, 360, 111], [900, 1480, 330, 112], [820, 1640, 380, 113], [890, 1710, 350, 114], [870, 1410, 290, 115]].forEach(function (b) { L.bundle(I1, act, b[0], b[1], b[2], { seed: b[3] }); });
+        L.plant(I1, act, 108, 1560, 340, { seed: 41, lean: -1 });
+        shade(I1, act, 588, 1716, 120, 26, 0.75); H.El(act, 588, 1712, 86, 20, "#3a2010");
+        [[520, 1704, 22], [662, 1712, 26], [636, 1684, 16], [540, 1730, 14]].forEach(function (q) { H.El(act, q[0], q[1], q[2], q[2] * 0.55, "#6a4224"); });
+        var m = I1.figure({ who: "man", outfit: "thobe", head: "hair", skin: "brown", x: 350, y: 1730, h: 540, facing: "right", pose: "stoop_pour", layer: "actors", rim: true, colors: { robe: "#8a7560" } });
+        m.hold(function (g, fg) {
+          var u = fg.H * 0.74, base = u * 0.3;
+          [[-40, 56, -62, 108], [-10, 66, -4, 140], [24, 54, 58, 118], [46, 34, 96, 88]].forEach(function (q) { ink(g, "M6 " + base + "Q" + (q[0] + 6) + " " + (base + q[1]) + " " + (q[2] + 6) + " " + (base + q[3]), 9, 1, "#d8bc8a"); });
+          [[-30, 100], [40, 82], [4, 130], [70, 70]].forEach(function (q) { H.El(g, q[0], base + q[1], 13, 9, "#6a4224"); });
+          L.plant(I1, g, 6, base, u, { seed: 43, shadow: false, fronds: true });
+        }, { at: 0, over: false });
+        m.pose("carry", { at: cue("القلع") - 0.15, dur: 0.6 });
+        // soil falling back from the roots
+        [[548, 0], [604, 0.14], [580, 0.28], [640, 0.2]].forEach(function (q) { var c = H.G(act); H.El(c, q[0], 1560, 11, 9, "#6a4224"); I1.svgMove(c, cue("القلع") + q[1], 0.45, { y: 0, op: 1 }, { y: 150, op: 0 }, "power2.in"); c.style.opacity = 0; tl.set(c, { opacity: 1 }, cue("القلع") + q[1]); });
+      })();
+      I1.push({ from: 1, to: 1.1, at: T.I1 - 0.05, dur: T.I2 - T.I1 + 0.1, ease: "sine.inOut", origin: [540, 1500] });
+      I1.film({ grain: 0.05, vignette: 0.36 });
+      P.cut("vanish", "pull", T.I1);
+
+      // ================= I2 · or grazing =================
+      var I2 = P.place("sheep", { palette: mornP, horizon: 1230, light: { x: 900, y: 980 }, seed: 37 });
+      (function () {
+        land(I2, { y: 1220, gx: 900, seed: 38 });
+        var act = I2.L("actors");
+        tufts(I2, act, 34, 1400, 1900, 69);
+        L.sheep(I2, act, 190, 1400, 0.9, 1); L.sheep(I2, act, 900, 1380, 0.8, -1);
+        var p = L.plant(I2, act, 540, 1640, 560, { seed: 47 });
+        I2.svgMove(p.g, T.I2 + 0.15, 0.8, { s: 1 }, { s: 0.82 }, "steps(4)", [540, 1640]);
+        [[236, 1706, 1.7, 1, 0], [868, 1720, 1.66, -1, 0.35]].forEach(function (q) {
+          var s = L.sheep(I2, act, q[0], q[1], q[2], q[3]);
+          I2.wave(s.head, "rotation", 26, 9, 0.42, q[4], T.I2 - 0.3, T.I3 + 0.3, { svgOrigin: "62 -96" });
+          var mx = q[0] + q[3] * 108 * q[2], my = q[1] - 34 * q[2];
+          [0, 0.17, 0.34, 0.5].forEach(function (d, n) {
+            var bit = H.G(act), lx = mx + (n - 1.5) * 16, ly = my - 6 + (n % 2) * 18;
+            H.El(bit, lx, ly, 17, 8, n % 2 ? "#8fae46" : "#c2d274", { stroke: "#54692c", "stroke-width": 2.5, transform: "rotate(" + (n * 47) + " " + lx + " " + ly + ")" });
+            bit.style.opacity = 0; tl.set(bit, { opacity: 1 }, T.I2 + d + q[4] * 0.3);
+            I2.svgMove(bit, T.I2 + d + q[4] * 0.3, 0.9, { x: 0, y: -26 }, { x: (n - 1.5) * 14, y: 74 }, "power1.in");
+          });
+        });
+      })();
+      I2.push({ from: 1.02, to: 1.1, at: T.I2 - 0.05, dur: T.I3 - T.I2 + 0.1, ease: "none", origin: [540, 1560] });
+      I2.film({ grain: 0.05, vignette: 0.36 });
+      P.cut("pull", "sheep", T.I2);
+
+      // ================= I3 · or the land dried =================
+      var I3 = P.place("dry", { palette: dryP, horizon: 1150, light: { x: 760, y: 800 }, seed: 40 });
+      (function () {
+        I3.sky({ glowX: 760, glowW: 1100, glowH: 900 }); I3.sun({ x: 760, y: 800, r: 96 });
+        I3.hills({ layer: "far", y: 1140, height: 80, seed: 49, role: { role: "far", mix: "sky2", k: 0.25 } });
+        var gnd = I3.L("ground"), act = I3.L("actors");
+        var f = "M-600 1156Q540 1136 1700 1156V2400H-600Z";
+        H.Pa(gnd, f, H.grad(I3, [[0, "#e2b470"], [1, "#9a6236"]], 0, 1140, 0, 1920)); X.tex(I3, gnd, f, "earth", { s: 1.1, sy: 0.55, k: 0.7 });
+        // cracked clay: irregular plates, wider toward us
+        var r = I3.rng(51), rows = [1190, 1240, 1310, 1400, 1520, 1680, 1880, 2100], pts = rows.map(function (y, j) { var w = 70 + j * 36, a = []; for (var x = -500 + r() * w; x < 1600; x += w * (0.7 + r() * 0.6)) a.push([x, y + (r() - 0.5) * (10 + j * 14)]); return a; });
+        pts.forEach(function (row, j) {
+          var wd = 2 + j * 1.3;
+          ink(gnd, "M" + row.map(function (p) { return f1(p[0]) + " " + f1(p[1]); }).join("L"), wd, 0.8, "#5a3018");
+          if (j + 1 < pts.length) row.forEach(function (p, i) { if (i % 2) return; var best = null; pts[j + 1].forEach(function (q) { if (!best || Math.abs(q[0] - p[0]) < Math.abs(best[0] - p[0])) best = q; }); if (best) ink(gnd, "M" + f1(p[0]) + " " + f1(p[1]) + "Q" + f1((p[0] + best[0]) / 2 + (r() - 0.5) * 50) + " " + f1((p[1] + best[1]) / 2) + " " + f1(best[0]) + " " + f1(best[1]), wd, 0.8, "#5a3018"); });
+        });
+        var DRY = { stem: "#6e4c26", stemL: "#a8824a", stemD: "#48300f", leaf: "#7a5a2c", leafD: "#503a18", leafL: "#9c7a40", flower: "#8a6430", flowerL: "#c09a58", flowerD: "#5c4018" };
+        var keep = {}, k; for (k in DRY) { keep[k] = C[k]; C[k] = DRY[k]; }
+        var p = L.plant(I3, act, 500, 1640, 520, { seed: 53, lean: 3 });
+        for (k in keep) C[k] = keep[k];
+        I3.svgMove(p.sway, T.I3 - 0.05, 1.9, { rot: 3 }, { rot: 17 }, "power1.in", [500, 1640]);
+      })();
+      I3.push({ from: 1, to: 1.16, at: T.I3 - 0.05, dur: T.J - T.I3 + 0.2, ease: "sine.in", origin: [520, 1480] });
+      I3.film({ grain: 0.06, vignette: 0.36 });
+      P.cut("sheep", "dry", T.I3);
+
+      // ================= J · one stalk left =================
+      var Jl = P.place("last", { palette: duskP, horizon: 1180, light: { x: 220, y: 1060 }, seed: 44 });
+      (function () {
+        Jl.sky({ glowX: 220, glowW: 1100, glowH: 700 }); Jl.sun({ x: 210, y: 1110, r: 62 });
+        Jl.clouds({ y: 780, count: 3, seed: 55, minW: 300, maxW: 520, driftSpeed: -8, alpha: 0.75 });
+        Jl.hills({ layer: "far", y: 1170, height: 100, seed: 56, role: { role: "far", mix: "sky2", k: 0.25 } });
+        var gnd = Jl.L("ground"), act = Jl.L("actors");
+        X.plain(Jl, gnd, 1190, "#b4744a", "#54301e", { seed: 57, k: 0.8, stone: "#5a3020", stoneL: "#c88458", stones: 110 });
+        var glow = X.blend(H.El(gnd, 600, 1490, 260, 190, H.rgrad(Jl, [[0, "#ffe2a0", 0.95], [1, "#ffb050", 0]])), "screen");
+        fadeIn(glow, cue("إلا") - 0.1, 0.5);
+        var p = L.plant(Jl, act, 600, 1520, 300, { seed: 59, fronds: false });
+        Jl.wave(p.sway, "rotation", 0, 1.6, 2.2, 0, T.J - 0.4, T.K + 0.3, { svgOrigin: "600 1520" });
+        var m = Jl.figure({ who: "man", outfit: "thobe", head: "hair", skin: "tan", x: -40, y: 1640, h: 330, facing: "right", pose: "stand", layer: "actors", rim: true, colors: { robe: "#c9b48a" } });
+        var sp = m.speedFor("walk", { cycle: 1.6 }), dur = 2.8;
+        m.walk({ at: T.J - 0.3, dur: dur, cycle: 1.6, then: "stand" }); m.move({ x: -40 + sp * dur, at: T.J - 0.3, dur: dur, ease: "none" });
+        m.pose("reach", { at: cue("إلا") - 0.15, dur: 0.6 });
+      })();
+      Jl.push({ from: 1, to: 1.55, at: T.J - 0.1, dur: T.K - T.J + 0.3, ease: "sine.inOut", origin: [620, 1440] });
+      Jl.film({ grain: 0.05, vignette: 0.45 });
+      P.fade("dry", "last", T.J, 0.35);
+
+      // ================= K · carried as a gift to the emperor =================
+      var Kt = P.place("throne", { palette: vaultP, horizon: 1470, light: { x: 640, y: 700 }, seed: 48 });
+      (function () {
+        var far = Kt.L("far"), mid = Kt.L("mid"), gnd = Kt.L("ground"), act = Kt.L("actors");
+        H.R(far, -500, -500, 2100, 1990, H.grad(Kt, [[0, "#2a100e"], [0.45, "#7a2a22"], [1, "#a8442e"]], 0, 100, 0, 1480));
+        for (var x = -300; x < 1400; x += 120) { H.R(far, x, -500, 52, 1990, "#2a0c0a", { opacity: 0.3 }); H.R(far, x + 52, -500, 14, 1990, "#e07a50", { opacity: 0.16 }); }
+        X.tex(Kt, far, X.rect(-500, -500, 2100, 1990), "weave", { s: 0.8, k: 0.5 });
+        H.R(far, -500, -500, 2100, 1100, H.grad(Kt, [[0, "#100604", 0.95], [1, "#100604", 0]], 0, 120, 0, 600));
+        X.blend(H.El(mid, 640, 1000, 500, 640, H.rgrad(Kt, [[0, "#ffd088", 0.5], [1, "#ff9a40", 0]])), "screen");
+        column(Kt, mid, 70, 1500, 130, 860, false); column(Kt, mid, 1032, 1500, 130, 860, false);
+        floor(Kt, gnd, 1480, "#d8c8a8", "#7a6248");
+        H.Pa(gnd, "M520 1590H770L930 2300H250Z", H.grad(Kt, [[0, "#8a2420"], [1, "#4e1210"]], 0, 1590, 0, 1920)); ink(gnd, "M520 1590L250 2300M770 1590L930 2300", 9, 0.9, C.gold);
+        L.throne(Kt, act, 646, 1610);
+        var t1 = L.torch(Kt, act, 196, 1010, 0.8);
+        Kt.wave(t1.flame, "scaleY", 1, 0.13, 0.3, 0, T.K - 0.3, D, { svgOrigin: t1.x + " " + t1.y });
+        // the bearer: walks up and offers the one stalk on a cushion
+        var m = Kt.figure({ who: "man", outfit: "thobe", head: "hair", skin: "tan", x: -90, y: 1730, h: 520, facing: "right", pose: "carry", layer: "actors", rim: true, colors: { robe: "#efe6d4" } });
+        m.hold(function (g, fg) {
+          var u = fg.H;
+          L.cushion(Kt, g, u * 0.07, -u * 0.012, u * 0.36);
+          var st = H.G(g, { transform: "translate(" + f1(-u * 0.11) + " " + f1(-u * 0.03) + ") rotate(84)" });
+          L.plant(Kt, st, 0, 0, u * 0.44, { seed: 59, fronds: false, shadow: false });
+        }, { at: 0 });
+        var sp = m.speedFor("walk", { cycle: 1.4 }), dur = (262 + 90) / sp;
+        m.walk({ at: T.K - 0.1, dur: dur, cycle: 1.4, arms: "keep", then: "carry" }); m.move({ x: -90 + sp * dur, at: T.K - 0.1, dur: dur, ease: "none" });
+        var fud = Kt.catSit({ x: 930, y: 1776, s: 0.92, layer: "actors" });
+        Kt.wave(fud.tail, "rotation", 0, 12, 1.3, 0, T.K - 0.3, D, { svgOrigin: "40 -10" });
+        tw(fud.eyes, { scaleY: 1, svgOrigin: "0 -162" }, { scaleY: 0.1, svgOrigin: "0 -162", duration: 0.08, ease: "power1.in", yoyo: true, repeat: 1 }, D - 0.9);
+        tw(fud.earR, { rotation: 0, svgOrigin: "30 -180" }, { rotation: 14, svgOrigin: "30 -180", duration: 0.12, yoyo: true, repeat: 1 }, cue("نيرون"));
+      })();
+      tag(Kt, "نيرون", 646, 790, cue("نيرون") - 0.08, { size: 104, rot: -3, color: RED });
+      Kt.push({ from: 1, to: 1.09, at: T.K - 0.1, dur: D - T.K + 0.1, ease: "sine.out", origin: [600, 1300] });
+      Kt.film({ grain: 0.05, vignette: 0.45 });
+      P.fade("last", "throne", T.K, 0.3);
+
+      window.__khaamCamera = function () { return P.cameraReport({ duration: D }).text; };
+      window.__timelines = window.__timelines || {};
+      window.__timelines["story"] = tl;
+    })();
+  </script>
+</template>
