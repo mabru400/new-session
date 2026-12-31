@@ -1,5 +1,14 @@
 # PROGRESS – السلفيوم   (updated 2026-12-31)
-Phase: step 1, stills v2 SENT (2026-12-31). STOPPED: waiting for his word. No voice, no video render, no credits.
+Phase: preview v1 WITH sound SENT (2026-12-31), then STOPPED: renders/previews/السلفيوم - معاينة v1.mp4 (39.6 s, 1080x1920, 31 MB). His word on the stills v2: «لا، الأمور طيبة، وسوي الفيديو بالصوت متاعها.»: stills approved, the silent step skipped, the voice ordered.
+NEXT, only on his word: his notes; then the final at 4K (render --quality standard --resolution portrait-4k from the same timeline, muxed with assets/mix.wav through index.html), check_final + look at every frame, cover + grid, caption for three platforms (Wikipedia sources, picture credits, music credit, the AI-voice line), a pinned question, deliver to «جاهز».
+Ask him to listen for: «وين شحات» (the «وين» is quick), «هني» (one free machine listen heard it doubled), «السلفيوم», «خزنة», «نيرون». «الرعي» and «قورينا» with g were heard right by the machine. No person has listened yet.
+Order: take 1 (Ahmed, about 200 credits, one take) → denoise, tighten, clean → timing.js from the take → photo holds re-checked → plan/sound.json + mix → draft → checks → preview with sound, then STOP.
+Take 1 RECORDED (2026-12-31): assets/vo/take1.mp3, eleven_v4, Ahmed, seed 11, 0.5/0.85, text plan/vo/voice-take1.txt (531 characters), request xAQbruT2E2WoNQjUNTti, 212 credits. Paid by his order: never generate it again.
+Voice DONE: assets/vo/vo.wav (37.53 s, 2.28 words/s, true silence 1.3%, one held beat 0.50 s before «للإمبراطور» by tools/hold.py, -14.1 LUFS). Words: assets/vo/vo.screen.words.json. Free machine listening heard «ڨورينا» with g and «جا وڨت» right; no person has listened yet.
+Timing DONE on the voice: timing.js and index.html at 39.6 s; compositions/story.html retimed (copy before it: cache/v1/story.before-voice.html): every real photo is clear 0.9 to 1.1 s before it shrinks. Looked at 51 stills in cache/r1.
+Silent draft DONE: cache/v3/draft-mute.mp4 (3 workers), the motion checks run on it. Music + effects DONE: plan/sound.json → assets/mix.wav (check_mix passed): «Lover and His Lass» lute and wood flute (CC0, freesound 769808), real sea and birds, five real effects (coins, pen, die strike, plant pulled, sheep). Sources beside each file (.source.json).
+Changed after the silent draft (it opened still for 0.5 s): scene A pulls back fast from the plant with sparkles on the gold; scene K: he holds the gift out on «هدية», sparkles, a steady camera. The <audio id="mix"> line is in index.html. Draft with sound: cache/v3/draft.mp4 (3 workers). Then the music went up 2 dB and the effects 2 dB (assets/mix.wav is the newer one), so the preview = the draft's picture + assets/mix.wav: renders/previews/السلفيوم - معاينة v1.mp4.
+Checks passed on it: check_pace (P1 0.07 s, P2 2.28, P4 mean 1.7 s, longest 3.9 s, P6 12.3%, P7 0%), check_frames, check_mix (-14.0 LUFS, -3.2 dBTP, voice 19.2 dB over the music), check_images. check_workers PASSED (1188 frames the same from one worker and from three), check_layout PASSED on this version (41 times, in three copies side by side; its --timeout is a fixed wait, so 100000 is enough), the whole preview looked at two frames a second.
 His notes on the v1 stills: the drawing is liked; (1) real photos are a MUST; (2) 4K, the same drawing with more details; (3) Barqa at its exact place on the map; (4) the dark wood is gloomy: joyful colours.
 v2 = 15 stills at 2160x3840: renders/stills/السلفيوم v2 - كل الصور.jpg (sheet), السلفيوم v2 - الصور الحقيقية.jpg (the 8 big-photo moments), السلفيوم v2 - 01..15.png.
 Real photos (IMAGES.md): Rome's Temple of Saturn, Barqa from space, Cyrene, its port, the coin, the Green Mountain, Susa's hill, Nero's coin. Five come from Livius (CC0), only 450-800 px wide.
@@ -8,6 +17,4 @@ Done: plan/facts.md (en+ar Wikipedia, worldhistory.org, PMC7825337); plan/vo/scr
 timing.js at the reading pace (2.3 wps, D=45.4); src/silphium.js; tools/map.py → src/maplines.js (Natural Earth, public domain);
 compositions/story.html (15 places), compositions/word-lit.html, index.html (no audio); lint 0 errors.
 v1 stills (dark wood, no photos) are in git commit fe4d43d and in renders/stills without «v2» in the name.
-Next step (only on his word): notes on the stills → video without sound → voice (ask with the credit cost first).
-Not checked yet: motion, pace and seeks (check_workers, check_frames, check_pace) wait for the silent video.
 Key files: IMAGES.md, plan/facts.md, plan/vo/script.txt, TASTE.md

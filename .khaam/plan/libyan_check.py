@@ -57,7 +57,7 @@ PATTERNS = [  # regex on the unmarked text -> what to write
 # words that keep ق in the voice text (Fusha words, known names); add as the owner says
 KEEP_Q = {
     "القرآن", "قرآن", "القدس", "قانون", "القانون", "استقلال", "الاستقلال", "القاهرة", "قرطاج",
-    "القرن", "قرن", "قصر", "القصر", "قائد", "القائد", "قسنطينة", "قبرص",
+    "القرن", "قرن", "قصر", "القصر", "قائد", "القائد", "قسنطينة", "قبرص", "قورينا",
     "تعليق", "تعليقات", "التعليقات", "التعليق", "حقيقة", "حقيقية", "الحقيقة", "وثيقة", "الوثيقة", "الوثائق",
 }
 # names the voice says wrong without marks: the voice text gets these marks, on the name only

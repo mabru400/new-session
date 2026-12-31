@@ -1,0 +1,163 @@
+{
+ "mix": "../assets/mix.wav",
+ "seconds": 39.6,
+ "standard": "v2: real sounds (2026-11-12)",
+ "beds": [
+  "assets/sfx/waves-gentle.mp3",
+  "amb-dawn-birds"
+ ],
+ "effects": 5,
+ "spans": [
+  [
+   4.358,
+   5.228,
+   "coin-spill"
+  ],
+  [
+   8.912,
+   9.41,
+   "pen-underline"
+  ],
+  [
+   17.81,
+   18.125,
+   "anvil-hit+coins-drop"
+  ],
+  [
+   25.446,
+   26.697,
+   "plant-pull"
+  ],
+  [
+   26.559,
+   27.605,
+   "sheep-bleat"
+  ]
+ ],
+ "stems": {
+  "bed": "../assets/mix.stems/bed.wav",
+  "fx": "../assets/mix.stems/fx.wav",
+  "voice": "../assets/mix.stems/voice.wav",
+  "music": "../assets/mix.stems/music.wav"
+ },
+ "music_cleared": true,
+ "master": {
+  "integrated_lufs": -13.98,
+  "true_peak_dbtp": -3.15,
+  "lra": 1.79,
+  "momentary_max": -10.9
+ },
+ "program": "voice",
+ "louder_db": 0.0,
+ "motion": false,
+ "levels": {
+  "lifted_db": 0.0,
+  "effects_top_lufs": -24.0,
+  "bed_top_lufs": -34.0,
+  "beds": [
+   {
+    "bed": "assets/sfx/waves-gentle.mp3",
+    "from": 13.07,
+    "to": 16.3,
+    "gain_db": -21.6,
+    "static_floor": -42.4
+   },
+   {
+    "bed": "amb-dawn-birds",
+    "from": 18.4,
+    "to": 22.2,
+    "gain_db": 1.0,
+    "static_floor": -51.2
+   }
+  ],
+  "effects_turned_down": [
+   {
+    "effect": "anvil-hit+coins-drop",
+    "at": 17.81,
+    "why": "2-6 kHz -4.0 dB"
+   }
+  ],
+  "loudest_lufs": -10.9,
+  "voice_lufs": -14.0
+ },
+ "music": {
+  "file": "assets/music/lover-and-his-lass.mp3",
+  "from": 18.57,
+  "to": 58.17,
+  "at": 0.0,
+  "ends_at": 39.6,
+  "loops": 1,
+  "loop_s": null,
+  "level_lufs": -30.0,
+  "duck": "6 dB under every word (the flat duck, as the effects)",
+  "duck_db": 6.0,
+  "attack_ms": null,
+  "release_ms": null,
+  "dips": [],
+  "fade_in": 0.05,
+  "fade_out": 1.2,
+  "spread_db": 4.4,
+  "cleared": [],
+  "beat_s": 0.7143,
+  "beat_strength": 3.58,
+  "beats_from": "measured by the mixer",
+  "beats": [
+   0.02,
+   0.734,
+   1.448,
+   2.163,
+   2.877,
+   3.591,
+   4.306,
+   5.02,
+   5.734,
+   6.449,
+   7.163,
+   7.877,
+   8.591,
+   9.306,
+   10.02,
+   10.734,
+   11.449,
+   12.163,
+   12.877,
+   13.592,
+   14.306,
+   15.02,
+   15.734,
+   16.449,
+   17.163,
+   17.877,
+   18.592,
+   19.306,
+   20.02,
+   20.735,
+   21.449,
+   22.163,
+   22.877,
+   23.592,
+   24.306,
+   25.02,
+   25.735,
+   26.449,
+   27.163,
+   27.878,
+   28.592,
+   29.306,
+   30.02,
+   30.735,
+   31.449,
+   32.163,
+   32.878,
+   33.592,
+   34.306,
+   35.021,
+   35.735,
+   36.449,
+   37.163,
+   37.878,
+   38.592,
+   39.306
+  ]
+ }
+}

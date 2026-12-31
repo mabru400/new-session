@@ -1,0 +1,112 @@
+{
+ "duration": 39.6,
+ "user_asked": [
+  "music"
+ ],
+ "voice": {
+  "file": "assets/vo/vo.wav",
+  "at": 0.0
+ },
+ "bed": [
+  {
+   "file": "assets/sfx/waves-gentle.mp3",
+   "from": 13.07,
+   "to": 16.3,
+   "offset": 40.0,
+   "shown": "sea",
+   "why": "«تتباع لبلاد بعيدة»: the port, the ship sails: a real gentle sea"
+  },
+  {
+   "lib": "amb-dawn-birds",
+   "from": 18.4,
+   "to": 22.2,
+   "offset": 2.0,
+   "why": "«تطلع بروحها»: the wild green hills: real birds"
+  }
+ ],
+ "music": {
+  "file": "assets/music/lover-and-his-lass.mp3",
+  "from": 18.57,
+  "to": 58.17,
+  "at": 0.0,
+  "gain_db": 2,
+  "fade_in": 0.05,
+  "fade_out": 1.2,
+  "mood": [
+   "curious",
+   "bright",
+   "ancient"
+  ],
+  "why": "حكاية نبتة ثمينة من زمن روما وقورينا: عود وناي خشب، أقرب صوت مرح للقيثارة والناي القدام. الجملة الأخيرة في اللحن تبدا مع «لين جا وقت»، وآخر نغمة تنزل بعد «نيرون» طول. مو نفس موسيقى أي فيديو قبله.",
+  "title": "Shakespeare \"Lover and His Lass\", Lute Wood Flute",
+  "author": "soundsandrebounds",
+  "licence": "CC0 1.0"
+ },
+ "effects": [
+  {
+   "t": 4.36,
+   "file": "assets/sfx/coin-spill.mp3",
+   "cut": [
+    0.88,
+    1.75
+   ],
+   "align": "attack",
+   "gain_db": -1,
+   "why": "«علاش نبتة تتخزّن مع الذهب؟»: the jar settles on the gold and coins slide"
+  },
+  {
+   "t": 8.91,
+   "lib": "pen-underline",
+   "cut": [
+    0,
+    0.5
+   ],
+   "align": "start",
+   "gain_db": -2,
+   "why": "«بس»: the red pen circles Barqa on the paper map"
+  },
+  {
+   "t": 17.81,
+   "gain_db": 0,
+   "why": "«فلوسهم»: the die strikes the coin, and the new coins fall",
+   "layers": [
+    {
+     "file": "assets/sfx/anvil-hit.mp3",
+     "at": 0
+    },
+    {
+     "file": "assets/sfx/coins-drop.mp3",
+     "at": 0.16,
+     "cut": [
+      1.15,
+      1.75
+     ],
+     "gain_db": -5
+    }
+   ]
+  },
+  {
+   "t": 25.8,
+   "file": "assets/sfx/plant-pull.mp3",
+   "cut": [
+    4.0,
+    5.3
+   ],
+   "align": "attack",
+   "gain_db": 0,
+   "why": "«القلع»: the plant comes out of the ground with its roots"
+  },
+  {
+   "t": 26.84,
+   "file": "assets/sfx/sheep-bleat.mp3",
+   "cut": [
+    0.55,
+    1.6
+   ],
+   "align": "attack",
+   "gain_db": -4.6,
+   "why": "«ولا الرعي»: the sheep that eat it"
+  }
+ ],
+ "effects_db": -10
+}

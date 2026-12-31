@@ -1,6 +1,6 @@
 <template>
   <!--
-    السلفيوم: the drawn story, timed from the words (cue()); reading pace until there is a voice.
+    السلفيوم: the drawn story, timed on Ahmed's take 1 (cue()).
     vault: Rome's treasury, gold, silver and a tied bundle of a strange plant · gold: the bundle on the ingots, «؟» ·
     field: the whole plant grows on a hillside · map: Libya, برقة · cyrene: the temple, traders, coins ·
     harbor: a pot, a mortar, a ship · coin: the die strikes the plant on silver · wild: it grows on its own ·
@@ -20,9 +20,9 @@
       var PH = window.SLF_PHOTOS || {};
       var D = window.KHAAM_DURATION || 45, tl = gsap.timeline({ paused: true });
       var T = {
-        B: cue("علاش") - 0.1, C: cue("اسمها") - 0.12, C2: cue("تطلع") - 0.1, D: cue("ومن") - 0.1, E: cue("وهي") - 0.12,
-        F: cue("لين") - 0.12, G: cue("لكن") - 0.1, G2: cue("ومفيش") - 0.12, H: cue("وبعدها") - 0.12, I1: cue("يمكن") - 0.1,
-        I2: cue("ولا") - 0.06, I3: cue("ولا#2") - 0.06, J: cue("لين#2") - 0.1, K: cue("ويقول") - 0.1
+        B: cue("علاش") - 0.1, C: cue("اسمها") - 0.22, C2: cue("وكانت"), D: cue("أهل") - 0.1, E: cue("وهي") - 0.12,
+        F: cue("بعيدة:end") - 0.16, G: cue("لكن") - 0.05, G2: cue("ومفيش") - 0.12, H: cue("وبعدها") - 0.12, I1: cue("يمكن") - 0.1,
+        I2: cue("ولا") - 0.16, I3: cue("ولا#2"), J: cue("لين#2") - 0.1, K: cue("ويقول") - 0.1
       };
       var P = K.places(tl, document.getElementById("places"), { duration: D, wind: 0.2 });
       function tw(target, from, to, at) { to.immediateRender = false; tl.fromTo(target, from, to, at); }
@@ -204,6 +204,12 @@
         return g;
       }
 
+      // a small four-point sparkle that twinkles in place (opacity only)
+      function twinkle(S, parent, x, y, r, at, end, i, col) {
+        var gl = H.Pa(H.G(parent), "M" + x + " " + (y - r) + "Q" + x + " " + y + " " + (x + r) + " " + y + "Q" + x + " " + y + " " + x + " " + (y + r) + "Q" + x + " " + y + " " + (x - r) + " " + y + "Q" + x + " " + y + " " + x + " " + (y - r) + "Z", col || "#ffffff");
+        S.wave(gl, "opacity", 0.5, 0.5, 0.62 + (i % 3) * 0.09, i * 0.37, at, end); return gl;
+      }
+
       // ================= A · Rome's treasury: the strange bundle among the gold =================
       var As = P.place("vault", { palette: vaultP, horizon: 1430, light: { x: 540, y: 900 }, seed: 3 });
       (function () {
@@ -237,13 +243,15 @@
         ink(act, "M364 1508Q452 1544 540 1508Q628 1544 716 1508", 10, 1, C.gold);
         L.cushion(As, act, 540, 1262, 560);
         jarPlant(As, act, 540, 1294, 252, 410, 17);
-        real(As, "saturn", 238, 1000, 372, -3, cue("روما") - 0.12, { seed: 21, layer: "front", cap: "معبد زحل · روما", big: { x: 540, y: 1080, w: 860, until: cue("الذهب") + 0.02 } });
+        [[96, 1604, 24], [212, 1566, 20], [300, 1660, 18], [222, 1296, 18], [902, 1350, 22], [812, 1462, 18], [986, 1590, 22], [860, 1640, 18]].forEach(function (q, i) { twinkle(As, act, q[0], q[1], q[2], 0, T.B + 0.3, i); });
+        real(As, "saturn", 238, 1000, 372, -3, cue("روما") - 0.12, { seed: 21, layer: "front", cap: "معبد زحل · روما", big: { x: 540, y: 1080, w: 860, until: cue("والفضة") + 0.1 } });
         var fud = As.catSit({ x: 916, y: 1760, s: 1.02, layer: "actors" });
         As.wave(fud.tail, "rotation", 0, 12, 1.3, 0, 0, T.B + 0.3, { svgOrigin: "40 -10" });
         tw(fud.eyes, { scaleY: 1, svgOrigin: "0 -162" }, { scaleY: 0.1, svgOrigin: "0 -162", duration: 0.08, ease: "power1.in", yoyo: true, repeat: 1 }, 1.5);
         tw(fud.earR, { rotation: 0, svgOrigin: "30 -180" }, { rotation: 14, svgOrigin: "30 -180", duration: 0.12, yoyo: true, repeat: 1 }, cue("ليبية"));
       })();
-      As.push({ from: 1, to: 1.05, at: 0, dur: T.B + 0.1, ease: "sine.inOut", origin: [540, 1180] });
+      As.push({ from: 1.16, to: 1.05, at: 0, dur: 1, ease: "power2.out", origin: [540, 1240] });
+      As.push({ from: 1.05, to: 1, at: 1, dur: T.B - 0.8, ease: "sine.inOut", origin: [540, 1240] });
       As.film({ grain: 0.03, vignette: 0.12 });
       P.show("vault", 0, null);
 
@@ -326,11 +334,11 @@
         // a compass rose
         var cr = H.G(mg, { transform: "translate(926 1124) scale(0.8)" }); H.Ci(cr, 0, 0, 46, "#fff6e0", { opacity: 0.85, stroke: INK, "stroke-width": 3 }); for (var a8 = 0; a8 < 8; a8++) H.Pa(cr, a8 % 2 ? "M0 -26L5 0L-5 0Z" : "M0 -42L8 0L-8 0Z", a8 === 0 ? RED : a8 % 2 ? "#c89a4a" : INK, { transform: "rotate(" + a8 * 45 + ")" });
         var c = at(21.75, 32.2);
-        Cm.ink({ d: circleD(c[0] - 4, c[1] - 6, 104, 62), parent: mg, at: cue("بس") - 0.05, dur: 0.4, width: 7, color: RED });
+        Cm.ink({ d: circleD(c[0] - 4, c[1] - 6, 104, 62), parent: mg, at: cue("بس") + 0.1, dur: 0.4, width: 7, color: RED });
       })();
       tag(Cm, "برقة", 806, 1010, cue("برقة") - 0.08, { size: 104, rot: 3, color: RED });
-      real(Cm, "barqa", 540, 1470, 800, 1, T.C2 + 0.04, { seed: 33, layer: "weather", cap: "برقة من الفضاء", capSize: 25, thin: true, big: { x: 540, y: 1400, w: 960, until: cue("برقة") - 0.1 } });
-      Cm.push({ from: 1, to: 1.3, at: T.C2 - 0.05, dur: 1.45, ease: "sine.inOut", origin: [800, 800] });
+      real(Cm, "barqa", 540, 1470, 800, 1, T.C2 + 0.04, { seed: 33, layer: "weather", cap: "برقة من الفضاء", capSize: 25, thin: true, big: { x: 540, y: 1400, w: 960, until: cue("برقة") + 0.34 } });
+      Cm.push({ from: 1, to: 1.3, at: T.C2 - 0.05, dur: T.D - T.C2 + 0.2, ease: "sine.inOut", origin: [800, 800] });
       Cm.film({ grain: 0.03, vignette: 0.12 });
       P.whip("field", "map", T.C2, { dir: "left" });
 
@@ -389,7 +397,7 @@
         Eh.wave(wv, "x", 0, 16, 2.6, 0, T.E - 0.3, T.F + 0.3);
         var sh0 = L.ship(Eh, H.G(Eh.L("mid")), 930, 1168, 0.26); Eh.wave(sh0.body, "x", 0, 10, 3.2, 0, T.E - 0.3, T.F + 0.3);
         var sh = L.ship(Eh, H.G(Eh.L("near")), 680, 1310, 0.98);
-        Eh.svgMove(sh.g, cue("وتتباع") - 0.25, 2.1, { x: -760 }, { x: 40 }, "power1.out");
+        Eh.svgMove(sh.g, cue("وتتباع") - 0.25, 1.7, { x: -760 }, { x: 40 }, "power1.out");
         Eh.wave(sh.body, "y", 1300, 5, 1.4, 0, T.E - 0.3, T.F + 0.3);
         // the quay
         floor(Eh, gnd, 1462, "#fae6bc", "#d8ac70", { tiles: "#8fd0cc" });
@@ -432,7 +440,7 @@
         withCols(SHD, function () { L.plant(Fc, H.G(relief, { transform: "translate(6 8)" }), CX, CY + 244, 530, { seed: 5, shadow: false }); });
         withCols(SIL, function () { L.plant(Fc, relief, CX, CY + 244, 530, { seed: 5, shadow: false }); });
         var HAS = !!PH.coin;
-        var hit = HAS ? cue("فلوسهم") - 0.05 : cue("صورتها") + 0.06;
+        var hit = HAS ? cue("فلوسهم") + 0.16 : cue("صورتها") + 0.06;
         fadeIn(relief, hit, 0.06);
         // the die comes down, strikes, lifts
         var die = H.G(Fc.L("front"));
@@ -450,9 +458,9 @@
           H.El(g, c[0] + 6, c[1] + 14, c[2], c[2], "#0c2448", { opacity: 0.55, filter: Fc.blur(8) });
           L.coin(g, c[0], c[1], c[2], i % 3 !== 2, true);
           withCols(i % 3 !== 2 ? SHD : { stem: "#8a5e14", stemL: "#8a5e14", stemD: "#8a5e14", leaf: "#8a5e14", leafD: "#8a5e14", leafL: "#8a5e14", flower: "#8a5e14", flowerL: "#8a5e14", flowerD: "#8a5e14" }, function () { L.plant(Fc, g, c[0], c[1] + c[2] * 0.62, c[2] * 1.3, { seed: 60 + i, shadow: false, fronds: false }); });
-          pop(Fc, g, cue("فلوسهم") + 0.02 + i * 0.06, c[0], c[1]);
+          pop(Fc, g, hit + 0.05 + i * 0.05, c[0], c[1]);
         });
-        if (HAS) real(Fc, "coin", 214, 838, 300, -5, T.F + 0.02, { seed: 77, layer: "front", cap: "عملة قورينا", big: { x: 540, y: 1150, w: 600, until: cue("على") - 0.04 } });
+        if (HAS) real(Fc, "coin", 214, 838, 300, -5, T.F + 0.02, { seed: 77, layer: "front", cap: "عملة قورينا", big: { x: 540, y: 1150, w: 600, until: cue("على") - 0.08 } });
       })();
       Fc.push({ from: 1.06, to: 1, at: T.F - 0.05, dur: T.G - T.F + 0.1, ease: "sine.out", origin: [540, 1180] });
       Fc.film({ grain: 0.03, vignette: 0.12 });
@@ -467,12 +475,12 @@
         L.plant(Gw, act, 812, 1486, 400, { seed: 13, lean: 1 }); L.plant(Gw, act, 270, 1640, 540, { seed: 15, lean: -1 });
         [[560, 1420, 270, 0], [960, 1700, 520, 0.32], [640, 1790, 470, 0.62], [76, 1440, 250, 0.92]].forEach(function (p, i) {
           var q = L.plant(Gw, act, p[0], p[1], p[2], { seed: 80 + i, lean: i % 2 ? 1 : -1 });
-          Gw.svgMove(q.g, cue("تطلع#2") - 0.35 + p[3], 0.6, { s: 0.02, op: 0 }, { s: 1, op: 1 }, "back.out(1.5)", [p[0], p[1]]);
+          Gw.svgMove(q.g, cue("تطلع#2") - 0.35 + p[3] * 0.7, 0.6, { s: 0.02, op: 0 }, { s: 1, op: 1 }, "back.out(1.5)", [p[0], p[1]]);
         });
         Gw.birds({ count: 4, x: 1120, y: 820, dx: -620, dy: -40, at: T.G, dur: 3.6, size: 1 });
       })();
       [[430, 1150, 1.3, "#ff9a3c", -14], [742, 1240, 1.1, "#5ab4e8", 20], [120, 1240, 1, "#ff7a9a", 8]].forEach(function (b, i) { var g = H.G(Gw.L("front")); L.butterfly(g, b[0], b[1], b[2], b[3], b[4]); Gw.svgMove(g, T.G, T.G2 - T.G, { x: 0, y: 0 }, { x: 50 - i * 40, y: -46 }, "sine.inOut"); });
-      real(Gw, "gebel", 222, 846, 360, -4, T.G + 0.08, { seed: 45, layer: "weather", cap: "الجبل الأخضر", big: { x: 540, y: 1010, w: 780, until: cue("مشكلة") + 0.2 } });
+      real(Gw, "gebel", 222, 846, 360, -4, T.G + 0.08, { seed: 45, layer: "weather", cap: "الجبل الأخضر", big: { x: 540, y: 1010, w: 780, until: cue("تطلع#2") + 0.25 } });
       Gw.push({ from: 1, to: 1.06, at: T.G - 0.05, dur: T.G2 - T.G + 0.1, ease: "sine.inOut", origin: [540, 1400] });
       Gw.film({ grain: 0.03, vignette: 0.12 });
       P.fade("coin", "wild", T.G, 0.2);
@@ -517,7 +525,7 @@
         }
         L.butterfly(H.G(act), 520, 1290, 1.1, "#ffd23c", 16);
         [[300, 1530, 86], [185, 1660, 116], [440, 1596, 98], [380, 1770, 138], [648, 1566, 90], [738, 1676, 116], [586, 1776, 134], [860, 1600, 96], [944, 1750, 132], [80, 1790, 138]].forEach(function (p, i) {
-          var a = seedling(p[0], p[1], p[2], false), b = seedling(p[0], p[1], p[2], true), at = cue("يزرعها") - 0.1 + i * 0.045;
+          var a = seedling(p[0], p[1], p[2], false), b = seedling(p[0], p[1], p[2], true), at = cue("يزرعها") - 0.2 + i * 0.045;
           tw(a, { opacity: 1 }, { opacity: 0, duration: 0.3 }, at); fadeIn(b, at, 0.3);
         });
         L.basket(Gp, act, 966, 1580, 160, function (g, x, y) { for (var i = -3; i <= 3; i++) { ink(g, "M" + (x + i * 15) + " " + (y + 8) + "q" + i * 3 + " -30 " + i * 8 + " -58", 6, 1, i % 2 ? "#86aa40" : "#6e9a34"); H.El(g, x + i * 23, y - 52, 15, 7, i % 2 ? "#c2da72" : "#9cc24c", { transform: "rotate(" + i * 24 + " " + (x + i * 23) + " " + (y - 52) + ")" }); } });
@@ -637,7 +645,7 @@
         var keep = {}, k; for (k in DRY) { keep[k] = C[k]; C[k] = DRY[k]; }
         var p = L.plant(I3, act, 500, 1640, 520, { seed: 53, lean: 3 });
         for (k in keep) C[k] = keep[k];
-        I3.svgMove(p.sway, T.I3 - 0.05, 1.9, { rot: 3 }, { rot: 17 }, "power1.in", [500, 1640]);
+        I3.svgMove(p.sway, T.I3 - 0.05, T.J - T.I3 + 0.25, { rot: 3 }, { rot: 17 }, "power1.in", [500, 1640]);
       })();
       I3.push({ from: 1, to: 1.16, at: T.I3 - 0.05, dur: T.J - T.I3 + 0.2, ease: "sine.in", origin: [520, 1480] });
       I3.film({ grain: 0.03, vignette: 0.12 });
@@ -657,9 +665,9 @@
         fadeIn(glow, cue("إلا") - 0.1, 0.5);
         var p = L.plant(Jl, act, 600, 1520, 300, { seed: 59, fronds: false });
         Jl.wave(p.sway, "rotation", 0, 1.6, 2.2, 0, T.J - 0.4, T.K + 0.3, { svgOrigin: "600 1520" });
-        var m = Jl.figure({ who: "man", outfit: "thobe", head: "hair", skin: "tan", x: -40, y: 1640, h: 330, facing: "right", pose: "stand", layer: "actors", rim: true, colors: { robe: "#2f8c9e" } });
-        var sp = m.speedFor("walk", { cycle: 1.6 }), dur = 2.8;
-        m.walk({ at: T.J - 0.3, dur: dur, cycle: 1.6, then: "stand" }); m.move({ x: -40 + sp * dur, at: T.J - 0.3, dur: dur, ease: "none" });
+        var m = Jl.figure({ who: "man", outfit: "thobe", head: "hair", skin: "tan", x: 12, y: 1640, h: 330, facing: "right", pose: "stand", layer: "actors", rim: true, colors: { robe: "#2f8c9e" } });
+        var sp = m.speedFor("walk", { cycle: 1.6 }), dur = cue("إلا") - 0.2 - (T.J - 0.3), x0 = -40 + sp * (2.8 - dur);
+        m.walk({ at: T.J - 0.3, dur: dur, cycle: 1.6, then: "stand" }); m.move({ x: x0, at: 0, dur: 0.001 }); m.move({ x: x0 + sp * dur, at: T.J - 0.3, dur: dur, ease: "none" });
         m.pose("reach", { at: cue("إلا") - 0.15, dur: 0.6 });
       })();
       real(Jl, "land", 236, 900, 360, -4, cue("لقوا") - 0.75, { seed: 49, layer: "weather", cap: "برقة · سوسة", big: { x: 540, y: 1010, w: 780, until: cue("كلها") - 0.1 } });
@@ -693,13 +701,15 @@
         }, { at: 0 });
         var sp = m.speedFor("walk", { cycle: 1.4 }), dur = (262 + 90) / sp;
         m.walk({ at: T.K - 0.1, dur: dur, cycle: 1.4, arms: "keep", then: "carry" }); m.move({ x: -90 + sp * dur, at: T.K - 0.1, dur: dur, ease: "none" });
+        m.pose({ lean: 7, head: 16, legN: { t: 8, k: 6, af: 1 }, legF: { t: -6, k: 4, af: 1 }, armN: { a: 45, e: 55, w: 0 }, armF: { a: 41, e: 59, w: 0 } }, { at: cue("هدية") - 0.12, dur: 0.6 });
+        [[430, 1330, 20], [512, 1300, 16], [566, 1352, 20], [476, 1262, 14]].forEach(function (q, i) { var tk = H.G(act); twinkle(Kt, tk, q[0], q[1], q[2], cue("هدية") - 0.1, D, i, "#fff2b0"); fadeIn(tk, cue("هدية"), 0.3); });
         var fud = Kt.catSit({ x: 930, y: 1776, s: 0.92, layer: "actors" });
         Kt.wave(fud.tail, "rotation", 0, 12, 1.3, 0, T.K - 0.3, D, { svgOrigin: "40 -10" });
         tw(fud.eyes, { scaleY: 1, svgOrigin: "0 -162" }, { scaleY: 0.1, svgOrigin: "0 -162", duration: 0.08, ease: "power1.in", yoyo: true, repeat: 1 }, D - 0.9);
         tw(fud.earR, { rotation: 0, svgOrigin: "30 -180" }, { rotation: 14, svgOrigin: "30 -180", duration: 0.12, yoyo: true, repeat: 1 }, cue("نيرون"));
       })();
-      real(Kt, "nero", 236, 926, 350, -4, cue("نيرون") - 0.1, { seed: 51, layer: "weather", cap: "نيرون على عملته", capSize: 31, big: { x: 540, y: 1090, w: 760, until: cue("نيرون") + 0.95 } });
-      Kt.push({ from: 1, to: 1.09, at: T.K - 0.1, dur: D - T.K + 0.1, ease: "sine.out", origin: [600, 1300] });
+      real(Kt, "nero", 236, 926, 350, -4, cue("نيرون") - 0.1, { seed: 51, layer: "weather", cap: "نيرون على عملته", capSize: 31, big: { x: 540, y: 1090, w: 760, until: cue("نيرون") + 1.25 } });
+      Kt.push({ from: 1, to: 1.1, at: T.K - 0.1, dur: D - T.K + 0.1, ease: "none", origin: [600, 1300] });
       Kt.film({ grain: 0.03, vignette: 0.12 });
       P.fade("last", "throne", T.K, 0.3);
 

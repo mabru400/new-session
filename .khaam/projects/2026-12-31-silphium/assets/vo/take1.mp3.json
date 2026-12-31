@@ -1,0 +1,36 @@
+{
+  "provider": "ElevenLabs",
+  "endpoint": "text-to-speech with-timestamps",
+  "model_id": "eleven_v4",
+  "purpose": "production",
+  "voice_id": "TzmKct9wn8R4HWZmEvsU",
+  "voice": {
+    "voice_id": "TzmKct9wn8R4HWZmEvsU",
+    "name": "أحمد - ليبي (مكتبة)",
+    "category": "professional",
+    "own_voice": false
+  },
+  "voice_settings_sent": {
+    "stability": 0.5,
+    "similarity_boost": 0.85
+  },
+  "seed": 11,
+  "language_code": "ar",
+  "apply_text_normalization": "server default",
+  "previous_request_ids": null,
+  "text": "[snappy] في خزنة روما، مع الدهب والفضة، كَانت مخزّنة نبتة ليبية! علاش نبتة تتخزّن مع الدهب؟ اسمها السِّلْفِيُوم، وكَانت تطلع في بَرْڨَة بس. ومن هْنِي أهل قُورِينَا، وين شَحَّات توّا، اِغْتَنُوا منها. وهي تتّاكل، وتداوي، وتتباع لبلاد بعيدة. لين حَطُّوا صورتها على فلوسهم! لكن فيه مشكلة: تطلع بروحها، ومفيش حد ڨَدَر يزرعها. وبعدها، شوية شوية، بَدَت تختفي. يمكن من الڨلع الزايد، ولّا الرعي، ولّا الأرض اللي نِشْفَت. لين جَا وڨت، ما لَڨُوا في بَرْڨَة كلها إلا عود واحد. ويڨول المؤرّخ بْلِينْيُوس إنهم بَعَتُوه هدية، للإمبراطور نِيرُون.",
+  "text_sha256": "5067be7d54c7f17479dd2926fb4f30b43fe79e5d24efc6778fb8f0674c71a143",
+  "characters": 531,
+  "plan_warnings": [],
+  "request_id": "xAQbruT2E2WoNQjUNTti",
+  "reported_character_cost": "212",
+  "output_format": "mp3_44100_128",
+  "audio_file": "take1.mp3",
+  "audio_bytes": 623220,
+  "audio_sha256": "fffdfc441df08c05cf978e81d2319ac26be44abebdd1af00fcc6a8235762a332",
+  "words_file": "take1.words.json",
+  "alignment_available": true,
+  "created_utc": "2026-12-31T12:08:28.244978+00:00",
+  "review_status": "unreviewed take: listen in full (no spoken tags, pronunciation, seams, clipping) before approval",
+  "rights": "Check current ElevenLabs plan terms for commercial use; an AI voice is posted with the platform's AI label; clones need the speaker's consent."
+}
