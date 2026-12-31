@@ -3,19 +3,23 @@
 
   python3 .khaam/plan/script_check.py <سكريبت.txt> [--changed "النهاية"] [--words <vo.words.json>] [--no-dialect]
 
+القواعد الست (تجربة): script-rules.md. في راس ملف السكريبت سطرين يبدوا بـ # وما يتقروش في الصوت:
+  # الحكاية: مين؟ يبي شني؟ شني يمنعه؟
+  # المصادر: ويكيبيديا <رابط> | <مصدر تاني>
+
 ⚠ يتصلّح : شفناه في خط المشاهدة متاعنا (البداية، جملة المكان، الختام).
 💡 يتجرّب : نصيحة كتابة ما ثبتتش بأرقامنا: نجرّبوها ونقارنوا. (غدامس فيها قايمة معلومات وطولها 50 ث، وهي الأقوى.)
 الأساس: غدامس ودرج في إنستغرام، و٩ فيديوهات في يوتيوب (.khaam/analytics/، ديسمبر 2026). قليل: لما تجي أرقام جديدة تتبدّل الحدود.
 الفاحص يعدّ كلمات بس: ما يعرفش هل الحكاية حلوة، وما يتأكدش من المعلومات. القراية بصوت عالي تبقى لازمة.
 الوقت محسوب بسرعة صوت أحمد (RATE، من تسجيلاتنا 2.1–2.4 كلمة في الثانية)، ولا بالضبط من --words.
 """
-import argparse, json, pathlib, re, subprocess, sys
+import argparse, json, pathlib, re, subprocess, sys, tempfile
 
 RATE = 2.3
 WORDS_MIN, WORDS_MAX = 75, 105        # حوالي ٣٣–٤٥ ثانية: اقتراح، مش مثبت
 OPEN_MAX = 10                         # كلمات أول جملة (غدامس ٩، عزوزة ٣، درج ٨)
 PLACE_BEFORE = 12.0                   # ث: جملة المكان قبلها طيّحت غدامس ودرج
-DROP = (3.0, 12.0)                    # ث: وين يطلعوا الناس
+DROP = (3.0, 10.0)                    # ث: وين يطلعوا الناس (القاعدة 4)
 RUN = 4                               # جمل ورا بعض بلا ولا رابط حكاية
 LONG = 15                             # كلمات في جملة وحدة
 LINKS = set("لكن ولكن بس باش فجأة وفجأة لأن لأنه لأنها لأنهم لين لما ولما بعدها وبعدها وقتها ساعتها ونهار ومن وهم وهو وهي إلا علشان بعد وبعد".split())
@@ -48,6 +52,18 @@ def numbers(s):
     return [x for i, x in enumerate(w) if isn(i) and (x not in ('واحد', 'وواحد', 'مية', 'ومية') or isn(i - 1) or isn(i + 1))]
 
 
+def header(text):
+    """سطور # (الحكاية، المصادر) تتشال من الكلام المقري."""
+    head, body = {}, []
+    for line in text.lstrip('\ufeff').split('\n'):
+        if line.lstrip().startswith('#'):
+            k, _, v = line.lstrip('# \t').partition(':')
+            head[k.strip()] = v.strip()
+        else:
+            body.append(line)
+    return head, '\n'.join(body)
+
+
 def sentences(text):
     text = re.sub(r'\[[^\]]*\]', ' ', text)                        # [snappy]
     return [p.strip() for p in re.findall(r'[^.!؟?\n]+[.!؟?]*', text) if words(p)]
@@ -57,7 +73,8 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('script'); p.add_argument('--changed'); p.add_argument('--words'); p.add_argument('--no-dialect', action='store_true')
     a = p.parse_args()
-    S = sentences(pathlib.Path(a.script).read_text(encoding='utf-8'))
+    head, body = header(pathlib.Path(a.script).read_text(encoding='utf-8'))
+    S = sentences(body)
     if not S:
         sys.exit('السكريبت فاضي')
     n = [len(words(s)) for s in S]; total = sum(n)
@@ -71,6 +88,15 @@ def main():
     at = lambda k: 0.0 if k <= 0 else (ends[k - 1] if ends else k / RATE)
     start = [at(sum(n[:i])) for i in range(len(S))]; end = [at(sum(n[:i + 1])) for i in range(len(S))]
     fix, tryit, good = [], [], []
+    if head.get('الحكاية'):
+        good.append('جملة الحكاية مكتوبة: ' + head['الحكاية'])
+    else:
+        tryit.append('القاعدة 1: اكتب في الراس «# الحكاية: مين؟ يبي شني؟ شني يمنعه؟» قبل السكريبت')
+    src = [x for x in head.get('المصادر', '').split('|') if x.strip()]
+    if len(src) >= 2:
+        good.append(f'المصادر {len(src)}')
+    else:
+        tryit.append(f'القاعدة 2: «# المصادر:» فيها {len(src)}، نبوا اتنين مفصولين بـ | (ويكيبيديا الأول)')
     last = len(S)                                                   # أول جملة من الختام
     while last > 1 and (ASK_OUT.search(norm(S[last - 1])) or (S[last - 1].endswith(('؟', '?')) and words(S[last - 1])[0].startswith('وانتو'))):
         last -= 1
@@ -133,7 +159,7 @@ def main():
         good.append(f'فيه سؤال وين يطلعوا الناس: «{S[qs[0]]}» ({end[qs[0]]:.0f} ث)')
     else:
         later = next((i for i in story if S[i].endswith(('؟', '?')) and end[i] > DROP[1] and not TALK.search(norm(S[i]))), None)
-        tryit.append('ما فيش سؤال بين الثانية 5 و10، وين يطلعوا الناس' + (f'. عندنا واحد في الثانية {end[later]:.0f}، نقدّموه؟ «{S[later]}»' if later is not None else ''))
+        tryit.append('ما فيش سؤال بين الثانية 3 و10، وين يطلعوا الناس' + (f'. عندنا واحد في الثانية {end[later]:.0f}، نقدّموه؟ «{S[later]}»' if later is not None else ''))
     toks = {w for i in story for w in words(S[i])}
     if toks & SELF:
         good.append('الراوي حاضر: ' + '، '.join(sorted(toks & SELF)[:4]))
@@ -150,9 +176,12 @@ def main():
     for mark, name, rows in (('⚠', 'يتصلّح', fix), ('💡', 'يتجرّب', tryit), ('✔', 'باهي', good)):
         if rows:
             print(f'{mark} {name} ({len(rows)})'); print('\n'.join(f'  {i}. {r}' for i, r in enumerate(rows, 1)) + '\n')
+    print('بالعين في الصور: أول صورة فيها حركة وحاجة غريبة (القاعدة 3).\n')
     if not a.no_dialect:
         print('— اللهجة —', flush=True)
-        subprocess.run([sys.executable, str(pathlib.Path(__file__).with_name('libyan_check.py')), a.script])
+        with tempfile.TemporaryDirectory() as d:            # سطور الراس ما تنفحصش لهجتها
+            t = pathlib.Path(d, 'script.txt'); t.write_text(body, encoding='utf-8')
+            subprocess.run([sys.executable, str(pathlib.Path(__file__).with_name('libyan_check.py')), str(t)])
 
 
 if __name__ == '__main__':
