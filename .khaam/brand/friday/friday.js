@@ -133,12 +133,66 @@
   })();
 
   // ---------- Fudool in his Friday shanna ----------
-  var cat = S.catSit({ x: 348, y: 1716, s: 2.12, layer: "actors" });
+  var C0 = K.LIB, cat = S.catSit({ x: 348, y: 1716, s: 2.12, layer: "actors" });
   (function () {
     var h = cat.head, d = "M-37 -199Q0 -213 37 -199L31 -250Q0 -263 -31 -250Z";
     Pa(h, d, H.grad(S, [[0, "#f0523e"], [0.45, "#d02a24"], [1, "#8e1216"]], -37, 0, 37, 0)); X.tex(S, h, d, "weave", { s: 0.06, k: 0.5 });
     El(h, 0, -251, 31, 8, "#e0403a"); line(h, "M-36 -201Q0 -214 36 -201", "#8e1216", 3.5); El(h, -18, -232, 4, 13, "#ffb0a0", { opacity: 0.6, transform: "rotate(-6 -18 -232)" });
     line(h, "M0 -252Q26 -262 37 -240", "#1d1410", 3); for (var k = -3; k <= 3; k++) line(h, "M37 -240Q" + (38 + k * 1.5) + " -224 " + (39 + k * 3) + " -208", k % 2 ? "#3a2a24" : "#1d1410", 2.6); Ci(h, 37, -240, 4.2, GOLD);
+  })();
+
+  // ---------- his zboun: the white souria, the sirwal, the embroidered farmla, and the zboun jacket open over them ----------
+  (function () {
+    var b = cat.head.parentNode, g = E("g", null, b), k, d; b.insertBefore(g, cat.head);
+    var NV = "#2450a0", NL = "#4677cc", ND = "#122c66", GO = "#ffcb4d", GS = "#fff0b4", GK = "#0d2250";
+    function cloth(d, x0, x1, hi) { Pa(g, d, H.grad(S, hi ? [[0, NL], [0.5, "#3566b8"], [1, NV]] : [[0, NL], [0.45, NV], [1, ND]], x0, 0, x1, 0), { stroke: GK, "stroke-width": 1.1, "stroke-linejoin": "round" }); X.tex(S, g, d, "weave", { s: 0.045, k: 0.4 }); }
+    function braid(p, d, w) { line(p, d, GK, w + 1.1, { opacity: 0.55 }); line(p, d, GO, w); line(p, d, GS, w * 0.34, { opacity: 0.9 }); }
+    function scroll(p, x, y, s, dir, up) { var u = up ? -1 : 1; braid(p, "M" + f1(x) + " " + f1(y) + "c" + f1(dir * s * 0.5) + " " + f1(-u * s * 0.5) + " " + f1(dir * s * 1.25) + " " + f1(-u * s * 0.2) + " " + f1(dir * s) + " " + f1(u * s * 0.32) + "c" + f1(-dir * s * 0.18) + " " + f1(u * s * 0.34) + " " + f1(-dir * s * 0.62) + " " + f1(u * s * 0.16) + " " + f1(-dir * s * 0.42) + " " + f1(-u * s * 0.16), 1.25); }
+
+    // sirwal: two full legs gathered above the feet
+    Pa(g, "M-62 -30H62V-2Q40 3 0 2Q-40 3 -62 -2Z", ND); [-5, 0, 5].forEach(function (x) { line(g, "M" + x + " -18L" + f1(x * 1.5) + " -1", NV, 1.5); });
+    [-1, 1].forEach(function (q) {
+      function m(x) { return f1(q * x); }
+      d = "M" + m(0) + " -58L" + m(50) + " -62C" + m(72) + " -48 " + m(80) + " -18 " + m(66) + " 1C" + m(58) + " 5 " + m(50) + " 3 " + m(45) + " -4L" + m(9) + " -8L" + m(0) + " -22Z";
+      cloth(d, q < 0 ? -78 : 0, q < 0 ? 0 : 78);
+      [[56, -52, 66, -26, 54, -5], [44, -50, 50, -28, 42, -9], [66, -40, 74, -20, 63, -3]].forEach(function (f) { line(g, "M" + m(f[0]) + " " + f[1] + "Q" + m(f[2]) + " " + f[3] + " " + m(f[4]) + " " + f[5], ND, 1.3, { opacity: 0.6 }); });
+      El(g, q * 27, -4, 19, 10.5, C0.fud); [-7, 0, 7].forEach(function (x) { line(g, "M" + (q * 27 + x) + " -1v5", C0.fudD, 1.5); });
+      d = "M" + m(7) + " -13Q" + m(27) + " -22 " + m(48) + " -12L" + m(47) + " -7Q" + m(27) + " -16 " + m(8) + " -8Z"; Pa(g, d, NV, { stroke: GK, "stroke-width": 0.8 }); braid(g, "M" + m(8) + " -11.5Q" + m(27) + " -20 " + m(47) + " -10.5", 1.3); braid(g, "M" + m(9) + " -8.8Q" + m(27) + " -17 " + m(47) + " -7.8", 0.8);
+    });
+    // the souria hangs white between the legs and shows at the collar
+    d = "M-27 -60L-25 -27Q-13 -19 0 -19Q13 -19 25 -27L27 -60Z"; Pa(g, d, H.grad(S, [[0, "#e4ecf4"], [0.4, "#ffffff"], [1, "#d3dfeb"]], -27, 0, 27, 0), { stroke: "#a9bccf", "stroke-width": 0.9 });
+    [[-15, -50, -17, -25], [-5, -50, -5, -22], [7, -50, 8, -22], [17, -50, 18, -25]].forEach(function (f) { line(g, "M" + f[0] + " " + f[1] + "L" + f[2] + " " + f[3], "#b9cadb", 1.1, { opacity: 0.85 }); });
+    line(g, "M-24 -30Q-12 -22.500 0 -22.500Q12 -22.500 24 -30", "#c4d2e0", 0.9);
+    d = "M-36 -124H36L30 -84H-30Z"; Pa(g, d, "#f6faff"); line(g, "M-13 -106L0 -92L13 -106", "#a9bccf", 1.2);
+    // the farmla: a fitted waistcoat, its two edges meeting under a row of small buttons
+    d = "M-40 -116L-15 -109L0 -90L15 -109L40 -116L36 -80L33 -50Q16 -44 0 -45Q-16 -44 -33 -50Z"; cloth(d, -40, 40, true);
+    var fc = X.clip(S, g, d);
+    for (k = 0; k < 8; k++) { var y = -84 + k * 4.3; [-1, 1].forEach(function (q) { braid(fc, "M" + q * 2.4 + " " + f1(y) + "H" + q * 12.5, 0.95); Ci(fc, q * 14, f1(y), 1.5, GO, { stroke: GK, "stroke-width": 0.5 }); }); }
+    line(fc, "M0 -90V-44", GK, 1.2); for (k = 0; k < 8; k++) { Ci(fc, 0, f1(-84 + k * 4.3), 1.75, GO, { stroke: GK, "stroke-width": 0.5 }); Ci(fc, -0.5, f1(-84.5 + k * 4.3), 0.6, GS); }
+    braid(fc, "M-38 -117L-15 -109L0 -90L15 -109L38 -117", 2.1); braid(fc, "M-34 -52.500Q-16 -47 0 -47.800Q16 -47 34 -52.500", 1.7);
+    // the zboun: open fronts, embroidered down the edge
+    [-1, 1].forEach(function (q) {
+      function m(x) { return f1(q * x); }
+      d = "M" + m(22) + " -122C" + m(36) + " -124 " + m(50) + " -116 " + m(56) + " -104L" + m(67) + " -44Q" + m(50) + " -36 " + m(31) + " -39C" + m(23) + " -62 " + m(20) + " -84 " + m(22) + " -122Z";
+      cloth(d, q < 0 ? -66 : 18, q < 0 ? -18 : 66); var c = X.clip(S, g, d);
+      braid(c, "M" + m(23.5) + " -122C" + m(21.5) + " -84 " + m(25) + " -62 " + m(33) + " -40.500", 2.2); braid(c, "M" + m(27.5) + " -122C" + m(25.5) + " -84 " + m(29) + " -62 " + m(36.5) + " -42", 0.9);
+      braid(c, "M" + m(31) + " -41.200Q" + m(50) + " -38.200 " + m(67) + " -46.500", 1.9);
+      [-97, -86, -75, -64].forEach(function (y, i) { var x = 29.5 + i * 1.1; scroll(c, q * x, y, 8.6, q, false); scroll(c, q * x, y + 1.2, 6.4, q, true); });
+      for (k = 0; k < 9; k++) { var v = k / 8, ex = 24.6 + 8 * v * v, ey = -104 + v * 60; Ci(c, f1(q * (ex + 0.3)), f1(ey), 0.85, "#e84a34"); }
+    });
+    // the sleeves, wide at the cuff, paws resting on his knees
+    [-1, 1].forEach(function (q) {
+      function m(x) { return f1(q * x); }
+      shade(g, q * 62, -34, 16, 6, 0.35);
+      El(g, q * 59, -36.5, 12.5, 9.5, C0.fud, { stroke: C0.fudD, "stroke-width": 0.8 }); [-4.5, 0.5, 5.5].forEach(function (x) { line(g, "M" + f1(q * 59 + x) + " -33v5", C0.fudD, 1.3); });
+      d = "M" + m(38) + " -118C" + m(56) + " -116 " + m(69) + " -100 " + m(74) + " -78L" + m(77) + " -46Q" + m(61) + " -36 " + m(44) + " -44L" + m(46) + " -72C" + m(46) + " -84 " + m(44) + " -92 " + m(38) + " -98Z";
+      cloth(d, q < 0 ? -78 : 36, q < 0 ? -36 : 78); var c = X.clip(S, g, d);
+      line(c, "M" + m(50) + " -100Q" + m(58) + " -84 " + m(56) + " -66M" + m(66) + " -92Q" + m(70) + " -78 " + m(68) + " -66", ND, 1.4, { opacity: 0.55 });
+      braid(c, "M" + m(43) + " -45.500Q" + m(61) + " -38 " + m(78) + " -47.500", 2); braid(c, "M" + m(43) + " -49.500Q" + m(61) + " -42 " + m(78) + " -51.500", 0.9); braid(c, "M" + m(43) + " -59Q" + m(61) + " -52 " + m(78) + " -61", 1.1);
+      for (k = 0; k < 6; k++) { var px = 47.5 + k * 5.5, py = -54.500 + 5.4 * Math.sin(Math.PI * (k + 0.5) / 6) - (k > 2 ? (k - 2) * 0.5 : 0); Pa(c, star8(q * px, py, 2.5), GO); Ci(c, f1(q * px), f1(py), 0.8, "#e84a34"); }
+    });
+    // the head's own soft shadow on the collar
+    El(g, 0, -109, 40, 8, "#0d1c44", { opacity: 0.34, filter: S.blur(3) });
   })();
 
   // ---------- incense ----------
@@ -162,7 +216,8 @@
 
   // ---------- bougainvillea in the two upper corners ----------
   function vine(pts, seed, n, big) {
-    var g = S.L("weather"), q = S.rng(seed), k; function at(t) { var u = 1 - t; return [u * u * u * pts[0][0] + 3 * u * u * t * pts[1][0] + 3 * u * t * t * pts[2][0] + t * t * t * pts[3][0], u * u * u * pts[0][1] + 3 * u * u * t * pts[1][1] + 3 * u * t * t * pts[2][1] + t * t * t * pts[3][1]]; }
+    var g = S.L("weather"), q = K.rng(S.seed * 7919 + seed * 104729 + 91), k;   // 91: fixed, so nothing drawn earlier reshuffles the flowers
+    function at(t) { var u = 1 - t; return [u * u * u * pts[0][0] + 3 * u * u * t * pts[1][0] + 3 * u * t * t * pts[2][0] + t * t * t * pts[3][0], u * u * u * pts[0][1] + 3 * u * u * t * pts[1][1] + 3 * u * t * t * pts[2][1] + t * t * t * pts[3][1]]; }
     line(g, "M" + pts[0] + "C" + pts[1] + " " + pts[2] + " " + pts[3], "#7a4a2c", 9);
     for (k = 0; k < n * 1.3; k++) { var t = q(), p = at(t), sp = big * (1 - t * 0.6), lx = p[0] + (q() - 0.5) * sp * 2, ly = p[1] + (q() - 0.5) * sp * 2; El(g, f1(lx), f1(ly), 17, 9, ["#2f7a34", "#4a9a3e", "#86c458"][k % 3], { transform: "rotate(" + f1(q() * 180) + " " + f1(lx) + " " + f1(ly) + ")" }); }
     for (k = 0; k < n; k++) { var t2 = q(), p2 = at(t2), s2 = big * (1 - t2 * 0.6), x = p2[0] + (q() + q() - 1) * s2, y = p2[1] + (q() + q() - 1) * s2, a0 = q() * 120, z = 9 + q() * 6, col = [["#ff5aa0", "#d41f74"], ["#ff82b8", "#e0307e"], ["#e82c82", "#a81258"]][k % 3];
