@@ -212,7 +212,7 @@ El(g, x, y, rx * 1.05, ry * 1.1, "#ffdcc4", { opacity: 0.62 * (k || 1), filter: 
     return function (g, fig) {
       var u = fig.H, len = (o.len || 0.62) * u, back = (o.back || 0.34) * u, w = (o.w || 0.3) * u;
       Z.pole(S, g, -back, 0, len, 0, Math.max(5, u * 0.02));
-      var bg = G(g, { transform: "translate(" + f1(len + w * 0.42) + " 0) rotate(" + (-rot) + ")" });
+      var bg = G(g, { transform: o.flat ? "translate(" + f1(len) + " 0) rotate(" + (-rot) + ") translate(" + f1(w * 0.47) + " 0)" : "translate(" + f1(len + w * 0.42) + " 0) rotate(" + (-rot) + ")" });
       if (o.flat) { var e = El(bg, 0, 0, w / 2, w * 0.14, "none"); e.setAttribute("stroke", C.woodD); e.setAttribute("stroke-width", u * 0.018); e = El(bg, 0, -1, w / 2, w * 0.14, "none"); e.setAttribute("stroke", C.woodL); e.setAttribute("stroke-width", u * 0.009); }
       else Z.bag(S, bg, 0, 0, w, (o.h || 0.3) * u, o.full === undefined ? 0.75 : o.full, o.seed || 8, { size: u * 0.026, mesh: o.mesh || 6 });
     };

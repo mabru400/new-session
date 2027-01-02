@@ -1,0 +1,219 @@
+{
+ "mix": "../assets/mix.wav",
+ "seconds": 47.2,
+ "standard": "v2: real sounds (2026-11-12)",
+ "beds": [
+  "assets/sfx/water-lap-night.mp3",
+  "assets/sfx/water-lap-night.mp3",
+  "assets/sfx/desert-wind.mp3",
+  "assets/sfx/water-lap-night.mp3"
+ ],
+ "effects": 5,
+ "spans": [
+  [
+   3.1,
+   4.4,
+   "pool-step-out"
+  ],
+  [
+   17.384,
+   18.484,
+   "walk-water"
+  ],
+  [
+   22.074,
+   23.198,
+   "wooden-mortar+mortar-grain+wooden-mortar+mortar-grain+wooden-mortar+mortar-grain+wooden-mortar+mortar-grain"
+  ],
+  [
+   27.21,
+   28.61,
+   "camels"
+  ],
+  [
+   31.46,
+   34.56,
+   "pickup-rattle"
+  ]
+ ],
+ "stems": {
+  "bed": "../assets/mix.stems/bed.wav",
+  "fx": "../assets/mix.stems/fx.wav",
+  "voice": "../assets/mix.stems/voice.wav",
+  "music": "../assets/mix.stems/music.wav"
+ },
+ "music_cleared": true,
+ "master": {
+  "integrated_lufs": -13.98,
+  "true_peak_dbtp": -2.94,
+  "lra": 1.72,
+  "momentary_max": -11.0
+ },
+ "program": "voice",
+ "louder_db": 0.0,
+ "motion": false,
+ "levels": {
+  "lifted_db": 0.0,
+  "effects_top_lufs": -24.0,
+  "bed_top_lufs": -34.0,
+  "beds": [
+   {
+    "bed": "assets/sfx/water-lap-night.mp3",
+    "from": 0.0,
+    "to": 7.9,
+    "gain_db": -22.5,
+    "static_floor": -39.1
+   },
+   {
+    "bed": "assets/sfx/water-lap-night.mp3",
+    "from": 15.7,
+    "to": 19.6,
+    "gain_db": -22.6,
+    "static_floor": -41.2
+   },
+   {
+    "bed": "assets/sfx/desert-wind.mp3",
+    "from": 34.6,
+    "to": 37.3,
+    "gain_db": -18.3,
+    "static_floor": -36.7
+   },
+   {
+    "bed": "assets/sfx/water-lap-night.mp3",
+    "from": 37.1,
+    "to": 41.8,
+    "gain_db": -28.8,
+    "static_floor": -40.4
+   }
+  ],
+  "effects_turned_down": [
+   {
+    "effect": "wooden-mortar+mortar-grain+wooden-mortar+mortar-grain+wooden-mortar+mortar-grain+wooden-mortar+mortar-grain",
+    "at": 22.09,
+    "why": "2-6 kHz -3.5 dB"
+   }
+  ],
+  "loudest_lufs": -11.0,
+  "voice_lufs": -14.0
+ },
+ "music": {
+  "file": "assets/music/happy-train.mp3",
+  "from": 6.17,
+  "to": 53.37,
+  "at": 0.0,
+  "ends_at": 47.2,
+  "loops": 1,
+  "loop_s": null,
+  "level_lufs": -30.0,
+  "duck": "6 dB under every word (the flat duck, as the effects)",
+  "duck_db": 6.0,
+  "attack_ms": null,
+  "release_ms": null,
+  "dips": [
+   {
+    "from": 22.05,
+    "to": 23.25,
+    "db": 4.0
+   },
+   {
+    "from": 34.7,
+    "to": 37.2,
+    "db": 3.0
+   },
+   {
+    "from": 39.6,
+    "to": 41.6,
+    "db": 5.0
+   }
+  ],
+  "fade_in": 0.05,
+  "fade_out": 1.4,
+  "spread_db": 3.9,
+  "cleared": [],
+  "beat_s": 0.5882,
+  "beat_strength": 4.02,
+  "beats_from": "measured by the mixer",
+  "beats": [
+   0.334,
+   0.922,
+   1.511,
+   2.099,
+   2.687,
+   3.275,
+   3.863,
+   4.452,
+   5.04,
+   5.628,
+   6.216,
+   6.804,
+   7.393,
+   7.981,
+   8.569,
+   9.157,
+   9.745,
+   10.334,
+   10.922,
+   11.51,
+   12.098,
+   12.686,
+   13.275,
+   13.863,
+   14.451,
+   15.039,
+   15.627,
+   16.216,
+   16.804,
+   17.392,
+   17.98,
+   18.568,
+   19.157,
+   19.745,
+   20.333,
+   20.921,
+   21.509,
+   22.098,
+   22.686,
+   23.274,
+   23.862,
+   24.45,
+   25.039,
+   25.627,
+   26.215,
+   26.803,
+   27.391,
+   27.98,
+   28.568,
+   29.156,
+   29.744,
+   30.332,
+   30.921,
+   31.509,
+   32.097,
+   32.685,
+   33.273,
+   33.862,
+   34.45,
+   35.038,
+   35.626,
+   36.214,
+   36.803,
+   37.391,
+   37.979,
+   38.567,
+   39.155,
+   39.744,
+   40.332,
+   40.92,
+   41.508,
+   42.096,
+   42.685,
+   43.273,
+   43.861,
+   44.449,
+   45.037,
+   45.626,
+   46.214,
+   46.802
+  ]
+ }
+}

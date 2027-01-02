@@ -1,0 +1,481 @@
+<!doctype html>
+<!-- غلاف «قبرعون» 1080×1920 (made by cover/make.py) -->
+<html lang="ar"><head><meta charset="UTF-8" />
+    <script src="../assets/gsap.min.js"></script>
+    <script src="../timing.js"></script>
+    <script src="../kit/kit.js"></script>
+    <script src="../kit/scene.js"></script>
+    <script src="../kit/figure.js"></script>
+    <script src="../kit/paper.js"></script>
+    <script src="../src/libya.js"></script>
+    <script src="../src/ghadames.js"></script>
+    <script src="../src/tex.js"></script>
+    <script src="../src/maplines.js"></script>
+    <script src="../src/photos.js"></script>
+    <script src="../src/derj.js"></script>
+    <script src="../src/silphium.js"></script>
+    <script src="../src/gabmap.js"></script>
+    <script src="../src/ink.js"></script>
+    <script src="../src/gaberoun.js"></script>
+<style>
+@font-face { font-family: "Display"; src: url("../assets/fonts/display.ttf"); font-weight: 100 900; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #2a8ada; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+
+    #st-root { position: absolute; inset: 0; overflow: hidden; background: #f3e6c8; }
+    #places { position: absolute; inset: 0; }
+  
+.panel { position: absolute; left: 50%; top: 262px; transform: translateX(-50%) rotate(-2deg); background: #2b1a0f; border-radius: 30px; padding: 0 50px 30px; white-space: nowrap; text-align: center; box-shadow: 0 18px 44px rgba(60,10,0,.4); border: 6px solid #e07b2a; }
+.title { font-family: "Display", serif; font-weight: 700; color: #fff6e6; direction: rtl; }
+.t1 { font-size: 132px; line-height: 1.14; word-spacing: .12em; }
+.t2 { font-size: 164px; line-height: 1.08; margin-top: 6px; color: #ffb25c; word-spacing: .12em; }
+.tag { position: absolute; left: 380px; top: 1530px; transform: translateX(-50%) rotate(-2deg); white-space: nowrap; text-align: center; background: #e07b2a; color: #2b1a0f; border-radius: 18px; padding: 0 44px 20px; font-family: "Display", serif; font-weight: 700; font-size: 92px; line-height: 1.3; word-spacing: .12em; direction: rtl; box-shadow: 0 10px 24px rgba(0,0,0,.35); }
+.brand { position: absolute; left: 50%; bottom: 62px; transform: translateX(-50%); white-space: nowrap; font-family: "Display", serif; font-weight: 700; font-size: 46px; color: #fff6e6; direction: rtl; background: rgba(43,26,15,.86); border-radius: 14px; padding: 0 30px 8px; }
+</style></head><body><div id="root">
+<div id="st-root" data-composition-id="story" data-width="1080" data-height="1920">
+    <div id="places" data-layout-allow-overflow data-layout-allow-overlap></div>
+  </div>
+<div class="panel"><div class="title t1">نسوان يصيدوا الدود</div><div class="title t2">وسط الصحرا!</div></div>
+<div class="tag">حكاية قبرعون</div>
+<div class="brand">دفتر فضول</div>
+</div><script>
+    (function () {
+      var K = Khaam, E = K.el, H = K.LIBH, X = K.DERJ, Q = K.GHD, L = K.SLF, Z = K.GAB, C = Z.C, f1 = K.f1, cue = window.cue;
+      var PH = window.GAB_PHOTOS || {}, INKBOX = window.GAB_INK || {};
+      var D = 47.2, tl = gsap.timeline({ paused: true });
+      var T = {
+        B: cue("بالله") - 0.1, C: cue("هادي") - 0.1, D: cue("بحيرة#2") - 0.12, D2: cue("لكن") - 0.1, E: cue("والدود") - 0.1, F: cue("النسوان#2") - 0.1,
+        G: cue("وبعدها") - 0.1, G2: cue("ويدقّوه") - 0.1, G3: cue("أقراص") - 0.16, H: cue("منه ياكلوا") - 0.1, I: cue("ومن") - 0.1, J: cue("لكن#2") - 0.1,
+        K: cue("وقعدت") - 0.1, Lk: cue("البحيرة") - 0.1, M: cue("وانتوا") - 0.1
+      };
+      // the blows in the mortar (the same times drive the sound: plan/sound.json)
+      var POUND = [0, 1, 2, 3].map(function (i) { return cue("ويدقّوه") + 0.1 + i * 0.2941; });
+      var P = K.places(tl, document.getElementById("places"), { duration: D, wind: 0.2 });
+      function tw(target, from, to, at) { to.immediateRender = false; tl.fromTo(target, from, to, at); }
+      var INK = "#5a3a1e", ORG = "#e07b2a", RED = "#b8322a";
+      function ink(g, d, w, op, col) { return H.Pa(g, d, "none", { stroke: col || INK, "stroke-width": w || 6, "stroke-linecap": "round", "stroke-linejoin": "round", opacity: op === undefined ? 0.9 : op }); }
+      function txt(g, s, x, y, size, fill, extra) {
+        var a = { x: x, y: y, "text-anchor": "middle", "font-family": "Display", "font-size": size, fill: fill, direction: "rtl" }, k;
+        for (k in extra || {}) a[k] = extra[k];
+        var t = E("text", a, g); t.textContent = s; return t;
+      }
+      function pop(S, el, at, ox, oy, dur) { S.svgMove(el, at, dur || 0.35, { s: 0.3, op: 0 }, { s: 1, op: 1 }, "back.out(2)", [ox, oy]); }
+      function fadeIn(el, at, dur, to) { el.style.opacity = 0; tw(el, { opacity: 0 }, { opacity: to === undefined ? 1 : to, duration: dur || 0.4, ease: "power1.out" }, at); }
+      function circleD(cx, cy, rx, ry) { return "M" + (cx + rx) + " " + cy + "C" + (cx + rx) + " " + (cy - ry * 1.1) + " " + (cx - rx * 1.05) + " " + (cy - ry * 1.05) + " " + (cx - rx) + " " + (cy - ry * 0.05) + "C" + (cx - rx * 0.95) + " " + (cy + ry * 1.1) + " " + (cx + rx * 1.1) + " " + (cy + ry) + " " + (cx + rx * 0.9) + " " + (cy - ry * 0.4); }
+      /** a paper label fixed to the frame */
+      function tag(S, s, x, y, at, o) {
+        o = o || {};
+        var size = o.size || 52, k = size / 100, b = INKBOX[s], g = H.G(S.L("weather")), w = (b[1] - b[0]) * k + 76, h = (b[3] - b[2]) * k + 46;
+        var rot = o.rot === undefined ? -1.5 : o.rot, inner = H.G(g, { transform: "rotate(" + rot + " " + x + " " + y + ")" });
+        H.R(inner, x - w / 2 + 6, y - h / 2 + 8, w, h, "#3a1c08", { opacity: 0.32, rx: 10, filter: S.blur(7) });
+        H.R(inner, x - w / 2, y - h / 2, w, h, "#fbf0d6", { rx: 10 }); X.tex(S, inner, X.rect(x - w / 2, y - h / 2, w, h), "paper", { s: 0.6, k: 0.8 });
+        txt(inner, s, x - ((b[0] + b[1]) / 2 - b[4] / 2) * k, y - (b[2] + b[3]) / 2 * k, size, o.color || INK);
+        pop(S, g, at, x, y);
+        return g;
+      }
+      /** life in the picture while a scene is on: the lake's lines drift, the red clouds sway the other way */
+      function live(S, lake, swarms, t0, t1) { S.wave(lake.waves, "x", 0, 16, 2.4, 0, t0, t1); (swarms || []).forEach(function (g, i) { S.wave(g, "x", 0, 9 + i * 3, 2.1 + i * 0.4, 0.3 + i * 0.27, t0, t1); S.wave(g, "y", 0, 3.5, 1.7 + i * 0.3, i * 0.4, t0, t1); }); }
+      /** rings that open on the water: at x, y, in scene time [t0, t1], one every `every` s */
+      function rings(S, g, x, y, r, t0, t1, every) { for (var t = t0, i = 0; t < t1 - 0.2; t += every, i++) { var e = H.El(g, x, y, r, r * 0.16, "none"); e.setAttribute("stroke", "#ffffff"); e.setAttribute("stroke-width", 5); e.style.opacity = 0; S.svgMove(e, t, Math.min(every * 1.5, t1 - t), { s: 0.25, op: 0.95 }, { s: 1, op: 0 }, "power1.out", [x, y]); } }
+      var LEG = { N: { t: 24, k: 32, af: 4 }, F: { t: -12, k: 18, af: 2 } };
+      var SWEEP = { lean: 21, head: -12, legN: LEG.N, legF: LEG.F, armN: { a: 32, e: 8, w: 0 }, armF: { a: 24, e: 14, w: 0 } };
+      var LOW = { lean: 4, head: 8, legN: { t: 4, k: 4, af: 1 }, legF: { t: -4, k: 4, af: 1 }, armN: { a: 12, e: 62, w: 0 }, armF: { a: 8, e: 66, w: 0 } };
+      var HIGH = { lean: -5, head: 0, legN: { t: 4, k: 4, af: 1 }, legF: { t: -4, k: 4, af: 1 }, armN: { a: 25, e: 78, w: 0 }, armF: { a: 21, e: 82, w: 0 } };
+      function notebook(S, top, h, rot, cloth) {
+        L.cloth(S, S.L("mid"), cloth || { base: "#2f9a9a", dark: "#17696c", a: "#ff9a4a", b: "#e0502f", c: "#fff0cc", bands: [196] });
+        var page = E("g", { transform: "rotate(" + rot + " 540 " + (top + h / 2) + ")" }, S.L("near"));
+        H.R(page, 116, top + 30, 872, h, "#0c3a38", { opacity: 0.45, filter: S.blur(20) });
+        H.R(page, 92, top + 8, 896, h + 4, "#7a4a28", { rx: 18 });
+        for (var s = 0; s < 3; s++) H.R(page, 98 + s * 1.5, top + 4 - s * 2, 884 - s * 2, h, s % 2 ? "#d8c8a4" : "#e8dab8", { rx: 14 });
+        H.R(page, 100, top - 4, 880, h, "#f0e4c8", { rx: 14 }); X.tex(S, page, X.rect(100, top - 4, 880, h), "paper", { s: 1, k: 0.9 });
+        for (var y = top + 120; y < top + h - 20; y += 64) H.R(page, 130, y, 820, 2.5, "#aebfca", { opacity: 0.6 });
+        H.R(page, 872, top + 10, 3, h - 24, "#d49a8a", { opacity: 0.8 });
+        return page;
+      }
+      /** a real picture inside the drawn scene, whole, with a torn paper edge (first medium-size, then into its place).
+          tag: what it is («صورة حقيقية» unless it is an old print), two: the name over the tag, in two rows */
+      function real(S, key, x, y, w, rot, at, o) {
+        o = o || {};
+        var p = PH[key], h = w * p.h / p.w, x0 = x - w / 2, y0 = y - h / 2, r = S.rng(o.seed || 71), g = H.G(S.L(o.layer || "weather")), n = H.G(g, { transform: "rotate(" + rot + " " + x + " " + y + ")" });
+        var u = w / (o.unit || 400), foot = (o.two ? 104 : 68) * u, kind = o.tag || "صورة حقيقية", cw = (o.tagW || 126) * u;
+        function torn(a, b) {
+          var pts = [], step = 17, i;
+          function out() { return a + (b - a) * r(); }
+          for (i = 0; i < w; i += step * (0.6 + r() * 0.8)) pts.push([x0 + i, y0 - out()]);
+          for (i = 0; i < h + foot; i += step * (0.6 + r() * 0.8)) pts.push([x0 + w + out(), y0 + i]);
+          for (i = w; i > 0; i -= step * (0.6 + r() * 0.8)) pts.push([x0 + i, y0 + h + foot + out()]);
+          for (i = h + foot; i > 0; i -= step * (0.6 + r() * 0.8)) pts.push([x0 - out(), y0 + i]);
+          return X.poly(pts);
+        }
+        var d1 = torn(13, 27), d2 = torn(6, 13);
+        H.Pa(n, d1, "#3a1c08", { opacity: 0.5, filter: S.blur(14), transform: "translate(6 12)" });
+        H.Pa(n, d1, "#d9c6a0"); H.Pa(n, d2, "#fbf4e4"); X.tex(S, n, d1, "paper", { s: 0.6, k: 0.6 });
+        E("image", { href: p.src, x: f1(x0), y: f1(y0), width: f1(w), height: f1(h), preserveAspectRatio: "none" }, n);
+        H.R(n, x0, y0, w, h, "none", { stroke: "#8a5a2a", "stroke-width": 1.6 * u, opacity: 0.55 });
+        function red(cx, cy) { H.R(n, cx - cw / 2, cy - 19 * u, cw, 38 * u, RED, { rx: 7 * u }); txt(n, kind, cx, cy + 9 * u, 29 * u, "#fff6e2"); }
+        if (o.two) { txt(n, o.cap, x, y0 + h + 44 * u, (o.capSize || 44) * u, INK); red(x, y0 + h + 80 * u); }
+        else { red(x0 + cw / 2 + 2 * u, y0 + h + 37 * u); txt(n, o.cap, x0 + cw + 12 * u + (w - cw - 12 * u) / 2, y0 + h + 48 * u, (o.capSize || 40) * u, INK); }
+        if (o.big) {
+          var b = o.big, k = b.w / w, there = { x: b.x - x, y: b.y - y, s: k, op: 1 };
+          S.svgMove(g, at, 0.3, { x: b.x - x, y: b.y - y + 50, s: k * 0.86, op: 0 }, there, "power3.out", [x, y]);
+          S.svgMove(g, b.until, 0.42, there, { x: 0, y: 0, s: 1, op: 1 }, "power2.inOut", [x, y]);
+        } else S.svgMove(g, at, o.dur || 0.4, { s: 0.55, op: 0 }, { s: 1, op: 1 }, "power3.out", [x, y]);
+        return g;
+      }
+
+      // palettes: bright days
+      var dayP = K.palette("day", { sky0: "#2a8ada", sky1: "#66bdee", sky2: "#bfe8f2", sky3: "#fff1cc", glow: "#fff8dc", sun: "#fffdf0", sunGlow: "#ffd870", cloud: "#ffffff", cloudShade: "#cfe4f0", cloudLit: "#ffffff",
+        haze: "#ffe9bc", far: "#f0c890", ground: "#eeb668", groundTop: "#ffe7b0", foliage: "#4f9440", foliageLit: "#a8d658", trunk: "#94683e", rim: "#fff0b8", rimLevel: 0.8, ambientK: 0 });
+      var goldP = K.palette("day", { sky0: "#3a94d4", sky1: "#8accea", sky2: "#ffe0a4", sky3: "#ffeebc", glow: "#fff4cc", sun: "#fffbe6", sunGlow: "#ffc25a", cloud: "#fff6e4", cloudShade: "#f2cfa4", cloudLit: "#fffcf4",
+        haze: "#ffe4ac", far: "#eec088", ground: "#e8ae60", groundTop: "#ffdf9e", foliage: "#5e9440", foliageLit: "#c0d258", trunk: "#94683e", rim: "#ffe9ac", rimLevel: 0.9, ambientK: 0 });
+      function shade(S, g, x, y, rx, ry, a) { H.El(g, x, y, rx, ry, "#6a3410", { opacity: a === undefined ? 0.3 : a, filter: S.blur(9) }); }
+      function woman(S, x, y, h, facing, pose, robe, head, o) { o = o || {}; return Q.woman(S, o.layer || "actors", x, y, h, facing, { outfit: "dress", pose: pose, robe: robe, head: head, skin: o.skin || "brown", shoes: "#8a5a34" }); }
+      /** a band of pattern along the hem and a necklace of light: small ornament on a dress, h = her height */
+      function basketOf(S, g, x, base, w, seed, n) { L.basket(S, g, x, base, w, function (b, bx, by) { H.Pa(b, "M" + (bx - w * 0.46) + " " + (by + w * 0.06) + "Q" + bx + " " + (by - w * 0.36) + " " + (bx + w * 0.46) + " " + (by + w * 0.06) + "Z", "#c2341f"); Z.mass(S, b, function (r) { var a = (r() - 0.5) * 2, t = r(); return [bx + a * w * 0.43, by + w * 0.05 - t * w * 0.2 * (1 - a * a)]; }, n || 260, w * 0.055, seed); }); }
+
+      // ================= A · the women fish «الدود» =================
+      var As = P.place("fish", { palette: dayP, horizon: 1060, light: { x: 180, y: 800 }, seed: 11 });
+      (function () {
+        Z.desert(As, { y: 1060, seed: 7, sun: [170, 790] });
+        var gnd = As.L("ground"), act = As.L("actors");
+        Z.sand(As, gnd, 1140, { seed: 5 });
+        var lake = Z.lake(As, gnd, { y0: 1158, shore: [[-400, 1690], [60, 1640], [420, 1770], [800, 1730], [1180, 1610], [1500, 1600]], seed: 21 });
+        Z.palms(As, lake, [[70, 1160, 290, -5, 3], [176, 1164, 210, 7, 4], [20, 1166, 190, -12, 9], [700, 1158, 170, 4, 5], [930, 1162, 300, -6, 6], [1030, 1166, 220, 8, 7], [842, 1162, 180, -9, 8]]);
+        Z.reeds(As, gnd, -60, 360, 1166, 40, 150, 31); Z.reeds(As, gnd, 620, 1160, 1166, 44, 190, 32); Z.reeds(As, gnd, 360, 620, 1162, 20, 50, 33);
+        live(As, lake, [Z.swarm(As, lake, 420, 1560, 240, 62, 120, 41), Z.swarm(As, lake, 950, 1530, 140, 34, 50, 42), Z.swarm(As, lake, 150, 1390, 120, 24, 36, 43, 0.8)], 0, T.B + 0.1);
+        // far: one pours her net into a basket on her head's side; middle: one sweeps the water
+        var a0 = woman(As, 330, 1282, 190, "right", "dig_down", "#8a3a9a", "#ffd24a"); a0.alternate(SWEEP, "dig_down", { at: 0.2, dur: T.B - 0.2, every: 0.7 }); a0.hold(Z.netHeld(As, 48, { flat: true, len: 0.66 }), { at: 0, hand: "both", rot: 48 }); Z.wade(As, lake, 330, 1282, 190, { robe: "#8a3a9a" });
+        var b = woman(As, 812, 1344, 244, "right", "dig_down", "#1f9a94", "#fff0cc"); b.alternate(SWEEP, "dig_down", { at: 0.02, dur: T.B, every: 0.75 }); b.hold(Z.netHeld(As, 46, { flat: true, len: 0.62 }), { at: 0, hand: "both", rot: 46 }); Z.wade(As, lake, 812, 1344, 244, { robe: "#1f9a94" });
+        // the near one lifts a full net out of the water, from the first frame
+        rings(As, act, 214, 1452, 150, 0, 1.3, 0.42); var wet = Z.drip(As, act, 214, 1420, 150, 120, 11, 63); As.wave(wet, "y", 0, 10, 0.6, 0, 0, T.B + 0.1);
+        var a = woman(As, 690, 1660, 560, "left", LOW, "#d8402c", "#ffc83a"); a.pose(HIGH, { at: 0.02, dur: 1.15, ease: "power2.out" }); a.alternate("carry", HIGH, { at: 1.2, dur: T.B - 1.2, every: 0.8 }); a.hold(Z.netHeld(As, -16, { full: 0.8, len: 0.5, back: 0.36, w: 0.4, h: 0.4, seed: 12 }), { at: 0, hand: "both", rot: -16 }); Z.wade(As, lake, 690, 1660, 560, { robe: "#d8402c" });
+        As.catSit({ x: 890, y: 1740, s: 1.35, layer: "actors" });
+        basketOf(As, As.L("front"), 916, 1846, 230, 51); basketOf(As, As.L("front"), 150, 1880, 260, 52);
+        real(As, "near", 892, 862, 212, 4, 0, { seed: 77, layer: "front", two: true, unit: 320, cap: "قبرعون من الفضاء", capSize: 42, dur: 0.2 });
+      })();
+      As.push({ from: 1, to: 1.06, at: 0, dur: T.B + 0.1, ease: "sine.inOut", origin: [420, 1350] });
+      As.film({ grain: 0.03, vignette: 0.1 });
+      P.show("fish", 0, null);
+
+      // ================= B · the net close, and Fudool =================
+      var Bs = P.place("net", { palette: dayP, horizon: 1000, light: { x: 180, y: 760 }, seed: 12 });
+      (function () {
+        Z.desert(Bs, { y: 1000, seed: 9, sun: [900, 720], k: 0.8, mirror: true });
+        var gnd = Bs.L("ground"), act = Bs.L("actors"); Z.sand(Bs, gnd, 1080, { seed: 8 });
+        var lake = Z.lake(Bs, gnd, { y0: 1092, shore: [[-400, 1560], [200, 1590], [560, 1700], [860, 1690], [1180, 1560], [1500, 1540]], seed: 23 });
+        live(Bs, lake, [], T.B - 0.1, T.C + 0.2);
+        Z.palms(Bs, lake, [[930, 1094, 200, -6, 3], [1010, 1098, 260, 7, 6], [60, 1096, 180, 5, 7]]); Z.reeds(Bs, gnd, 840, 1160, 1100, 34, 110, 34); Z.reeds(Bs, gnd, -60, 190, 1100, 30, 80, 35);
+        // the pole comes in from the right, the net hangs from it
+        var nt = H.G(act), pl = Z.pole(Bs, nt, 1240, 760, 690, 880, 30), bag = Z.bag(Bs, nt, 500, 902, 470, 560, 0.82, 61, { n: 1100, size: 27, mesh: 10, sw: 4 }); Bs.wave(bag.g, "rotation", 0, 2.2, 1.5, 0, T.B - 0.1, T.C + 0.2, { svgOrigin: "690 880" }); tw(nt, { y: 150 }, { y: 0, duration: 0.7, ease: "power3.out" }, T.B - 0.05);
+        var dr = Z.drip(Bs, act, 500, 1470, 260, 150, 15, 62); Bs.wave(dr, "y", 0, 10, 0.7, 0, T.B - 0.1, T.C + 0.2);
+        rings(Bs, gnd, 500, 1622, 260, T.B + 0.1, T.C, 0.5);
+        [[1, 92], [1.6, 150]].forEach(function (q, i) { var e = H.El(gnd, 500, 1622, q[1], 15 * q[0], "none"); e.setAttribute("stroke", "#ffffff"); e.setAttribute("stroke-width", 6 - i); e.setAttribute("opacity", 0.9 - i * 0.25); });
+        var f = Bs.catSit({ x: 870, y: 1800, s: 1.5, layer: "actors" }); Bs.wave(f.tail, "rotation", 0, 12, 1.1, 0, T.B, T.C, { svgOrigin: "40 -10" });
+        var q = txt(act, "؟", 880, 1330, 300, ORG, { stroke: "#fff6e0", "stroke-width": 22, "paint-order": "stroke", "stroke-linejoin": "round" }); pop(Bs, q, cue("معقولة") - 0.05, 880, 1260);
+      })();
+      Bs.push({ from: 1, to: 1.08, at: T.B - 0.1, dur: T.C - T.B + 0.2, ease: "sine.inOut", origin: [500, 1200] });
+      Bs.film({ grain: 0.03, vignette: 0.1 });
+      P.cut("fish", "net", T.B);
+
+      // ================= C · the old village =================
+      var Cs = P.place("village", { palette: goldP, horizon: 1010, light: { x: 200, y: 800 }, seed: 13 });
+      (function () {
+        Z.desert(Cs, { y: 1010, seed: 11, sun: [860, 760], k: 1, mirror: true });
+        var gnd = Cs.L("ground"), act = Cs.L("actors"), near = Cs.L("near"); Z.sand(Cs, gnd, 1090, { seed: 9 });
+        Cs.palm({ layer: "near", x: 250, y: 1150, h: 330, lean: -5, seed: 4 }); Cs.palm({ layer: "near", x: 690, y: 1140, h: 290, lean: 6, seed: 5 }); Cs.palm({ layer: "near", x: 60, y: 1150, h: 260, lean: 5, seed: 6 });
+        X.row(Cs, gnd, 120, 880, 1190, 0.92, 15, { minH: 80, varH: 54, doors: true, lit: "#ffe2b0", low: "#e6ae70", shade: "#7a4420", shadeK: 0.22 });
+        Z.hut(Cs, gnd, 930, 1246, 220, 190, 17);
+        Z.hut(Cs, gnd, 96, 1268, 170, 140, 18);
+        var lake = Z.lake(Cs, gnd, { y0: 1296, shore: [[-400, 1610], [0, 1600], [380, 1530], [760, 1600], [1120, 1700], [1500, 1700]], seed: 25, gold: [[300, 320], [860, 240]] });
+        Z.reeds(Cs, gnd, 420, 860, 1304, 40, 130, 36); Z.reeds(Cs, gnd, -60, 120, 1306, 46, 60, 37); Z.palms(Cs, lake, [[1010, 1306, 330, -7, 8], [520, 1304, 210, 7, 9]]);
+        var cT = T.C - 0.15, cD = T.D - T.C + 0.4; live(Cs, lake, [Z.swarm(Cs, lake, 620, 1450, 190, 34, 60, 44)], cT, cT + cD);
+        var w0 = woman(Cs, 190, 1282, 150, "right", "carry_low", "#1f7fa8", "#fff0cc", { layer: "ground" }), sp0 = w0.speedFor("walk", { cycle: 1.1 }); w0.walk({ at: cT, dur: cD, cycle: 1.1, arms: "keep" }); w0.move({ x: 190 + sp0 * cD, at: cT, dur: cD });
+        var m0 = Cs.figure({ who: "man", outfit: "thobe", head: "shemagh", skin: "brown", x: 570, y: 1280, h: 156, facing: "right", pose: "stand", layer: "ground", colors: { robe: "#fff4dc", head: "#fffaf0" } }), sp1 = m0.speedFor("walk", { cycle: 1.2 }); m0.walk({ at: cT, dur: cD, cycle: 1.2 }); m0.move({ x: 570 + sp1 * cD, at: cT, dur: cD });
+        // a grandmother tells, a girl listens, on a mat by the water
+        Z.mat(Cs, act, [[150, 1690], [660, 1680], [760, 1850], [70, 1866]], { seed: 19 });
+        var SC = { ground: true, lean: 2, head: 8, legN: { t: 86, k: 158, af: 72 }, legF: { t: 80, k: 150, af: 70 } }, TELL = Object.assign({}, SC, { lean: 5, head: 2, armN: { a: 52, e: 46, w: 0 }, armF: { a: 18, e: 28, w: 6 } }), TELL2 = Object.assign({}, SC, { lean: 3, head: 10, armN: { a: 72, e: 30, w: 0 }, armF: { a: 18, e: 28, w: 6 } });
+        var gm = Q.woman(Cs, "actors", 250, 1800, 440, "right", { outfit: "dress", pose: "sit_cross", robe: "#a8306a", head: "#fff4e0", skin: "brown" }); gm.alternate(TELL, TELL2, { at: cT + 0.1, dur: cD - 0.1, every: 0.6 });
+        var gl = Cs.figure({ who: "girl", outfit: "dress", head: "hair_long", skin: "brown", x: 560, y: 1800, h: 330, facing: "left", pose: "sit_cross", layer: "actors", rim: true, colors: { robe: "#2fa84a" } }); gl.pose(Object.assign({}, SC, { lean: 10, head: -6, armN: { a: 22, e: 24, w: 6 }, armF: { a: 18, e: 28, w: 6 } }), { at: cT + 0.7, dur: 0.7 });
+        basketOf(Cs, act, 880, 1836, 210, 53); Z.reeds(Cs, Cs.L("front"), 960, 1160, 1900, 200, 46, 38, { plumes: true, w: 7 });
+      })();
+      Cs.push({ from: 1, to: 1.07, at: T.C - 0.1, dur: T.D - T.C + 0.2, ease: "sine.inOut", origin: [480, 1400] });
+      Cs.film({ grain: 0.03, vignette: 0.1 });
+      P.fade("net", "village", T.C, 0.2);
+
+      // ================= D · the map, at the exact place =================
+      var Ds = P.place("map", { palette: "day", horizon: 1700, light: { x: 540, y: 400 }, seed: 14 });
+      var page = notebook(Ds, 690, 1190, -1.0);
+      (function () {
+        // everything stands at its real longitude and latitude (tools/photos.py); borders Natural Earth, heights Terrain Tiles
+        var M = window.SLF_MAP, PT = window.GAB_PT, mg = X.clip(Ds, page, X.rect(104, 692, 872, 1178));
+        E("image", { href: window.SLF_RELIEF, x: 100, y: 684, width: 880, height: 1200, preserveAspectRatio: "none" }, mg);
+        [M.niger, M.chad, M.sudan, M.tunisia, M.egypt, M.algeria].forEach(function (d) { H.Pa(mg, d, "#fff4dc", { opacity: 0.55 }); ink(mg, d, 2.4, 0.5); });
+        // رملة أوباري: the dune field as the heights show it
+        var in2 = X.clip(Ds, mg, M.libya), er = "M170 1026C214 1012 262 1018 296 1034C300 1058 306 1080 330 1087C372 1094 412 1086 440 1080C430 1098 398 1112 372 1122C346 1134 322 1130 296 1140C268 1150 244 1158 232 1166C214 1146 196 1122 184 1096C172 1072 160 1046 170 1026Z", sea = H.G(in2);
+        var t1 = H.Pa(sea, er, "#ff9a1e", { opacity: 0.55 }); t1.style.mixBlendMode = "multiply"; ink(sea, er, 3.4, 0.9, "#d8641a").setAttribute("stroke-dasharray", "11 8"); fadeIn(sea, cue("رملة") - 0.1, 0.35);
+        ink(mg, M.libya, 12, 0.22, "#7a4a1a"); ink(mg, M.libya, 4.6, 0.95);
+        function lab(s, x, y, z, col) { return txt(mg, s, x, y, z, col || INK, { stroke: "#fff6e0", "stroke-width": z * 0.16, "paint-order": "stroke", "stroke-linejoin": "round" }); }
+        lab("ليبيا", 690, 1010, 104, "#8a5a2a"); txt(mg, "البحر المتوسط", 520, 770, 40, "#ffffff", { stroke: "#1c6c94", "stroke-width": 6, "paint-order": "stroke" });
+        [["tripoli", "طرابلس", 0, -18, 36], ["benghazi", "بنغازي", -58, 34, 34], ["ghadames", "غدامس", 48, -14, 30], ["sebha", "سبها", 44, 4, 32], ["ghat", "غات", 38, 16, 28]].forEach(function (q) { var a = PT[q[0]]; H.Ci(mg, a[0], a[1], 6, "#fff6e0", { stroke: INK, "stroke-width": 3 }); H.Ci(mg, a[0], a[1], 2.2, RED); lab(q[1], a[0] + q[2], a[1] + q[3], q[4]); });
+        var ub = lab("رملة أوباري", 268, 1016, 36, "#b8501a"); fadeIn(ub, cue("أوباري") - 0.1, 0.3);
+        var cr = H.G(mg, { transform: "translate(196 1790) scale(0.95)" }); H.Ci(cr, 0, 0, 46, "#fff6e0", { opacity: 0.85, stroke: INK, "stroke-width": 3 }); for (var a8 = 0; a8 < 8; a8++) H.Pa(cr, a8 % 2 ? "M0 -26L5 0L-5 0Z" : "M0 -42L8 0L-8 0Z", a8 === 0 ? RED : a8 % 2 ? "#c89a4a" : INK, { transform: "rotate(" + a8 * 45 + ")" });
+        // the exact box of the satellite picture, and the lines that open it
+        var g0 = PT.gaberoun, zoom = H.G(mg); H.Pa(zoom, "M" + (g0[0] + 3) + " " + (g0[1] - 8) + "L588 1290V1690L" + (g0[0] + 3) + " " + (g0[1] + 6) + "Z", "#ffffff", { opacity: 0.3 }); ink(zoom, "M" + (g0[0] + 3) + " " + (g0[1] - 8) + "L588 1290M" + (g0[0] + 3) + " " + (g0[1] + 6) + "L588 1690", 3, 0.8, RED); fadeIn(zoom, cue("أوباري") + 0.12, 0.3);
+        // the pin
+        var pin = H.G(mg); H.El(pin, g0[0], g0[1] + 1, 13, 5, "#3a1206", { opacity: 0.4 }); H.Pa(pin, "M" + g0[0] + " " + g0[1] + "C" + (g0[0] - 10) + " " + (g0[1] - 22) + " " + (g0[0] - 27) + " " + (g0[1] - 32) + " " + (g0[0] - 27) + " " + (g0[1] - 52) + "A27 27 0 1 1 " + (g0[0] + 27) + " " + (g0[1] - 52) + "C" + (g0[0] + 27) + " " + (g0[1] - 32) + " " + (g0[0] + 10) + " " + (g0[1] - 22) + " " + g0[0] + " " + g0[1] + "Z", RED, { stroke: "#fff6e0", "stroke-width": 4 }); H.Ci(pin, g0[0], g0[1] - 52, 10, "#fff6e0");
+        Ds.svgMove(pin, cue("وسط#2") + 0.06, 0.4, { y: -120, op: 0 }, { y: 0, op: 1 }, "bounce.out");
+        var nm = lab("قبرعون", g0[0] - 84, g0[1] + 52, 52, RED); fadeIn(nm, cue("وسط#2") + 0.3, 0.25);
+      })();
+      real(Ds, "lakes", 758, 1470, 330, 2, T.D + 0.12, { seed: 33, two: true, unit: 330, cap: "البحيرات من الفضاء", capSize: 36, big: { x: 540, y: 1190, w: 640, until: cue("وسط#2") - 0.22 } });
+      Ds.push({ from: 1, to: 1.06, at: T.D - 0.05, dur: T.D2 - T.D + 0.2, ease: "sine.inOut", origin: [352, 1123] });
+      Ds.film({ grain: 0.03, vignette: 0.1 });
+      P.whip("village", "map", T.D, { dir: "left" });
+
+      // ================= D2 · in the water: «رزق» =================
+      var Us = P.place("under", { palette: dayP, horizon: 760, light: { x: 540, y: 700 }, seed: 15 });
+      (function () {
+        Z.desert(Us, { y: 760, seed: 13, sun: [820, 560], k: 0.62 });
+        var mid = Us.L("mid"), act = Us.L("actors"), i, r = Us.rng(81), y0 = 850;
+        Us.palm({ layer: "mid", x: 130, y: 846, h: 210, lean: -6, seed: 4 }); Us.palm({ layer: "mid", x: 230, y: 848, h: 160, lean: 8, seed: 5 }); Us.palm({ layer: "mid", x: 930, y: 846, h: 190, lean: 6, seed: 6 }); Z.reeds(Us, mid, -60, 420, 858, 34, 150, 39); Z.reeds(Us, mid, 720, 1160, 858, 34, 150, 40);
+        var wd = "M-500 " + y0 + "Q-360 " + (y0 - 16) + " -220 " + y0 + "T60 " + y0 + "T340 " + y0 + "T620 " + y0 + "T900 " + y0 + "T1180 " + y0 + "T1600 " + y0 + "V2200H-500Z";
+        H.Pa(act, wd, H.grad(Us, [[0, "#9cf0e2"], [0.12, "#4fd0d2"], [0.5, "#26a4bf"], [1, "#1a7ca4"]], 0, y0, 0, 1900)); var cl = X.clip(Us, act, wd);
+        for (i = 0; i < 7; i++) { var rx = 60 + i * 165 + r() * 60; X.blend(H.Pa(cl, "M" + rx + " " + y0 + "L" + (rx + 64) + " " + y0 + "L" + (rx - 120 + r() * 60) + " 1900L" + (rx - 330) + " 1900Z", H.grad(Us, [[0, "#ffffff", 0.5], [1, "#ffffff", 0]], 0, y0, 0, 1850), { filter: Us.blur(10) }), "screen"); }
+        // the floor: salt and sand
+        H.Pa(cl, "M-500 1800Q-100 1730 240 1782T820 1764T1600 1790V2200H-500Z", "#ffe4ae"); X.tex(Us, cl, "M-500 1800Q-100 1730 240 1782T820 1764T1600 1790V2200H-500Z", "sand", { s: 0.6, k: 0.5 }); ink(cl, "M-500 1800Q-100 1730 240 1782T820 1764T1600 1790", 14, 0.95, "#fffdf4");
+        for (i = 0; i < 40; i++) { var cx = r() * 1080, cy = 1784 + r() * 110, cs = 8 + r() * 20; H.Pa(cl, X.poly([[cx - cs, cy], [cx - cs * 0.3, cy - cs * 1.1], [cx + cs * 0.5, cy - cs * 0.8], [cx + cs, cy], [cx, cy + cs * 0.4]]), "#ffffff", { stroke: "#a8d8d4", "stroke-width": 2 }); H.Pa(cl, X.poly([[cx - cs * 0.3, cy - cs * 1.1], [cx + cs * 0.5, cy - cs * 0.8], [cx, cy + cs * 0.4]]), "#dff6f2"); }
+        Z.reeds(Us, cl, -20, 90, 1810, 420, 20, 82, { w: 9 }); Z.reeds(Us, cl, 1000, 1110, 1806, 360, 18, 83, { w: 9 });
+        // the swarm: a river of them, far ones small and pale, near ones big
+        var band = function (t) { return 1300 + 150 * Math.sin(t * 5.2 + 0.4); };
+        H.Pa(cl, "M-200 1180C100 1050 300 1420 560 1380S900 1080 1300 1200V1480C900 1400 840 1660 560 1640S120 1380 -200 1500Z", "#ffe6d4", { opacity: 0.3, filter: Us.blur(46) });
+        var tg = H.G(cl); for (i = 0; i < 760; i++) { var t = r(), y = band(t) + (r() + r() - 1) * 260; Z.tiny(tg, t * 1180 - 50, y, 14 + r() * 16, r() * 360, ["#c2341f", "#e5503a", "#ff8a66", "#ffb896"][i % 4]); } Us.wave(tg, "x", 0, 14, 2.4, 0, T.D2 - 0.1, T.E + 0.2);
+        [[150, 1210, 190, 60], [330, 1470, 230, -35], [520, 1250, 170, 110], [690, 1520, 250, 25], [900, 1230, 210, -60], [980, 1480, 170, 140], [460, 1650, 180, 80], [180, 1660, 160, -20], [780, 1130, 150, 15], [300, 1080, 130, 200], [620, 1030, 120, -80], [850, 1680, 170, 200]].forEach(function (q, j) { var s = Z.shrimp(Us, cl, q[0], q[1], q[2], q[3], { a: j % 2 ? "#f0603f" : "#e84a30" }); Us.wave(s.g, j % 2 ? "x" : "y", 0, 12, 1.4 + j * 0.13, j * 0.2, T.D2 - 0.1, T.E + 0.2); });
+        ink(act, wd.slice(0, wd.indexOf("V")), 9, 0.95, "#ffffff"); ink(act, wd.slice(0, wd.indexOf("V")), 4, 0.5, "#2fa0b4").setAttribute("transform", "translate(0 9)");
+        for (i = 0; i < 30; i++) { var bx = r() * 1080, by = 900 + r() * 800, br = 4 + r() * 9; H.Ci(cl, bx, by, br, "none", { stroke: "#eafffb", "stroke-width": 2.6, opacity: 0.8 }); H.Ci(cl, bx - br * 0.3, by - br * 0.3, br * 0.25, "#ffffff"); }
+      })();
+      Us.push({ from: 1, to: 1.08, at: T.D2 - 0.1, dur: T.E - T.D2 + 0.2, ease: "sine.inOut", origin: [540, 1400] });
+      Us.film({ grain: 0.03, vignette: 0.1 });
+      P.cut("map", "under", T.D2);
+
+      // ================= E · one of them, seen big =================
+      var Es = P.place("shrimp", { palette: dayP, horizon: 1700, light: { x: 300, y: 500 }, seed: 16 });
+      (function () {
+        var mid = Es.L("mid"), act = Es.L("actors"), i, r = Es.rng(91);
+        H.R(mid, -400, -400, 1900, 2800, H.grad(Es, [[0, "#5fd0dc"], [0.45, "#a6ece2"], [1, "#4fc0c8"]], 0, 0, 0, 1920)); H.El(mid, 620, 1120, 620, 560, "#eafff6", { opacity: 0.75, filter: Es.blur(70) });
+        for (i = 0; i < 26; i++) { var bx = r() * 1080, by = 560 + r() * 1300, br = 8 + r() * 26; H.Ci(mid, bx, by, br, "#ffffff", { opacity: 0.22 }); H.Ci(mid, bx, by, br, "none", { stroke: "#ffffff", "stroke-width": 3, opacity: 0.7 }); H.Ci(mid, bx - br * 0.35, by - br * 0.35, br * 0.22, "#ffffff", { opacity: 0.9 }); }
+        var w = ""; for (i = 0; i < 40; i++) w += "M" + f1(-60 + r() * 1100) + " " + f1(580 + r() * 1300) + "q40 -18 80 0t80 0"; ink(mid, w, 3.4, 0.4, "#ffffff");
+        H.El(act, 720, 1140, 190, 430, "#1a7c92", { opacity: 0.22, filter: Es.blur(26) }); var sh = Z.shrimp(Es, act, 690, 1110, 930, 8); Es.wave(sh.g, "rotation", 0, 2.4, 1.5, 0, T.E - 0.1, T.F + 0.2, { svgOrigin: "690 1110" });
+        // on a nail, in its real size
+        var fg = H.G(act); Z.finger(Es, fg, 250, 1450, 250, 620, 12); var sm = H.G(fg); Z.shrimp(Es, sm, 232, 1556, 150, 24); 
+        ink(fg, "M120 1560l-34 -6m34 6l-20 24", 0.01, 0); Es.svgMove(fg, cue("صغيّر") - 0.1, 0.5, { y: 620 }, { y: 0 }, "power3.out");
+      })();
+      real(Es, "artemia", 224, 980, 320, -4, cue("والدود") + 0.2, { seed: 35, two: true, unit: 360, cap: "«الدود» مكبّر", capSize: 44, tag: "رسمة علمية من ١٨٤٠", tagW: 196, big: { x: 540, y: 1130, w: 720, until: cue("جمبري") + 0.1 } });
+      Es.push({ from: 1, to: 1.07, at: T.E - 0.1, dur: T.F - T.E + 0.2, ease: "sine.inOut", origin: [420, 1400] });
+      Es.film({ grain: 0.03, vignette: 0.08 });
+      P.cut("under", "shrimp", T.E);
+
+      // ================= F · into the water with the net =================
+      var Fs = P.place("wade", { palette: dayP, horizon: 980, light: { x: 860, y: 760 }, seed: 17 });
+      (function () {
+        Z.desert(Fs, { y: 980, seed: 15, sun: [880, 740], k: 0.9, mirror: true });
+        var gnd = Fs.L("ground"), act = Fs.L("actors"); Z.sand(Fs, gnd, 1060, { seed: 12 });
+        var lake = Z.lake(Fs, gnd, { y0: 1076, shore: [[-400, 1420], [0, 1480], [250, 1745], [640, 1850], [1080, 1884], [1500, 1880]], seed: 27 });
+        Z.palms(Fs, lake, [[620, 1078, 190, 5, 3], [700, 1080, 250, -6, 4], [1010, 1080, 300, 6, 5], [930, 1082, 210, -9, 6]]); Z.reeds(Fs, gnd, 560, 1160, 1084, 40, 210, 41); Z.reeds(Fs, gnd, -60, 560, 1080, 20, 110, 42);
+        var fT = T.F - 0.1, fE = T.G + 0.2; live(Fs, lake, [Z.swarm(Fs, lake, 520, 1640, 190, 60, 110, 45), Z.swarm(Fs, lake, 640, 1330, 190, 36, 60, 46)], fT, fE);
+        Z.steps(gnd, 30, 1560, 9, 26, 6, 1, 0.05);
+        // one far away already in the water
+        var c = woman(Fs, 900, 1222, 200, "right", "dig_down", "#e07b2a", "#fff4dc"); c.alternate(SWEEP, "dig_down", { at: fT, dur: fE - fT, every: 0.7 }); c.hold(Z.netHeld(Fs, 47, { flat: true, len: 0.5 }), { at: 0, hand: "both", rot: 47 }); Z.wade(Fs, lake, 900, 1222, 200, { robe: "#e07b2a" });
+        // one goes in with her net up
+        var LA = { lean: 3, head: 10, legN: { t: 3, k: 4, af: 1 }, legF: { t: -3, k: 4, af: 1 }, armN: { a: 31, e: 20, w: 0 }, armF: { a: -3, e: 14, w: 4 } }, a = woman(Fs, 176, 1540, 440, "right", "carry_lamp", "#b8307a", "#fff0cc"); a.alternate(LA, "carry_lamp", { at: fT + 0.2, dur: fE - fT - 0.2, every: 0.85 }); a.hold(Z.netHeld(Fs, -48, { full: 0, len: 0.6, back: 0.42, w: 0.28, h: 0.32, mesh: 6 }), { at: 0, hand: "near", rot: -48 }); Z.wade(Fs, lake, 176, 1540, 440, { depth: 0.08, robe: "#b8307a" });
+        // one fills: the ring goes under the red water
+        rings(Fs, act, 368, 1606, 190, cue("بشبكة"), fE - 0.3, 0.62); var b = woman(Fs, 880, 1706, 590, "left", "dig_down", "#2456a8", "#ffc83a"); b.alternate(SWEEP, "dig_down", { at: cue("للميّة"), dur: fE - cue("للميّة"), every: 0.62 }); b.hold(Z.netHeld(Fs, 42, { flat: true, len: 0.5, w: 0.36 }), { at: 0, hand: "both", rot: 42 }); Z.wade(Fs, lake, 880, 1706, 590, { robe: "#2456a8" });
+        Z.reeds(Fs, Fs.L("front"), -40, 130, 1900, 240, 40, 43, { plumes: true, w: 8 });
+      })();
+      real(Fs, "umm", 222, 822, 336, -4, cue("يخشّوا") - 0.1, { seed: 37, cap: "بحيرة أم الماء", capSize: 42, big: { x: 540, y: 1110, w: 860, until: cue("بشبكة") + 0.35 } });
+      Fs.push({ from: 1, to: 1.07, at: T.F - 0.1, dur: T.G - T.F + 0.2, ease: "sine.inOut", origin: [700, 1500] });
+      Fs.film({ grain: 0.03, vignette: 0.1 });
+      P.cut("shrimp", "wade", T.F);
+
+      // ================= G · in the sun =================
+      var Gs = P.place("sun", { palette: goldP, horizon: 1000, light: { x: 540, y: 760 }, seed: 18 });
+      (function () {
+        Z.desert(Gs, { y: 1000, seed: 17, sun: [540, 800], sunR: 78, k: 0.8 });
+        var far = Gs.L("sky"), gnd = Gs.L("ground"), act = Gs.L("actors"), i, rays = H.G(far); for (i = 0; i < 20; i++) { var a = i / 20 * 6.283, c = Math.cos(a), s = Math.sin(a); ink(rays, "M" + f1(540 + c * 104) + " " + f1(800 + s * 104) + "L" + f1(540 + c * (i % 2 ? 136 : 160)) + " " + f1(800 + s * (i % 2 ? 136 : 160)), 11, 0.9, "#ffcf5a"); } Gs.wave(rays, "rotation", 0, 8, 2.6, 0, T.G - 0.1, T.G2 + 0.2, { svgOrigin: "540 800" });
+        Z.sand(Gs, gnd, 1086, { seed: 14 }); Z.fence(Gs, gnd, -60, 330, 1190, 120, 20); Z.hut(Gs, gnd, 930, 1210, 260, 220, 21); Gs.palm({ layer: "ground", x: 352, y: 1200, h: 330, lean: -6, seed: 8 }); Gs.palm({ layer: "ground", x: 758, y: 1196, h: 280, lean: 7, seed: 9 });
+        Z.mat(Gs, act, [[90, 1250], [380, 1246], [352, 1340], [20, 1346]], { spread: 1, seed: 21, n: 200, size: 9 }); Z.mat(Gs, act, [[440, 1246], [740, 1250], [770, 1340], [424, 1340]], { spread: 1, seed: 22, n: 200, size: 9 });
+        var gT = T.G - 0.15, gD = T.G2 - T.G + 0.3, w1 = woman(Gs, 1040, 1400, 300, "left", "carry_low", "#8a3a9a", "#fff0cc"), spg = w1.speedFor("walk", { cycle: 1.25 }); w1.walk({ at: gT, dur: gD, cycle: 1.25, arms: "keep" }); w1.move({ x: 1040 - spg * gD, at: gT, dur: gD }); w1.hold(function (g, fg) { basketOf(Gs, g, 0, fg.H * 0.09, fg.H * 0.34, 54, 120); }, { at: 0, hand: "both" });
+        Z.mat(Gs, act, [[30, 1420], [500, 1410], [470, 1600], [-90, 1616]], { spread: 0.6, seed: 23, n: 360, size: 13 });
+        Z.mat(Gs, act, [[560, 1560], [1090, 1580], [1210, 1850], [520, 1830]], { spread: 0, seed: 24, n: 520, size: 18 });
+        var RK = { lean: 15, head: 4, legN: { t: 88, k: 96, af: 4 }, legF: { t: -6, k: 96, af: -80 }, armN: { a: 52, e: 24, w: 6 }, armF: { a: 46, e: 28, w: 6 } }, w2 = woman(Gs, 340, 1810, 480, "right", "half_kneel", "#1f9a94", "#ffc83a"); w2.alternate(RK, "half_kneel", { at: gT + 0.1, dur: gD - 0.1, every: 0.5 }); w2.hold(function (g, fg) { Z.pole(Gs, g, -fg.H * 0.12, 0, fg.H * 0.42, 0, 9); H.Pa(g, "M" + fg.H * 0.4 + " " + -fg.H * 0.08 + "h" + fg.H * 0.035 + "v" + fg.H * 0.16 + "h" + -fg.H * 0.035 + "Z", C.woodL, { stroke: C.woodD, "stroke-width": 3 }); }, { at: 0, hand: "both", rot: 26 });
+      })();
+      Gs.push({ from: 1, to: 1.06, at: T.G - 0.1, dur: T.G2 - T.G + 0.2, ease: "sine.inOut", origin: [540, 1400] });
+      Gs.film({ grain: 0.03, vignette: 0.1 });
+      P.fade("wade", "sun", T.G, 0.2);
+
+      // ================= G2 · the wooden mortar =================
+      var Ms = P.place("pound", { palette: goldP, horizon: 1100, light: { x: 200, y: 700 }, seed: 19 });
+      (function () {
+        Z.desert(Ms, { y: 980, seed: 19, sun: [190, 740], k: 0.9 });
+        var gnd = Ms.L("ground"), act = Ms.L("actors"); Ms.palm({ layer: "near", x: 890, y: 1180, h: 340, lean: -6, seed: 11 }); Ms.palm({ layer: "near", x: 120, y: 1180, h: 340, lean: 6, seed: 12 });
+        Z.fence(Ms, Ms.L("near"), -80, 1180, 1330, 250, 22, { step: 14 }); Z.sand(Ms, gnd, 1318, { seed: 16 });
+        Z.mat(Ms, act, [[560, 1450], [1010, 1440], [1090, 1560], [530, 1570]], { spread: 1, seed: 25, n: 300, size: 11 });
+        // two women and one mortar: one lifts, one lets fall
+        var m = Z.mortar(Ms, act, 540, 1790, 300), legs = { N: { t: 7, k: 5, af: 1 }, F: { t: -7, k: 5, af: 1 } };
+        var UP = { lean: 2, head: 4, legN: legs.N, legF: legs.F, armN: { a: 74, e: 46, w: 0 }, armF: { a: 64, e: 58, w: 0 } }, DN = { lean: 7, head: 10, legN: legs.N, legF: legs.F, armN: { a: 40, e: 48, w: 0 }, armF: { a: 32, e: 58, w: 0 } };
+        var a = woman(Ms, 322, 1736, 600, "right", UP, "#d8402c", "#fff0cc");
+        a.hold(Z.pestle(Ms, 0.36, 0.27), { at: 0, hand: "near", rot: 88 });
+        var b = woman(Ms, 760, 1736, 600, "left", DN, "#2a6fb0", "#ffc83a");
+        b.hold(Z.pestle(Ms, 0.4, 0.27), { at: 0, hand: "near", rot: 88 });
+        POUND.forEach(function (t, i) { var hit = i % 2 ? b : a, up = i % 2 ? a : b; hit.pose(DN, { at: t - 0.16, dur: 0.16, ease: "power2.in" }); up.pose(UP, { at: t - 0.16, dur: 0.22, ease: "power2.out" }); });
+        basketOf(Ms, act, 130, 1870, 210, 55); L.amphora(Ms, act, 985, 1850, 190, 0);
+      })();
+      Ms.push({ from: 1, to: 1.06, at: T.G2 - 0.1, dur: T.G3 - T.G2 + 0.2, ease: "sine.inOut", origin: [540, 1500] });
+      Ms.film({ grain: 0.03, vignette: 0.1 });
+      P.cut("sun", "pound", T.G2);
+
+      // ================= G3 · the cakes and the dates =================
+      var Ks = P.place("cakes", { palette: goldP, horizon: 1700, light: { x: 260, y: 500 }, seed: 20 });
+      (function () {
+        L.cloth(Ks, Ks.L("mid"), { base: "#2f86c8", dark: "#1c5f9c", a: "#ffb03a", b: "#e0502f", c: "#fff3d2", bands: [640, 1800] });
+        var act = Ks.L("actors"), i, r = Ks.rng(95), tray = function (x, y, rx, ry, seed) {
+          H.El(act, x + 10, y + 26, rx * 1.02, ry * 1.03, "#5a2408", { opacity: 0.45, filter: Ks.blur(18) }); H.El(act, x, y + 12, rx, ry, "#8a5a24"); H.El(act, x, y, rx, ry, "#edc878"); var c = K.ellipse(x, y, rx, ry, 0); X.tex(Ks, act, c, "weave", { s: 0.14, k: 0.85 });
+          [[0.95, "#c4452f", 13], [0.86, "#fff0cc", 6], [0.8, "#2f8c7e", 11], [0.3, "#c4452f", 7]].forEach(function (q) { var e = H.El(act, x, y, rx * q[0], ry * q[0], "none"); e.setAttribute("stroke", q[1]); e.setAttribute("stroke-width", q[2]); });
+          for (i = 0; i < 44; i++) { var a = i / 44 * 6.283; ink(act, "M" + f1(x + Math.cos(a) * rx * 0.97) + " " + f1(y + Math.sin(a) * ry * 0.97) + "L" + f1(x + Math.cos(a + 0.05) * rx * 1.02) + " " + f1(y + Math.sin(a + 0.05) * ry * 1.03), 7, 0.9, "#b8803a"); }
+        };
+        tray(540, 1210, 480, 330);
+        [[330, 1080, 118, 1], [590, 1030, 118, 2], [800, 1130, 112, 3], [300, 1290, 122, 4], [560, 1240, 128, 5], [800, 1350, 116, 6], [540, 1430, 112, 7]].forEach(function (q, j) { var c = Z.cake(Ks, act, q[0], q[1], q[2], { seed: q[3], flat: 0.62, dates: j === 4 || j === 1 }); Ks.svgMove(c, T.G3 + j * 0.07, 0.3, { y: -60, op: 0 }, { y: 0, op: 1 }, "power2.out"); });
+        // a bowl of dates and some fallen out of it
+        var bowl = H.G(act); H.El(bowl, 280, 1740, 190, 40, "#5a2408", { opacity: 0.4, filter: Ks.blur(12) }); H.El(bowl, 270, 1628, 186, 62, "#6a3418"); Z.dates(Ks, bowl, 270, 1640, 330, 34, 96); H.Pa(bowl, "M84 1628Q96 1750 200 1766H340Q444 1750 456 1628Q400 1690 270 1690Q140 1690 84 1628Z", H.grad(Ks, [[0, "#f0a070"], [0.5, "#cc6c40"], [1, "#8a3c1c"]], 84, 0, 456, 0)); var zz = ""; for (i = 0; i <= 18; i++) zz += (i ? "L" : "M") + f1(112 + i * 17.5) + " " + f1((i % 2 ? 1700 : 1722) + 22 * Math.sin(Math.PI * i / 18)); ink(bowl, zz, 6, 1, "#ffe4b4"); ink(bowl, "M84 1628Q140 1690 270 1690Q400 1690 456 1628", 7, 0.9, "#ffd0a0"); Ks.svgMove(bowl, cue("ومرات") - 0.05, 0.45, { x: -420, op: 0 }, { x: 0, op: 1 }, "power3.out");
+        [[540, 1700, 62, 20], [640, 1660, 60, -35], [610, 1764, 58, 70], [730, 1740, 62, 10]].forEach(function (q, j) { var d = H.G(act); Z.date(Ks, d, q[0], q[1], q[2] * 1.15, q[3]); pop(Ks, d, cue("بالتمر") - 0.2 + j * 0.06, q[0], q[1]); });
+        // the red powder in a small wooden bowl
+        H.El(act, 905, 1735, 150, 34, "#5a2408", { opacity: 0.4, filter: Ks.blur(12) }); H.Pa(act, "M768 1640Q780 1740 850 1752H960Q1030 1740 1042 1640Z", H.grad(Ks, [[0, "#d8a468"], [0.5, "#a8703e"], [1, "#6a4020"]], 768, 0, 1042, 0)); H.El(act, 905, 1640, 137, 42, "#6a4020"); H.El(act, 905, 1638, 124, 34, "#c8452c"); H.Pa(act, "M790 1638Q850 1570 905 1560Q960 1572 1020 1638Z", "#d8553a"); Z.mass(Ks, act, function (q) { var a = (q() - 0.5) * 2, t = q(); return [905 + a * 110, 1644 - t * 70 * (1 - Math.abs(a))]; }, 240, 9, 97, ["#8f1f16", "#c2341f", "#ee7a5a"]);
+      })();
+      Ks.push({ from: 1, to: 1.06, at: T.G3 - 0.1, dur: T.H - T.G3 + 0.2, ease: "sine.inOut", origin: [540, 1300] });
+      Ks.film({ grain: 0.03, vignette: 0.08 });
+      P.cut("pound", "cakes", T.G3);
+
+      // ================= H · they eat, they sell =================
+      var Hs = P.place("caravan", { palette: dayP, horizon: 1010, light: { x: 180, y: 760 }, seed: 21 });
+      (function () {
+        Z.desert(Hs, { y: 1010, seed: 21, sun: [180, 750] });
+        var gnd = Hs.L("ground"), act = Hs.L("actors"), near = Hs.L("near"); Z.sand(Hs, gnd, 1100, { seed: 18 });
+        // the far end of the caravan on the dunes
+        [[700, 1128, 0.24, 0.1], [786, 1132, 0.25, 0.4], [880, 1136, 0.26, 0.7], [976, 1140, 0.27, 0.2]].forEach(function (q) { var cm = X.camel(Hs, near, q[0], q[1], q[2], -1, { phase: q[3], load: true, cloth: "#c4452f" }); Hs.svgMove(cm.g, T.H - 0.2, T.I - T.H + 0.4, { x: 26 }, { x: -26 }, "none"); });
+        Hs.palm({ layer: "ground", x: 120, y: 1330, h: 520, lean: 7, seed: 13 }); Hs.palm({ layer: "ground", x: 30, y: 1290, h: 380, lean: -4, seed: 14 });
+        X.camel(Hs, gnd, 950, 1420, 0.94, -1, { phase: 0.1, load: true, cloth: "#2f8c8e" }); X.camel(Hs, gnd, 690, 1364, 0.78, -1, { phase: 0.55, load: true, cloth: "#c4452f", col: "#c08a50" });
+        // the sale
+        var m = Hs.figure({ who: "man", outfit: "thobe", head: "shemagh", skin: "brown", x: 860, y: 1536, h: 430, facing: "left", pose: "reach", layer: "actors", rim: true, colors: { robe: "#2f6fa8", head: "#fff4dc" } });
+        m.alternate("reach", { lean: 11, head: 8, legN: { t: 16, k: 10, af: 1 }, legF: { t: -10, k: 6, af: 2 }, armN: { a: 74, e: 10, w: -20 }, armF: { a: 8, e: 18, w: 4 } }, { at: T.H, dur: T.I - T.H + 0.1, every: 0.6 });
+        var w = woman(Hs, 606, 1536, 396, "right", "carry_low", "#d8402c", "#ffc83a"); w.alternate({ lean: 1, head: 8, legN: { t: 4, k: 4, af: 1 }, legF: { t: -4, k: 4, af: 1 }, armN: { a: 14, e: 72, w: 0 }, armF: { a: 10, e: 76, w: 0 } }, "carry_low", { at: T.H, dur: T.I - T.H + 0.1, every: 0.6 }); w.hold(function (g, fg) { L.basket(Hs, g, fg.H * 0.02, fg.H * 0.1, fg.H * 0.4, function (b, x, y) { [[-46, 2], [0, -8], [44, 2], [-22, -22], [24, -24]].forEach(function (q, i) { Z.cake(Hs, b, x + q[0], y + q[1], 30, { seed: i + 3, flat: 0.55 }); }); }); }, { at: 0, hand: "both" });
+        // the family eats in the shade
+        H.El(act, 300, 1800, 440, 80, "#a8642a", { opacity: 0.28, filter: Hs.blur(16) }); Z.mat(Hs, act, [[-10, 1680], [640, 1676], [740, 1872], [-120, 1872]], { seed: 26 });
+        var EAT = { ground: true, lean: 4, head: 14, legN: { t: 86, k: 158, af: 72 }, legF: { t: 80, k: 150, af: 70 }, armN: { a: 44, e: 104, w: 0 }, armF: { a: 18, e: 28, w: 6 } };
+        var e1 = Hs.figure({ who: "woman", outfit: "dress", head: "hijab", skin: "brown", x: 130, y: 1820, h: 520, facing: "right", pose: "sit_cross", layer: "actors", rim: true, colors: { robe: "#8a3a9a", head: "#fff0cc" } }), e2 = Hs.figure({ who: "boy", outfit: "thobe", head: "hair", skin: "brown", x: 570, y: 1820, h: 390, facing: "left", pose: "sit_cross", layer: "actors", rim: true, colors: { robe: "#fff4dc" } });
+        e2.pose(EAT, { at: cue("ياكلوا") - 0.15, dur: 0.45 }); e2.pose("sit_cross", { at: cue("ياكلوا") + 0.75, dur: 0.45 }); e1.pose(EAT, { at: cue("ياكلوا") + 0.35, dur: 0.5 }); e1.pose("sit_cross", { at: cue("ياكلوا") + 1.3, dur: 0.5 });
+        var tr = H.G(act, { transform: "translate(366 1790) scale(1.25) translate(-318 -1770)" });
+        H.El(tr, 318, 1786, 124, 34, "#5a2408", { opacity: 0.4, filter: Hs.blur(8) }); H.El(tr, 318, 1774, 120, 36, "#a8703e"); H.El(tr, 318, 1768, 120, 35, "#e0b070"); H.El(tr, 318, 1768, 102, 28, "#c8935a"); [[-50, 0], [2, 8], [52, -2], [-4, -16]].forEach(function (q, i) { Z.cake(Hs, tr, 318 + q[0], 1756 + q[1], 30, { seed: i + 11, flat: 0.5, dates: i % 2 }); });
+      })();
+      Hs.push({ from: 1, to: 1.06, at: T.H - 0.1, dur: T.I - T.H + 0.2, ease: "sine.inOut", origin: [600, 1500] });
+      Hs.film({ grain: 0.03, vignette: 0.1 });
+      P.fade("cakes", "caravan", T.H, 0.2);
+
+      // ================= I · الدوادة =================
+      var Is = P.place("people", { palette: goldP, horizon: 1030, light: { x: 860, y: 780 }, seed: 22 });
+      (function () {
+        Z.desert(Is, { y: 1030, seed: 23, sun: [850, 770], mirror: true });
+        var gnd = Is.L("ground"), act = Is.L("actors"); Z.sand(Is, gnd, 1110, { seed: 20 });
+        var lake = Z.lake(Is, gnd, { y0: 1126, shore: [[-400, 1480], [200, 1500], [560, 1540], [900, 1510], [1500, 1460]], seed: 29 });
+        Z.palms(Is, lake, [[60, 1130, 290, -5, 3], [150, 1132, 220, 8, 4], [960, 1130, 320, 5, 5], [1040, 1134, 230, -8, 6], [860, 1132, 190, -4, 7]]); Z.reeds(Is, gnd, -60, 330, 1134, 42, 150, 44); Z.reeds(Is, gnd, 740, 1160, 1134, 42, 170, 45); live(Is, lake, [Z.swarm(Is, lake, 540, 1380, 300, 44, 110, 47)], T.I - 0.1, T.J + 0.3);
+        // they stand together, nets in hand, a full basket between them
+        var list = [[250, 1700, 470, "right", "stand", "#1f9a94", "#fff0cc"], [820, 1700, 480, "left", "stand", "#8a3a9a", "#ffc83a"], [420, 1760, 540, "right", "stand", "#d8402c", "#ffc83a"], [660, 1766, 550, "left", "stand", "#2a6fb0", "#fff4dc"]];
+        list.forEach(function (q, i) { var f = woman(Is, q[0], q[1], q[2], q[3], q[4], q[5], q[6]), nod = function (k) { return { lean: k * 2, head: 3 + k * 9, legN: { t: 3, k: 4, af: 1 }, legF: { t: -3, k: 4, af: 1 }, armN: { a: 6 + k * 12, e: 12 + k * 14, w: 4 }, armF: { a: -3, e: 14, w: 4 } }; }; f.alternate(nod(1), nod(0), { at: T.I + i * 0.17, dur: T.J - T.I + 0.2 - i * 0.17, every: 0.75 }); if (i < 2) f.hold(function (g, fg) { Z.pole(Is, g, 0, fg.H * 0.42, 0, -fg.H * 0.74, 11); Z.bag(Is, g, fg.H * 0.1, -fg.H * 0.74, fg.H * 0.2, fg.H * 0.22, 0, 9, { mesh: 5 }); }, { at: 0, hand: "near", rot: 4 }); });
+        var wave = function (e) { return { lean: 0, head: -6, legN: { t: 3, k: 4, af: 1 }, legF: { t: -3, k: 4, af: 1 }, armN: { a: 128, e: e, w: 0 }, armF: { a: -3, e: 14, w: 4 } }; };
+        var ig = Is.figure({ who: "girl", outfit: "dress", head: "hair_long", skin: "brown", x: 966, y: 1780, h: 350, facing: "left", pose: "stand", layer: "actors", rim: true, colors: { robe: "#2fa84a" } }); ig.alternate(wave(20), wave(48), { at: cue("الدوادة") + 0.1, dur: T.J - cue("الدوادة"), every: 0.28 }); Is.figure({ who: "man", outfit: "thobe", head: "shemagh", skin: "brown", x: 104, y: 1770, h: 560, facing: "right", pose: "stand", layer: "actors", rim: true, colors: { robe: "#fff6e4", head: "#fffaf0" } });
+        basketOf(Is, act, 540, 1862, 280, 56, 340);
+      })();
+      real(Is, "print", 250, 830, 380, -4, cue("جا") - 0.3, { seed: 39, cap: "بحيرة هناك", capSize: 40, tag: "رسمة من ١٨٢٦", tagW: 150, big: { x: 540, y: 1130, w: 860, until: cue("الدوادة") + 0.2 } });
+      Is.push({ from: 1, to: 1.06, at: T.I - 0.1, dur: T.J - T.I + 0.2, ease: "sine.inOut", origin: [540, 1500] });
+      Is.film({ grain: 0.03, vignette: 0.1 });
+      P.cut("caravan", "people", T.I);
+
+      // ================= J · the new houses by the road =================
+      var Js = P.place("houses", { palette: dayP, horizon: 1060, light: { x: 200, y: 740 }, seed: 23 });
+      (function () {
+        Z.desert(Js, { y: 1060, seed: 25, sun: [880, 740], k: 0.8 });
+        var gnd = Js.L("ground"), act = Js.L("actors"), near = Js.L("near"), i; Z.sand(Js, gnd, 1130, { seed: 22 });
+        for (i = 0; i < 5; i++) { var px = -40 + i * 290; H.R(near, px - 6, 880, 12, 330, "#7a5a3c"); H.R(near, px - 52, 900, 104, 10, "#7a5a3c"); [-44, 0, 44].forEach(function (k) { H.R(near, px + k - 4, 888, 8, 14, "#e8f0f0"); ink(near, "M" + (px + k) + " 890q145 46 290 0", 3, 0.75, "#4a3a2c"); }); }
+        Z.newHouse(Js, gnd, 700, 1300, 290, 176, "#2f8c7e", 3); Z.newHouse(Js, gnd, 50, 1300, 280, 170, "#c4452f", 2); Js.palm({ layer: "ground", x: 660, y: 1316, h: 200, lean: 5, seed: 15 });
+        Z.newHouse(Js, gnd, 300, 1400, 380, 236, "#2f7fae", 1); Z.newHouse(Js, gnd, 880, 1420, 360, 230, "#e08a2a", 4); H.R(gnd, -60, 1330, 330, 84, "#fff4de"); H.R(gnd, -60, 1324, 330, 12, "#fffdf6"); H.R(gnd, -60, 1402, 330, 12, "#c99a66", { opacity: 0.5 }); for (i = 0; i < 9; i++) H.R(gnd, -44 + i * 36, 1350, 15, 30, "#e0b47a");
+        Js.palm({ layer: "ground", x: 790, y: 1440, h: 230, lean: -5, seed: 16 }); Js.palm({ layer: "ground", x: 232, y: 1420, h: 190, lean: 5, seed: 17 });
+        // the road
+        H.Pa(gnd, "M-400 1560H1500V1740H-400Z", H.grad(Js, [[0, "#8a8a90"], [1, "#6a6a72"]], 0, 1560, 0, 1740)); X.tex(Js, gnd, X.rect(-400, 1560, 1900, 180), "sand", { s: 0.5, k: 0.5 }); H.R(gnd, -400, 1554, 1900, 9, "#fff6dc"); H.R(gnd, -400, 1737, 1900, 11, "#fff6dc"); for (i = 0; i < 12; i++) H.R(gnd, -360 + i * 170, 1643, 96, 12, "#ffe08a"); [[-100, 1738, 260], [480, 1742, 300], [900, 1560, 240]].forEach(function (q) { H.El(gnd, q[0], q[1], q[2], 20, "#ffdf9e", { opacity: 0.9, filter: Js.blur(5) }); });
+        // the families arrive
+        var car = Z.pickup(Js, act, 300, 1700, 1.02, 1); Js.svgMove(car, T.J - 0.1, 2.2, { x: -620 }, { x: 0 }, "power2.out"); Js.wave(car, "y", 0, 2.4, 0.28, 0, T.J + 2.3, T.K + 0.3);
+        var w = woman(Js, 668, 1552, 330, "right", "carry_low", "#d8402c", "#fff0cc"); w.hold(function (g, fg) { L.bundle && H.Pa(g, K.ellipse(fg.H * 0.02, -fg.H * 0.02, fg.H * 0.16, fg.H * 0.12, 0), "#f0a83a", { stroke: "#a8642a", "stroke-width": 4 }); ink(g, "M" + -fg.H * 0.08 + " " + -fg.H * 0.1 + "Q" + fg.H * 0.02 + " " + fg.H * 0.02 + " " + fg.H * 0.12 + " " + -fg.H * 0.1 + "M" + fg.H * 0.02 + " " + -fg.H * 0.14 + "l-14 -20m14 20l16 -18", 5, 1, "#fff0cc"); }, { at: 0, hand: "both" });
+        Js.figure({ who: "girl", outfit: "dress", head: "hair_long", skin: "brown", x: 762, y: 1552, h: 220, facing: "right", pose: "stand", layer: "actors", rim: true, colors: { robe: "#2fa84a" } }); Js.figure({ who: "man", outfit: "thobe", head: "shemagh", skin: "brown", x: 872, y: 1546, h: 350, facing: "right", pose: "stand", layer: "actors", rim: true, colors: { robe: "#fff6e4", head: "#fffaf0" } }).pose("point", { at: cue("لحيشان") - 0.25, dur: 0.5 });
+        Z.reeds(Js, Js.L("front"), 850, 1130, 1910, 90, 50, 46, { w: 6 });
+      })();
+      Js.push({ from: 1, to: 1.06, at: T.J - 0.1, dur: T.K - T.J + 0.2, ease: "sine.inOut", origin: [540, 1400] });
+      Js.film({ grain: 0.03, vignette: 0.1 });
+      P.whip("people", "houses", T.J, { dir: "left" });
+
+      // ================= K · the empty village =================
+      var Rs = P.place("ruins", { palette: goldP, horizon: 990, light: { x: 200, y: 780 }, seed: 24 });
+      (function () {
+        Z.desert(Rs, { y: 990, seed: 27, sun: [190, 770] });
+        var gnd = Rs.L("ground"), act = Rs.L("actors"); Z.sand(Rs, gnd, 1076, { seed: 24 });
+        var lake = Z.lake(Rs, gnd, { y0: 1100, shore: [[-400, 1220], [180, 1230], [520, 1260], [900, 1226], [1500, 1210]], seed: 31, waves: 110 }); live(Rs, lake, [], T.K - 0.1, T.Lk + 0.3); Z.palms(Rs, lake, [[980, 1104, 290, -6, 3], [1046, 1106, 220, 7, 4], [600, 1102, 200, 6, 5], [60, 1104, 230, -7, 6]]); Z.reeds(Rs, gnd, 540, 1160, 1108, 36, 190, 47); Z.reeds(Rs, gnd, -60, 220, 1108, 34, 90, 48);
+        Z.ruin(Rs, gnd, 40, 1350, 300, 190, 3, { doorAt: 0.6 }); Z.ruin(Rs, gnd, 730, 1370, 400, 230, 5, { doorAt: 0.3 }); Rs.palm({ layer: "ground", x: 690, y: 1390, h: 430, lean: -7, seed: 18 });
+        Z.ruin(Rs, act, 250, 1560, 560, 340, 8, { doorAt: 0.38 });
+        // what was left: a fallen frond fence, a mortar on its side, a net pole half in the sand
+        var fl = H.G(act, { transform: "rotate(-9 950 1620)" }); Z.fence(Rs, fl, 850, 1120, 1640, 96, 27); var mo = H.G(act, { transform: "rotate(-82 170 1740)" }); Z.mortar(Rs, mo, 190, 1810, 190, true); Z.drift(Rs, act, 96, 470, 1846, 92);
+        Z.pole(Rs, act, 540, 1812, 890, 1716, 15); Z.bag(Rs, act, 944, 1712, 120, 74, 0, 28, { mesh: 6 }); Z.drift(Rs, act, 470, 800, 1836, 66); Z.drift(Rs, act, 880, 1060, 1800, 30);
+        // the wind carries sand through the doors
+        var wg = H.G(Rs.L("front")), wd = ""; [[120, 1480, 300], [420, 1600, 380], [700, 1460, 260], [60, 1690, 340], [620, 1680, 320]].forEach(function (q) { wd += "M" + q[0] + " " + q[1] + "q" + q[2] * 0.3 + " -26 " + q[2] * 0.6 + " -4t" + q[2] * 0.4 + " -16"; }); ink(wg, wd, 6, 0.6, "#fff3d2"); Rs.svgMove(wg, T.K - 0.1, T.Lk - T.K + 0.4, { x: -130 }, { x: 170 }, "none");
+      })();
+      Rs.push({ from: 1, to: 1.08, at: T.K - 0.1, dur: T.Lk - T.K + 0.2, ease: "sine.inOut", origin: [460, 1460] });
+      Rs.film({ grain: 0.03, vignette: 0.1 });
+      P.fade("houses", "ruins", T.K, 0.25);
+
+      // ================= Lk · the lake and the palms are still there =================
+      var Ls = P.place("still", { palette: dayP, horizon: 1040, light: { x: 860, y: 740 }, seed: 25 });
+      (function () {
+        Z.desert(Ls, { y: 1040, seed: 29, sun: [880, 730], k: 1.1, mirror: true });
+        var gnd = Ls.L("ground"), act = Ls.L("actors"); Z.sand(Ls, gnd, 1120, { seed: 26 });
+        var lake = Z.lake(Ls, gnd, { y0: 1136, shore: [[-400, 1560], [140, 1580], [520, 1660], [880, 1640], [1500, 1540]], seed: 33 });
+        Z.palms(Ls, lake, [[70, 1140, 300, -5, 3], [170, 1142, 230, 8, 4], [330, 1140, 190, -7, 5], [640, 1138, 180, 5, 6], [800, 1142, 270, -6, 7], [900, 1144, 330, 5, 8], [1020, 1144, 260, -8, 9]]); Z.reeds(Ls, gnd, -60, 430, 1144, 44, 200, 49); Z.reeds(Ls, gnd, 560, 1160, 1144, 46, 250, 50); live(Ls, lake, [Z.swarm(Ls, lake, 360, 1470, 230, 46, 90, 48), Z.swarm(Ls, lake, 800, 1380, 160, 32, 50, 49)], T.Lk - 0.1, T.M + 0.3);
+        // the steps that left, and one net still standing at the edge
+        Z.steps(gnd, 470, 1712, 11, 46, 17, 1.5, 0.12);
+        H.El(act, 250, 1772, 90, 16, "#a8642a", { opacity: 0.4, filter: Ls.blur(8) }); Z.pole(Ls, act, 250, 1776, 300, 1316, 15); var lb = Z.bag(Ls, act, 362, 1312, 130, 150, 0, 29, { mesh: 6 }); Ls.wave(lb.g, "rotation", 0, 6, 1.9, 0, T.Lk - 0.1, T.M + 0.3, { svgOrigin: "300 1316" }); Z.drift(Ls, act, 150, 360, 1788, 34);
+      })();
+      real(Ls, "near", 210, 840, 290, -4, cue("مازالت") - 0.1, { seed: 41, two: true, unit: 320, cap: "قبرعون من الفضاء", capSize: 42, big: { x: 540, y: 1150, w: 680, until: cue("والنخل") + 0.2 } });
+      Ls.push({ from: 1, to: 1.07, at: T.Lk - 0.1, dur: T.M - T.Lk + 0.2, ease: "sine.inOut", origin: [620, 1350] });
+      Ls.film({ grain: 0.03, vignette: 0.1 });
+      P.fade("ruins", "still", T.Lk, 0.3);
+
+      // ================= M · our usual ending: the notebook page, Fudool, the bubble =================
+      var Ns = P.place("end", { palette: "day", horizon: 1700, light: { x: 540, y: 400 }, seed: 30 });
+      (function () {
+        var page = notebook(Ns, 704, 1110, -2, { base: "#35a877", dark: "#1f7a58", a: "#ffb03a", b: "#e0502f", c: "#fff3d2", bands: [196, 1868] });
+        txt(page, "دفتر فضول", 540, 1746, 66, INK);
+        // the story's small drawing: the net, the shrimp, the lake and one palm, in ink
+        var a = H.G(page, { transform: "translate(-98 -830) scale(1.55)" }); ink(a, "M150 1640q30 -14 60 0t60 0t60 0M170 1664q26 -12 52 0t52 0", 5, 0.85, "#2f8ca0"); ink(a, "M330 1500L238 1560", 7, 0.9); ink(a, "M170 1548a34 11 0 1 0 68 0a34 11 0 1 0 -68 0M171 1550q2 66 33 68q31 -2 33 -68", 4, 0.9); ink(a, "M186 1558Q196 1596 218 1608M204 1560Q212 1584 228 1596M222 1558Q212 1596 190 1608M204 1560Q196 1584 180 1596M176 1580Q204 1592 232 1580", 2, 0.55); [[190, 1586, 20], [208, 1598, -30], [216, 1578, 60], [200, 1572, 120]].forEach(function (q) { Z.tiny(a, q[0], q[1], 17, q[2], "#d8452e", 5); });
+      })();
+      var bub = E("g", null, Ns.L("near"));
+      var bd = "M300 900H780Q840 900 840 960V1180Q840 1240 780 1240H480L380 1330L400 1240H300Q240 1240 240 1180V960Q240 900 300 900Z";
+      H.Pa(bub, bd, "#5a2c0c", { opacity: 0.25, filter: Ns.blur(12), transform: "translate(6 12)" }); H.Pa(bub, bd, "#fff8ea"); ink(bub, bd, 12, 1);
+      [440, 540, 640].forEach(function (x, i) { var d = H.Ci(bub, x, 1070, 30, ORG); Ns.svgMove(d, T.M + 0.5 + i * 0.12, 0.35, { s: 0.2, op: 0, y: 0 }, { s: 1, op: 1, y: 0 }, "back.out(2)", [x, 1070]); for (var k = 0; k < 7; k++) { var t0 = T.M + 1.1 + i * 0.16 + k * 0.62; if (t0 > D - 0.45) break; Ns.svgMove(d, t0, 0.18, { s: 1, op: 1, y: 0 }, { s: 1, op: 1, y: -22 }, "power2.out", [x, 1070]); Ns.svgMove(d, t0 + 0.18, 0.22, { s: 1, op: 1, y: -22 }, { s: 1, op: 1, y: 0 }, "power2.in", [x, 1070]); } });
+      pop(Ns, bub, T.M + 0.15, 380, 1330, 0.4);
+      var fud = Ns.catSit({ x: 800, y: 1740, s: 1.45, layer: "front" }); Ns.wave(fud.tail, "rotation", 0, 14, 1.2, 0, T.M, D, { svgOrigin: "40 -10" });
+      tw(fud.eyes, { scaleY: 1, svgOrigin: "0 -162" }, { scaleY: 0.1, svgOrigin: "0 -162", duration: 0.08, ease: "power1.in", yoyo: true, repeat: 1 }, cue("اكتبوا") + 0.2);
+      Ns.push({ from: 1, to: 1.05, at: T.M, dur: D - T.M, ease: "sine.out", origin: [540, 1200] });
+      Ns.film({ grain: 0.03, vignette: 0.08 });
+      P.fade("still", "end", T.M, 0.25);
+
+      window.__khaamCamera = function () { return P.cameraReport({ duration: D }).text; };
+      window.__timelines = window.__timelines || {};
+      window.__timelines["story"] = tl;
+    })();
+  
+window.__cover = function (s) { window.__timelines["story"].seek(s, false); }; window.__cover(1.3);
+</script></body></html>

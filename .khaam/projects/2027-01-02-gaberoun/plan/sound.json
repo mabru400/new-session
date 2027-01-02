@@ -1,0 +1,207 @@
+{
+ "duration": 47.2,
+ "user_asked": [
+  "music"
+ ],
+ "voice": {
+  "file": "assets/vo/vo.wav",
+  "at": 0.0
+ },
+ "bed": [
+  {
+   "file": "assets/sfx/water-lap-night.mp3",
+   "from": 0,
+   "to": 7.9,
+   "offset": 8.0,
+   "shown": "lake",
+   "why": "the salt lake from frame 0: real small lake waves"
+  },
+  {
+   "file": "assets/sfx/water-lap-night.mp3",
+   "from": 15.7,
+   "to": 19.6,
+   "offset": 40.0,
+   "shown": "lake",
+   "why": "«يخشّوا للميّة»: the women in the lake"
+  },
+  {
+   "file": "assets/sfx/desert-wind.mp3",
+   "from": 34.6,
+   "to": 37.3,
+   "offset": 6.0,
+   "shown": "ruins",
+   "why": "«وقعدت القرية خراب»: wind over the empty village"
+  },
+  {
+   "file": "assets/sfx/water-lap-night.mp3",
+   "from": 37.1,
+   "to": 41.8,
+   "offset": 70.0,
+   "shown": "lake",
+   "why": "«البحيرة مازالت غادي»: the lake alone"
+  }
+ ],
+ "music": {
+  "file": "assets/music/happy-train.mp3",
+  "from": 6.17,
+  "to": 53.37,
+  "at": 0.0,
+  "gain_db": 2,
+  "fade_in": 0.05,
+  "fade_out": 1.4,
+  "dips": [
+   {
+    "from": 22.05,
+    "to": 23.25,
+    "db": 4
+   },
+   {
+    "from": 34.7,
+    "to": 37.2,
+    "db": 3
+   },
+   {
+    "from": 39.6,
+    "to": 41.6,
+    "db": 5
+   }
+  ],
+  "mood": [
+   "curious",
+   "bright",
+   "desert"
+  ],
+  "why": "حكاية ناس يصيدوا في بحيرة وسط الصحرا: إيقاع أفريقي وفلوت وماريمبا، مرح وفضولي. الطبول ترجع في اللحن مع أول دقّة مهراس (22.09)، والموسيقى توطى على «خراب» و«لكن أهل الدود مشوا». مو نفس موسيقى أي فيديو قبله.",
+  "title": "Happy Train Abstract Indrustrial Ethno World Jazz Drum Flute Marimba",
+  "author": "szegvari",
+  "licence": "CC0 1.0"
+ },
+ "effects": [
+  {
+   "t": 3.1,
+   "file": "assets/sfx/pool-step-out.mp3",
+   "cut": [
+    1.6,
+    2.9
+   ],
+   "align": "start",
+   "gain_db": -2,
+   "why": "the full net comes up out of the lake and drips"
+  },
+  {
+   "t": 17.45,
+   "file": "assets/sfx/walk-water.mp3",
+   "cut": [
+    3.6,
+    4.7
+   ],
+   "align": "attack",
+   "gain_db": -1,
+   "why": "«بشبكة»: the nets go into the water"
+  },
+  {
+   "t": 22.09,
+   "gain_db": 0,
+   "why": "«ويدقّوه»: four blows, two women in turns, on the picture's own times",
+   "layers": [
+    {
+     "file": "assets/sfx/wooden-mortar.mp3",
+     "at": 0.0,
+     "cut": [
+      7.86,
+      8.1
+     ],
+     "gain_db": 0
+    },
+    {
+     "file": "assets/sfx/mortar-grain.mp3",
+     "at": 0.0,
+     "cut": [
+      5.66,
+      5.95
+     ],
+     "gain_db": -7
+    },
+    {
+     "file": "assets/sfx/wooden-mortar.mp3",
+     "at": 0.294,
+     "cut": [
+      4.16,
+      4.4
+     ],
+     "gain_db": 0
+    },
+    {
+     "file": "assets/sfx/mortar-grain.mp3",
+     "at": 0.294,
+     "cut": [
+      7.76,
+      8.05
+     ],
+     "gain_db": -7
+    },
+    {
+     "file": "assets/sfx/wooden-mortar.mp3",
+     "at": 0.588,
+     "cut": [
+      7.86,
+      8.1
+     ],
+     "gain_db": 0
+    },
+    {
+     "file": "assets/sfx/mortar-grain.mp3",
+     "at": 0.588,
+     "cut": [
+      4.02,
+      4.3
+     ],
+     "gain_db": -7
+    },
+    {
+     "file": "assets/sfx/wooden-mortar.mp3",
+     "at": 0.882,
+     "cut": [
+      5.31,
+      5.5
+     ],
+     "gain_db": 0
+    },
+    {
+     "file": "assets/sfx/mortar-grain.mp3",
+     "at": 0.882,
+     "cut": [
+      6.72,
+      7.0
+     ],
+     "gain_db": -7
+    }
+   ]
+  },
+  {
+   "t": 27.21,
+   "file": "assets/sfx/camels.mp3",
+   "cut": [
+    6.9,
+    8.3
+   ],
+   "align": "start",
+   "gain_db": -4,
+   "pan": 0.2,
+   "why": "«للقوافل»: the caravan's camels"
+  },
+  {
+   "t": 31.46,
+   "file": "assets/sfx/pickup-rattle.mp3",
+   "cut": [
+    0.3,
+    3.4
+   ],
+   "align": "start",
+   "gain_db": -3,
+   "pan": -0.3,
+   "why": "«نقلوهم»: the pickup drives in with their things"
+  }
+ ],
+ "effects_db": -10
+}

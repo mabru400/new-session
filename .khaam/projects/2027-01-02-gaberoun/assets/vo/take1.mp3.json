@@ -1,0 +1,38 @@
+{
+  "provider": "ElevenLabs",
+  "endpoint": "text-to-speech with-timestamps",
+  "model_id": "eleven_v4",
+  "purpose": "production",
+  "voice_id": "TzmKct9wn8R4HWZmEvsU",
+  "voice": {
+    "voice_id": "TzmKct9wn8R4HWZmEvsU",
+    "name": "أحمد - ليبي (مكتبة)",
+    "category": "professional",
+    "own_voice": false
+  },
+  "voice_settings_sent": {
+    "stability": 0.5,
+    "similarity_boost": 0.85
+  },
+  "seed": 11,
+  "language_code": "ar",
+  "apply_text_normalization": "server default",
+  "previous_request_ids": null,
+  "text": "[snappy] النِّسْوَان يْصِيدُوا فِي الدُّود، مِنْ بْحِيرَة وِسْط الصَّحْرَا! بِالله، مَعْڨُولَة نَاس عَايْشَة عَلَى الدُّود؟ هَادِي حْكَايِةْ ڨَبْرَعُون، أَيَّام جَدَّاتْنَا. بْحِيرَة مَالْحَة هَلْبَا، وِسْط رَمْلِةْ أُوبَارِي، لَكِنْ فِيهَا رِزِڨ! وِالدُّود رَاهُو مِشْ دُود: جَمْبَرِي أَحْمَر صْغَيِّر، ڨَدّ الضُّفُر. النِّسْوَان يْخُشُّوا لِلْمَيَّة بِشَبْكَة فِي رَاس عَصَا، وِيْعَبُّوا مِنَّه. وْبَعْدْهَا يْحُطُّوه فِي الشَّمْس لِينْ يِنْشِف، وِيْدُڨُّوه، وِيْدِيرُوا مِنَّه أَڨْرَاص، وْمَرَّات يْخَلْطُوه بِالتَّمْر. مِنَّه يَاكْلُوا، وْمِنَّه يْبِيعُوا لِلڨَوَافِل. وْمِنْ هْنِي جَا اِسِمْهُم: الدَّوَّادَة، يَعْنِي أَهْل الدُّود. لَكِنْ فِي آخِر التَّمَانِينَات نَڨَلُوهُم لِحِيشَان جْدِيدَة، وْڨِعْدَت الڨَرْيَة خَرَاب، مَفِيشْ حَدّ فِيهَا. الْبْحِيرَة مَازَالَتْ غَادِي، وِالنَّخَل مَازَال، لَكِنْ أَهْل الدُّود مْشُوا. وِانْتُوا، تْدُوڨُوه لَو ضَيَّفُوكُم بِيه؟ اِكِتْبُوا فِي التَّعْلِيقَات.",
+  "text_sha256": "af2772e5ba7c629ffaa64a7c9161e852973a5147b05cd83f143de110758e99a7",
+  "characters": 903,
+  "plan_warnings": [
+    "Over ~900 characters: split at a scene/paragraph break for steadier accent and cheaper retakes."
+  ],
+  "request_id": "Evs8YnuAHfK0ZECc0UbP",
+  "reported_character_cost": "361",
+  "output_format": "mp3_44100_128",
+  "audio_file": "take1.mp3",
+  "audio_bytes": 752369,
+  "audio_sha256": "76ec287cf78dd005c9a0670054b4561ab5924e0181d0c2f868ee5d969d935a6e",
+  "words_file": "take1.words.json",
+  "alignment_available": true,
+  "created_utc": "2027-01-02T19:01:21.016907+00:00",
+  "review_status": "unreviewed take: listen in full (no spoken tags, pronunciation, seams, clipping) before approval",
+  "rights": "Check current ElevenLabs plan terms for commercial use; an AI voice is posted with the platform's AI label; clones need the speaker's consent."
+}

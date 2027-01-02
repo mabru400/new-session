@@ -1,6 +1,6 @@
 <template>
   <!--
-    قبرعون: the drawn story, timed on cue() (the reading pace until Ahmed's take).
+    قبرعون: the drawn story, timed on cue(), the words of Ahmed's take.
     fish: women lift red shrimp from the salt lake · net: the full net close, Fudool, «؟» · village: the old village, a grandmother ·
     map: Libya, the exact point, the lakes from space · under: the red swarm in the water · shrimp: one seen big, one on a nail ·
     wade: two women go in and fill · sun: mats in the sun · pound: the wooden mortar · cakes: round cakes and dates ·
@@ -18,12 +18,14 @@
     (function () {
       var K = Khaam, E = K.el, H = K.LIBH, X = K.DERJ, Q = K.GHD, L = K.SLF, Z = K.GAB, C = Z.C, f1 = K.f1, cue = window.cue;
       var PH = window.GAB_PHOTOS || {}, INKBOX = window.GAB_INK || {};
-      var D = 53.6, tl = gsap.timeline({ paused: true });
+      var D = 47.2, tl = gsap.timeline({ paused: true });
       var T = {
         B: cue("بالله") - 0.1, C: cue("هادي") - 0.1, D: cue("بحيرة#2") - 0.12, D2: cue("لكن") - 0.1, E: cue("والدود") - 0.1, F: cue("النسوان#2") - 0.1,
         G: cue("وبعدها") - 0.1, G2: cue("ويدقّوه") - 0.1, G3: cue("أقراص") - 0.16, H: cue("منه ياكلوا") - 0.1, I: cue("ومن") - 0.1, J: cue("لكن#2") - 0.1,
         K: cue("وقعدت") - 0.1, Lk: cue("البحيرة") - 0.1, M: cue("وانتوا") - 0.1
       };
+      // the blows in the mortar (the same times drive the sound: plan/sound.json)
+      var POUND = [0, 1, 2, 3].map(function (i) { return cue("ويدقّوه") + 0.1 + i * 0.2941; });
       var P = K.places(tl, document.getElementById("places"), { duration: D, wind: 0.2 });
       function tw(target, from, to, at) { to.immediateRender = false; tl.fromTo(target, from, to, at); }
       var INK = "#5a3a1e", ORG = "#e07b2a", RED = "#b8322a";
@@ -47,6 +49,14 @@
         pop(S, g, at, x, y);
         return g;
       }
+      /** life in the picture while a scene is on: the lake's lines drift, the red clouds sway the other way */
+      function live(S, lake, swarms, t0, t1) { S.wave(lake.waves, "x", 0, 16, 2.4, 0, t0, t1); (swarms || []).forEach(function (g, i) { S.wave(g, "x", 0, 9 + i * 3, 2.1 + i * 0.4, 0.3 + i * 0.27, t0, t1); S.wave(g, "y", 0, 3.5, 1.7 + i * 0.3, i * 0.4, t0, t1); }); }
+      /** rings that open on the water: at x, y, in scene time [t0, t1], one every `every` s */
+      function rings(S, g, x, y, r, t0, t1, every) { for (var t = t0, i = 0; t < t1 - 0.2; t += every, i++) { var e = H.El(g, x, y, r, r * 0.16, "none"); e.setAttribute("stroke", "#ffffff"); e.setAttribute("stroke-width", 5); e.style.opacity = 0; S.svgMove(e, t, Math.min(every * 1.5, t1 - t), { s: 0.25, op: 0.95 }, { s: 1, op: 0 }, "power1.out", [x, y]); } }
+      var LEG = { N: { t: 24, k: 32, af: 4 }, F: { t: -12, k: 18, af: 2 } };
+      var SWEEP = { lean: 21, head: -12, legN: LEG.N, legF: LEG.F, armN: { a: 32, e: 8, w: 0 }, armF: { a: 24, e: 14, w: 0 } };
+      var LOW = { lean: 4, head: 8, legN: { t: 4, k: 4, af: 1 }, legF: { t: -4, k: 4, af: 1 }, armN: { a: 12, e: 62, w: 0 }, armF: { a: 8, e: 66, w: 0 } };
+      var HIGH = { lean: -5, head: 0, legN: { t: 4, k: 4, af: 1 }, legF: { t: -4, k: 4, af: 1 }, armN: { a: 25, e: 78, w: 0 }, armF: { a: 21, e: 82, w: 0 } };
       function notebook(S, top, h, rot, cloth) {
         L.cloth(S, S.L("mid"), cloth || { base: "#2f9a9a", dark: "#17696c", a: "#ff9a4a", b: "#e0502f", c: "#fff0cc", bands: [196] });
         var page = E("g", { transform: "rotate(" + rot + " 540 " + (top + h / 2) + ")" }, S.L("near"));
@@ -108,12 +118,13 @@
         var lake = Z.lake(As, gnd, { y0: 1158, shore: [[-400, 1690], [60, 1640], [420, 1770], [800, 1730], [1180, 1610], [1500, 1600]], seed: 21 });
         Z.palms(As, lake, [[70, 1160, 290, -5, 3], [176, 1164, 210, 7, 4], [20, 1166, 190, -12, 9], [700, 1158, 170, 4, 5], [930, 1162, 300, -6, 6], [1030, 1166, 220, 8, 7], [842, 1162, 180, -9, 8]]);
         Z.reeds(As, gnd, -60, 360, 1166, 40, 150, 31); Z.reeds(As, gnd, 620, 1160, 1166, 44, 190, 32); Z.reeds(As, gnd, 360, 620, 1162, 20, 50, 33);
-        Z.swarm(As, lake, 420, 1560, 240, 62, 120, 41); Z.swarm(As, lake, 950, 1530, 140, 34, 50, 42); Z.swarm(As, lake, 150, 1390, 120, 24, 36, 43, 0.8);
+        live(As, lake, [Z.swarm(As, lake, 420, 1560, 240, 62, 120, 41), Z.swarm(As, lake, 950, 1530, 140, 34, 50, 42), Z.swarm(As, lake, 150, 1390, 120, 24, 36, 43, 0.8)], 0, T.B + 0.1);
         // far: one pours her net into a basket on her head's side; middle: one sweeps the water
-        woman(As, 330, 1282, 190, "right", "dig_down", "#8a3a9a", "#ffd24a").hold(Z.netHeld(As, 48, { flat: true, len: 0.66 }), { at: 0, hand: "both", rot: 48 }); Z.wade(As, lake, 330, 1282, 190, { robe: "#8a3a9a" });
-        var b = woman(As, 812, 1344, 244, "right", "dig_down", "#1f9a94", "#fff0cc"); b.hold(Z.netHeld(As, 46, { flat: true, len: 0.62 }), { at: 0, hand: "both", rot: 46 }); Z.wade(As, lake, 812, 1344, 244, { robe: "#1f9a94" });
-        // the near one lifts a full net
-        var a = woman(As, 690, 1660, 560, "left", "carry", "#d8402c", "#ffc83a"); a.hold(Z.netHeld(As, -16, { full: 0.8, len: 0.5, back: 0.36, w: 0.4, h: 0.4, seed: 12 }), { at: 0, hand: "both", rot: -16 }); Z.wade(As, lake, 690, 1660, 560, { robe: "#d8402c" });
+        var a0 = woman(As, 330, 1282, 190, "right", "dig_down", "#8a3a9a", "#ffd24a"); a0.alternate(SWEEP, "dig_down", { at: 0.2, dur: T.B - 0.2, every: 0.7 }); a0.hold(Z.netHeld(As, 48, { flat: true, len: 0.66 }), { at: 0, hand: "both", rot: 48 }); Z.wade(As, lake, 330, 1282, 190, { robe: "#8a3a9a" });
+        var b = woman(As, 812, 1344, 244, "right", "dig_down", "#1f9a94", "#fff0cc"); b.alternate(SWEEP, "dig_down", { at: 0.02, dur: T.B, every: 0.75 }); b.hold(Z.netHeld(As, 46, { flat: true, len: 0.62 }), { at: 0, hand: "both", rot: 46 }); Z.wade(As, lake, 812, 1344, 244, { robe: "#1f9a94" });
+        // the near one lifts a full net out of the water, from the first frame
+        rings(As, act, 214, 1452, 150, 0, 1.3, 0.42); var wet = Z.drip(As, act, 214, 1420, 150, 120, 11, 63); As.wave(wet, "y", 0, 10, 0.6, 0, 0, T.B + 0.1);
+        var a = woman(As, 690, 1660, 560, "left", LOW, "#d8402c", "#ffc83a"); a.pose(HIGH, { at: 0.02, dur: 1.15, ease: "power2.out" }); a.alternate("carry", HIGH, { at: 1.2, dur: T.B - 1.2, every: 0.8 }); a.hold(Z.netHeld(As, -16, { full: 0.8, len: 0.5, back: 0.36, w: 0.4, h: 0.4, seed: 12 }), { at: 0, hand: "both", rot: -16 }); Z.wade(As, lake, 690, 1660, 560, { robe: "#d8402c" });
         basketOf(As, As.L("front"), 916, 1846, 230, 51); basketOf(As, As.L("front"), 150, 1880, 260, 52);
       })();
       As.push({ from: 1, to: 1.06, at: 0, dur: T.B + 0.1, ease: "sine.inOut", origin: [420, 1350] });
@@ -126,11 +137,13 @@
         Z.desert(Bs, { y: 1000, seed: 9, sun: [900, 720], k: 0.8, mirror: true });
         var gnd = Bs.L("ground"), act = Bs.L("actors"); Z.sand(Bs, gnd, 1080, { seed: 8 });
         var lake = Z.lake(Bs, gnd, { y0: 1092, shore: [[-400, 1560], [200, 1590], [560, 1700], [860, 1690], [1180, 1560], [1500, 1540]], seed: 23 });
+        live(Bs, lake, [], T.B - 0.1, T.C + 0.2);
         Z.palms(Bs, lake, [[930, 1094, 200, -6, 3], [1010, 1098, 260, 7, 6], [60, 1096, 180, 5, 7]]); Z.reeds(Bs, gnd, 840, 1160, 1100, 34, 110, 34); Z.reeds(Bs, gnd, -60, 190, 1100, 30, 80, 35);
         // the pole comes in from the right, the net hangs from it
-        Z.pole(Bs, act, 1240, 760, 690, 880, 30); var bag = Z.bag(Bs, act, 500, 902, 470, 560, 0.82, 61, { n: 1100, size: 27, mesh: 10, sw: 4 });
+        var nt = H.G(act), pl = Z.pole(Bs, nt, 1240, 760, 690, 880, 30), bag = Z.bag(Bs, nt, 500, 902, 470, 560, 0.82, 61, { n: 1100, size: 27, mesh: 10, sw: 4 }); Bs.wave(bag.g, "rotation", 0, 2.2, 1.5, 0, T.B - 0.1, T.C + 0.2, { svgOrigin: "690 880" }); tw(nt, { y: 150 }, { y: 0, duration: 0.7, ease: "power3.out" }, T.B - 0.05);
         var dr = Z.drip(Bs, act, 500, 1470, 260, 150, 15, 62); Bs.wave(dr, "y", 0, 10, 0.7, 0, T.B - 0.1, T.C + 0.2);
-        [[1, 92], [1.6, 150], [2.3, 214]].forEach(function (q, i) { var e = H.El(gnd, 500, 1622, q[1], 15 * q[0], "none"); e.setAttribute("stroke", "#ffffff"); e.setAttribute("stroke-width", 6 - i); e.setAttribute("opacity", 0.9 - i * 0.25); });
+        rings(Bs, gnd, 500, 1622, 260, T.B + 0.1, T.C, 0.5);
+        [[1, 92], [1.6, 150]].forEach(function (q, i) { var e = H.El(gnd, 500, 1622, q[1], 15 * q[0], "none"); e.setAttribute("stroke", "#ffffff"); e.setAttribute("stroke-width", 6 - i); e.setAttribute("opacity", 0.9 - i * 0.25); });
         var f = Bs.catSit({ x: 870, y: 1800, s: 1.5, layer: "actors" }); Bs.wave(f.tail, "rotation", 0, 12, 1.1, 0, T.B, T.C, { svgOrigin: "40 -10" });
         var q = txt(act, "؟", 880, 1330, 300, ORG, { stroke: "#fff6e0", "stroke-width": 22, "paint-order": "stroke", "stroke-linejoin": "round" }); pop(Bs, q, cue("معقولة") - 0.05, 880, 1260);
       })();
@@ -149,12 +162,14 @@
         Z.hut(Cs, gnd, 96, 1268, 170, 140, 18);
         var lake = Z.lake(Cs, gnd, { y0: 1296, shore: [[-400, 1610], [0, 1600], [380, 1530], [760, 1600], [1120, 1700], [1500, 1700]], seed: 25, gold: [[300, 320], [860, 240]] });
         Z.reeds(Cs, gnd, 420, 860, 1304, 40, 130, 36); Z.reeds(Cs, gnd, -60, 120, 1306, 46, 60, 37); Z.palms(Cs, lake, [[1010, 1306, 330, -7, 8], [520, 1304, 210, 7, 9]]);
-        Z.swarm(Cs, lake, 620, 1450, 190, 34, 60, 44);
-        woman(Cs, 300, 1282, 150, "right", "carry_low", "#1f7fa8", "#fff0cc", { layer: "ground" }); Cs.figure({ who: "man", outfit: "thobe", head: "shemagh", skin: "brown", x: 742, y: 1280, h: 156, facing: "left", pose: "stand", layer: "ground", colors: { robe: "#fff4dc", head: "#fffaf0" } });
+        var cT = T.C - 0.15, cD = T.D - T.C + 0.4; live(Cs, lake, [Z.swarm(Cs, lake, 620, 1450, 190, 34, 60, 44)], cT, cT + cD);
+        var w0 = woman(Cs, 190, 1282, 150, "right", "carry_low", "#1f7fa8", "#fff0cc", { layer: "ground" }), sp0 = w0.speedFor("walk", { cycle: 1.1 }); w0.walk({ at: cT, dur: cD, cycle: 1.1, arms: "keep" }); w0.move({ x: 190 + sp0 * cD, at: cT, dur: cD });
+        var m0 = Cs.figure({ who: "man", outfit: "thobe", head: "shemagh", skin: "brown", x: 570, y: 1280, h: 156, facing: "right", pose: "stand", layer: "ground", colors: { robe: "#fff4dc", head: "#fffaf0" } }), sp1 = m0.speedFor("walk", { cycle: 1.2 }); m0.walk({ at: cT, dur: cD, cycle: 1.2 }); m0.move({ x: 570 + sp1 * cD, at: cT, dur: cD });
         // a grandmother tells, a girl listens, on a mat by the water
         Z.mat(Cs, act, [[150, 1690], [660, 1680], [760, 1850], [70, 1866]], { seed: 19 });
-        Q.woman(Cs, "actors", 250, 1800, 440, "right", { outfit: "dress", pose: "sit_cross", robe: "#a8306a", head: "#fff4e0", skin: "brown" });
-        Cs.figure({ who: "girl", outfit: "dress", head: "hair_long", skin: "brown", x: 560, y: 1800, h: 330, facing: "left", pose: "sit_cross", layer: "actors", rim: true, colors: { robe: "#2fa84a" } });
+        var SC = { ground: true, lean: 2, head: 8, legN: { t: 86, k: 158, af: 72 }, legF: { t: 80, k: 150, af: 70 } }, TELL = Object.assign({}, SC, { lean: 5, head: 2, armN: { a: 52, e: 46, w: 0 }, armF: { a: 18, e: 28, w: 6 } }), TELL2 = Object.assign({}, SC, { lean: 3, head: 10, armN: { a: 72, e: 30, w: 0 }, armF: { a: 18, e: 28, w: 6 } });
+        var gm = Q.woman(Cs, "actors", 250, 1800, 440, "right", { outfit: "dress", pose: "sit_cross", robe: "#a8306a", head: "#fff4e0", skin: "brown" }); gm.alternate(TELL, TELL2, { at: cT + 0.1, dur: cD - 0.1, every: 0.6 });
+        var gl = Cs.figure({ who: "girl", outfit: "dress", head: "hair_long", skin: "brown", x: 560, y: 1800, h: 330, facing: "left", pose: "sit_cross", layer: "actors", rim: true, colors: { robe: "#2fa84a" } }); gl.pose(Object.assign({}, SC, { lean: 10, head: -6, armN: { a: 22, e: 24, w: 6 }, armF: { a: 18, e: 28, w: 6 } }), { at: cT + 0.7, dur: 0.7 });
         basketOf(Cs, act, 880, 1836, 210, 53); Z.reeds(Cs, Cs.L("front"), 960, 1160, 1900, 200, 46, 38, { plumes: true, w: 7 });
       })();
       Cs.push({ from: 1, to: 1.07, at: T.C - 0.1, dur: T.D - T.C + 0.2, ease: "sine.inOut", origin: [480, 1400] });
@@ -179,13 +194,13 @@
         var ub = lab("رملة أوباري", 268, 1016, 36, "#b8501a"); fadeIn(ub, cue("أوباري") - 0.1, 0.3);
         var cr = H.G(mg, { transform: "translate(196 1790) scale(0.95)" }); H.Ci(cr, 0, 0, 46, "#fff6e0", { opacity: 0.85, stroke: INK, "stroke-width": 3 }); for (var a8 = 0; a8 < 8; a8++) H.Pa(cr, a8 % 2 ? "M0 -26L5 0L-5 0Z" : "M0 -42L8 0L-8 0Z", a8 === 0 ? RED : a8 % 2 ? "#c89a4a" : INK, { transform: "rotate(" + a8 * 45 + ")" });
         // the exact box of the satellite picture, and the lines that open it
-        var g0 = PT.gaberoun, zoom = H.G(mg); H.Pa(zoom, "M" + (g0[0] + 3) + " " + (g0[1] - 8) + "L588 1290V1690L" + (g0[0] + 3) + " " + (g0[1] + 6) + "Z", "#ffffff", { opacity: 0.3 }); ink(zoom, "M" + (g0[0] + 3) + " " + (g0[1] - 8) + "L588 1290M" + (g0[0] + 3) + " " + (g0[1] + 6) + "L588 1690", 3, 0.8, RED); fadeIn(zoom, cue("أوباري:end"), 0.3);
+        var g0 = PT.gaberoun, zoom = H.G(mg); H.Pa(zoom, "M" + (g0[0] + 3) + " " + (g0[1] - 8) + "L588 1290V1690L" + (g0[0] + 3) + " " + (g0[1] + 6) + "Z", "#ffffff", { opacity: 0.3 }); ink(zoom, "M" + (g0[0] + 3) + " " + (g0[1] - 8) + "L588 1290M" + (g0[0] + 3) + " " + (g0[1] + 6) + "L588 1690", 3, 0.8, RED); fadeIn(zoom, cue("أوباري") + 0.12, 0.3);
         // the pin
         var pin = H.G(mg); H.El(pin, g0[0], g0[1] + 1, 13, 5, "#3a1206", { opacity: 0.4 }); H.Pa(pin, "M" + g0[0] + " " + g0[1] + "C" + (g0[0] - 10) + " " + (g0[1] - 22) + " " + (g0[0] - 27) + " " + (g0[1] - 32) + " " + (g0[0] - 27) + " " + (g0[1] - 52) + "A27 27 0 1 1 " + (g0[0] + 27) + " " + (g0[1] - 52) + "C" + (g0[0] + 27) + " " + (g0[1] - 32) + " " + (g0[0] + 10) + " " + (g0[1] - 22) + " " + g0[0] + " " + g0[1] + "Z", RED, { stroke: "#fff6e0", "stroke-width": 4 }); H.Ci(pin, g0[0], g0[1] - 52, 10, "#fff6e0");
-        Ds.svgMove(pin, cue("وسط#2") + 0.1, 0.4, { y: -120, op: 0 }, { y: 0, op: 1 }, "bounce.out");
+        Ds.svgMove(pin, cue("وسط#2") + 0.06, 0.4, { y: -120, op: 0 }, { y: 0, op: 1 }, "bounce.out");
         var nm = lab("قبرعون", g0[0] - 84, g0[1] + 52, 52, RED); fadeIn(nm, cue("وسط#2") + 0.3, 0.25);
       })();
-      real(Ds, "lakes", 758, 1470, 330, 2, T.D + 0.12, { seed: 33, two: true, unit: 330, cap: "البحيرات من الفضاء", capSize: 36, big: { x: 540, y: 1190, w: 640, until: cue("وسط#2") - 0.12 } });
+      real(Ds, "lakes", 758, 1470, 330, 2, T.D + 0.12, { seed: 33, two: true, unit: 330, cap: "البحيرات من الفضاء", capSize: 36, big: { x: 540, y: 1190, w: 640, until: cue("وسط#2") - 0.22 } });
       Ds.push({ from: 1, to: 1.06, at: T.D - 0.05, dur: T.D2 - T.D + 0.2, ease: "sine.inOut", origin: [352, 1123] });
       Ds.film({ grain: 0.03, vignette: 0.1 });
       P.whip("village", "map", T.D, { dir: "left" });
@@ -227,7 +242,7 @@
         var fg = H.G(act); Z.finger(Es, fg, 250, 1450, 250, 620, 12); var sm = H.G(fg); Z.shrimp(Es, sm, 232, 1556, 150, 24); 
         ink(fg, "M120 1560l-34 -6m34 6l-20 24", 0.01, 0); Es.svgMove(fg, cue("صغيّر") - 0.1, 0.5, { y: 620 }, { y: 0 }, "power3.out");
       })();
-      real(Es, "artemia", 224, 980, 320, -4, cue("راهو") - 0.1, { seed: 35, two: true, unit: 360, cap: "«الدود» مكبّر", capSize: 44, tag: "رسمة علمية من ١٨٤٠", tagW: 196, big: { x: 540, y: 1130, w: 720, until: cue("جمبري") + 0.1 } });
+      real(Es, "artemia", 224, 980, 320, -4, cue("والدود") + 0.2, { seed: 35, two: true, unit: 360, cap: "«الدود» مكبّر", capSize: 44, tag: "رسمة علمية من ١٨٤٠", tagW: 196, big: { x: 540, y: 1130, w: 720, until: cue("جمبري") + 0.1 } });
       Es.push({ from: 1, to: 1.07, at: T.E - 0.1, dur: T.F - T.E + 0.2, ease: "sine.inOut", origin: [420, 1400] });
       Es.film({ grain: 0.03, vignette: 0.08 });
       P.cut("under", "shrimp", T.E);
@@ -239,17 +254,17 @@
         var gnd = Fs.L("ground"), act = Fs.L("actors"); Z.sand(Fs, gnd, 1060, { seed: 12 });
         var lake = Z.lake(Fs, gnd, { y0: 1076, shore: [[-400, 1420], [0, 1480], [250, 1745], [640, 1850], [1080, 1884], [1500, 1880]], seed: 27 });
         Z.palms(Fs, lake, [[620, 1078, 190, 5, 3], [700, 1080, 250, -6, 4], [1010, 1080, 300, 6, 5], [930, 1082, 210, -9, 6]]); Z.reeds(Fs, gnd, 560, 1160, 1084, 40, 210, 41); Z.reeds(Fs, gnd, -60, 560, 1080, 20, 110, 42);
-        Z.swarm(Fs, lake, 520, 1640, 190, 60, 110, 45); Z.swarm(Fs, lake, 640, 1330, 190, 36, 60, 46);
+        var fT = T.F - 0.1, fE = T.G + 0.2; live(Fs, lake, [Z.swarm(Fs, lake, 520, 1640, 190, 60, 110, 45), Z.swarm(Fs, lake, 640, 1330, 190, 36, 60, 46)], fT, fE);
         Z.steps(gnd, 30, 1560, 9, 26, 6, 1, 0.05);
         // one far away already in the water
-        var c = woman(Fs, 900, 1222, 200, "right", "dig_down", "#e07b2a", "#fff4dc"); c.hold(Z.netHeld(Fs, 47, { flat: true, len: 0.5 }), { at: 0, hand: "both", rot: 47 }); Z.wade(Fs, lake, 900, 1222, 200, { robe: "#e07b2a" });
+        var c = woman(Fs, 900, 1222, 200, "right", "dig_down", "#e07b2a", "#fff4dc"); c.alternate(SWEEP, "dig_down", { at: fT, dur: fE - fT, every: 0.7 }); c.hold(Z.netHeld(Fs, 47, { flat: true, len: 0.5 }), { at: 0, hand: "both", rot: 47 }); Z.wade(Fs, lake, 900, 1222, 200, { robe: "#e07b2a" });
         // one goes in with her net up
-        var a = woman(Fs, 176, 1540, 440, "right", "carry_lamp", "#b8307a", "#fff0cc"); a.hold(Z.netHeld(Fs, -48, { full: 0, len: 0.6, back: 0.42, w: 0.28, h: 0.32, mesh: 6 }), { at: 0, hand: "near", rot: -48 }); Z.wade(Fs, lake, 176, 1540, 440, { depth: 0.08, robe: "#b8307a" });
+        var LA = { lean: 3, head: 10, legN: { t: 3, k: 4, af: 1 }, legF: { t: -3, k: 4, af: 1 }, armN: { a: 31, e: 20, w: 0 }, armF: { a: -3, e: 14, w: 4 } }, a = woman(Fs, 176, 1540, 440, "right", "carry_lamp", "#b8307a", "#fff0cc"); a.alternate(LA, "carry_lamp", { at: fT + 0.2, dur: fE - fT - 0.2, every: 0.85 }); a.hold(Z.netHeld(Fs, -48, { full: 0, len: 0.6, back: 0.42, w: 0.28, h: 0.32, mesh: 6 }), { at: 0, hand: "near", rot: -48 }); Z.wade(Fs, lake, 176, 1540, 440, { depth: 0.08, robe: "#b8307a" });
         // one fills: the ring goes under the red water
-        var b = woman(Fs, 880, 1706, 590, "left", "dig_down", "#2456a8", "#ffc83a"); b.hold(Z.netHeld(Fs, 42, { flat: true, len: 0.5, w: 0.36 }), { at: 0, hand: "both", rot: 42 }); Z.wade(Fs, lake, 880, 1706, 590, { robe: "#2456a8" });
+        rings(Fs, act, 368, 1606, 190, cue("بشبكة"), fE - 0.3, 0.62); var b = woman(Fs, 880, 1706, 590, "left", "dig_down", "#2456a8", "#ffc83a"); b.alternate(SWEEP, "dig_down", { at: cue("للميّة"), dur: fE - cue("للميّة"), every: 0.62 }); b.hold(Z.netHeld(Fs, 42, { flat: true, len: 0.5, w: 0.36 }), { at: 0, hand: "both", rot: 42 }); Z.wade(Fs, lake, 880, 1706, 590, { robe: "#2456a8" });
         Z.reeds(Fs, Fs.L("front"), -40, 130, 1900, 240, 40, 43, { plumes: true, w: 8 });
       })();
-      real(Fs, "umm", 222, 822, 336, -4, cue("للميّة") - 0.35, { seed: 37, cap: "بحيرة أم الماء", capSize: 42, big: { x: 540, y: 1110, w: 860, until: cue("بشبكة") + 0.35 } });
+      real(Fs, "umm", 222, 822, 336, -4, cue("يخشّوا") - 0.1, { seed: 37, cap: "بحيرة أم الماء", capSize: 42, big: { x: 540, y: 1110, w: 860, until: cue("بشبكة") + 0.35 } });
       Fs.push({ from: 1, to: 1.07, at: T.F - 0.1, dur: T.G - T.F + 0.2, ease: "sine.inOut", origin: [700, 1500] });
       Fs.film({ grain: 0.03, vignette: 0.1 });
       P.cut("shrimp", "wade", T.F);
@@ -261,10 +276,10 @@
         var far = Gs.L("sky"), gnd = Gs.L("ground"), act = Gs.L("actors"), i, rays = H.G(far); for (i = 0; i < 20; i++) { var a = i / 20 * 6.283, c = Math.cos(a), s = Math.sin(a); ink(rays, "M" + f1(540 + c * 104) + " " + f1(800 + s * 104) + "L" + f1(540 + c * (i % 2 ? 136 : 160)) + " " + f1(800 + s * (i % 2 ? 136 : 160)), 11, 0.9, "#ffcf5a"); } Gs.wave(rays, "rotation", 0, 8, 2.6, 0, T.G - 0.1, T.G2 + 0.2, { svgOrigin: "540 800" });
         Z.sand(Gs, gnd, 1086, { seed: 14 }); Z.fence(Gs, gnd, -60, 330, 1190, 120, 20); Z.hut(Gs, gnd, 930, 1210, 260, 220, 21); Gs.palm({ layer: "ground", x: 352, y: 1200, h: 330, lean: -6, seed: 8 }); Gs.palm({ layer: "ground", x: 758, y: 1196, h: 280, lean: 7, seed: 9 });
         Z.mat(Gs, act, [[90, 1250], [380, 1246], [352, 1340], [20, 1346]], { spread: 1, seed: 21, n: 200, size: 9 }); Z.mat(Gs, act, [[440, 1246], [740, 1250], [770, 1340], [424, 1340]], { spread: 1, seed: 22, n: 200, size: 9 });
-        var w1 = woman(Gs, 1006, 1400, 300, "left", "carry_low", "#8a3a9a", "#fff0cc"); w1.hold(function (g, fg) { basketOf(Gs, g, 0, fg.H * 0.09, fg.H * 0.34, 54, 120); }, { at: 0, hand: "both" });
+        var gT = T.G - 0.15, gD = T.G2 - T.G + 0.3, w1 = woman(Gs, 1040, 1400, 300, "left", "carry_low", "#8a3a9a", "#fff0cc"), spg = w1.speedFor("walk", { cycle: 1.25 }); w1.walk({ at: gT, dur: gD, cycle: 1.25, arms: "keep" }); w1.move({ x: 1040 - spg * gD, at: gT, dur: gD }); w1.hold(function (g, fg) { basketOf(Gs, g, 0, fg.H * 0.09, fg.H * 0.34, 54, 120); }, { at: 0, hand: "both" });
         Z.mat(Gs, act, [[30, 1420], [500, 1410], [470, 1600], [-90, 1616]], { spread: 0.6, seed: 23, n: 360, size: 13 });
         Z.mat(Gs, act, [[560, 1560], [1090, 1580], [1210, 1850], [520, 1830]], { spread: 0, seed: 24, n: 520, size: 18 });
-        var w2 = woman(Gs, 340, 1810, 480, "right", "half_kneel", "#1f9a94", "#ffc83a"); w2.hold(function (g, fg) { Z.pole(Gs, g, -fg.H * 0.12, 0, fg.H * 0.42, 0, 9); H.Pa(g, "M" + fg.H * 0.4 + " " + -fg.H * 0.08 + "h" + fg.H * 0.035 + "v" + fg.H * 0.16 + "h" + -fg.H * 0.035 + "Z", C.woodL, { stroke: C.woodD, "stroke-width": 3 }); }, { at: 0, hand: "both", rot: 26 });
+        var RK = { lean: 15, head: 4, legN: { t: 88, k: 96, af: 4 }, legF: { t: -6, k: 96, af: -80 }, armN: { a: 52, e: 24, w: 6 }, armF: { a: 46, e: 28, w: 6 } }, w2 = woman(Gs, 340, 1810, 480, "right", "half_kneel", "#1f9a94", "#ffc83a"); w2.alternate(RK, "half_kneel", { at: gT + 0.1, dur: gD - 0.1, every: 0.5 }); w2.hold(function (g, fg) { Z.pole(Gs, g, -fg.H * 0.12, 0, fg.H * 0.42, 0, 9); H.Pa(g, "M" + fg.H * 0.4 + " " + -fg.H * 0.08 + "h" + fg.H * 0.035 + "v" + fg.H * 0.16 + "h" + -fg.H * 0.035 + "Z", C.woodL, { stroke: C.woodD, "stroke-width": 3 }); }, { at: 0, hand: "both", rot: 26 });
       })();
       Gs.push({ from: 1, to: 1.06, at: T.G - 0.1, dur: T.G2 - T.G + 0.2, ease: "sine.inOut", origin: [540, 1400] });
       Gs.film({ grain: 0.03, vignette: 0.1 });
@@ -279,10 +294,12 @@
         Z.mat(Ms, act, [[560, 1450], [1010, 1440], [1090, 1560], [530, 1570]], { spread: 1, seed: 25, n: 300, size: 11 });
         // two women and one mortar: one lifts, one lets fall
         var m = Z.mortar(Ms, act, 540, 1790, 300), legs = { N: { t: 7, k: 5, af: 1 }, F: { t: -7, k: 5, af: 1 } };
-        var a = woman(Ms, 322, 1736, 600, "right", { lean: 2, head: 4, legN: legs.N, legF: legs.F, armN: { a: 74, e: 46, w: 0 }, armF: { a: 64, e: 58, w: 0 } }, "#d8402c", "#fff0cc");
-        a.hold(Z.pestle(Ms, 0.34, 0.3), { at: 0, hand: "near", rot: 88 });
-        var b = woman(Ms, 760, 1736, 600, "left", { lean: 7, head: 10, legN: legs.N, legF: legs.F, armN: { a: 40, e: 48, w: 0 }, armF: { a: 32, e: 58, w: 0 } }, "#2a6fb0", "#ffc83a");
+        var UP = { lean: 2, head: 4, legN: legs.N, legF: legs.F, armN: { a: 74, e: 46, w: 0 }, armF: { a: 64, e: 58, w: 0 } }, DN = { lean: 7, head: 10, legN: legs.N, legF: legs.F, armN: { a: 40, e: 48, w: 0 }, armF: { a: 32, e: 58, w: 0 } };
+        var a = woman(Ms, 322, 1736, 600, "right", UP, "#d8402c", "#fff0cc");
+        a.hold(Z.pestle(Ms, 0.36, 0.27), { at: 0, hand: "near", rot: 88 });
+        var b = woman(Ms, 760, 1736, 600, "left", DN, "#2a6fb0", "#ffc83a");
         b.hold(Z.pestle(Ms, 0.4, 0.27), { at: 0, hand: "near", rot: 88 });
+        POUND.forEach(function (t, i) { var hit = i % 2 ? b : a, up = i % 2 ? a : b; hit.pose(DN, { at: t - 0.16, dur: 0.16, ease: "power2.in" }); up.pose(UP, { at: t - 0.16, dur: 0.22, ease: "power2.out" }); });
         basketOf(Ms, act, 130, 1870, 210, 55); L.amphora(Ms, act, 985, 1850, 190, 0);
       })();
       Ms.push({ from: 1, to: 1.06, at: T.G2 - 0.1, dur: T.G3 - T.G2 + 0.2, ease: "sine.inOut", origin: [540, 1500] });
@@ -292,7 +309,7 @@
       // ================= G3 · the cakes and the dates =================
       var Ks = P.place("cakes", { palette: goldP, horizon: 1700, light: { x: 260, y: 500 }, seed: 20 });
       (function () {
-        L.cloth(Ks, Ks.L("mid"), { base: "#2f86c8", dark: "#1c5f9c", a: "#ffb03a", b: "#e0502f", c: "#fff3d2", bands: [640, 1800] });
+        L.cloth(Ks, Ks.L("mid"), { base: "#2f86c8", dark: "#1c5f9c", a: "#ffb03a", b: "#e0502f", c: "#fff3d2", bands: [196, 1800] });
         var act = Ks.L("actors"), i, r = Ks.rng(95), tray = function (x, y, rx, ry, seed) {
           H.El(act, x + 10, y + 26, rx * 1.02, ry * 1.03, "#5a2408", { opacity: 0.45, filter: Ks.blur(18) }); H.El(act, x, y + 12, rx, ry, "#8a5a24"); H.El(act, x, y, rx, ry, "#edc878"); var c = K.ellipse(x, y, rx, ry, 0); X.tex(Ks, act, c, "weave", { s: 0.14, k: 0.85 });
           [[0.95, "#c4452f", 13], [0.86, "#fff0cc", 6], [0.8, "#2f8c7e", 11], [0.3, "#c4452f", 7]].forEach(function (q) { var e = H.El(act, x, y, rx * q[0], ry * q[0], "none"); e.setAttribute("stroke", q[1]); e.setAttribute("stroke-width", q[2]); });
@@ -316,15 +333,18 @@
         Z.desert(Hs, { y: 1010, seed: 21, sun: [180, 750] });
         var gnd = Hs.L("ground"), act = Hs.L("actors"), near = Hs.L("near"); Z.sand(Hs, gnd, 1100, { seed: 18 });
         // the far end of the caravan on the dunes
-        [[700, 1128, 0.24, 0.1], [786, 1132, 0.25, 0.4], [880, 1136, 0.26, 0.7], [976, 1140, 0.27, 0.2]].forEach(function (q) { X.camel(Hs, near, q[0], q[1], q[2], -1, { phase: q[3], load: true, cloth: "#c4452f" }); });
+        [[700, 1128, 0.24, 0.1], [786, 1132, 0.25, 0.4], [880, 1136, 0.26, 0.7], [976, 1140, 0.27, 0.2]].forEach(function (q) { var cm = X.camel(Hs, near, q[0], q[1], q[2], -1, { phase: q[3], load: true, cloth: "#c4452f" }); Hs.svgMove(cm.g, T.H - 0.2, T.I - T.H + 0.4, { x: 26 }, { x: -26 }, "none"); });
         Hs.palm({ layer: "ground", x: 120, y: 1330, h: 520, lean: 7, seed: 13 }); Hs.palm({ layer: "ground", x: 30, y: 1290, h: 380, lean: -4, seed: 14 });
         X.camel(Hs, gnd, 950, 1420, 0.94, -1, { phase: 0.1, load: true, cloth: "#2f8c8e" }); X.camel(Hs, gnd, 690, 1364, 0.78, -1, { phase: 0.55, load: true, cloth: "#c4452f", col: "#c08a50" });
         // the sale
         var m = Hs.figure({ who: "man", outfit: "thobe", head: "shemagh", skin: "brown", x: 860, y: 1536, h: 430, facing: "left", pose: "reach", layer: "actors", rim: true, colors: { robe: "#2f6fa8", head: "#fff4dc" } });
-        var w = woman(Hs, 606, 1536, 396, "right", "carry_low", "#d8402c", "#ffc83a"); w.hold(function (g, fg) { L.basket(Hs, g, fg.H * 0.02, fg.H * 0.1, fg.H * 0.4, function (b, x, y) { [[-46, 2], [0, -8], [44, 2], [-22, -22], [24, -24]].forEach(function (q, i) { Z.cake(Hs, b, x + q[0], y + q[1], 30, { seed: i + 3, flat: 0.55 }); }); }); }, { at: 0, hand: "both" });
+        m.alternate("reach", { lean: 11, head: 8, legN: { t: 16, k: 10, af: 1 }, legF: { t: -10, k: 6, af: 2 }, armN: { a: 74, e: 10, w: -20 }, armF: { a: 8, e: 18, w: 4 } }, { at: T.H, dur: T.I - T.H + 0.1, every: 0.6 });
+        var w = woman(Hs, 606, 1536, 396, "right", "carry_low", "#d8402c", "#ffc83a"); w.alternate({ lean: 1, head: 8, legN: { t: 4, k: 4, af: 1 }, legF: { t: -4, k: 4, af: 1 }, armN: { a: 14, e: 72, w: 0 }, armF: { a: 10, e: 76, w: 0 } }, "carry_low", { at: T.H, dur: T.I - T.H + 0.1, every: 0.6 }); w.hold(function (g, fg) { L.basket(Hs, g, fg.H * 0.02, fg.H * 0.1, fg.H * 0.4, function (b, x, y) { [[-46, 2], [0, -8], [44, 2], [-22, -22], [24, -24]].forEach(function (q, i) { Z.cake(Hs, b, x + q[0], y + q[1], 30, { seed: i + 3, flat: 0.55 }); }); }); }, { at: 0, hand: "both" });
         // the family eats in the shade
         H.El(act, 300, 1800, 440, 80, "#a8642a", { opacity: 0.28, filter: Hs.blur(16) }); Z.mat(Hs, act, [[-10, 1680], [640, 1676], [740, 1872], [-120, 1872]], { seed: 26 });
-        Hs.figure({ who: "woman", outfit: "dress", head: "hijab", skin: "brown", x: 130, y: 1820, h: 520, facing: "right", pose: "sit_cross", layer: "actors", rim: true, colors: { robe: "#8a3a9a", head: "#fff0cc" } }); Hs.figure({ who: "boy", outfit: "thobe", head: "hair", skin: "brown", x: 570, y: 1820, h: 390, facing: "left", pose: "sit_cross", layer: "actors", rim: true, colors: { robe: "#fff4dc" } });
+        var EAT = { ground: true, lean: 4, head: 14, legN: { t: 86, k: 158, af: 72 }, legF: { t: 80, k: 150, af: 70 }, armN: { a: 44, e: 104, w: 0 }, armF: { a: 18, e: 28, w: 6 } };
+        var e1 = Hs.figure({ who: "woman", outfit: "dress", head: "hijab", skin: "brown", x: 130, y: 1820, h: 520, facing: "right", pose: "sit_cross", layer: "actors", rim: true, colors: { robe: "#8a3a9a", head: "#fff0cc" } }), e2 = Hs.figure({ who: "boy", outfit: "thobe", head: "hair", skin: "brown", x: 570, y: 1820, h: 390, facing: "left", pose: "sit_cross", layer: "actors", rim: true, colors: { robe: "#fff4dc" } });
+        e2.pose(EAT, { at: cue("ياكلوا") - 0.15, dur: 0.45 }); e2.pose("sit_cross", { at: cue("ياكلوا") + 0.75, dur: 0.45 }); e1.pose(EAT, { at: cue("ياكلوا") + 0.35, dur: 0.5 }); e1.pose("sit_cross", { at: cue("ياكلوا") + 1.3, dur: 0.5 });
         var tr = H.G(act, { transform: "translate(366 1790) scale(1.25) translate(-318 -1770)" });
         H.El(tr, 318, 1786, 124, 34, "#5a2408", { opacity: 0.4, filter: Hs.blur(8) }); H.El(tr, 318, 1774, 120, 36, "#a8703e"); H.El(tr, 318, 1768, 120, 35, "#e0b070"); H.El(tr, 318, 1768, 102, 28, "#c8935a"); [[-50, 0], [2, 8], [52, -2], [-4, -16]].forEach(function (q, i) { Z.cake(Hs, tr, 318 + q[0], 1756 + q[1], 30, { seed: i + 11, flat: 0.5, dates: i % 2 }); });
       })();
@@ -338,11 +358,12 @@
         Z.desert(Is, { y: 1030, seed: 23, sun: [850, 770], mirror: true });
         var gnd = Is.L("ground"), act = Is.L("actors"); Z.sand(Is, gnd, 1110, { seed: 20 });
         var lake = Z.lake(Is, gnd, { y0: 1126, shore: [[-400, 1480], [200, 1500], [560, 1540], [900, 1510], [1500, 1460]], seed: 29 });
-        Z.palms(Is, lake, [[60, 1130, 290, -5, 3], [150, 1132, 220, 8, 4], [960, 1130, 320, 5, 5], [1040, 1134, 230, -8, 6], [860, 1132, 190, -4, 7]]); Z.reeds(Is, gnd, -60, 330, 1134, 42, 150, 44); Z.reeds(Is, gnd, 740, 1160, 1134, 42, 170, 45); Z.swarm(Is, lake, 540, 1380, 300, 44, 110, 47);
+        Z.palms(Is, lake, [[60, 1130, 290, -5, 3], [150, 1132, 220, 8, 4], [960, 1130, 320, 5, 5], [1040, 1134, 230, -8, 6], [860, 1132, 190, -4, 7]]); Z.reeds(Is, gnd, -60, 330, 1134, 42, 150, 44); Z.reeds(Is, gnd, 740, 1160, 1134, 42, 170, 45); live(Is, lake, [Z.swarm(Is, lake, 540, 1380, 300, 44, 110, 47)], T.I - 0.1, T.J + 0.3);
         // they stand together, nets in hand, a full basket between them
         var list = [[250, 1700, 470, "right", "stand", "#1f9a94", "#fff0cc"], [820, 1700, 480, "left", "stand", "#8a3a9a", "#ffc83a"], [420, 1760, 540, "right", "stand", "#d8402c", "#ffc83a"], [660, 1766, 550, "left", "stand", "#2a6fb0", "#fff4dc"]];
-        list.forEach(function (q, i) { var f = woman(Is, q[0], q[1], q[2], q[3], q[4], q[5], q[6]); if (i < 2) f.hold(function (g, fg) { Z.pole(Is, g, 0, fg.H * 0.42, 0, -fg.H * 0.74, 11); Z.bag(Is, g, fg.H * 0.1, -fg.H * 0.74, fg.H * 0.2, fg.H * 0.22, 0, 9, { mesh: 5 }); }, { at: 0, hand: "near", rot: 4 }); });
-        Is.figure({ who: "girl", outfit: "dress", head: "hair_long", skin: "brown", x: 966, y: 1780, h: 350, facing: "left", pose: "stand", layer: "actors", rim: true, colors: { robe: "#2fa84a" } }); Is.figure({ who: "man", outfit: "thobe", head: "shemagh", skin: "brown", x: 104, y: 1770, h: 560, facing: "right", pose: "stand", layer: "actors", rim: true, colors: { robe: "#fff6e4", head: "#fffaf0" } });
+        list.forEach(function (q, i) { var f = woman(Is, q[0], q[1], q[2], q[3], q[4], q[5], q[6]), nod = function (k) { return { lean: k * 2, head: 3 + k * 9, legN: { t: 3, k: 4, af: 1 }, legF: { t: -3, k: 4, af: 1 }, armN: { a: 6 + k * 12, e: 12 + k * 14, w: 4 }, armF: { a: -3, e: 14, w: 4 } }; }; f.alternate(nod(1), nod(0), { at: T.I + i * 0.17, dur: T.J - T.I + 0.2 - i * 0.17, every: 0.75 }); if (i < 2) f.hold(function (g, fg) { Z.pole(Is, g, 0, fg.H * 0.42, 0, -fg.H * 0.74, 11); Z.bag(Is, g, fg.H * 0.1, -fg.H * 0.74, fg.H * 0.2, fg.H * 0.22, 0, 9, { mesh: 5 }); }, { at: 0, hand: "near", rot: 4 }); });
+        var wave = function (e) { return { lean: 0, head: -6, legN: { t: 3, k: 4, af: 1 }, legF: { t: -3, k: 4, af: 1 }, armN: { a: 128, e: e, w: 0 }, armF: { a: -3, e: 14, w: 4 } }; };
+        var ig = Is.figure({ who: "girl", outfit: "dress", head: "hair_long", skin: "brown", x: 966, y: 1780, h: 350, facing: "left", pose: "stand", layer: "actors", rim: true, colors: { robe: "#2fa84a" } }); ig.alternate(wave(20), wave(48), { at: cue("الدوادة") + 0.1, dur: T.J - cue("الدوادة"), every: 0.28 }); Is.figure({ who: "man", outfit: "thobe", head: "shemagh", skin: "brown", x: 104, y: 1770, h: 560, facing: "right", pose: "stand", layer: "actors", rim: true, colors: { robe: "#fff6e4", head: "#fffaf0" } });
         basketOf(Is, act, 540, 1862, 280, 56, 340);
       })();
       real(Is, "print", 250, 830, 380, -4, cue("جا") - 0.3, { seed: 39, cap: "بحيرة هناك", capSize: 40, tag: "رسمة من ١٨٢٦", tagW: 150, big: { x: 540, y: 1130, w: 860, until: cue("الدوادة") + 0.2 } });
@@ -362,9 +383,9 @@
         // the road
         H.Pa(gnd, "M-400 1560H1500V1740H-400Z", H.grad(Js, [[0, "#8a8a90"], [1, "#6a6a72"]], 0, 1560, 0, 1740)); X.tex(Js, gnd, X.rect(-400, 1560, 1900, 180), "sand", { s: 0.5, k: 0.5 }); H.R(gnd, -400, 1554, 1900, 9, "#fff6dc"); H.R(gnd, -400, 1737, 1900, 11, "#fff6dc"); for (i = 0; i < 12; i++) H.R(gnd, -360 + i * 170, 1643, 96, 12, "#ffe08a"); [[-100, 1738, 260], [480, 1742, 300], [900, 1560, 240]].forEach(function (q) { H.El(gnd, q[0], q[1], q[2], 20, "#ffdf9e", { opacity: 0.9, filter: Js.blur(5) }); });
         // the families arrive
-        var car = Z.pickup(Js, act, 300, 1700, 1.02, 1); Js.svgMove(car, T.J - 0.1, 2.2, { x: -560 }, { x: 0 }, "power2.out");
+        var car = Z.pickup(Js, act, 300, 1700, 1.02, 1); Js.svgMove(car, T.J - 0.1, 2.2, { x: -620 }, { x: 0 }, "power2.out"); Js.wave(car, "y", 0, 2.4, 0.28, 0, T.J + 2.3, T.K + 0.3);
         var w = woman(Js, 668, 1552, 330, "right", "carry_low", "#d8402c", "#fff0cc"); w.hold(function (g, fg) { L.bundle && H.Pa(g, K.ellipse(fg.H * 0.02, -fg.H * 0.02, fg.H * 0.16, fg.H * 0.12, 0), "#f0a83a", { stroke: "#a8642a", "stroke-width": 4 }); ink(g, "M" + -fg.H * 0.08 + " " + -fg.H * 0.1 + "Q" + fg.H * 0.02 + " " + fg.H * 0.02 + " " + fg.H * 0.12 + " " + -fg.H * 0.1 + "M" + fg.H * 0.02 + " " + -fg.H * 0.14 + "l-14 -20m14 20l16 -18", 5, 1, "#fff0cc"); }, { at: 0, hand: "both" });
-        Js.figure({ who: "girl", outfit: "dress", head: "hair_long", skin: "brown", x: 762, y: 1552, h: 220, facing: "right", pose: "stand", layer: "actors", rim: true, colors: { robe: "#2fa84a" } }); Js.figure({ who: "man", outfit: "thobe", head: "shemagh", skin: "brown", x: 872, y: 1546, h: 350, facing: "right", pose: "point", layer: "actors", rim: true, colors: { robe: "#fff6e4", head: "#fffaf0" } });
+        Js.figure({ who: "girl", outfit: "dress", head: "hair_long", skin: "brown", x: 762, y: 1552, h: 220, facing: "right", pose: "stand", layer: "actors", rim: true, colors: { robe: "#2fa84a" } }); Js.figure({ who: "man", outfit: "thobe", head: "shemagh", skin: "brown", x: 872, y: 1546, h: 350, facing: "right", pose: "stand", layer: "actors", rim: true, colors: { robe: "#fff6e4", head: "#fffaf0" } }).pose("point", { at: cue("لحيشان") - 0.25, dur: 0.5 });
         Z.reeds(Js, Js.L("front"), 850, 1130, 1910, 90, 50, 46, { w: 6 });
       })();
       Js.push({ from: 1, to: 1.06, at: T.J - 0.1, dur: T.K - T.J + 0.2, ease: "sine.inOut", origin: [540, 1400] });
@@ -376,14 +397,14 @@
       (function () {
         Z.desert(Rs, { y: 990, seed: 27, sun: [190, 770] });
         var gnd = Rs.L("ground"), act = Rs.L("actors"); Z.sand(Rs, gnd, 1076, { seed: 24 });
-        var lake = Z.lake(Rs, gnd, { y0: 1100, shore: [[-400, 1220], [180, 1230], [520, 1260], [900, 1226], [1500, 1210]], seed: 31, waves: 110 }); Z.palms(Rs, lake, [[980, 1104, 290, -6, 3], [1046, 1106, 220, 7, 4], [600, 1102, 200, 6, 5], [60, 1104, 230, -7, 6]]); Z.reeds(Rs, gnd, 540, 1160, 1108, 36, 190, 47); Z.reeds(Rs, gnd, -60, 220, 1108, 34, 90, 48);
+        var lake = Z.lake(Rs, gnd, { y0: 1100, shore: [[-400, 1220], [180, 1230], [520, 1260], [900, 1226], [1500, 1210]], seed: 31, waves: 110 }); live(Rs, lake, [], T.K - 0.1, T.Lk + 0.3); Z.palms(Rs, lake, [[980, 1104, 290, -6, 3], [1046, 1106, 220, 7, 4], [600, 1102, 200, 6, 5], [60, 1104, 230, -7, 6]]); Z.reeds(Rs, gnd, 540, 1160, 1108, 36, 190, 47); Z.reeds(Rs, gnd, -60, 220, 1108, 34, 90, 48);
         Z.ruin(Rs, gnd, 40, 1350, 300, 190, 3, { doorAt: 0.6 }); Z.ruin(Rs, gnd, 730, 1370, 400, 230, 5, { doorAt: 0.3 }); Rs.palm({ layer: "ground", x: 690, y: 1390, h: 430, lean: -7, seed: 18 });
         Z.ruin(Rs, act, 250, 1560, 560, 340, 8, { doorAt: 0.38 });
         // what was left: a fallen frond fence, a mortar on its side, a net pole half in the sand
         var fl = H.G(act, { transform: "rotate(-9 950 1620)" }); Z.fence(Rs, fl, 850, 1120, 1640, 96, 27); var mo = H.G(act, { transform: "rotate(-82 170 1740)" }); Z.mortar(Rs, mo, 190, 1810, 190, true); Z.drift(Rs, act, 96, 470, 1846, 92);
         Z.pole(Rs, act, 540, 1812, 890, 1716, 15); Z.bag(Rs, act, 944, 1712, 120, 74, 0, 28, { mesh: 6 }); Z.drift(Rs, act, 470, 800, 1836, 66); Z.drift(Rs, act, 880, 1060, 1800, 30);
         // the wind carries sand through the doors
-        var wg = H.G(Rs.L("front")), wd = ""; [[120, 1480, 300], [420, 1600, 380], [700, 1460, 260], [60, 1690, 340], [620, 1680, 320]].forEach(function (q) { wd += "M" + q[0] + " " + q[1] + "q" + q[2] * 0.3 + " -26 " + q[2] * 0.6 + " -4t" + q[2] * 0.4 + " -16"; }); ink(wg, wd, 6, 0.6, "#fff3d2"); Rs.wave(wg, "x", 0, 40, 2.2, 0, T.K - 0.1, T.Lk + 0.2);
+        var wg = H.G(Rs.L("front")), wd = ""; [[120, 1480, 300], [420, 1600, 380], [700, 1460, 260], [60, 1690, 340], [620, 1680, 320]].forEach(function (q) { wd += "M" + q[0] + " " + q[1] + "q" + q[2] * 0.3 + " -26 " + q[2] * 0.6 + " -4t" + q[2] * 0.4 + " -16"; }); ink(wg, wd, 6, 0.6, "#fff3d2"); Rs.svgMove(wg, T.K - 0.1, T.Lk - T.K + 0.4, { x: -130 }, { x: 170 }, "none");
       })();
       Rs.push({ from: 1, to: 1.08, at: T.K - 0.1, dur: T.Lk - T.K + 0.2, ease: "sine.inOut", origin: [460, 1460] });
       Rs.film({ grain: 0.03, vignette: 0.1 });
@@ -395,10 +416,10 @@
         Z.desert(Ls, { y: 1040, seed: 29, sun: [880, 730], k: 1.1, mirror: true });
         var gnd = Ls.L("ground"), act = Ls.L("actors"); Z.sand(Ls, gnd, 1120, { seed: 26 });
         var lake = Z.lake(Ls, gnd, { y0: 1136, shore: [[-400, 1560], [140, 1580], [520, 1660], [880, 1640], [1500, 1540]], seed: 33 });
-        Z.palms(Ls, lake, [[70, 1140, 300, -5, 3], [170, 1142, 230, 8, 4], [330, 1140, 190, -7, 5], [640, 1138, 180, 5, 6], [800, 1142, 270, -6, 7], [900, 1144, 330, 5, 8], [1020, 1144, 260, -8, 9]]); Z.reeds(Ls, gnd, -60, 430, 1144, 44, 200, 49); Z.reeds(Ls, gnd, 560, 1160, 1144, 46, 250, 50); Z.swarm(Ls, lake, 360, 1470, 230, 46, 90, 48); Z.swarm(Ls, lake, 800, 1380, 160, 32, 50, 49);
+        Z.palms(Ls, lake, [[70, 1140, 300, -5, 3], [170, 1142, 230, 8, 4], [330, 1140, 190, -7, 5], [640, 1138, 180, 5, 6], [800, 1142, 270, -6, 7], [900, 1144, 330, 5, 8], [1020, 1144, 260, -8, 9]]); Z.reeds(Ls, gnd, -60, 430, 1144, 44, 200, 49); Z.reeds(Ls, gnd, 560, 1160, 1144, 46, 250, 50); live(Ls, lake, [Z.swarm(Ls, lake, 360, 1470, 230, 46, 90, 48), Z.swarm(Ls, lake, 800, 1380, 160, 32, 50, 49)], T.Lk - 0.1, T.M + 0.3);
         // the steps that left, and one net still standing at the edge
         Z.steps(gnd, 470, 1712, 11, 46, 17, 1.5, 0.12);
-        H.El(act, 250, 1772, 90, 16, "#a8642a", { opacity: 0.4, filter: Ls.blur(8) }); Z.pole(Ls, act, 250, 1776, 300, 1316, 15); Z.bag(Ls, act, 362, 1312, 130, 150, 0, 29, { mesh: 6 }); Z.drift(Ls, act, 150, 360, 1788, 34);
+        H.El(act, 250, 1772, 90, 16, "#a8642a", { opacity: 0.4, filter: Ls.blur(8) }); Z.pole(Ls, act, 250, 1776, 300, 1316, 15); var lb = Z.bag(Ls, act, 362, 1312, 130, 150, 0, 29, { mesh: 6 }); Ls.wave(lb.g, "rotation", 0, 6, 1.9, 0, T.Lk - 0.1, T.M + 0.3, { svgOrigin: "300 1316" }); Z.drift(Ls, act, 150, 360, 1788, 34);
       })();
       real(Ls, "near", 210, 840, 290, -4, cue("مازالت") - 0.1, { seed: 41, two: true, unit: 320, cap: "قبرعون من الفضاء", capSize: 42, big: { x: 540, y: 1150, w: 680, until: cue("والنخل") + 0.2 } });
       Ls.push({ from: 1, to: 1.07, at: T.Lk - 0.1, dur: T.M - T.Lk + 0.2, ease: "sine.inOut", origin: [620, 1350] });
