@@ -11,6 +11,9 @@ Checked 2027-01-02. Nothing here is about the user's business: a history video f
 - Dried, crushed, pressed into cakes, sometimes with dates, sold to the caravans. [en Wikipedia Dawada, citing Welland, The Desert, 2014, p. 74; ar Wikipedia: يجففونها لصناعة خبز وعجينة; libyan reports in search: عجن وتعبئة وبيع]
 - The people were moved out at the end of the 1980s to new houses on the road, and the old village stands in ruins by the lake. [en Wikipedia: in the 1980s, Wadi Bashir; ar Wikipedia: 1989; another Libyan page: 1988] → say «في آخر الثمانينات», no exact year.
 
+- They lived partly from it: «one of their sources of subsistence was the worm-like crustaceans». [en Wikipedia Gaberoun] and made food of it. [ar Wikipedia] → «منه ياكلوا ومنه يبيعوا», never «only».
+- The lake and its palms are still there: the Landsat picture of 2017.
+
 ## One source, or sources differ: not in the script, or said as a saying
 - The name: a holy man's tomb by the lake, «عون». [ar Wikipedia; lananews in a search summary] → «يقولوا».
 - Depth: 7–8 m in one source, 1.5–2 m in another → no number.
