@@ -1,0 +1,123 @@
+--- template/word-lit.html
++++ compositions/word-lit.html
+@@ -47,7 +47,7 @@
+       // ---- edit here -------------------------------------------------------------------------------------
+       var CONFIG = {
+         top: 320,            // y of the block: the profile grid shows only y 240-1680 of a 9:16 cover, so the hook sits below 300
+-        size: 80,            // Arabic size in px (60-90; two lines must fit 980 px). A sentence can set its own size.
++        size: 84,            // Arabic size in px (60-90; two lines must fit 980 px). A sentence can set its own size.
+         smallSize: 50,       // a line written with a leading "~" (a call to action under the question)
+         wordGap: 0.34,       // space between words, as a share of size (naskh faces like Amiri need 0.3 or more)
+         secondSize: 42,      // second-language size
+@@ -62,8 +62,8 @@
+         plate: 0,            // a soft dark ground under the words over a moving or bright scene (P12): 0 = none,
+                              // 0.4-0.6 = its darkness. It comes with the first sentence and leaves with the last.
+         plateColor: "#04070f",
+-        keyGlow: "0 0 26px rgba(242,196,109,0.55), 0 4px 24px rgba(0,0,0,0.55)",
+-        shadow: "0 4px 24px rgba(0,0,0,0.55)",  // the dark shadow under every word (and the second line). On light paper or a
++        keyGlow: "3.2px 0.0px 0 #4a1f08, 2.8px 1.6px 0 #4a1f08, 1.6px 2.8px 0 #4a1f08, 0.0px 3.2px 0 #4a1f08, -1.6px 2.8px 0 #4a1f08, -2.8px 1.6px 0 #4a1f08, -3.2px 0.0px 0 #4a1f08, -2.8px -1.6px 0 #4a1f08, -1.6px -2.8px 0 #4a1f08, -0.0px -3.2px 0 #4a1f08, 1.6px -2.8px 0 #4a1f08, 2.8px -1.6px 0 #4a1f08, 0 7px 12px rgba(74,31,8,0.5)",
++        shadow: "3.2px 0.0px 0 #4a1f08, 2.8px 1.6px 0 #4a1f08, 1.6px 2.8px 0 #4a1f08, 0.0px 3.2px 0 #4a1f08, -1.6px 2.8px 0 #4a1f08, -2.8px 1.6px 0 #4a1f08, -3.2px 0.0px 0 #4a1f08, -2.8px -1.6px 0 #4a1f08, -1.6px -2.8px 0 #4a1f08, -0.0px -3.2px 0 #4a1f08, 1.6px -2.8px 0 #4a1f08, 2.8px -1.6px 0 #4a1f08, 0 7px 12px rgba(74,31,8,0.5)",  // the dark shadow under every word (and the second line). On light paper or a
+                              // pale page set shadow: "none" and keyGlow: "none": the shadow leaves a dark halo under dark ink.
+       };
+       var LABEL = null;      // e.g. { ar: "خاطرة", second: "A reflection" } - says what kind of text this is.
+@@ -71,22 +71,29 @@
+                              // stays on screen from the first sentence to the last, at y = top (default 266; never under 262,
+                              // the profile grid's crop): { ar: "خاطرة", keep: true }
+       var SENTENCES = [
+-        // text: the words as spoken, " / " = line break. keys: 1-3 words to light in the accent colour.
+-        //   ١٤٤٠{ألف_وأربعمية_وأربعين} = digits on screen for a number spoken as words (keys: ["١٤٤٠"]).
+-        //   A line that starts with "~" is small (CONFIG.smallSize).
+-        // second: optional second language (same " / " breaks), shown whole and still.
+-        // size: optional, this sentence's size in px (the hook, a one-word answer).
+-        // lit: true = the words start lit, not dim; key words still turn the accent colour when spoken. Use it on the
+-        //   sentence on screen at frame 0 (the thumbnail).
+-        // label: true = LABEL shows on this sentence (and on the others only if they say so too).
+-        // from: optional, a spoken word (or seconds) where this sentence starts, when the words before it are not
+-        //   shown in this block (e.g. a quoted text read aloud on the still card). Without it the next sentence must
+-        //   start within 8 spoken words.
+-        // until: optional, a spoken word (or seconds) where this sentence leaves. Give it to the sentence before a
+-        //   verified card (until: the quote's first word): otherwise it stays on screen until the next sentence comes,
+-        //   over the card for the whole quote. Added in 1.7.0 after the wisdom dry run of 11-12.
+-        { text: "اكتب فكرتك بسطر / وكلود يسوي الباقي", keys: ["فكرتك", "الباقي"] },
++        { text: "النسوان يصيدوا في الدود… / من بحيرة وسط الصحرا!", keys: ["الدود", "الصحرا"], lit: true, size: 92 },
++        { text: "بالله، معقولة ناس عايشة / على الدود؟", keys: ["معقولة", "الدود"], size: 98 },
++        { text: "هادي حكاية قبرعون، / أيام جداتنا", keys: ["قبرعون"], size: 104 },
++        { text: "بحيرة مالحة هلبا، / وسط رملة أوباري", keys: ["مالحة", "أوباري"], size: 100 },
++        { text: "لكن فيها رزق!", keys: ["رزق"], size: 112 },
++        { text: "والدود راهو مش دود: / جمبري أحمر صغيّر،", keys: ["جمبري", "أحمر"], size: 98 },
++        { text: "قد الضفر", keys: ["الضفر"], size: 116 },
++        { text: "النسوان يخشّوا للميّة / بشبكة في راس عصا،", keys: ["للميّة", "بشبكة"], size: 98 },
++        { text: "ويعبّوا منه", keys: ["ويعبّوا"], size: 112 },
++        { text: "وبعدها يحطّوه في الشمس / لين ينشف،", keys: ["الشمس", "ينشف"], size: 98 },
++        { text: "ويدقّوه، / ويديروا منه أقراص،", keys: ["ويدقّوه", "أقراص"], size: 102 },
++        { text: "ومرات يخلطوه بالتمر", keys: ["بالتمر"], size: 102 },
++        { text: "منه ياكلوا، / ومنه يبيعوا للقوافل", keys: ["ياكلوا", "للقوافل"], size: 102 },
++        { text: "ومن هني جا اسمهم: / الدوادة، يعني أهل الدود", keys: ["الدوادة"], size: 96 },
++        { text: "لكن في آخر الثمانينات / نقلوهم لحيشان جديدة،", keys: ["الثمانينات", "لحيشان"], size: 98 },
++        { text: "وقعدت القرية خراب، / مفيش حد فيها", keys: ["خراب", "مفيش"], size: 102 },
++        { text: "البحيرة مازالت غادي، / والنخل مازال…", keys: ["البحيرة", "والنخل"], size: 102 },
++        { text: "لكن أهل الدود مشوا", keys: ["مشوا"], size: 108 },
++        { text: "وانتوا، تذوقوه / لو ضيّفوكم بيه؟", keys: ["تذوقوه"], size: 106 },
++        { text: "اكتبوا في التعليقات", keys: ["التعليقات"], size: 104 },
+       ];
++      // the lines the Derj version added for its festival scenes are not used here
++      var SAHRA = false;
+       // ------------------------------------------------------------------------------------------------------
+ 
+       var HARAKAT_ALL = /[ً-ْٰـ]/g;            // harakat, superscript alef, tatweel
+@@ -152,8 +159,8 @@
+         plate = document.createElement("div"); plate.className = "wl-plate";
+         plate.setAttribute("data-layout-allow-overlap", "");
+         plate.style.top = (CONFIG.top - 170) + "px"; plate.style.height = "640px";
+-        plate.style.background = "radial-gradient(ellipse 620px 270px at 540px 300px, rgba(" + rgb + "," + pa + "), rgba(" + rgb + "," +
+-          (pa * 0.56).toFixed(3) + ") 55%, rgba(" + rgb + ",0) 100%)";
++        var st = []; for (var q = 0; q <= 12; q++) { var u = q / 12, b = Math.pow(Math.cos(u * Math.PI / 2), 2); st.push("rgba(" + rgb + "," + (pa * 0.9 * b).toFixed(4) + ") " + (u * 100).toFixed(1) + "%"); }
++        plate.style.background = "radial-gradient(ellipse 760px 318px at 540px 312px, " + st.join(", ") + ")";
+         root.appendChild(plate);
+       }
+       var kept = null;
+@@ -174,7 +181,7 @@
+       }
+       SENTENCES.forEach(function (s, si) {
+         var block = document.createElement("div");
+-        block.className = "wl-block"; block.style.top = CONFIG.top + "px";
++        block.className = "wl-block"; block.style.top = (s.top || CONFIG.top) + "px";
+         if (LABEL && !LABEL.keep && (!LABEL_ONLY || s.label)) block.appendChild(makeLabel());
+         var keys = (s.keys || []).map(norm), timed = [];
+         if (s.from != null) {   // skip spoken words no sentence here shows (a text read on the still card, a long aside)
+@@ -220,7 +227,7 @@
+           block.appendChild(sec);
+         }
+         root.appendChild(block);
+-        blocks.push({ el: block, words: timed,
++        blocks.push({ el: block, words: timed, fade: s.fade,
+           until: s.until == null ? null : (typeof s.until === "number" ? s.until : window.cue(s.until)) });
+       });
+ 
+@@ -234,7 +241,8 @@
+         var last = b.words[b.words.length - 1];
+         var on = ons[bi], fade, off;
+         if (b.until != null) {   // until: it leaves where it was told to (before a verified card), whatever comes next
+-          fade = 0.25; off = Math.max(last.end + 0.05, b.until - fade);
++          fade = b.fade || 0.25; off = Math.max(last.end + 0.05, b.until - fade);
++          if (bi + 1 < blocks.length && off + fade > ons[bi + 1]) ons[bi + 1] = off + fade;   // two sentences never share the frame
+           if (bi + 1 === blocks.length) { lastOff = off; lastFade = fade; }
+         } else if (bi + 1 < blocks.length) {
+           off = Math.max(last.end + 0.05, ons[bi + 1] - 0.3);
+@@ -270,6 +278,16 @@
+           tl.set(ke, { visibility: "hidden" }, lastOff + lastFade);
+         }
+       });
++      if (SAHRA && plate) {   // the plate leaves the name cloth clear
++        tl.fromTo(plate, { opacity: 1 }, { opacity: 0, duration: 0.25, ease: "power1.in", immediateRender: false }, window.cue("وعندهم") - 0.3);
++        // a smaller soft ground for the line over the palms, clear of the cloth under it
++        var sky = document.createElement("div"); sky.className = "wl-plate"; sky.setAttribute("data-layout-allow-overlap", ""); sky.style.top = "120px"; sky.style.height = "300px";
++        sky.style.background = "radial-gradient(ellipse 640px 128px at 540px 142px, rgba(4,7,15,0.62) 0%, rgba(4,7,15,0.55) 45%, rgba(4,7,15,0.2) 78%, rgba(4,7,15,0) 100%)"; root.insertBefore(sky, root.firstChild);
++        tl.set(sky, { visibility: "visible" }, window.cue("والناس") - 0.1);
++        tl.fromTo(sky, { opacity: 0 }, { opacity: 1, duration: 0.15, immediateRender: false }, window.cue("والناس") - 0.1);
++        tl.to(sky, { opacity: 0, duration: 0.25 }, window.cue("مدينة#2") - 0.35); tl.set(sky, { visibility: "hidden" }, window.cue("مدينة#2"));
++        tl.fromTo(plate, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.out", immediateRender: false }, window.cue("مدينة#2") - 0.3);
++      }
+       window.__timelines["word-lit"] = tl;
+     })();
+   </script>
